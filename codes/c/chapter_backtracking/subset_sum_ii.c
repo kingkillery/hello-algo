@@ -9,18 +9,18 @@
 #define MAX_SIZE 100
 #define MAX_RES_SIZE 100
 
-// 状态（子集）
+// State (subset)
 int state[MAX_SIZE];
 int stateSize = 0;
 
-// 结果列表（子集列表）
+// Result list (subset list)
 int res[MAX_RES_SIZE][MAX_SIZE];
 int resColSizes[MAX_RES_SIZE];
 int resSize = 0;
 
-/* 回溯算法：子集和 II */
+/* Backtracking algorithm: Subset sum II */
 void backtrack(int target, int *choices, int choicesSize, int start) {
-    // 子集和等于 target 时，记录解
+    // When the subset sum equals target, record the solution
     if (target == 0) {
         for (int i = 0; i < stateSize; i++) {
             res[resSize][i] = state[i];
@@ -28,38 +28,38 @@ void backtrack(int target, int *choices, int choicesSize, int start) {
         resColSizes[resSize++] = stateSize;
         return;
     }
-    // 遍历所有选择
-    // 剪枝二：从 start 开始遍历，避免生成重复子集
-    // 剪枝三：从 start 开始遍历，避免重复选择同一元素
+    // Traverse all choices
+    // Pruning 2: start traversing from start to avoid generating duplicate subsets
+    // Pruning 3: start traversing from start to avoid repeatedly selecting the same element
     for (int i = start; i < choicesSize; i++) {
-        // 剪枝一：若子集和超过 target ，则直接跳过
+        // Pruning 1: Skip if subset sum exceeds target
         if (target - choices[i] < 0) {
             continue;
         }
-        // 剪枝四：如果该元素与左边元素相等，说明该搜索分支重复，直接跳过
+        // Pruning 4: if this element equals the left element, it means this search branch is duplicate, skip it directly
         if (i > start && choices[i] == choices[i - 1]) {
             continue;
         }
-        // 尝试：做出选择，更新 target, start
+        // Attempt: make choice, update target, start
         state[stateSize] = choices[i];
         stateSize++;
-        // 进行下一轮选择
+        // Proceed to the next round of selection
         backtrack(target - choices[i], choices, choicesSize, i + 1);
-        // 回退：撤销选择，恢复到之前的状态
+        // Backtrack: undo choice, restore to previous state
         stateSize--;
     }
 }
 
-/* 比较函数 */
+/* Comparison function */
 int cmp(const void *a, const void *b) {
     return (*(int *)a - *(int *)b);
 }
 
-/* 求解子集和 II */
+/* Solve subset sum II */
 void subsetSumII(int *nums, int numsSize, int target) {
-    // 对 nums 进行排序
+    // Sort nums
     qsort(nums, numsSize, sizeof(int), cmp);
-    // 开始回溯
+    // Start backtracking
     backtrack(target, nums, numsSize, 0);
 }
 
@@ -71,10 +71,10 @@ int main() {
 
     subsetSumII(nums, numsSize, target);
 
-    printf("输入数组 nums = ");
+    printf("Input array nums = ");
     printArray(nums, numsSize);
     printf("target = %d\n", target);
-    printf("所有和等于 %d 的子集 res = \n", target);
+    printf("All subsets with sum equal to %d res = \n", target);
     for (int i = 0; i < resSize; ++i) {
         printArray(res[i], resColSizes[i]);
     }

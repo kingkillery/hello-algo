@@ -8,19 +8,19 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* 前序遍历：例题二 */
+/* Preorder traversal: Example 2 */
 func preOrderII(root *TreeNode, res *[][]*TreeNode, path *[]*TreeNode) {
 	if root == nil {
 		return
 	}
-	// 尝试
+	// Attempt
 	*path = append(*path, root)
 	if root.Val.(int) == 7 {
-		// 记录解
+		// Record solution
 		*res = append(*res, append([]*TreeNode{}, *path...))
 	}
 	preOrderII(root.Left, res, path)
 	preOrderII(root.Right, res, path)
-	// 回退
+	// Backtrack
 	*path = (*path)[:len(*path)-1]
 }

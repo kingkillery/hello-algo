@@ -6,33 +6,33 @@
 
 #include "../utils/common.hpp"
 
-/* 回溯算法：子集和 I */
+/* Backtracking algorithm: Subset sum I */
 void backtrack(vector<int> &state, int target, int total, vector<int> &choices, vector<vector<int>> &res) {
-    // 子集和等于 target 时，记录解
+    // When the subset sum equals target, record the solution
     if (total == target) {
         res.push_back(state);
         return;
     }
-    // 遍历所有选择
+    // Traverse all choices
     for (size_t i = 0; i < choices.size(); i++) {
-        // 剪枝：若子集和超过 target ，则跳过该选择
+        // Pruning: if the subset sum exceeds target, skip this choice
         if (total + choices[i] > target) {
             continue;
         }
-        // 尝试：做出选择，更新元素和 total
+        // Attempt: make choice, update element sum total
         state.push_back(choices[i]);
-        // 进行下一轮选择
+        // Proceed to the next round of selection
         backtrack(state, target, total + choices[i], choices, res);
-        // 回退：撤销选择，恢复到之前的状态
+        // Backtrack: undo choice, restore to previous state
         state.pop_back();
     }
 }
 
-/* 求解子集和 I（包含重复子集） */
+/* Solve subset sum I (including duplicate subsets) */
 vector<vector<int>> subsetSumINaive(vector<int> &nums, int target) {
-    vector<int> state;       // 状态（子集）
-    int total = 0;           // 子集和
-    vector<vector<int>> res; // 结果列表（子集列表）
+    vector<int> state;       // State (subset)
+    int total = 0;           // Subset sum
+    vector<vector<int>> res; // Result list (subset list)
     backtrack(state, target, total, nums, res);
     return res;
 }
@@ -44,10 +44,10 @@ int main() {
 
     vector<vector<int>> res = subsetSumINaive(nums, target);
 
-    cout << "输入数组 nums = ";
+    cout << "Input array nums = ";
     printVector(nums);
     cout << "target = " << target << endl;
-    cout << "所有和等于 " << target << " 的子集 res = " << endl;
+    cout << "All subsets with sum equal to " << target << " are res = " << endl;
     printVectorMatrix(res);
 
     return 0;

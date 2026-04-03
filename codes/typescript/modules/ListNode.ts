@@ -4,7 +4,7 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 链表节点 */
+/* Linked list node */
 class ListNode {
     val: number;
     next: ListNode | null;
@@ -14,7 +14,7 @@ class ListNode {
     }
 }
 
-/* 将数组反序列化为链表 */
+/* Deserialize array to linked list */
 function arrToLinkedList(arr: number[]): ListNode | null {
     const dum: ListNode = new ListNode(0);
     let head = dum;

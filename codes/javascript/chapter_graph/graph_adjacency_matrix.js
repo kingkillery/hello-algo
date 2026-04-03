@@ -4,80 +4,80 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* 基于邻接矩阵实现的无向图类 */
+/* Undirected graph class based on adjacency matrix */
 class GraphAdjMat {
-    vertices; // 顶点列表，元素代表“顶点值”，索引代表“顶点索引”
-    adjMat; // 邻接矩阵，行列索引对应“顶点索引”
+    vertices; // Vertex list, where the element represents the "vertex value" and the index represents the "vertex index"
+    adjMat; // Adjacency matrix, where the row and column indices correspond to the "vertex index"
 
-    /* 构造函数 */
+    /* Constructor */
     constructor(vertices, edges) {
         this.vertices = [];
         this.adjMat = [];
-        // 添加顶点
+        // Add vertex
         for (const val of vertices) {
             this.addVertex(val);
         }
-        // 添加边
-        // 请注意，edges 元素代表顶点索引，即对应 vertices 元素索引
+        // Add edge
+        // Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
         for (const e of edges) {
             this.addEdge(e[0], e[1]);
         }
     }
 
-    /* 获取顶点数量 */
+    /* Get the number of vertices */
     size() {
         return this.vertices.length;
     }
 
-    /* 添加顶点 */
+    /* Add vertex */
     addVertex(val) {
         const n = this.size();
-        // 向顶点列表中添加新顶点的值
+        // Add the value of the new vertex to the vertex list
         this.vertices.push(val);
-        // 在邻接矩阵中添加一行
+        // Add a row to the adjacency matrix
         const newRow = [];
         for (let j = 0; j < n; j++) {
             newRow.push(0);
         }
         this.adjMat.push(newRow);
-        // 在邻接矩阵中添加一列
+        // Add a column to the adjacency matrix
         for (const row of this.adjMat) {
             row.push(0);
         }
     }
 
-    /* 删除顶点 */
+    /* Remove vertex */
     removeVertex(index) {
         if (index >= this.size()) {
             throw new RangeError('Index Out Of Bounds Exception');
         }
-        // 在顶点列表中移除索引 index 的顶点
+        // Remove the vertex at index from the vertex list
         this.vertices.splice(index, 1);
 
-        // 在邻接矩阵中删除索引 index 的行
+        // Remove the row at index from the adjacency matrix
         this.adjMat.splice(index, 1);
-        // 在邻接矩阵中删除索引 index 的列
+        // Remove the column at index from the adjacency matrix
         for (const row of this.adjMat) {
             row.splice(index, 1);
         }
     }
 
-    /* 添加边 */
-    // 参数 i, j 对应 vertices 元素索引
+    /* Add edge */
+    // Parameters i, j correspond to the vertices element indices
     addEdge(i, j) {
-        // 索引越界与相等处理
+        // Handle index out of bounds and equality
         if (i < 0 || j < 0 || i >= this.size() || j >= this.size() || i === j) {
             throw new RangeError('Index Out Of Bounds Exception');
         }
-        // 在无向图中，邻接矩阵关于主对角线对称，即满足 (i, j) === (j, i)
+        // In undirected graph, adjacency matrix is symmetric about main diagonal, i.e., satisfies (i, j) === (j, i)
         this.adjMat[i][j] = 1;
         this.adjMat[j][i] = 1;
     }
 
-    /* 删除边 */
-    // 参数 i, j 对应 vertices 元素索引
+    /* Remove edge */
+    // Parameters i, j correspond to the vertices element indices
     removeEdge(i, j) {
-        // 索引越界与相等处理
+        // Handle index out of bounds and equality
         if (i < 0 || j < 0 || i >= this.size() || j >= this.size() || i === j) {
             throw new RangeError('Index Out Of Bounds Exception');
         }
@@ -85,16 +85,16 @@ class GraphAdjMat {
         this.adjMat[j][i] = 0;
     }
 
-    /* 打印邻接矩阵 */
+    /* Print adjacency matrix */
     print() {
-        console.log('顶点列表 = ', this.vertices);
-        console.log('邻接矩阵 =', this.adjMat);
+        console.log('Vertex list = ', this.vertices);
+        console.log('Adjacency matrix =', this.adjMat);
     }
 }
 
 /* Driver Code */
-/* 初始化无向图 */
-// 请注意，edges 元素代表顶点索引，即对应 vertices 元素索引
+/* Add edge */
+// Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
 const vertices = [1, 3, 2, 5, 4];
 const edges = [
     [0, 1],
@@ -105,28 +105,28 @@ const edges = [
     [3, 4],
 ];
 const graph = new GraphAdjMat(vertices, edges);
-console.log('\n初始化后，图为');
+console.log('\nAfter initialization, graph is');
 graph.print();
 
-/* 添加边 */
-// 顶点 1, 2 的索引分别为 0, 2
+/* Add edge */
+// Add vertex
 graph.addEdge(0, 2);
-console.log('\n添加边 1-2 后，图为');
+console.log('\nAfter adding edge 1-2, graph is');
 graph.print();
 
-/* 删除边 */
-// 顶点 1, 3 的索引分别为 0, 1
+/* Remove edge */
+// Vertices 1, 3 have indices 0, 1 respectively
 graph.removeEdge(0, 1);
-console.log('\n删除边 1-3 后，图为');
+console.log('\nAfter removing edge 1-3, graph is');
 graph.print();
 
-/* 添加顶点 */
+/* Add vertex */
 graph.addVertex(6);
-console.log('\n添加顶点 6 后，图为');
+console.log('\nAfter adding vertex 6, graph is');
 graph.print();
 
-/* 删除顶点 */
-// 顶点 3 的索引为 1
+/* Remove vertex */
+// Vertex 3 has index 1
 graph.removeVertex(1);
-console.log('\n删除顶点 3 后，图为');
+console.log('\nAfter removing vertex 3, graph is');
 graph.print();

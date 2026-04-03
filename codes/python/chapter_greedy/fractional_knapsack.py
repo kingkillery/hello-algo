@@ -6,30 +6,30 @@ Author: krahets (krahets@163.com)
 
 
 class Item:
-    """物品"""
+    """Item"""
 
     def __init__(self, w: int, v: int):
-        self.w = w  # 物品重量
-        self.v = v  # 物品价值
+        self.w = w  # Item weight
+        self.v = v  # Item value
 
 
 def fractional_knapsack(wgt: list[int], val: list[int], cap: int) -> int:
-    """分数背包：贪心"""
-    # 创建物品列表，包含两个属性：重量、价值
+    """Fractional knapsack: Greedy algorithm"""
+    # Create item list with two attributes: weight, value
     items = [Item(w, v) for w, v in zip(wgt, val)]
-    # 按照单位价值 item.v / item.w 从高到低进行排序
+    # Sort by unit value item.v / item.w from high to low
     items.sort(key=lambda item: item.v / item.w, reverse=True)
-    # 循环贪心选择
+    # Loop for greedy selection
     res = 0
     for item in items:
         if item.w <= cap:
-            # 若剩余容量充足，则将当前物品整个装进背包
+            # If remaining capacity is sufficient, put the entire current item into the knapsack
             res += item.v
             cap -= item.w
         else:
-            # 若剩余容量不足，则将当前物品的一部分装进背包
+            # If remaining capacity is insufficient, put part of the current item into the knapsack
             res += (item.v / item.w) * cap
-            # 已无剩余容量，因此跳出循环
+            # No remaining capacity, so break out of the loop
             break
     return res
 
@@ -41,6 +41,6 @@ if __name__ == "__main__":
     cap = 50
     n = len(wgt)
 
-    # 贪心算法
+    # Greedy algorithm
     res = fractional_knapsack(wgt, val, cap)
-    print(f"不超过背包容量的最大物品价值为 {res}")
+    print(f"The maximum item value without exceeding knapsack capacity is {res}")

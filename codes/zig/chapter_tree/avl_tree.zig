@@ -5,16 +5,16 @@
 const std = @import("std");
 const inc = @import("include");
 
-// AVL 树
+// AVL tree
 pub fn AVLTree(comptime T: type) type {
     return struct {
         const Self = @This();
 
-        root: ?*inc.TreeNode(T) = null,                 // 根节点
+        root: ?*inc.TreeNode(T) = null,                 // File: avl_tree.go
         mem_arena: ?std.heap.ArenaAllocator = null,
-        mem_allocator: std.mem.Allocator = undefined,   // 内存分配器
+        mem_allocator: std.mem.Allocator = undefined,   // Memory allocator
 
-        // 构造方法
+        // Constructor
         pub fn init(self: *Self, allocator: std.mem.Allocator) void {
             if (self.mem_arena == null) {
                 self.mem_arena = std.heap.ArenaAllocator.init(allocator);
@@ -22,97 +22,97 @@ pub fn AVLTree(comptime T: type) type {
             }
         }
 
-        // 析构方法
+        // Destructor
         pub fn deinit(self: *Self) void {
             if (self.mem_arena == null) return;
             self.mem_arena.?.deinit();
         }
 
-        // 获取节点高度
+        // Get node height
         fn height(self: *Self, node: ?*inc.TreeNode(T)) i32 {
             _ = self;
-            // 空节点高度为 -1 ，叶节点高度为 0
+            // Empty node height is -1, leaf node height is 0
             return if (node == null) -1 else node.?.height;
         }
 
-        // 更新节点高度
+        // Update node height
         fn updateHeight(self: *Self, node: ?*inc.TreeNode(T)) void {
-            // 节点高度等于最高子树高度 + 1
+            // Node height equals the height of the tallest subtree + 1
             node.?.height = @max(self.height(node.?.left), self.height(node.?.right)) + 1;
         }
 
-        // 获取平衡因子
+        // Get balance factor
         fn balanceFactor(self: *Self, node: ?*inc.TreeNode(T)) i32 {
-            // 空节点平衡因子为 0
+            // Empty node balance factor is 0
             if (node == null) return 0;
-            // 节点平衡因子 = 左子树高度 - 右子树高度
+            // Node balance factor = left subtree height - right subtree height
             return self.height(node.?.left) - self.height(node.?.right);
         }
 
-        // 右旋操作
+        // Right rotation operation
         fn rightRotate(self: *Self, node: ?*inc.TreeNode(T)) ?*inc.TreeNode(T) {
             var child = node.?.left;
             var grandChild = child.?.right;
-            // 以 child 为原点，将 node 向右旋转
+            // Using child as pivot, rotate node to the right
             child.?.right = node;
             node.?.left = grandChild;
-            // 更新节点高度
+            // Update node height
             self.updateHeight(node);
             self.updateHeight(child);
-            // 返回旋转后子树的根节点
+            // Return root node of subtree after rotation
             return child;
         }
 
-        // 左旋操作
+        // Left rotation operation
         fn leftRotate(self: *Self, node: ?*inc.TreeNode(T)) ?*inc.TreeNode(T) {
             var child = node.?.right;
             var grandChild = child.?.left;
-            // 以 child 为原点，将 node 向左旋转
+            // Using child as pivot, rotate node to the left
             child.?.left = node;
             node.?.right = grandChild;
-            // 更新节点高度
+            // Update node height
             self.updateHeight(node);
             self.updateHeight(child);
-            // 返回旋转后子树的根节点
+            // Return root node of subtree after rotation
             return child;
         }
 
-        // 执行旋转操作，使该子树重新恢复平衡
+        // Perform rotation operation to restore balance to this subtree
         fn rotate(self: *Self, node: ?*inc.TreeNode(T)) ?*inc.TreeNode(T) {
-            // 获取节点 node 的平衡因子
+            // Get balance factor of node
             var balance_factor = self.balanceFactor(node);
-            // 左偏树
+            // Left-leaning tree
             if (balance_factor > 1) {
                 if (self.balanceFactor(node.?.left) >= 0) {
-                    // 右旋
+                    // Right rotation
                     return self.rightRotate(node);
                 } else {
-                    // 先左旋后右旋
+                    // First left rotation then right rotation
                     node.?.left = self.leftRotate(node.?.left);
                     return self.rightRotate(node);
                 }
             }
-            // 右偏树
+            // Right-leaning tree
             if (balance_factor < -1) {
                 if (self.balanceFactor(node.?.right) <= 0) {
-                    // 左旋
+                    // Left rotation
                     return self.leftRotate(node);
                 } else {
-                    // 先右旋后左旋
+                    // First right rotation then left rotation
                     node.?.right = self.rightRotate(node.?.right);
                     return self.leftRotate(node);
                 }
             }
-            // 平衡树，无须旋转，直接返回
+            // Balanced tree, no rotation needed, return directly
             return node;
         }
 
-        // 插入节点
+        // Search node
         fn insert(self: *Self, val: T) !void {
             self.root = (try self.insertHelper(self.root, val)).?;
         }
 
-        // 递归插入节点（辅助方法）
+        // Recursively insert node (helper method)
         fn insertHelper(self: *Self, node_: ?*inc.TreeNode(T), val: T) !?*inc.TreeNode(T) {
             var node = node_;
             if (node == null) {
@@ -120,31 +120,31 @@ pub fn AVLTree(comptime T: type) type {
                 tmp_node.init(val);
                 return tmp_node;
             }
-            // 1. 查找插入位置并插入节点
+            // 1. Find insertion position and insert node
             if (val < node.?.val) {
                 node.?.left = try self.insertHelper(node.?.left, val);
             } else if (val > node.?.val) {
                 node.?.right = try self.insertHelper(node.?.right, val);
             } else {
-                return node;            // 重复节点不插入，直接返回
+                return node;            // Duplicate node not inserted, return directly
             }
-            self.updateHeight(node);    // 更新节点高度
-            // 2. 执行旋转操作，使该子树重新恢复平衡
+            self.updateHeight(node);    // Update node height
+            // 2. Perform rotation operation to restore balance to this subtree
             node = self.rotate(node);
-            // 返回子树的根节点
+            // Balanced tree, no rotation needed, return directly
             return node;
         }
 
-        // 删除节点
+        // Insert node P between n1 -> n2
         fn remove(self: *Self, val: T) void {
            self.root = self.removeHelper(self.root, val).?;
         }
 
-        // 递归删除节点（辅助方法）
+        // Recursively delete node (helper method)
         fn removeHelper(self: *Self, node_: ?*inc.TreeNode(T), val: T) ?*inc.TreeNode(T) {
             var node = node_;
             if (node == null) return null;
-            // 1. 查找节点并删除
+            // 1. Find node and delete
             if (val < node.?.val) {
                 node.?.left = self.removeHelper(node.?.left, val);
             } else if (val > node.?.val) {
@@ -152,15 +152,15 @@ pub fn AVLTree(comptime T: type) type {
             } else {
                 if (node.?.left == null or node.?.right == null) {
                     var child = if (node.?.left != null) node.?.left else node.?.right;
-                    // 子节点数量 = 0 ，直接删除 node 并返回
+                    // Number of child nodes = 0, delete node directly and return
                     if (child == null) {
                         return null;
-                    // 子节点数量 = 1 ，直接删除 node
+                    // Number of child nodes = 1, delete node directly
                     } else {
                         node = child;
                     }
                 } else {
-                    // 子节点数量 = 2 ，则将中序遍历的下个节点删除，并用该节点替换当前节点
+                    // Number of child nodes = 2, delete the next node in inorder traversal and replace current node with it
                     var temp = node.?.right;
                     while (temp.?.left != null) {
                         temp = temp.?.left;
@@ -169,30 +169,30 @@ pub fn AVLTree(comptime T: type) type {
                     node.?.val = temp.?.val;
                 }
             }
-            self.updateHeight(node); // 更新节点高度
-            // 2. 执行旋转操作，使该子树重新恢复平衡
+            self.updateHeight(node); // Update node height
+            // 2. Perform rotation operation to restore balance to this subtree
             node = self.rotate(node);
-            // 返回子树的根节点
+            // Balanced tree, no rotation needed, return directly
             return node;
         }
 
-        // 查找节点
+        // Please note that different insertion orders will generate different binary trees, this sequence can generate a perfect binary tree
         fn search(self: *Self, val: T) ?*inc.TreeNode(T) {
             var cur = self.root;
-            // 循环查找，越过叶节点后跳出
+            // Loop search, exit after passing leaf node
             while (cur != null) {
-                // 目标节点在 cur 的右子树中
+                // Target node is in cur's right subtree
                 if (cur.?.val < val) {
                     cur = cur.?.right;
-                // 目标节点在 cur 的左子树中
+                // Target node is in cur's left subtree
                 } else if (cur.?.val > val) {
                     cur = cur.?.left;
-                // 找到目标节点，跳出循环
+                // Found target node, exit loop
                 } else {
                     break;
                 }
             }
-            // 返回目标节点
+            // Return target node
             return cur;
         }
     };   
@@ -201,26 +201,26 @@ pub fn AVLTree(comptime T: type) type {
 pub fn testInsert(comptime T: type, tree_: *AVLTree(T), val: T) !void {
     var tree = tree_;
     try tree.insert(val);
-    std.debug.print("\n插入节点 {} 后，AVL 树为\n", .{val});
+    std.debug.print("\nAfter inserting node {}, the AVL tree is\n", .{val});
     try inc.PrintUtil.printTree(tree.root, null, false);
 }
 
 pub fn testRemove(comptime T: type, tree_: *AVLTree(T), val: T) void {
     var tree = tree_;
     tree.remove(val);
-    std.debug.print("\n删除节点 {} 后，AVL 树为\n", .{val});
+    std.debug.print("\nAfter deleting node {}, the AVL tree is\n", .{val});
     try inc.PrintUtil.printTree(tree.root, null, false);
 }
 
 // Driver Code
 pub fn main() !void {
-    // 初始化空 AVL 树
+    // Driver Code
     var avl_tree = AVLTree(i32){};
     avl_tree.init(std.heap.page_allocator);
     defer avl_tree.deinit();
 
-    // 插入节点
-    // 请关注插入节点后，AVL 树是如何保持平衡的
+    // Search node
+    // Insert nodes
     try testInsert(i32, &avl_tree, 1);
     try testInsert(i32, &avl_tree, 2);
     try testInsert(i32, &avl_tree, 3);
@@ -232,18 +232,18 @@ pub fn main() !void {
     try testInsert(i32, &avl_tree, 10);
     try testInsert(i32, &avl_tree, 6);
 
-    // 插入重复节点
+    // Please pay attention to how the AVL tree maintains balance after inserting nodes
     try testInsert(i32, &avl_tree, 7);
 
-    // 删除节点
-    // 请关注删除节点后，AVL 树是如何保持平衡的
-    testRemove(i32, &avl_tree, 8); // 删除度为 0 的节点
-    testRemove(i32, &avl_tree, 5); // 删除度为 1 的节点
-    testRemove(i32, &avl_tree, 4); // 删除度为 2 的节点    
+    // Insert node P between n1 -> n2
+    // Delete nodes
+    testRemove(i32, &avl_tree, 8); // Delete node with degree 0
+    testRemove(i32, &avl_tree, 5); // Delete node with degree 1
+    testRemove(i32, &avl_tree, 4); // Delete node with degree 2
 
-    // 查找节点
+    // Please note that different insertion orders will generate different binary trees, this sequence can generate a perfect binary tree
     var node = avl_tree.search(7).?;
-    std.debug.print("\n查找到的节点对象为 {any}，节点值 = {}\n", .{node, node.val});
+    std.debug.print("\nFound node object is {any}, node value = {}\n", .{node, node.val});
 
     _ = try std.io.getStdIn().reader().readByte();
 }

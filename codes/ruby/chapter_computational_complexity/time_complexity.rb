@@ -4,7 +4,7 @@ Created Time: 2024-03-30
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 常数阶 ###
+### Constant time ###
 def constant(n)
   count = 0
   size = 100000
@@ -14,18 +14,18 @@ def constant(n)
   count
 end
 
-### 线性阶 ###
+### Linear time ###
 def linear(n)
   count = 0
   (0...n).each { count += 1 }
   count
 end
 
-### 线性阶（遍历数组）###
+### Linear time (array traversal) ###
 def array_traversal(nums)
   count = 0
 
-  # 循环次数与数组长度成正比
+  # Number of iterations is proportional to the array length
   for num in nums
     count += 1
   end
@@ -33,11 +33,11 @@ def array_traversal(nums)
   count
 end
 
-### 平方阶 ###
+### Quadratic time ###
 def quadratic(n)
   count = 0
 
-  # 循环次数与数据大小 n 成平方关系
+  # Number of iterations is quadratically related to the data size n
   for i in 0...n
     for j in 0...n
       count += 1
@@ -47,20 +47,20 @@ def quadratic(n)
   count
 end
 
-### 平方阶（冒泡排序）###
+### Quadratic time (bubble sort) ###
 def bubble_sort(nums)
-  count = 0  # 计数器
+  count = 0  # Counter
 
-  # 外循环：未排序区间为 [0, i]
+  # Outer loop: unsorted range is [0, i]
   for i in (nums.length - 1).downto(0)
-    # 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+    # Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
     for j in 0...i
       if nums[j] > nums[j + 1]
-        # 交换 nums[j] 与 nums[j + 1]
+        # Swap nums[j] and nums[j + 1]
         tmp = nums[j]
         nums[j] = nums[j + 1]
         nums[j + 1] = tmp
-        count += 3 # 元素交换包含 3 个单元操作
+        count += 3 # Element swap includes 3 unit operations
       end
     end
   end
@@ -68,11 +68,11 @@ def bubble_sort(nums)
   count
 end
 
-### 指数阶（循环实现）###
+### Exponential time (iterative) ###
 def exponential(n)
   count, base = 0, 1
 
-  # 细胞每轮一分为二，形成数列 1, 2, 4, 8, ..., 2^(n-1)
+  # Cells divide into two every round, forming sequence 1, 2, 4, 8, ..., 2^(n-1)
   (0...n).each do
     (0...base).each { count += 1 }
     base *= 2
@@ -82,13 +82,13 @@ def exponential(n)
   count
 end
 
-### 指数阶（递归实现）###
+### Exponential time (recursive) ###
 def exp_recur(n)
   return 1 if n == 1
   exp_recur(n - 1) + exp_recur(n - 1) + 1
 end
 
-### 对数阶（循环实现）###
+### Logarithmic time (iterative) ###
 def logarithmic(n)
   count = 0
 
@@ -100,13 +100,13 @@ def logarithmic(n)
   count
 end
 
-### 对数阶（递归实现）###
+### Logarithmic time (recursive) ###
 def log_recur(n)
   return 0 unless n > 1
   log_recur(n / 2) + 1
 end
 
-### 线性对数阶 ###
+### Linearithmic time ###
 def linear_log_recur(n)
   return 1 unless n > 1
 
@@ -116,12 +116,12 @@ def linear_log_recur(n)
   count
 end
 
-### 阶乘阶（递归实现）###
+### Factorial time (recursive) ###
 def factorial_recur(n)
   return 1 if n == 0
 
   count = 0
-  # 从 1 个分裂出 n 个
+  # Split from 1 into n
   (0...n).each { count += factorial_recur(n - 1) }
 
   count
@@ -129,37 +129,37 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 可以修改 n 运行，体会一下各种复杂度的操作数量变化趋势
+  # You can modify n to run and observe the trend of the number of operations for various complexities
   n = 8
-  puts "输入数据大小 n = #{n}"
+  puts "Input data size n = #{n}"
 
   count = constant(n)
-  puts "常数阶的操作数量 = #{count}"
+  puts "Constant-time operations count = #{count}"
 
   count = linear(n)
-  puts "线性阶的操作数量 = #{count}"
+  puts "Linear-time operations count = #{count}"
   count = array_traversal(Array.new(n, 0))
-  puts "线性阶（遍历数组）的操作数量 = #{count}"
+  puts "Linear-time (array traversal) operations count = #{count}"
 
   count = quadratic(n)
-  puts "平方阶的操作数量 = #{count}"
+  puts "Quadratic-time operations count = #{count}"
   nums = Array.new(n) { |i| n - i } # [n, n-1, ..., 2, 1]
   count = bubble_sort(nums)
-  puts "平方阶（冒泡排序）的操作数量 = #{count}"
+  puts "Quadratic-time (bubble sort) operations count = #{count}"
 
   count = exponential(n)
-  puts "指数阶（循环实现）的操作数量 = #{count}"
+  puts "Exponential-time (iterative) operations count = #{count}"
   count = exp_recur(n)
-  puts "指数阶（递归实现）的操作数量 = #{count}"
+  puts "Exponential-time (recursive) operations count = #{count}"
 
   count = logarithmic(n)
-  puts "对数阶（循环实现）的操作数量 = #{count}"
+  puts "Logarithmic-time (iterative) operations count = #{count}"
   count = log_recur(n)
-  puts "对数阶（递归实现）的操作数量 = #{count}"
+  puts "Logarithmic-time (recursive) operations count = #{count}"
 
   count = linear_log_recur(n)
-  puts "线性对数阶（递归实现）的操作数量 = #{count}"
+  puts "Linearithmic-time (recursive) operations count = #{count}"
 
   count = factorial_recur(n)
-  puts "阶乘阶（递归实现）的操作数量 = #{count}"
+  puts "Factorial-time (recursive) operations count = #{count}"
 end

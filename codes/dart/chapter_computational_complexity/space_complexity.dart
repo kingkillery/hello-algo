@@ -11,57 +11,57 @@ import '../utils/list_node.dart';
 import '../utils/print_util.dart';
 import '../utils/tree_node.dart';
 
-/* 函数 */
+/* Function */
 int function() {
-  // 执行某些操作
+  // Perform some operations
   return 0;
 }
 
-/* 常数阶 */
+/* Constant order */
 void constant(int n) {
-  // 常量、变量、对象占用 O(1) 空间
+  // Constants, variables, objects occupy O(1) space
   final int a = 0;
   int b = 0;
   List<int> nums = List.filled(10000, 0);
   ListNode node = ListNode(0);
-  // 循环中的变量占用 O(1) 空间
+  // Variables in the loop occupy O(1) space
   for (var i = 0; i < n; i++) {
     int c = 0;
   }
-  // 循环中的函数占用 O(1) 空间
+  // Functions in the loop occupy O(1) space
   for (var i = 0; i < n; i++) {
     function();
   }
 }
 
-/* 线性阶 */
+/* Linear order */
 void linear(int n) {
-  // 长度为 n 的数组占用 O(n) 空间
+  // Array of length n uses O(n) space
   List<int> nums = List.filled(n, 0);
-  // 长度为 n 的列表占用 O(n) 空间
+  // A list of length n occupies O(n) space
   List<ListNode> nodes = [];
   for (var i = 0; i < n; i++) {
     nodes.add(ListNode(i));
   }
-  // 长度为 n 的哈希表占用 O(n) 空间
+  // A hash table of length n occupies O(n) space
   Map<int, String> map = HashMap();
   for (var i = 0; i < n; i++) {
     map.putIfAbsent(i, () => i.toString());
   }
 }
 
-/* 线性阶（递归实现） */
+/* Linear order (recursive implementation) */
 void linearRecur(int n) {
-  print('递归 n = $n');
+  print('Recursion n = $n');
   if (n == 1) return;
   linearRecur(n - 1);
 }
 
-/* 平方阶 */
+/* Exponential order */
 void quadratic(int n) {
-  // 矩阵占用 O(n^2) 空间
+  // Matrix uses O(n^2) space
   List<List<int>> numMatrix = List.generate(n, (_) => List.filled(n, 0));
-  // 二维列表占用 O(n^2) 空间
+  // 2D list uses O(n^2) space
   List<List<int>> numList = [];
   for (var i = 0; i < n; i++) {
     List<int> tmp = [];
@@ -72,15 +72,15 @@ void quadratic(int n) {
   }
 }
 
-/* 平方阶（递归实现） */
+/* Quadratic order (recursive implementation) */
 int quadraticRecur(int n) {
   if (n <= 0) return 0;
   List<int> nums = List.filled(n, 0);
-  print('递归 n = $n 中的 nums 长度 = ${nums.length}');
+  print('In recursion n = $n, nums length = ${nums.length}');
   return quadraticRecur(n - 1);
 }
 
-/* 指数阶（建立满二叉树） */
+/* Driver Code */
 TreeNode? buildTree(int n) {
   if (n == 0) return null;
   TreeNode root = TreeNode(0);
@@ -92,15 +92,15 @@ TreeNode? buildTree(int n) {
 /* Driver Code */
 void main() {
   int n = 5;
-  // 常数阶
+  // Constant order
   constant(n);
-  // 线性阶
+  // Linear order
   linear(n);
   linearRecur(n);
-  // 平方阶
+  // Exponential order
   quadratic(n);
   quadraticRecur(n);
-  // 指数阶
+  // Exponential order
   TreeNode? root = buildTree(n);
   printTree(root);
 }

@@ -4,19 +4,19 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 最大容量：贪心 */
+/* Max capacity: Greedy algorithm */
 function maxCapacity(ht: number[]): number {
-    // 初始化 i, j，使其分列数组两端
+    // Initialize i, j to be at both ends of the array
     let i = 0,
         j = ht.length - 1;
-    // 初始最大容量为 0
+    // Initial max capacity is 0
     let res = 0;
-    // 循环贪心选择，直至两板相遇
+    // Loop for greedy selection until the two boards meet
     while (i < j) {
-        // 更新最大容量
+        // Update max capacity
         const cap: number = Math.min(ht[i], ht[j]) * (j - i);
         res = Math.max(res, cap);
-        // 向内移动短板
+        // Move the shorter board inward
         if (ht[i] < ht[j]) {
             i += 1;
         } else {
@@ -29,8 +29,8 @@ function maxCapacity(ht: number[]): number {
 /* Driver Code */
 const ht: number[] = [3, 8, 5, 2, 7, 7, 3, 4];
 
-// 贪心算法
+// Greedy algorithm
 const res: number = maxCapacity(ht);
-console.log(`最大容量为 ${res}`);
+console.log(`Maximum capacity is ${res}`);
 
 export {};

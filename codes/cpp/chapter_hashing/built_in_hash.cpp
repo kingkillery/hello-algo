@@ -10,20 +10,20 @@
 int main() {
     int num = 3;
     size_t hashNum = hash<int>()(num);
-    cout << "整数 " << num << " 的哈希值为 " << hashNum << "\n";
+    cout << "Hash value of integer " << num << " is " << hashNum << "\n";
 
     bool bol = true;
     size_t hashBol = hash<bool>()(bol);
-    cout << "布尔量 " << bol << " 的哈希值为 " << hashBol << "\n";
+    cout << "Hash value of boolean " << bol << " is " << hashBol << "\n";
 
     double dec = 3.14159;
     size_t hashDec = hash<double>()(dec);
-    cout << "小数 " << dec << " 的哈希值为 " << hashDec << "\n";
+    cout << "Hash value of decimal " << dec << " is " << hashDec << "\n";
 
-    string str = "Hello 算法";
+    string str = "Hello Algo";
     size_t hashStr = hash<string>()(str);
-    cout << "字符串 " << str << " 的哈希值为 " << hashStr << "\n";
+    cout << "Hash value of string " << str << " is " << hashStr << "\n";
 
-    // 在 C++ 中，内置 std:hash() 仅提供基本数据类型的哈希值计算
-    // 数组、对象的哈希值计算需要自行实现
+    // In C++, built-in std::hash() only provides hash calculation for basic data types
+    // Hash calculation for arrays and objects needs to be implemented manually
 }

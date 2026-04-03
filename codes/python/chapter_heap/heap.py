@@ -14,58 +14,58 @@ import heapq
 
 
 def test_push(heap: list, val: int, flag: int = 1):
-    heapq.heappush(heap, flag * val)  # 元素入堆
-    print(f"\n元素 {val} 入堆后")
+    heapq.heappush(heap, flag * val)  # Element enters heap
+    print(f"\nAfter element {val} enters heap")
     print_heap([flag * val for val in heap])
 
 
 def test_pop(heap: list, flag: int = 1):
-    val = flag * heapq.heappop(heap)  # 堆顶元素出堆
-    print(f"\n堆顶元素 {val} 出堆后")
+    val = flag * heapq.heappop(heap)  # Top element exits heap
+    print(f"\nAfter top element {val} exits heap")
     print_heap([flag * val for val in heap])
 
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化小顶堆
+    # Initialize min heap
     min_heap, flag = [], 1
-    # 初始化大顶堆
+    # Initialize max heap
     max_heap, flag = [], -1
 
-    print("\n以下测试样例为大顶堆")
-    # Python 的 heapq 模块默认实现小顶堆
-    # 考虑将“元素取负”后再入堆，这样就可以将大小关系颠倒，从而实现大顶堆
-    # 在本示例中，flag = 1 时对应小顶堆，flag = -1 时对应大顶堆
+    print("\nThe following test cases are for max heap")
+    # Python's heapq module implements min heap by default
+    # Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap
+    # In this example, flag = 1 corresponds to min heap, flag = -1 corresponds to max heap
 
-    # 元素入堆
+    # Elements enter heap
     test_push(max_heap, 1, flag)
     test_push(max_heap, 3, flag)
     test_push(max_heap, 2, flag)
     test_push(max_heap, 5, flag)
     test_push(max_heap, 4, flag)
 
-    # 获取堆顶元素
+    # Get top element
     peek: int = flag * max_heap[0]
-    print(f"\n堆顶元素为 {peek}")
+    print(f"\nTop element is {peek}")
 
-    # 堆顶元素出堆
+    # Top element exits heap
     test_pop(max_heap, flag)
     test_pop(max_heap, flag)
     test_pop(max_heap, flag)
     test_pop(max_heap, flag)
     test_pop(max_heap, flag)
 
-    # 获取堆大小
+    # Get heap size
     size: int = len(max_heap)
-    print(f"\n堆元素数量为 {size}")
+    print(f"\nNumber of heap elements is {size}")
 
-    # 判断堆是否为空
+    # Check if heap is empty
     is_empty: bool = not max_heap
-    print(f"\n堆是否为空 {is_empty}")
+    print(f"\nIs heap empty {is_empty}")
 
-    # 输入列表并建堆
-    # 时间复杂度为 O(n) ，而非 O(nlogn)
+    # Input list and build heap
+    # Time complexity is O(n), not O(nlogn)
     min_heap = [1, 3, 2, 5, 4]
     heapq.heapify(min_heap)
-    print("\n输入列表并建立小顶堆后")
+    print("\nAfter inputting list and building min heap")
     print_heap(min_heap)

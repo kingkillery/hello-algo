@@ -7,31 +7,31 @@
 import '../utils/print_util.dart';
 import '../utils/tree_node.dart';
 
-// 初始化列表，用于存储遍历序列
+// Initialize list for storing traversal sequence
 List<int> list = [];
 
-/* 前序遍历 */
+/* Preorder traversal */
 void preOrder(TreeNode? node) {
   if (node == null) return;
-  // 访问优先级：根节点 -> 左子树 -> 右子树
+  // Visit priority: root node -> left subtree -> right subtree
   list.add(node.val);
   preOrder(node.left);
   preOrder(node.right);
 }
 
-/* 中序遍历 */
+/* Inorder traversal */
 void inOrder(TreeNode? node) {
   if (node == null) return;
-  // 访问优先级：左子树 -> 根节点 -> 右子树
+  // Visit priority: left subtree -> root node -> right subtree
   inOrder(node.left);
   list.add(node.val);
   inOrder(node.right);
 }
 
-/* 后序遍历 */
+/* Postorder traversal */
 void postOrder(TreeNode? node) {
   if (node == null) return;
-  // 访问优先级：左子树 -> 右子树 -> 根节点
+  // Visit priority: left subtree -> right subtree -> root node
   postOrder(node.left);
   postOrder(node.right);
   list.add(node.val);
@@ -39,24 +39,24 @@ void postOrder(TreeNode? node) {
 
 /* Driver Code */
 void main() {
-  /* 初始化二叉树 */
-  // 这里借助了一个从数组直接生成二叉树的函数
+  /* Initialize binary tree */
+  // Here we use a function to generate a binary tree directly from an array
   TreeNode? root = listToTree([1, 2, 3, 4, 5, 6, 7]);
-  print("\n初始化二叉树\n");
+  print("\nInitialize binary tree\n");
   printTree(root);
 
-  /* 前序遍历 */
+  /* Preorder traversal */
   list.clear();
   preOrder(root);
-  print("\n前序遍历的节点打印序列 = $list");
+  print("\nPre-order traversal node print sequence = $list");
 
-  /* 中序遍历 */
+  /* Inorder traversal */
   list.clear();
   inOrder(root);
-  print("\n中序遍历的节点打印序列 = $list");
+  print("\nIn-order traversal node print sequence = $list");
 
-  /* 后序遍历 */
+  /* Postorder traversal */
   list.clear();
   postOrder(root);
-  print("\n后序遍历的节点打印序列 = $list");
+  print("\nPost-order traversal node print sequence = $list");
 }

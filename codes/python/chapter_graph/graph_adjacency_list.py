@@ -12,59 +12,59 @@ from modules import Vertex, vals_to_vets
 
 
 class GraphAdjList:
-    """基于邻接表实现的无向图类"""
+    """Undirected graph class based on adjacency list"""
 
     def __init__(self, edges: list[list[Vertex]]):
-        """构造方法"""
-        # 邻接表，key：顶点，value：该顶点的所有邻接顶点
+        """Constructor"""
+        # Adjacency list, key: vertex, value: all adjacent vertices of that vertex
         self.adj_list = dict[Vertex, list[Vertex]]()
-        # 添加所有顶点和边
+        # Add all vertices and edges
         for edge in edges:
             self.add_vertex(edge[0])
             self.add_vertex(edge[1])
             self.add_edge(edge[0], edge[1])
 
     def size(self) -> int:
-        """获取顶点数量"""
+        """Get the number of vertices"""
         return len(self.adj_list)
 
     def add_edge(self, vet1: Vertex, vet2: Vertex):
-        """添加边"""
+        """Add edge"""
         if vet1 not in self.adj_list or vet2 not in self.adj_list or vet1 == vet2:
             raise ValueError()
-        # 添加边 vet1 - vet2
+        # Add edge vet1 - vet2
         self.adj_list[vet1].append(vet2)
         self.adj_list[vet2].append(vet1)
 
     def remove_edge(self, vet1: Vertex, vet2: Vertex):
-        """删除边"""
+        """Remove edge"""
         if vet1 not in self.adj_list or vet2 not in self.adj_list or vet1 == vet2:
             raise ValueError()
-        # 删除边 vet1 - vet2
+        # Remove edge vet1 - vet2
         self.adj_list[vet1].remove(vet2)
         self.adj_list[vet2].remove(vet1)
 
     def add_vertex(self, vet: Vertex):
-        """添加顶点"""
+        """Add vertex"""
         if vet in self.adj_list:
             return
-        # 在邻接表中添加一个新链表
+        # Add a new linked list in the adjacency list
         self.adj_list[vet] = []
 
     def remove_vertex(self, vet: Vertex):
-        """删除顶点"""
+        """Remove vertex"""
         if vet not in self.adj_list:
             raise ValueError()
-        # 在邻接表中删除顶点 vet 对应的链表
+        # Remove the linked list corresponding to vertex vet in the adjacency list
         self.adj_list.pop(vet)
-        # 遍历其他顶点的链表，删除所有包含 vet 的边
+        # Traverse the linked lists of other vertices and remove all edges containing vet
         for vertex in self.adj_list:
             if vet in self.adj_list[vertex]:
                 self.adj_list[vertex].remove(vet)
 
     def print(self):
-        """打印邻接表"""
-        print("邻接表 =")
+        """Print adjacency list"""
+        print("Adjacency list =")
         for vertex in self.adj_list:
             tmp = [v.val for v in self.adj_list[vertex]]
             print(f"{vertex.val}: {tmp},")
@@ -72,7 +72,7 @@ class GraphAdjList:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化无向图
+    # Initialize undirected graph
     v = vals_to_vets([1, 3, 2, 5, 4])
     edges = [
         [v[0], v[1]],
@@ -83,29 +83,29 @@ if __name__ == "__main__":
         [v[3], v[4]],
     ]
     graph = GraphAdjList(edges)
-    print("\n初始化后，图为")
+    print("\nAfter initialization, the graph is")
     graph.print()
 
-    # 添加边
-    # 顶点 1, 2 即 v[0], v[2]
+    # Add edge
+    # Vertices 1, 2 are v[0], v[2]
     graph.add_edge(v[0], v[2])
-    print("\n添加边 1-2 后，图为")
+    print("\nAfter adding edge 1-2, the graph is")
     graph.print()
 
-    # 删除边
-    # 顶点 1, 3 即 v[0], v[1]
+    # Remove edge
+    # Vertices 1, 3 are v[0], v[1]
     graph.remove_edge(v[0], v[1])
-    print("\n删除边 1-3 后，图为")
+    print("\nAfter removing edge 1-3, the graph is")
     graph.print()
 
-    # 添加顶点
+    # Add vertex
     v5 = Vertex(6)
     graph.add_vertex(v5)
-    print("\n添加顶点 6 后，图为")
+    print("\nAfter adding vertex 6, the graph is")
     graph.print()
 
-    # 删除顶点
-    # 顶点 3 即 v[1]
+    # Remove vertex
+    # Vertex 3 is v[1]
     graph.remove_vertex(v[1])
-    print("\n删除顶点 3 后，图为")
+    print("\nAfter removing vertex 3, the graph is")
     graph.print()

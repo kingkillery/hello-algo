@@ -8,39 +8,39 @@
 
 /* Driver Code */
 int main() {
-    /* 初始化无向图 */
+    /* Add edge */
     vector<Vertex *> v = valsToVets(vector<int>{1, 3, 2, 5, 4});
     vector<vector<Vertex *>> edges = {{v[0], v[1]}, {v[0], v[3]}, {v[1], v[2]},
                                       {v[2], v[3]}, {v[2], v[4]}, {v[3], v[4]}};
     GraphAdjList graph(edges);
-    cout << "\n初始化后，图为" << endl;
+    cout << "\nAfter initialization, graph is" << endl;
     graph.print();
 
-    /* 添加边 */
-    // 顶点 1, 2 即 v[0], v[2]
+    /* Add edge */
+    // Vertices 1, 3 are v[0], v[1]
     graph.addEdge(v[0], v[2]);
-    cout << "\n添加边 1-2 后，图为" << endl;
+    cout << "\nAfter adding edge 1-2, graph is" << endl;
     graph.print();
 
-    /* 删除边 */
-    // 顶点 1, 3 即 v[0], v[1]
+    /* Remove edge */
+    // Vertex 3 is v[1]
     graph.removeEdge(v[0], v[1]);
-    cout << "\n删除边 1-3 后，图为" << endl;
+    cout << "\nAfter removing edge 1-3, graph is" << endl;
     graph.print();
 
-    /* 添加顶点 */
+    /* Add vertex */
     Vertex *v5 = new Vertex(6);
     graph.addVertex(v5);
-    cout << "\n添加顶点 6 后，图为" << endl;
+    cout << "\nAfter adding vertex 6, graph is" << endl;
     graph.print();
 
-    /* 删除顶点 */
-    // 顶点 3 即 v[1]
+    /* Remove vertex */
+    // Vertex 3 is v[1]
     graph.removeVertex(v[1]);
-    cout << "\n删除顶点 3 后，图为" << endl;
+    cout << "\nAfter removing vertex 3, graph is" << endl;
     graph.print();
 
-    // 释放内存
+    // Free memory
     for (Vertex *vet : v) {
         delete vet;
     }

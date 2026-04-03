@@ -8,30 +8,30 @@ package chapter_graph
 
 import utils.Vertex
 
-/* 深度优先遍历辅助函数 */
+/* Depth-first traversal helper function */
 fun dfs(
     graph: GraphAdjList,
     visited: MutableSet<Vertex?>,
     res: MutableList<Vertex?>,
     vet: Vertex?
 ) {
-    res.add(vet)     // 记录访问顶点
-    visited.add(vet) // 标记该顶点已被访问
-    // 遍历该顶点的所有邻接顶点
+    res.add(vet)     // Record visited vertex
+    visited.add(vet) // Mark this vertex as visited
+    // Traverse all adjacent vertices of this vertex
     for (adjVet in graph.adjList[vet]!!) {
         if (visited.contains(adjVet))
-            continue  // 跳过已被访问的顶点
-        // 递归访问邻接顶点
+            continue  // Skip vertices that have been visited
+        // Recursively visit adjacent vertices
         dfs(graph, visited, res, adjVet)
     }
 }
 
-/* 深度优先遍历 */
-// 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+/* Depth-first traversal */
+// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
 fun graphDFS(graph: GraphAdjList, startVet: Vertex?): MutableList<Vertex?> {
-    // 顶点遍历序列
+    // Vertex traversal sequence
     val res = mutableListOf<Vertex?>()
-    // 哈希集合，用于记录已被访问过的顶点
+    // Hash set for recording vertices that have been visited
     val visited = HashSet<Vertex?>()
     dfs(graph, visited, res, startVet)
     return res
@@ -39,7 +39,7 @@ fun graphDFS(graph: GraphAdjList, startVet: Vertex?): MutableList<Vertex?> {
 
 /* Driver Code */
 fun main() {
-    /* 初始化无向图 */
+    /* Add edge */
     val v = Vertex.valsToVets(intArrayOf(0, 1, 2, 3, 4, 5, 6))
     val edges = arrayOf(
         arrayOf(v[0], v[1]),
@@ -50,11 +50,11 @@ fun main() {
         arrayOf(v[5], v[6])
     )
     val graph = GraphAdjList(edges)
-    println("\n初始化后，图为")
+    println("\nAfter initialization, graph is")
     graph.print()
 
-    /* 深度优先遍历 */
+    /* Depth-first traversal */
     val res = graphDFS(graph, v[0])
-    println("\n深度优先遍历（DFS）顶点序列为")
+    println("\nDepth-first traversal (DFS) vertex sequence is")
     println(Vertex.vetsToVals(res))
 }

@@ -6,31 +6,31 @@ package chapter_computational_complexity
 
 import "container/list"
 
-/* 递归 */
+/* Recursion */
 func recur(n int) int {
-	// 终止条件
+	// Termination condition
 	if n == 1 {
 		return 1
 	}
-	// 递：递归调用
+	// Recurse: recursive call
 	res := recur(n - 1)
-	// 归：返回结果
+	// Return: return result
 	return n + res
 }
 
-/* 使用迭代模拟递归 */
+/* Simulate recursion using iteration */
 func forLoopRecur(n int) int {
-	// 使用一个显式的栈来模拟系统调用栈
+	// Use an explicit stack to simulate the system call stack
 	stack := list.New()
 	res := 0
-	// 递：递归调用
+	// Recurse: recursive call
 	for i := n; i > 0; i-- {
-		// 通过“入栈操作”模拟“递”
+		// Simulate "recurse" with "push"
 		stack.PushBack(i)
 	}
-	// 归：返回结果
+	// Return: return result
 	for stack.Len() != 0 {
-		// 通过“出栈操作”模拟“归”
+		// Simulate "return" with "pop"
 		res += stack.Back().Value.(int)
 		stack.Remove(stack.Back())
 	}
@@ -38,24 +38,24 @@ func forLoopRecur(n int) int {
 	return res
 }
 
-/* 尾递归 */
+/* Tail recursion */
 func tailRecur(n int, res int) int {
-	// 终止条件
+	// Termination condition
 	if n == 0 {
 		return res
 	}
-	// 尾递归调用
+	// Tail recursive call
 	return tailRecur(n-1, res+n)
 }
 
-/* 斐波那契数列：递归 */
+/* Fibonacci sequence: recursion */
 func fib(n int) int {
-	// 终止条件 f(1) = 0, f(2) = 1
+	// Termination condition f(1) = 0, f(2) = 1
 	if n == 1 || n == 2 {
 		return n - 1
 	}
-	// 递归调用 f(n) = f(n-1) + f(n-2)
+	// Recursive call f(n) = f(n-1) + f(n-2)
 	res := fib(n-1) + fib(n-2)
-	// 返回结果 f(n)
+	// Return result f(n)
 	return res
 }

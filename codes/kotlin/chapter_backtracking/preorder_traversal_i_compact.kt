@@ -11,13 +11,13 @@ import utils.printTree
 
 var res: MutableList<TreeNode>? = null
 
-/* 前序遍历：例题一 */
+/* Preorder traversal: Example 1 */
 fun preOrder(root: TreeNode?) {
     if (root == null) {
         return
     }
     if (root._val == 7) {
-        // 记录解
+        // Record solution
         res!!.add(root)
     }
     preOrder(root.left)
@@ -27,14 +27,14 @@ fun preOrder(root: TreeNode?) {
 /* Driver Code */
 fun main() {
     val root = TreeNode.listToTree(mutableListOf(1, 7, 3, 4, 5, 6, 7))
-    println("\n初始化二叉树")
+    println("\nInitialize binary tree")
     printTree(root)
 
-    // 前序遍历
+    // Preorder traversal
     res = mutableListOf()
     preOrder(root)
 
-    println("\n输出所有值为 7 的节点")
+    println("\nOutput all nodes with value 7")
     val vals = mutableListOf<Int>()
     for (node in res!!) {
         vals.add(node._val)

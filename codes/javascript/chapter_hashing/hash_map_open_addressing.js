@@ -4,7 +4,7 @@
  * Author: yuan0221 (yl1452491917@gmail.com), krahets (krahets@163.com)
  */
 
-/* 键值对 Number -> String */
+/* Key-value pair Number -> String */
 class Pair {
     constructor(key, val) {
         this.key = key;
@@ -12,89 +12,89 @@ class Pair {
     }
 }
 
-/* 开放寻址哈希表 */
+/* Hash table with open addressing */
 class HashMapOpenAddressing {
-    #size; // 键值对数量
-    #capacity; // 哈希表容量
-    #loadThres; // 触发扩容的负载因子阈值
-    #extendRatio; // 扩容倍数
-    #buckets; // 桶数组
-    #TOMBSTONE; // 删除标记
+    #size; // Number of key-value pairs
+    #capacity; // Hash table capacity
+    #loadThres; // Load factor threshold for triggering expansion
+    #extendRatio; // Expansion multiplier
+    #buckets; // Bucket array
+    #TOMBSTONE; // Removal marker
 
-    /* 构造方法 */
+    /* Constructor */
     constructor() {
-        this.#size = 0; // 键值对数量
-        this.#capacity = 4; // 哈希表容量
-        this.#loadThres = 2.0 / 3.0; // 触发扩容的负载因子阈值
-        this.#extendRatio = 2; // 扩容倍数
-        this.#buckets = Array(this.#capacity).fill(null); // 桶数组
-        this.#TOMBSTONE = new Pair(-1, '-1'); // 删除标记
+        this.#size = 0; // Number of key-value pairs
+        this.#capacity = 4; // Hash table capacity
+        this.#loadThres = 2.0 / 3.0; // Load factor threshold for triggering expansion
+        this.#extendRatio = 2; // Expansion multiplier
+        this.#buckets = Array(this.#capacity).fill(null); // Bucket array
+        this.#TOMBSTONE = new Pair(-1, '-1'); // Removal marker
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     #hashFunc(key) {
         return key % this.#capacity;
     }
 
-    /* 负载因子 */
+    /* Load factor */
     #loadFactor() {
         return this.#size / this.#capacity;
     }
 
-    /* 搜索 key 对应的桶索引 */
+    /* Search for bucket index corresponding to key */
     #findBucket(key) {
         let index = this.#hashFunc(key);
         let firstTombstone = -1;
-        // 线性探测，当遇到空桶时跳出
+        // Linear probing, break when encountering an empty bucket
         while (this.#buckets[index] !== null) {
-            // 若遇到 key ，返回对应的桶索引
+            // If key is encountered, return the corresponding bucket index
             if (this.#buckets[index].key === key) {
-                // 若之前遇到了删除标记，则将键值对移动至该索引处
+                // If a removal marker was encountered before, move the key-value pair to that index
                 if (firstTombstone !== -1) {
                     this.#buckets[firstTombstone] = this.#buckets[index];
                     this.#buckets[index] = this.#TOMBSTONE;
-                    return firstTombstone; // 返回移动后的桶索引
+                    return firstTombstone; // Return the moved bucket index
                 }
-                return index; // 返回桶索引
+                return index; // Return bucket index
             }
-            // 记录遇到的首个删除标记
+            // Record the first removal marker encountered
             if (
                 firstTombstone === -1 &&
                 this.#buckets[index] === this.#TOMBSTONE
             ) {
                 firstTombstone = index;
             }
-            // 计算桶索引，越过尾部则返回头部
+            // Calculate bucket index, wrap around to the head if past the tail
             index = (index + 1) % this.#capacity;
         }
-        // 若 key 不存在，则返回添加点的索引
+        // If key does not exist, return the index for insertion
         return firstTombstone === -1 ? index : firstTombstone;
     }
 
-    /* 查询操作 */
+    /* Query operation */
     get(key) {
-        // 搜索 key 对应的桶索引
+        // Search for bucket index corresponding to key
         const index = this.#findBucket(key);
-        // 若找到键值对，则返回对应 val
+        // If key-value pair is found, return corresponding val
         if (
             this.#buckets[index] !== null &&
             this.#buckets[index] !== this.#TOMBSTONE
         ) {
             return this.#buckets[index].val;
         }
-        // 若键值对不存在，则返回 null
+        // If key-value pair does not exist, return null
         return null;
     }
 
-    /* 添加操作 */
+    /* Add operation */
     put(key, val) {
-        // 当负载因子超过阈值时，执行扩容
+        // When load factor exceeds threshold, perform expansion
         if (this.#loadFactor() > this.#loadThres) {
             this.#extend();
         }
-        // 搜索 key 对应的桶索引
+        // Search for bucket index corresponding to key
         const index = this.#findBucket(key);
-        // 若找到键值对，则覆盖 val 并返回
+        // If key-value pair is found, overwrite val and return
         if (
             this.#buckets[index] !== null &&
             this.#buckets[index] !== this.#TOMBSTONE
@@ -102,16 +102,16 @@ class HashMapOpenAddressing {
             this.#buckets[index].val = val;
             return;
         }
-        // 若键值对不存在，则添加该键值对
+        // If key-value pair does not exist, add the key-value pair
         this.#buckets[index] = new Pair(key, val);
         this.#size++;
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     remove(key) {
-        // 搜索 key 对应的桶索引
+        // Search for bucket index corresponding to key
         const index = this.#findBucket(key);
-        // 若找到键值对，则用删除标记覆盖它
+        // If key-value pair is found, overwrite it with removal marker
         if (
             this.#buckets[index] !== null &&
             this.#buckets[index] !== this.#TOMBSTONE
@@ -121,15 +121,15 @@ class HashMapOpenAddressing {
         }
     }
 
-    /* 扩容哈希表 */
+    /* Expand hash table */
     #extend() {
-        // 暂存原哈希表
+        // Temporarily store the original hash table
         const bucketsTmp = this.#buckets;
-        // 初始化扩容后的新哈希表
+        // Initialize expanded new hash table
         this.#capacity *= this.#extendRatio;
         this.#buckets = Array(this.#capacity).fill(null);
         this.#size = 0;
-        // 将键值对从原哈希表搬运至新哈希表
+        // Move key-value pairs from original hash table to new hash table
         for (const pair of bucketsTmp) {
             if (pair !== null && pair !== this.#TOMBSTONE) {
                 this.put(pair.key, pair.val);
@@ -137,7 +137,7 @@ class HashMapOpenAddressing {
         }
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     print() {
         for (const pair of this.#buckets) {
             if (pair === null) {
@@ -152,26 +152,26 @@ class HashMapOpenAddressing {
 }
 
 /* Driver Code */
-// 初始化哈希表
+// Initialize hash table
 const hashmap = new HashMapOpenAddressing();
 
-// 添加操作
-// 在哈希表中添加键值对 (key, val)
-hashmap.put(12836, '小哈');
-hashmap.put(15937, '小啰');
-hashmap.put(16750, '小算');
-hashmap.put(13276, '小法');
-hashmap.put(10583, '小鸭');
-console.log('\n添加完成后，哈希表为\nKey -> Value');
+// Add operation
+// Add key-value pair (key, val) to the hash table
+hashmap.put(12836, 'Xiao Ha');
+hashmap.put(15937, 'Xiao Luo');
+hashmap.put(16750, 'Xiao Suan');
+hashmap.put(13276, 'Xiao Fa');
+hashmap.put(10583, 'Xiao Ya');
+console.log('\nAfter adding is complete, hash table is\nKey -> Value');
 hashmap.print();
 
-// 查询操作
-// 向哈希表中输入键 key ，得到值 val
+// Query operation
+// Input key into hash table to get value val
 const name = hashmap.get(13276);
-console.log('\n输入学号 13276 ，查询到姓名 ' + name);
+console.log('\nInput student ID 13276, query name ' + name);
 
-// 删除操作
-// 在哈希表中删除键值对 (key, val)
+// Remove operation
+// Remove key-value pair (key, val) from hash table
 hashmap.remove(16750);
-console.log('\n删除 16750 后，哈希表为\nKey -> Value');
+console.log('\nAfter removing 16750, hash table is\nKey -> Value');
 hashmap.print();

@@ -10,25 +10,25 @@ require_relative '../utils/list_node'
 if __FILE__ == $0
   num = 3
   hash_num = num.hash
-  puts "整数 #{num} 的哈希值为 #{hash_num}"
+  puts "Hash value of integer #{num} is #{hash_num}"
 
   bol = true
   hash_bol = bol.hash
-  puts "布尔量 #{bol} 的哈希值为 #{hash_bol}"
+  puts "Hash value of boolean #{bol} is #{hash_bol}"
 
   dec = 3.14159
   hash_dec = dec.hash
-  puts "小数 #{dec} 的哈希值为 #{hash_dec}"
+  puts "Hash value of decimal #{dec} is #{hash_dec}"
 
-  str = "Hello 算法"
+  str = "Hello Algo"
   hash_str = str.hash
-  puts "字符串 #{str} 的哈希值为 #{hash_str}"
+  puts "Hash value of string #{str} is #{hash_str}"
 
-  tup = [12836, '小哈']
+  tup = [12836, 'Xiao Ha']
   hash_tup = tup.hash
-  puts "元组 #{tup} 的哈希值为 #{hash_tup}"
+  puts "Hash value of tuple #{tup} is #{hash_tup}"
 
   obj = ListNode.new(0)
   hash_obj = obj.hash
-  puts "节点对象 #{obj} 的哈希值为 #{hash_obj}"
+  puts "Hash value of object #{obj} is #{hash_obj}"
 end

@@ -4,43 +4,43 @@
 
 package chapter_stack_and_queue
 
-/* 基于数组实现的栈 */
+/* Stack based on array implementation */
 type arrayStack struct {
-	data []int // 数据
+	data []int // Data
 }
 
-/* 初始化栈 */
+/* Access top of the stack element */
 func newArrayStack() *arrayStack {
 	return &arrayStack{
-		// 设置栈的长度为 0，容量为 16
+		// Set stack length to 0, capacity to 16
 		data: make([]int, 0, 16),
 	}
 }
 
-/* 栈的长度 */
+/* Stack length */
 func (s *arrayStack) size() int {
 	return len(s.data)
 }
 
-/* 栈是否为空 */
+/* Is stack empty */
 func (s *arrayStack) isEmpty() bool {
 	return s.size() == 0
 }
 
-/* 入栈 */
+/* Push */
 func (s *arrayStack) push(v int) {
-	// 切片会自动扩容
+	// Slice will automatically expand
 	s.data = append(s.data, v)
 }
 
-/* 出栈 */
+/* Pop */
 func (s *arrayStack) pop() any {
 	val := s.peek()
 	s.data = s.data[:len(s.data)-1]
 	return val
 }
 
-/* 获取栈顶元素 */
+/* Get stack top element */
 func (s *arrayStack) peek() any {
 	if s.isEmpty() {
 		return nil
@@ -49,7 +49,7 @@ func (s *arrayStack) peek() any {
 	return val
 }
 
-/* 获取 Slice 用于打印 */
+/* Get Slice for printing */
 func (s *arrayStack) toSlice() []int {
 	return s.data
 }

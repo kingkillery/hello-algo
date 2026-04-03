@@ -7,9 +7,9 @@
 namespace hello_algo.chapter_dynamic_programming;
 
 public class climbing_stairs_dfs {
-    /* 搜索 */
+    /* Search */
     int DFS(int i) {
-        // 已知 dp[1] 和 dp[2] ，返回之
+        // Known dp[1] and dp[2], return them
         if (i == 1 || i == 2)
             return i;
         // dp[i] = dp[i-1] + dp[i-2]
@@ -17,7 +17,7 @@ public class climbing_stairs_dfs {
         return count;
     }
 
-    /* 爬楼梯：搜索 */
+    /* Climbing stairs: Search */
     int ClimbingStairsDFS(int n) {
         return DFS(n);
     }
@@ -26,6 +26,6 @@ public class climbing_stairs_dfs {
     public void Test() {
         int n = 9;
         int res = ClimbingStairsDFS(n);
-        Console.WriteLine($"爬 {n} 阶楼梯共有 {res} 种方案");
+        Console.WriteLine($"Climbing {n} stairs has {res} solutions");
     }
 }

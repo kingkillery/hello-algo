@@ -4,7 +4,7 @@
 
 const std = @import("std");
 
-// 常数阶
+// Constant order
 fn constant(n: i32) i32 {
     _ = n;
     var count: i32 = 0;
@@ -16,7 +16,7 @@ fn constant(n: i32) i32 {
     return count;
 }
 
-// 线性阶
+// Linear order
 fn linear(n: i32) i32 {
     var count: i32 = 0;
     var i: i32 = 0;
@@ -26,21 +26,21 @@ fn linear(n: i32) i32 {
     return count;
 }
 
-// 线性阶（遍历数组）
+// Linear order (traversing array)
 fn arrayTraversal(nums: []i32) i32 {
     var count: i32 = 0;
-    // 循环次数与数组长度成正比
+    // Number of iterations is proportional to the array length
     for (nums) |_| {
         count += 1;
     }
     return count;
 }
 
-// 平方阶
+// Quadratic order
 fn quadratic(n: i32) i32 {
     var count: i32 = 0;
     var i: i32 = 0;
-    // 循环次数与数据大小 n 成平方关系
+    // Number of iterations is quadratically related to the data size n
     while (i < n) : (i += 1) {
         var j: i32 = 0;
         while (j < n) : (j += 1) {
@@ -50,33 +50,33 @@ fn quadratic(n: i32) i32 {
     return count;
 }
 
-// 平方阶（冒泡排序）
+// Quadratic order (bubble sort)
 fn bubbleSort(nums: []i32) i32 {
-    var count: i32 = 0; // 计数器
-    // 外循环：未排序区间为 [0, i]
+    var count: i32 = 0; // Counter
+    // Outer loop: unsorted interval is [0, i]
     var i: i32 = @as(i32, @intCast(nums.len)) - 1;
     while (i > 0) : (i -= 1) {
         var j: usize = 0;
-        // 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+        // Inner loop: swap the largest element in the unsorted interval [0, i] to the rightmost end of the interval
         while (j < i) : (j += 1) {
             if (nums[j] > nums[j + 1]) {
-                // 交换 nums[j] 与 nums[j + 1]
+                // Swap nums[j] and nums[j + 1]
                 const tmp = nums[j];
                 nums[j] = nums[j + 1];
                 nums[j + 1] = tmp;
-                count += 3; // 元素交换包含 3 个单元操作
+                count += 3; // Element swap consists of 3 unit operations
             }
         }
     }
     return count;
 }
 
-// 指数阶（循环实现）
+// Exponential order (loop implementation)
 fn exponential(n: i32) i32 {
     var count: i32 = 0;
     var bas: i32 = 1;
     var i: i32 = 0;
-    // 细胞每轮一分为二，形成数列 1, 2, 4, 8, ..., 2^(n-1)
+    // Cells divide into two every round, forming sequence 1, 2, 4, 8, ..., 2^(n-1)
     while (i < n) : (i += 1) {
         var j: i32 = 0;
         while (j < bas) : (j += 1) {
@@ -88,13 +88,13 @@ fn exponential(n: i32) i32 {
     return count;
 }
 
-// 指数阶（递归实现）
+// count = 1 + 2 + 4 + 8 + .. + 2^(n-1) = 2^n - 1
 fn expRecur(n: i32) i32 {
     if (n == 1) return 1;
     return expRecur(n - 1) + expRecur(n - 1) + 1;
 }
 
-// 对数阶（循环实现）
+// Exponential order (recursive implementation)
 fn logarithmic(n: i32) i32 {
     var count: i32 = 0;
     var n_var: i32 = n;
@@ -104,13 +104,13 @@ fn logarithmic(n: i32) i32 {
     return count;
 }
 
-// 对数阶（递归实现）
+// Logarithmic order (loop implementation)
 fn logRecur(n: i32) i32 {
     if (n <= 1) return 0;
     return logRecur(@divTrunc(n, 2)) + 1;
 }
 
-// 线性对数阶
+// Logarithmic order (recursive implementation)
 fn linearLogRecur(n: i32) i32 {
     if (n <= 1) return 1;
     var count: i32 = linearLogRecur(@divTrunc(n, 2)) + linearLogRecur(@divTrunc(n, 2));
@@ -121,12 +121,12 @@ fn linearLogRecur(n: i32) i32 {
     return count;
 }
 
-// 阶乘阶（递归实现）
+// Current subproblem contains n operations
 fn factorialRecur(n: i32) i32 {
     if (n == 0) return 1;
     var count: i32 = 0;
     var i: i32 = 0;
-    // 从 1 个分裂出 n 个
+    // Factorial order (recursive implementation)
     while (i < n) : (i += 1) {
         count += factorialRecur(n - 1);
     }
@@ -135,42 +135,42 @@ fn factorialRecur(n: i32) i32 {
 
 // Driver Code
 pub fn run() void {
-    // 可以修改 n 运行，体会一下各种复杂度的操作数量变化趋势
+    // Split from 1 into n
     const n: i32 = 8;
-    std.debug.print("输入数据大小 n = {}\n", .{n});
+    std.debug.print("Input data size n = {}\n", .{n});
 
     var count = constant(n);
-    std.debug.print("常数阶的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (constant order) = {}\n", .{count});
 
     count = linear(n);
-    std.debug.print("线性阶的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (linear order) = {}\n", .{count});
     var nums = [_]i32{0} ** n;
     count = arrayTraversal(&nums);
-    std.debug.print("线性阶（遍历数组）的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (linear, traversing array) = {}\n", .{count});
 
     count = quadratic(n);
-    std.debug.print("平方阶的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (quadratic order) = {}\n", .{count});
     for (&nums, 0..) |*num, i| {
         num.* = n - @as(i32, @intCast(i)); // [n,n-1,...,2,1]
     }
     count = bubbleSort(&nums);
-    std.debug.print("平方阶（冒泡排序）的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (quadratic, bubble sort) = {}\n", .{count});
 
     count = exponential(n);
-    std.debug.print("指数阶（循环实现）的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (exponential, iterative) = {}\n", .{count});
     count = expRecur(n);
-    std.debug.print("指数阶（递归实现）的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (exponential, recursive) = {}\n", .{count});
 
     count = logarithmic(n);
-    std.debug.print("对数阶（循环实现）的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (logarithmic, iterative) = {}\n", .{count});
     count = logRecur(n);
-    std.debug.print("对数阶（递归实现）的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (logarithmic, recursive) = {}\n", .{count});
 
     count = linearLogRecur(n);
-    std.debug.print("线性对数阶（递归实现）的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (linearithmic, recursive) = {}\n", .{count});
 
     count = factorialRecur(n);
-    std.debug.print("阶乘阶（递归实现）的操作数量 = {}\n", .{count});
+    std.debug.print("Number of operations (factorial, recursive) = {}\n", .{count});
 
     std.debug.print("\n", .{});
 }

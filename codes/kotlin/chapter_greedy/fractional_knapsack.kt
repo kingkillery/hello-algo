@@ -6,33 +6,33 @@
 
 package chapter_greedy
 
-/* 物品 */
+/* Item */
 class Item(
-    val w: Int, // 物品
-    val v: Int  // 物品价值
+    val w: Int, // Item
+    val v: Int  // Item value
 )
 
-/* 分数背包：贪心 */
+/* Fractional knapsack: Greedy algorithm */
 fun fractionalKnapsack(wgt: IntArray, _val: IntArray, c: Int): Double {
-    // 创建物品列表，包含两个属性：重量、价值
+    // Create item list with two attributes: weight, value
     var cap = c
     val items = arrayOfNulls<Item>(wgt.size)
     for (i in wgt.indices) {
         items[i] = Item(wgt[i], _val[i])
     }
-    // 按照单位价值 item.v / item.w 从高到低进行排序
+    // Sort by unit value item.v / item.w from high to low
     items.sortBy { item: Item? -> -(item!!.v.toDouble() / item.w) }
-    // 循环贪心选择
+    // Loop for greedy selection
     var res = 0.0
     for (item in items) {
         if (item!!.w <= cap) {
-            // 若剩余容量充足，则将当前物品整个装进背包
+            // If remaining capacity is sufficient, put the entire current item into the knapsack
             res += item.v
             cap -= item.w
         } else {
-            // 若剩余容量不足，则将当前物品的一部分装进背包
+            // If remaining capacity is insufficient, put part of the current item into the knapsack
             res += item.v.toDouble() / item.w * cap
-            // 已无剩余容量，因此跳出循环
+            // No remaining capacity, so break out of the loop
             break
         }
     }
@@ -45,7 +45,7 @@ fun main() {
     val _val = intArrayOf(50, 120, 150, 210, 240)
     val cap = 50
 
-    // 贪心算法
+    // Greedy algorithm
     val res = fractionalKnapsack(wgt, _val, cap)
-    println("不超过背包容量的最大物品价值为 $res")
+    println("Maximum item value not exceeding knapsack capacity is $res")
 }

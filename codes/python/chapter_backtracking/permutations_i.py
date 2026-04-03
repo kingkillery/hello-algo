@@ -8,27 +8,27 @@ Author: krahets (krahets@163.com)
 def backtrack(
     state: list[int], choices: list[int], selected: list[bool], res: list[list[int]]
 ):
-    """回溯算法：全排列 I"""
-    # 当状态长度等于元素数量时，记录解
+    """Backtracking algorithm: Permutations I"""
+    # When the state length equals the number of elements, record the solution
     if len(state) == len(choices):
         res.append(list(state))
         return
-    # 遍历所有选择
+    # Traverse all choices
     for i, choice in enumerate(choices):
-        # 剪枝：不允许重复选择元素
+        # Pruning: do not allow repeated selection of elements
         if not selected[i]:
-            # 尝试：做出选择，更新状态
+            # Attempt: make choice, update state
             selected[i] = True
             state.append(choice)
-            # 进行下一轮选择
+            # Proceed to the next round of selection
             backtrack(state, choices, selected, res)
-            # 回退：撤销选择，恢复到之前的状态
+            # Backtrack: undo choice, restore to previous state
             selected[i] = False
             state.pop()
 
 
 def permutations_i(nums: list[int]) -> list[list[int]]:
-    """全排列 I"""
+    """Permutations I"""
     res = []
     backtrack(state=[], choices=nums, selected=[False] * len(nums), res=res)
     return res
@@ -40,5 +40,5 @@ if __name__ == "__main__":
 
     res = permutations_i(nums)
 
-    print(f"输入数组 nums = {nums}")
-    print(f"所有排列 res = {res}")
+    print(f"Input array nums = {nums}")
+    print(f"All permutations res = {res}")

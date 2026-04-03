@@ -7,58 +7,58 @@
 namespace hello_algo.chapter_searching;
 
 public class binary_search_insertion {
-    /* 二分查找插入点（无重复元素） */
+    /* Binary search for insertion point (no duplicate elements) */
     public static int BinarySearchInsertionSimple(int[] nums, int target) {
-        int i = 0, j = nums.Length - 1; // 初始化双闭区间 [0, n-1]
+        int i = 0, j = nums.Length - 1; // Initialize closed interval [0, n-1]
         while (i <= j) {
-            int m = i + (j - i) / 2; // 计算中点索引 m
+            int m = i + (j - i) / 2; // Calculate the midpoint index m
             if (nums[m] < target) {
-                i = m + 1; // target 在区间 [m+1, j] 中
+                i = m + 1; // target is in the interval [m+1, j]
             } else if (nums[m] > target) {
-                j = m - 1; // target 在区间 [i, m-1] 中
+                j = m - 1; // target is in the interval [i, m-1]
             } else {
-                return m; // 找到 target ，返回插入点 m
+                return m; // Found target, return insertion point m
             }
         }
-        // 未找到 target ，返回插入点 i
+        // Target not found, return insertion point i
         return i;
     }
 
-    /* 二分查找插入点（存在重复元素） */
+    /* Binary search for insertion point (with duplicate elements) */
     public static int BinarySearchInsertion(int[] nums, int target) {
-        int i = 0, j = nums.Length - 1; // 初始化双闭区间 [0, n-1]
+        int i = 0, j = nums.Length - 1; // Initialize closed interval [0, n-1]
         while (i <= j) {
-            int m = i + (j - i) / 2; // 计算中点索引 m
+            int m = i + (j - i) / 2; // Calculate the midpoint index m
             if (nums[m] < target) {
-                i = m + 1; // target 在区间 [m+1, j] 中
+                i = m + 1; // target is in the interval [m+1, j]
             } else if (nums[m] > target) {
-                j = m - 1; // target 在区间 [i, m-1] 中
+                j = m - 1; // target is in the interval [i, m-1]
             } else {
-                j = m - 1; // 首个小于 target 的元素在区间 [i, m-1] 中
+                j = m - 1; // The first element less than target is in the interval [i, m-1]
             }
         }
-        // 返回插入点 i
+        // Return insertion point i
         return i;
     }
 
     [Test]
     public void Test() {
-        // 无重复元素的数组
+        // Array without duplicate elements
         int[] nums = [1, 3, 6, 8, 12, 15, 23, 26, 31, 35];
-        Console.WriteLine("\n数组 nums = " + nums.PrintList());
-        // 二分查找插入点
+        Console.WriteLine("\nArray nums = " + nums.PrintList());
+        // Binary search for insertion point
         foreach (int target in new int[] { 6, 9 }) {
             int index = BinarySearchInsertionSimple(nums, target);
-            Console.WriteLine("元素 " + target + " 的插入点的索引为 " + index);
+            Console.WriteLine("Element " + target + "'s insertion point index is " + index);
         }
 
-        // 包含重复元素的数组
+        // Array with duplicate elements
         nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15];
-        Console.WriteLine("\n数组 nums = " + nums.PrintList());
-        // 二分查找插入点
+        Console.WriteLine("\nArray nums = " + nums.PrintList());
+        // Binary search for insertion point
         foreach (int target in new int[] { 2, 6, 20 }) {
             int index = BinarySearchInsertion(nums, target);
-            Console.WriteLine("元素 " + target + " 的插入点的索引为 " + index);
+            Console.WriteLine("Element " + target + "'s insertion point index is " + index);
         }
     }
 }

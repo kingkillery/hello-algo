@@ -4,43 +4,43 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 二分查找（双闭区间） */
+/* Binary search (closed interval on both sides) */
 func binarySearch(nums: [Int], target: Int) -> Int {
-    // 初始化双闭区间 [0, n-1] ，即 i, j 分别指向数组首元素、尾元素
+    // Initialize closed interval [0, n-1], i.e., i, j point to the first and last elements of the array
     var i = nums.startIndex
     var j = nums.endIndex - 1
-    // 循环，当搜索区间为空时跳出（当 i > j 时为空）
+    // Loop, exit when the search interval is empty (empty when i > j)
     while i <= j {
-        let m = i + (j - i) / 2 // 计算中点索引 m
-        if nums[m] < target { // 此情况说明 target 在区间 [m+1, j] 中
+        let m = i + (j - i) / 2 // Calculate the midpoint index m
+        if nums[m] < target { // This means target is in the interval [m+1, j]
             i = m + 1
-        } else if nums[m] > target { // 此情况说明 target 在区间 [i, m-1] 中
+        } else if nums[m] > target { // This means target is in the interval [i, m-1]
             j = m - 1
-        } else { // 找到目标元素，返回其索引
+        } else { // Found the target element, return its index
             return m
         }
     }
-    // 未找到目标元素，返回 -1
+    // Target element not found, return -1
     return -1
 }
 
-/* 二分查找（左闭右开区间） */
+/* Binary search (left-closed right-open interval) */
 func binarySearchLCRO(nums: [Int], target: Int) -> Int {
-    // 初始化左闭右开区间 [0, n) ，即 i, j 分别指向数组首元素、尾元素+1
+    // Initialize left-closed right-open interval [0, n), i.e., i, j point to the first element and last element+1
     var i = nums.startIndex
     var j = nums.endIndex
-    // 循环，当搜索区间为空时跳出（当 i = j 时为空）
+    // Loop, exit when the search interval is empty (empty when i = j)
     while i < j {
-        let m = i + (j - i) / 2 // 计算中点索引 m
-        if nums[m] < target { // 此情况说明 target 在区间 [m+1, j) 中
+        let m = i + (j - i) / 2 // Calculate the midpoint index m
+        if nums[m] < target { // This means target is in the interval [m+1, j)
             i = m + 1
-        } else if nums[m] > target { // 此情况说明 target 在区间 [i, m) 中
+        } else if nums[m] > target { // This means target is in the interval [i, m)
             j = m
-        } else { // 找到目标元素，返回其索引
+        } else { // Found the target element, return its index
             return m
         }
     }
-    // 未找到目标元素，返回 -1
+    // Target element not found, return -1
     return -1
 }
 
@@ -51,12 +51,12 @@ enum BinarySearch {
         let target = 6
         let nums = [1, 3, 6, 8, 12, 15, 23, 26, 31, 35]
 
-        /* 二分查找（双闭区间） */
+        /* Binary search (closed interval on both sides) */
         var index = binarySearch(nums: nums, target: target)
-        print("目标元素 6 的索引 = \(index)")
+        print("Index of target element 6 = \(index)")
 
-        /* 二分查找（左闭右开区间） */
+        /* Binary search (left-closed right-open interval) */
         index = binarySearchLCRO(nums: nums, target: target)
-        print("目标元素 6 的索引 = \(index)")
+        print("Index of target element 6 = \(index)")
     }
 }

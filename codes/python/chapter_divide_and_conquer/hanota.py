@@ -6,48 +6,48 @@ Author: krahets (krahets@163.com)
 
 
 def move(src: list[int], tar: list[int]):
-    """移动一个圆盘"""
-    # 从 src 顶部拿出一个圆盘
+    """Move a disk"""
+    # Take out a disk from the top of src
     pan = src.pop()
-    # 将圆盘放入 tar 顶部
+    # Place the disk on top of tar
     tar.append(pan)
 
 
 def dfs(i: int, src: list[int], buf: list[int], tar: list[int]):
-    """求解汉诺塔问题 f(i)"""
-    # 若 src 只剩下一个圆盘，则直接将其移到 tar
+    """Solve the Tower of Hanoi problem f(i)"""
+    # If there is only one disk left in src, move it directly to tar
     if i == 1:
         move(src, tar)
         return
-    # 子问题 f(i-1) ：将 src 顶部 i-1 个圆盘借助 tar 移到 buf
+    # Subproblem f(i-1): move the top i-1 disks from src to buf using tar
     dfs(i - 1, src, tar, buf)
-    # 子问题 f(1) ：将 src 剩余一个圆盘移到 tar
+    # Subproblem f(1): move the remaining disk from src to tar
     move(src, tar)
-    # 子问题 f(i-1) ：将 buf 顶部 i-1 个圆盘借助 src 移到 tar
+    # Subproblem f(i-1): move the top i-1 disks from buf to tar using src
     dfs(i - 1, buf, src, tar)
 
 
 def solve_hanota(A: list[int], B: list[int], C: list[int]):
-    """求解汉诺塔问题"""
+    """Solve the Tower of Hanoi problem"""
     n = len(A)
-    # 将 A 顶部 n 个圆盘借助 B 移到 C
+    # Move the top n disks from A to C using B
     dfs(n, A, B, C)
 
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 列表尾部是柱子顶部
+    # The tail of the list is the top of the rod
     A = [5, 4, 3, 2, 1]
     B = []
     C = []
-    print("初始状态下：")
+    print("Initial state:")
     print(f"A = {A}")
     print(f"B = {B}")
     print(f"C = {C}")
 
     solve_hanota(A, B, C)
 
-    print("圆盘移动完成后：")
+    print("After moving the disks:")
     print(f"A = {A}")
     print(f"B = {B}")
     print(f"C = {C}")

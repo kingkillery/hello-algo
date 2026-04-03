@@ -8,13 +8,13 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* 前序遍历：例题一 */
+/* Preorder traversal: Example 1 */
 func preOrderI(root *TreeNode, res *[]*TreeNode) {
 	if root == nil {
 		return
 	}
 	if (root.Val).(int) == 7 {
-		// 记录解
+		// Record solution
 		*res = append(*res, root)
 	}
 	preOrderI(root.Left, res)

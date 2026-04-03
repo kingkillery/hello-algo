@@ -6,10 +6,10 @@
 
 const { ListNode } = require('../modules/ListNode');
 
-/* 基于链表实现的队列 */
+/* Queue based on linked list implementation */
 class LinkedListQueue {
-    #front; // 头节点 #front
-    #rear; // 尾节点 #rear
+    #front; // Front node #front
+    #rear; // Rear node #rear
     #queSize = 0;
 
     constructor() {
@@ -17,25 +17,25 @@ class LinkedListQueue {
         this.#rear = null;
     }
 
-    /* 获取队列的长度 */
+    /* Get the length of the queue */
     get size() {
         return this.#queSize;
     }
 
-    /* 判断队列是否为空 */
+    /* Check if the queue is empty */
     isEmpty() {
         return this.size === 0;
     }
 
-    /* 入队 */
+    /* Enqueue */
     push(num) {
-        // 在尾节点后添加 num
+        // Add num after the tail node
         const node = new ListNode(num);
-        // 如果队列为空，则令头、尾节点都指向该节点
+        // If the queue is empty, make both front and rear point to the node
         if (!this.#front) {
             this.#front = node;
             this.#rear = node;
-            // 如果队列不为空，则将该节点添加到尾节点后
+            // If the queue is not empty, add the node after the tail node
         } else {
             this.#rear.next = node;
             this.#rear = node;
@@ -43,22 +43,22 @@ class LinkedListQueue {
         this.#queSize++;
     }
 
-    /* 出队 */
+    /* Dequeue */
     pop() {
         const num = this.peek();
-        // 删除头节点
+        // Delete head node
         this.#front = this.#front.next;
         this.#queSize--;
         return num;
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     peek() {
-        if (this.size === 0) throw new Error('队列为空');
+        if (this.size === 0) throw new Error('Queue is empty');
         return this.#front.val;
     }
 
-    /* 将链表转化为 Array 并返回 */
+    /* Convert linked list to Array and return */
     toArray() {
         let node = this.#front;
         const res = new Array(this.size);
@@ -71,29 +71,29 @@ class LinkedListQueue {
 }
 
 /* Driver Code */
-/* 初始化队列 */
+/* Access front of the queue element */
 const queue = new LinkedListQueue();
 
-/* 元素入队 */
+/* Elements enqueue */
 queue.push(1);
 queue.push(3);
 queue.push(2);
 queue.push(5);
 queue.push(4);
-console.log('队列 queue = ' + queue.toArray());
+console.log('Queue queue = ' + queue.toArray());
 
-/* 访问队首元素 */
+/* Return list for printing */
 const peek = queue.peek();
-console.log('队首元素 peek = ' + peek);
+console.log('Front element peek = ' + peek);
 
-/* 元素出队 */
+/* Element dequeue */
 const pop = queue.pop();
-console.log('出队元素 pop = ' + pop + '，出队后 queue = ' + queue.toArray());
+console.log('Dequeue element pop = ' + pop + ', after dequeue, queue = ' + queue.toArray());
 
-/* 获取队列的长度 */
+/* Get the length of the queue */
 const size = queue.size;
-console.log('队列长度 size = ' + size);
+console.log('Queue length size = ' + size);
 
-/* 判断队列是否为空 */
+/* Check if the queue is empty */
 const isEmpty = queue.isEmpty();
-console.log('队列是否为空 = ' + isEmpty);
+console.log('Queue is empty = ' + isEmpty);

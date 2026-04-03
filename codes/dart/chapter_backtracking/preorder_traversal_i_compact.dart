@@ -7,13 +7,13 @@
 import '../utils/print_util.dart';
 import '../utils/tree_node.dart';
 
-/* 前序遍历：例题一 */
+/* Preorder traversal: Example 1 */
 void preOrder(TreeNode? root, List<TreeNode> res) {
   if (root == null) {
     return;
   }
   if (root.val == 7) {
-    // 记录解
+    // Record solution
     res.add(root);
   }
   preOrder(root.left, res);
@@ -23,13 +23,13 @@ void preOrder(TreeNode? root, List<TreeNode> res) {
 /* Driver Code */
 void main() {
   TreeNode? root = listToTree([1, 7, 3, 4, 5, 6, 7]);
-  print("\n初始化二叉树");
+  print("\nInitialize binary tree");
   printTree(root);
 
-  // 前序遍历
+  // Preorder traversal
   List<TreeNode> res = [];
   preOrder(root, res);
 
-  print("\n输出所有值为 7 的节点");
+  print("\nOutput all nodes with value 7");
   print(List.generate(res.length, (i) => res[i].val));
 }

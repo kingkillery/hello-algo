@@ -7,35 +7,35 @@
 const { GraphAdjList } = require('./graph_adjacency_list');
 const { Vertex } = require('../modules/Vertex');
 
-/* 广度优先遍历 */
-// 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+/* Breadth-first traversal */
+// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
 function graphBFS(graph, startVet) {
-    // 顶点遍历序列
+    // Vertex traversal sequence
     const res = [];
-    // 哈希集合，用于记录已被访问过的顶点
+    // Hash set for recording vertices that have been visited
     const visited = new Set();
     visited.add(startVet);
-    // 队列用于实现 BFS
+    // Queue used to implement BFS
     const que = [startVet];
-    // 以顶点 vet 为起点，循环直至访问完所有顶点
+    // Starting from vertex vet, loop until all vertices are visited
     while (que.length) {
-        const vet = que.shift(); // 队首顶点出队
-        res.push(vet); // 记录访问顶点
-        // 遍历该顶点的所有邻接顶点
+        const vet = que.shift(); // Dequeue the front vertex
+        res.push(vet); // Record visited vertex
+        // Traverse all adjacent vertices of this vertex
         for (const adjVet of graph.adjList.get(vet) ?? []) {
             if (visited.has(adjVet)) {
-                continue; // 跳过已被访问的顶点
+                continue; // Skip vertices that have been visited
             }
-            que.push(adjVet); // 只入队未访问的顶点
-            visited.add(adjVet); // 标记该顶点已被访问
+            que.push(adjVet); // Only enqueue unvisited vertices
+            visited.add(adjVet); // Mark this vertex as visited
         }
     }
-    // 返回顶点遍历序列
+    // Return vertex traversal sequence
     return res;
 }
 
 /* Driver Code */
-/* 初始化无向图 */
+/* Add edge */
 const v = Vertex.valsToVets([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
 const edges = [
     [v[0], v[1]],
@@ -52,10 +52,10 @@ const edges = [
     [v[7], v[8]],
 ];
 const graph = new GraphAdjList(edges);
-console.log('\n初始化后，图为');
+console.log('\nAfter initialization, graph is');
 graph.print();
 
-/* 广度优先遍历 */
+/* Breadth-first traversal */
 const res = graphBFS(graph, v[0]);
-console.log('\n广度优先遍历（BFS）顶点序列为');
+console.log('\nBreadth-first traversal (BFS) vertex sequence is');
 console.log(Vertex.vetsToVals(res));

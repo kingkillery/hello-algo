@@ -5,8 +5,8 @@
 package chapter_array_and_linkedlist
 
 /**
-我们将 Go 中的 Slice 切片看作 Array 数组。因为这样可以
-降低理解成本，利于我们将关注点放在数据结构与算法上。
+We treat Go Slice as Array here. This reduces
+the learning cost and allows us to focus on data structures and algorithms.
 */
 
 import (
@@ -16,35 +16,35 @@ import (
 
 /* Driver Code */
 func TestArray(t *testing.T) {
-	/* 初始化数组 */
+	/* Initialize array */
 	var arr [5]int
-	fmt.Println("数组 arr =", arr)
-	// 在 Go 中，指定长度时（[5]int）为数组，不指定长度时（[]int）为切片
-	// 由于 Go 的数组被设计为在编译期确定长度，因此只能使用常量来指定长度
-	// 为了方便实现扩容 extend() 函数，以下将切片（Slice）看作数组（Array）
+	fmt.Println("Array arr =", arr)
+	// In Go, specifying length ([5]int) creates an array, not specifying length ([]int) creates a slice
+	// Since Go arrays are designed to have their length determined at compile time, only constants can be used to specify the length
+	// For convenience in implementing the extend() function, slices are treated as arrays below
 	nums := []int{1, 3, 2, 5, 4}
-	fmt.Println("数组 nums =", nums)
+	fmt.Println("Array nums =", nums)
 
-	/* 随机访问 */
+	/* Insert element */
 	randomNum := randomAccess(nums)
-	fmt.Println("在 nums 中获取随机元素", randomNum)
+	fmt.Println("Get random element in nums", randomNum)
 
-	/* 长度扩展 */
+	/* Traverse array */
 	nums = extend(nums, 3)
-	fmt.Println("将数组长度扩展至 8 ，得到 nums =", nums)
+	fmt.Println("Extend array length to 8, get nums =", nums)
 
-	/* 插入元素 */
+	/* Insert element */
 	insert(nums, 6, 3)
-	fmt.Println("在索引 3 处插入数字 6 ，得到 nums =", nums)
+	fmt.Println("Insert number 6 at index 3, get nums =", nums)
 
-	/* 删除元素 */
+	/* Remove element */
 	remove(nums, 2)
-	fmt.Println("删除索引 2 处的元素，得到 nums =", nums)
+	fmt.Println("Remove element at index 2, get nums =", nums)
 
-	/* 遍历数组 */
+	/* Traverse array */
 	traverse(nums)
 
-	/* 查找元素 */
+	/* Find element */
 	index := find(nums, 3)
-	fmt.Println("在 nums 中查找元素 3 ，得到索引 =", index)
+	fmt.Println("Find element 3 in nums, get index =", index)
 }

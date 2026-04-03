@@ -7,26 +7,26 @@
 namespace hello_algo.chapter_divide_and_conquer;
 
 public class build_tree {
-    /* 构建二叉树：分治 */
+    /* Build binary tree: divide and conquer */
     TreeNode? DFS(int[] preorder, Dictionary<int, int> inorderMap, int i, int l, int r) {
-        // 子树区间为空时终止
+        // Terminate when the subtree interval is empty
         if (r - l < 0)
             return null;
-        // 初始化根节点
+        // Initialize the root node
         TreeNode root = new(preorder[i]);
-        // 查询 m ，从而划分左右子树
+        // Query m to divide the left and right subtrees
         int m = inorderMap[preorder[i]];
-        // 子问题：构建左子树
+        // Subproblem: build the left subtree
         root.left = DFS(preorder, inorderMap, i + 1, l, m - 1);
-        // 子问题：构建右子树
+        // Subproblem: build the right subtree
         root.right = DFS(preorder, inorderMap, i + 1 + m - l, m + 1, r);
-        // 返回根节点
+        // Return the root node
         return root;
     }
 
-    /* 构建二叉树 */
+    /* Build binary tree */
     TreeNode? BuildTree(int[] preorder, int[] inorder) {
-        // 初始化哈希表，存储 inorder 元素到索引的映射
+        // Initialize hash map, storing the mapping from inorder elements to indices
         Dictionary<int, int> inorderMap = [];
         for (int i = 0; i < inorder.Length; i++) {
             inorderMap.TryAdd(inorder[i], i);
@@ -39,11 +39,11 @@ public class build_tree {
     public void Test() {
         int[] preorder = [3, 9, 2, 1, 7];
         int[] inorder = [9, 3, 1, 2, 7];
-        Console.WriteLine("前序遍历 = " + string.Join(", ", preorder));
-        Console.WriteLine("中序遍历 = " + string.Join(", ", inorder));
+        Console.WriteLine("Preorder traversal = " + string.Join(", ", preorder));
+        Console.WriteLine("Inorder traversal = " + string.Join(", ", inorder));
 
         TreeNode? root = BuildTree(preorder, inorder);
-        Console.WriteLine("构建的二叉树为：");
+        Console.WriteLine("The constructed binary tree is:");
         PrintUtil.PrintTree(root);
     }
 }

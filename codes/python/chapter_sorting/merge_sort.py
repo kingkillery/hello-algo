@@ -6,13 +6,13 @@ Author: timi (xisunyy@163.com), krahets (krahets@163.com)
 
 
 def merge(nums: list[int], left: int, mid: int, right: int):
-    """合并左子数组和右子数组"""
-    # 左子数组区间为 [left, mid], 右子数组区间为 [mid+1, right]
-    # 创建一个临时数组 tmp ，用于存放合并后的结果
+    """Merge left subarray and right subarray"""
+    # Left subarray interval is [left, mid], right subarray interval is [mid+1, right]
+    # Create a temporary array tmp to store the merged results
     tmp = [0] * (right - left + 1)
-    # 初始化左子数组和右子数组的起始索引
+    # Initialize the start indices of the left and right subarrays
     i, j, k = left, mid + 1, 0
-    # 当左右子数组都还有元素时，进行比较并将较小的元素复制到临时数组中
+    # While both subarrays still have elements, compare and copy the smaller element into the temporary array
     while i <= mid and j <= right:
         if nums[i] <= nums[j]:
             tmp[k] = nums[i]
@@ -21,7 +21,7 @@ def merge(nums: list[int], left: int, mid: int, right: int):
             tmp[k] = nums[j]
             j += 1
         k += 1
-    # 将左子数组和右子数组的剩余元素复制到临时数组中
+    # Copy the remaining elements of the left and right subarrays into the temporary array
     while i <= mid:
         tmp[k] = nums[i]
         i += 1
@@ -30,21 +30,21 @@ def merge(nums: list[int], left: int, mid: int, right: int):
         tmp[k] = nums[j]
         j += 1
         k += 1
-    # 将临时数组 tmp 中的元素复制回原数组 nums 的对应区间
+    # Copy the elements from the temporary array tmp back to the original array nums at the corresponding interval
     for k in range(0, len(tmp)):
         nums[left + k] = tmp[k]
 
 
 def merge_sort(nums: list[int], left: int, right: int):
-    """归并排序"""
-    # 终止条件
+    """Merge sort"""
+    # Termination condition
     if left >= right:
-        return  # 当子数组长度为 1 时终止递归
-    # 划分阶段
-    mid = (left + right) // 2 # 计算中点
-    merge_sort(nums, left, mid)  # 递归左子数组
-    merge_sort(nums, mid + 1, right)  # 递归右子数组
-    # 合并阶段
+        return  # Terminate recursion when subarray length is 1
+    # Divide and conquer stage
+    mid = (left + right) // 2  # Calculate midpoint
+    merge_sort(nums, left, mid)  # Recursively process the left subarray
+    merge_sort(nums, mid + 1, right)  # Recursively process the right subarray
+    # Merge stage
     merge(nums, left, mid, right)
 
 
@@ -52,4 +52,4 @@ def merge_sort(nums: list[int], left: int, right: int):
 if __name__ == "__main__":
     nums = [7, 3, 2, 6, 0, 1, 5, 4]
     merge_sort(nums, 0, len(nums) - 1)
-    print("归并排序完成后 nums =", nums)
+    print("After merge sort, nums =", nums)

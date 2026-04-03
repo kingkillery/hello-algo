@@ -6,12 +6,12 @@
 
 #include "graph_adjacency_list.c"
 
-// 假设节点最大数量为 100
+// Assume max node count is 100
 #define MAX_SIZE 100
 
-/* 检查顶点是否已被访问 */
+/* Check if vertex has been visited */
 int isVisited(Vertex **res, int size, Vertex *vet) {
-    // 遍历查找节点，使用 O(n) 时间
+    // Traverse to find node using O(n) time
     for (int i = 0; i < size; i++) {
         if (res[i] == vet) {
             return 1;
@@ -20,55 +20,55 @@ int isVisited(Vertex **res, int size, Vertex *vet) {
     return 0;
 }
 
-/* 深度优先遍历辅助函数 */
+/* Depth-first traversal helper function */
 void dfs(GraphAdjList *graph, Vertex **res, int *resSize, Vertex *vet) {
-    // 记录访问顶点
+    // Record visited vertex
     res[(*resSize)++] = vet;
-    // 遍历该顶点的所有邻接顶点
+    // Traverse all adjacent vertices of this vertex
     AdjListNode *node = findNode(graph, vet);
     while (node != NULL) {
-        // 跳过已被访问的顶点
+        // Skip vertices that have been visited
         if (!isVisited(res, *resSize, node->vertex)) {
-            // 递归访问邻接顶点
+            // Recursively visit adjacent vertices
             dfs(graph, res, resSize, node->vertex);
         }
         node = node->next;
     }
 }
 
-/* 深度优先遍历 */
-// 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+/* Depth-first traversal */
+// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
 void graphDFS(GraphAdjList *graph, Vertex *startVet, Vertex **res, int *resSize) {
     dfs(graph, res, resSize, startVet);
 }
 
 /* Driver Code */
 int main() {
-    // 初始化无向图
+    // Add edge
     int vals[] = {0, 1, 2, 3, 4, 5, 6};
     int size = sizeof(vals) / sizeof(vals[0]);
     Vertex **v = valsToVets(vals, size);
     Vertex *edges[][2] = {{v[0], v[1]}, {v[0], v[3]}, {v[1], v[2]}, {v[2], v[5]}, {v[4], v[5]}, {v[5], v[6]}};
     int egdeSize = sizeof(edges) / sizeof(edges[0]);
     GraphAdjList *graph = newGraphAdjList();
-    // 添加所有顶点和边
+    // Add all vertices and edges
     for (int i = 0; i < size; i++) {
         addVertex(graph, v[i]);
     }
     for (int i = 0; i < egdeSize; i++) {
         addEdge(graph, edges[i][0], edges[i][1]);
     }
-    printf("\n初始化后，图为\n");
+    printf("\nAfter initialization, graph is\n");
     printGraph(graph);
 
-    // 深度优先遍历
+    // Depth-first traversal
     Vertex *res[MAX_SIZE];
     int resSize = 0;
     graphDFS(graph, v[0], res, &resSize);
-    printf("\n深度优先遍历（DFS）顶点序列为\n");
+    printf("\nDepth-first traversal (DFS) vertex sequence is\n");
     printArray(vetsToVals(res, resSize), resSize);
 
-    // 释放内存
+    // Free memory
     delGraphAdjList(graph);
     free(v);
     return 0;

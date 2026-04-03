@@ -9,7 +9,7 @@ package chapter_divide_and_conquer.build_tree
 import utils.TreeNode
 import utils.printTree
 
-/* 构建二叉树：分治 */
+/* Build binary tree: divide and conquer */
 fun dfs(
     preorder: IntArray,
     inorderMap: Map<Int?, Int?>,
@@ -17,23 +17,23 @@ fun dfs(
     l: Int,
     r: Int
 ): TreeNode? {
-    // 子树区间为空时终止
+    // Terminate when the subtree interval is empty
     if (r - l < 0) return null
-    // 初始化根节点
+    // Initialize the root node
     val root = TreeNode(preorder[i])
-    // 查询 m ，从而划分左右子树
+    // Query m to divide the left and right subtrees
     val m = inorderMap[preorder[i]]!!
-    // 子问题：构建左子树
+    // Subproblem: build the left subtree
     root.left = dfs(preorder, inorderMap, i + 1, l, m - 1)
-    // 子问题：构建右子树
+    // Subproblem: build the right subtree
     root.right = dfs(preorder, inorderMap, i + 1 + m - l, m + 1, r)
-    // 返回根节点
+    // Return the root node
     return root
 }
 
-/* 构建二叉树 */
+/* Build binary tree */
 fun buildTree(preorder: IntArray, inorder: IntArray): TreeNode? {
-    // 初始化哈希表，存储 inorder 元素到索引的映射
+    // Initialize hash map, storing the mapping from inorder elements to indices
     val inorderMap = HashMap<Int?, Int?>()
     for (i in inorder.indices) {
         inorderMap[inorder[i]] = i
@@ -46,10 +46,10 @@ fun buildTree(preorder: IntArray, inorder: IntArray): TreeNode? {
 fun main() {
     val preorder = intArrayOf(3, 9, 2, 1, 7)
     val inorder = intArrayOf(9, 3, 1, 2, 7)
-    println("前序遍历 = ${preorder.contentToString()}")
-    println("中序遍历 = ${inorder.contentToString()}")
+    println("Pre-order traversal = ${preorder.contentToString()}")
+    println("In-order traversal = ${inorder.contentToString()}")
 
     val root = buildTree(preorder, inorder)
-    println("构建的二叉树为：")
+    println("The constructed binary tree is:")
     printTree(root)
 }

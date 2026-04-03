@@ -1,84 +1,84 @@
-# 重识搜索算法
+# Searching Algorithms Revisited
 
-<u>搜索算法（searching algorithm）</u>用于在数据结构（例如数组、链表、树或图）中搜索一个或一组满足特定条件的元素。
+<u>Searching algorithms</u> are used to search for one or a group of elements that meet specific conditions in data structures (such as arrays, linked lists, trees, or graphs).
 
-搜索算法可根据实现思路分为以下两类。
+Searching algorithms can be divided into the following two categories based on their implementation approach:
 
-- **通过遍历数据结构来定位目标元素**，例如数组、链表、树和图的遍历等。
-- **利用数据组织结构或数据包含的先验信息，实现高效元素查找**，例如二分查找、哈希查找和二叉搜索树查找等。
+- **Locating target elements by traversing the data structure**, such as traversing arrays, linked lists, trees, and graphs.
+- **Achieving efficient element search by utilizing data organization structure or prior information contained in the data**, such as binary search, hash-based search, and binary search tree search.
 
-不难发现，这些知识点都已在前面的章节中介绍过，因此搜索算法对于我们来说并不陌生。在本节中，我们将从更加系统的视角切入，重新审视搜索算法。
+It's not hard to see that these topics have all been covered in previous chapters, so searching algorithms are not unfamiliar to us. In this section, we will approach from a more systematic perspective and re-examine searching algorithms.
 
-## 暴力搜索
+## Brute-Force Search
 
-暴力搜索通过遍历数据结构的每个元素来定位目标元素。
+Brute-force search locates target elements by traversing each element of the data structure.
 
-- “线性搜索”适用于数组和链表等线性数据结构。它从数据结构的一端开始，逐个访问元素，直到找到目标元素或到达另一端仍没有找到目标元素为止。
-- “广度优先搜索”和“深度优先搜索”是图和树的两种遍历策略。广度优先搜索从初始节点开始逐层搜索，由近及远地访问各个节点。深度优先搜索从初始节点开始，沿着一条路径走到头，再回溯并尝试其他路径，直到遍历完整个数据结构。
+- "Linear search" is applicable to linear data structures such as arrays and linked lists. It starts from one end of the data structure and accesses elements one by one until the target element is found or the other end is reached without finding the target element.
+- "Breadth-first search" and "depth-first search" are two traversal strategies for graphs and trees. Breadth-first search starts from the initial node and searches layer by layer, visiting nodes from near to far. Depth-first search starts from the initial node, follows a path to the end, then backtracks and tries other paths until the entire data structure is traversed.
 
-暴力搜索的优点是简单且通用性好，**无须对数据做预处理和借助额外的数据结构**。
+The advantage of brute-force search is that it is simple and has good generality, **requiring no data preprocessing or additional data structures**.
 
-然而，**此类算法的时间复杂度为 $O(n)$** ，其中 $n$ 为元素数量，因此在数据量较大的情况下性能较差。
+However, **the time complexity of such algorithms is $O(n)$**, where $n$ is the number of elements, so performance is poor when dealing with large amounts of data.
 
-## 自适应搜索
+## Adaptive Search
 
-自适应搜索利用数据的特有属性（例如有序性）来优化搜索过程，从而更高效地定位目标元素。
+Adaptive search utilizes the unique properties of data (such as orderliness) to optimize the search process, thereby locating target elements more efficiently.
 
-- “二分查找”利用数据的有序性实现高效查找，仅适用于数组。
-- “哈希查找”利用哈希表将搜索数据和目标数据建立为键值对映射，从而实现查询操作。
-- “树查找”在特定的树结构（例如二叉搜索树）中，基于比较节点值来快速排除节点，从而定位目标元素。
+- "Binary search" uses the orderliness of data to achieve efficient searching, applicable only to arrays.
+- "Hash-based search" uses hash tables to establish key-value pair mappings between search data and target data, thereby achieving query operations.
+- "Tree search" in specific tree structures (such as binary search trees), quickly eliminates nodes based on comparing node values to locate target elements.
 
-此类算法的优点是效率高，**时间复杂度可达到 $O(\log n)$ 甚至 $O(1)$** 。
+The advantage of such algorithms is high efficiency, **with time complexity reaching $O(\log n)$ or even $O(1)$**.
 
-然而，**使用这些算法往往需要对数据进行预处理**。例如，二分查找需要预先对数组进行排序，哈希查找和树查找都需要借助额外的数据结构，维护这些数据结构也需要额外的时间和空间开销。
+However, **using these algorithms often requires data preprocessing**. For example, binary search requires pre-sorting the array, while hash-based search and tree search both require additional data structures, and maintaining these data structures also requires extra time and space overhead.
 
 !!! tip
 
-    自适应搜索算法常被称为查找算法，**主要用于在特定数据结构中快速检索目标元素**。
+    Adaptive search algorithms are often called lookup algorithms, **mainly used to quickly retrieve target elements in specific data structures**.
 
-## 搜索方法选取
+## Search Method Selection
 
-给定大小为 $n$ 的一组数据，我们可以使用线性搜索、二分查找、树查找、哈希查找等多种方法从中搜索目标元素。各个方法的工作原理如下图所示。
+Given a dataset of size $n$, we can use linear search, binary search, tree search, hash-based search, and other methods to search for the target element. The working principles of each method are shown in the figure below.
 
-![多种搜索策略](searching_algorithm_revisited.assets/searching_algorithms.png)
+![Multiple search strategies](searching_algorithm_revisited.assets/searching_algorithms.png)
 
-上述几种方法的操作效率与特性如下表所示。
+The operational efficiency and characteristics of the above methods are as follows:
 
-<p align="center"> 表 <id> &nbsp; 查找算法效率对比 </p>
+<p align="center"> Table <id> &nbsp; Comparison of search algorithm efficiency </p>
 
-|              | 线性搜索 | 二分查找           | 树查找             | 哈希查找        |
-| ------------ | -------- | ------------------ | ------------------ | --------------- |
-| 查找元素     | $O(n)$   | $O(\log n)$        | $O(\log n)$        | $O(1)$          |
-| 插入元素     | $O(1)$   | $O(n)$             | $O(\log n)$        | $O(1)$          |
-| 删除元素     | $O(n)$   | $O(n)$             | $O(\log n)$        | $O(1)$          |
-| 额外空间     | $O(1)$   | $O(1)$             | $O(n)$             | $O(n)$          |
-| 数据预处理   | /        | 排序 $O(n \log n)$ | 建树 $O(n \log n)$ | 建哈希表 $O(n)$ |
-| 数据是否有序 | 无序     | 有序               | 有序               | 无序            |
+|                    | Linear search | Binary search         | Tree search                 | Hash-based search          |
+| ------------------ | ------------- | --------------------- | --------------------------- | -------------------------- |
+| Search element     | $O(n)$        | $O(\log n)$           | $O(\log n)$                 | $O(1)$                     |
+| Insert element     | $O(1)$        | $O(n)$                | $O(\log n)$                 | $O(1)$                     |
+| Delete element     | $O(n)$        | $O(n)$                | $O(\log n)$                 | $O(1)$                     |
+| Extra space        | $O(1)$        | $O(1)$                | $O(n)$                      | $O(n)$                     |
+| Data preprocessing | /             | Sorting $O(n \log n)$ | Tree building $O(n \log n)$ | Hash table building $O(n)$ |
+| Data ordered       | Unordered     | Ordered               | Ordered                     | Unordered                  |
 
-搜索算法的选择还取决规模、搜索性能要求、数据查询与更新频率等。
+The choice of search algorithm also depends on data volume, search performance requirements, data query and update frequency, etc.
 
-**线性搜索**
+**Linear search**
 
-- 通用性较好，无须任何数据预处理操作。假如我们仅需查询一次数据，那么其他三种方法的数据预处理的时间比线性搜索的时间还要更长。
-- 适用于体量较小的数据，此情况下时间复杂度对效率影响较小。
-- 适用于数据更新频率较高的场景，因为该方法不需要对数据进行任何额外维护。
+- Good generality, requiring no data preprocessing operations. If we only need to query the data once, the data preprocessing time for the other three methods would be longer than linear search.
+- Suitable for small data volumes, where time complexity has less impact on efficiency.
+- Suitable for scenarios with high data update frequency, as this method does not require any additional data maintenance.
 
-**二分查找**
+**Binary search**
 
-- 适用于大数据量的情况，效率表现稳定，最差时间复杂度为 $O(\log n)$ 。
-- 数据量不能过大，因为存储数组需要连续的内存空间。
-- 不适用于高频增删数据的场景，因为维护有序数组的开销较大。
+- Suitable for large data volumes with stable efficiency performance, worst-case time complexity of $O(\log n)$.
+- Data volume cannot be too large, as storing arrays requires contiguous memory space.
+- Not suitable for scenarios with frequent data insertion and deletion, as maintaining a sorted array has high overhead.
 
-**哈希查找**
+**Hash-based search**
 
-- 适合对查询性能要求很高的场景，平均时间复杂度为 $O(1)$ 。
-- 不适合需要有序数据或范围查找的场景，因为哈希表无法维护数据的有序性。
-- 对哈希函数和哈希冲突处理策略的依赖性较高，具有较大的性能劣化风险。
-- 不适合数据量过大的情况，因为哈希表需要额外空间来最大程度地减少冲突，从而提供良好的查询性能。
+- Suitable for scenarios with high query performance requirements, with an average time complexity of $O(1)$.
+- Not suitable for scenarios requiring ordered data or range searches, as hash tables cannot maintain data orderliness.
+- High dependence on hash functions and hash collision handling strategies, with significant risk of performance degradation.
+- Not suitable for excessively large data volumes, as hash tables require extra space to minimize collisions and thus provide good query performance.
 
-**树查找**
+**Tree search**
 
-- 适用于海量数据，因为树节点在内存中是分散存储的。
-- 适合需要维护有序数据或范围查找的场景。
-- 在持续增删节点的过程中，二叉搜索树可能产生倾斜，时间复杂度劣化至 $O(n)$ 。
-- 若使用 AVL 树或红黑树，则各项操作可在 $O(\log n)$ 效率下稳定运行，但维护树平衡的操作会增加额外的开销。
+- Suitable for massive data, as tree nodes are stored dispersedly in memory.
+- Suitable for scenarios requiring maintained ordered data or range searches.
+- During continuous node insertion and deletion, binary search trees may become skewed, degrading time complexity to $O(n)$.
+- If using AVL trees or red-black trees, all operations can run stably at $O(\log n)$ efficiency, but operations to maintain tree balance add extra overhead.

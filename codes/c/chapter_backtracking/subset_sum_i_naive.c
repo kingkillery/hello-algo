@@ -9,18 +9,18 @@
 #define MAX_SIZE 100
 #define MAX_RES_SIZE 100
 
-// 状态（子集）
+// State (subset)
 int state[MAX_SIZE];
 int stateSize = 0;
 
-// 结果列表（子集列表）
+// Result list (subset list)
 int res[MAX_RES_SIZE][MAX_SIZE];
 int resColSizes[MAX_RES_SIZE];
 int resSize = 0;
 
-/* 回溯算法：子集和 I */
+/* Backtracking algorithm: Subset sum I */
 void backtrack(int target, int total, int *choices, int choicesSize) {
-    // 子集和等于 target 时，记录解
+    // When the subset sum equals target, record the solution
     if (total == target) {
         for (int i = 0; i < stateSize; i++) {
             res[resSize][i] = state[i];
@@ -28,24 +28,24 @@ void backtrack(int target, int total, int *choices, int choicesSize) {
         resColSizes[resSize++] = stateSize;
         return;
     }
-    // 遍历所有选择
+    // Traverse all choices
     for (int i = 0; i < choicesSize; i++) {
-        // 剪枝：若子集和超过 target ，则跳过该选择
+        // Pruning: if the subset sum exceeds target, skip this choice
         if (total + choices[i] > target) {
             continue;
         }
-        // 尝试：做出选择，更新元素和 total
+        // Attempt: make choice, update element sum total
         state[stateSize++] = choices[i];
-        // 进行下一轮选择
+        // Proceed to the next round of selection
         backtrack(target, total + choices[i], choices, choicesSize);
-        // 回退：撤销选择，恢复到之前的状态
+        // Backtrack: undo choice, restore to previous state
         stateSize--;
     }
 }
 
-/* 求解子集和 I（包含重复子集） */
+/* Solve subset sum I (including duplicate subsets) */
 void subsetSumINaive(int *nums, int numsSize, int target) {
-    resSize = 0; // 初始化解的数量为0
+    resSize = 0; // Initialize solution count to 0
     backtrack(target, 0, nums, numsSize);
 }
 
@@ -57,10 +57,10 @@ int main() {
 
     subsetSumINaive(nums, numsSize, target);
 
-    printf("输入数组 nums = ");
+    printf("Input array nums = ");
     printArray(nums, numsSize);
     printf("target = %d\n", target);
-    printf("所有和等于 %d 的子集 res = \n", target);
+    printf("All subsets with sum equal to %d res = \n", target);
     for (int i = 0; i < resSize; i++) {
         printArray(res[i], resColSizes[i]);
     }

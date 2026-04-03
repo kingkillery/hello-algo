@@ -6,17 +6,17 @@ Author: krahets (krahets@163.com)
 
 
 def max_capacity(ht: list[int]) -> int:
-    """最大容量：贪心"""
-    # 初始化 i, j，使其分列数组两端
+    """Max capacity: Greedy algorithm"""
+    # Initialize i, j to be at both ends of the array
     i, j = 0, len(ht) - 1
-    # 初始最大容量为 0
+    # Initial max capacity is 0
     res = 0
-    # 循环贪心选择，直至两板相遇
+    # Loop for greedy selection until the two boards meet
     while i < j:
-        # 更新最大容量
+        # Update max capacity
         cap = min(ht[i], ht[j]) * (j - i)
         res = max(res, cap)
-        # 向内移动短板
+        # Move the shorter board inward
         if ht[i] < ht[j]:
             i += 1
         else:
@@ -28,6 +28,6 @@ def max_capacity(ht: list[int]) -> int:
 if __name__ == "__main__":
     ht = [3, 8, 5, 2, 7, 7, 3, 4]
 
-    # 贪心算法
+    # Greedy algorithm
     res = max_capacity(ht)
-    print(f"最大容量为 {res}")
+    print(f"Max capacity is {res}")

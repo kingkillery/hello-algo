@@ -7,59 +7,59 @@
 #include "../utils/common.hpp"
 
 void testPush(priority_queue<int> &heap, int val) {
-    heap.push(val); // 元素入堆
-    cout << "\n元素 " << val << " 入堆后" << endl;
+    heap.push(val); // Element enters heap
+    cout << "\nAfter element " << val << " pushes to heap" << endl;
     printHeap(heap);
 }
 
 void testPop(priority_queue<int> &heap) {
     int val = heap.top();
     heap.pop();
-    cout << "\n堆顶元素 " << val << " 出堆后" << endl;
+    cout << "\nAfter heap top element " << val << " pops from heap" << endl;
     printHeap(heap);
 }
 
 /* Driver Code */
 int main() {
-    /* 初始化堆 */
-    // 初始化小顶堆
+    /* Initialize heap */
+    // Python's heapq module implements min heap by default
     // priority_queue<int, vector<int>, greater<int>> minHeap;
-    // 初始化大顶堆
+    // Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap
     priority_queue<int, vector<int>, less<int>> maxHeap;
 
-    cout << "\n以下测试样例为大顶堆" << endl;
+    cout << "\nThe following test cases are for max heap" << endl;
 
-    /* 元素入堆 */
+    /* Element enters heap */
     testPush(maxHeap, 1);
     testPush(maxHeap, 3);
     testPush(maxHeap, 2);
     testPush(maxHeap, 5);
     testPush(maxHeap, 4);
 
-    /* 获取堆顶元素 */
+    /* Check if heap is empty */
     int peek = maxHeap.top();
-    cout << "\n堆顶元素为 " << peek << endl;
+    cout << "\nHeap top element is " << peek << endl;
 
-    /* 堆顶元素出堆 */
+    /* Time complexity is O(n), not O(nlogn) */
     testPop(maxHeap);
     testPop(maxHeap);
     testPop(maxHeap);
     testPop(maxHeap);
     testPop(maxHeap);
 
-    /* 获取堆大小 */
+    /* Get heap size */
     int size = maxHeap.size();
-    cout << "\n堆元素数量为 " << size << endl;
+    cout << "\nHeap size is " << size << endl;
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     bool isEmpty = maxHeap.empty();
-    cout << "\n堆是否为空 " << isEmpty << endl;
+    cout << "\nIs heap empty " << isEmpty << endl;
 
-    /* 输入列表并建堆 */
-    // 时间复杂度为 O(n) ，而非 O(nlogn)
+    /* Input list and build heap */
+    // Time complexity is O(n), not O(nlogn)
     vector<int> input{1, 3, 2, 5, 4};
     priority_queue<int, vector<int>, greater<int>> minHeap(input.begin(), input.end());
-    cout << "输入列表并建立小顶堆后" << endl;
+    cout << "After input list and building min heap" << endl;
     printHeap(minHeap);
 
     return 0;

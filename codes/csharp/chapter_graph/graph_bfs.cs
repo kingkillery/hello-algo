@@ -7,36 +7,36 @@
 namespace hello_algo.chapter_graph;
 
 public class graph_bfs {
-    /* 广度优先遍历 */
-    // 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+    /* Breadth-first traversal */
+    // Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
     List<Vertex> GraphBFS(GraphAdjList graph, Vertex startVet) {
-        // 顶点遍历序列
+        // Vertex traversal sequence
         List<Vertex> res = [];
-        // 哈希集合，用于记录已被访问过的顶点
+        // Hash set for recording vertices that have been visited
         HashSet<Vertex> visited = [startVet];
-        // 队列用于实现 BFS
+        // Queue used to implement BFS
         Queue<Vertex> que = new();
         que.Enqueue(startVet);
-        // 以顶点 vet 为起点，循环直至访问完所有顶点
+        // Starting from vertex vet, loop until all vertices are visited
         while (que.Count > 0) {
-            Vertex vet = que.Dequeue(); // 队首顶点出队
-            res.Add(vet);               // 记录访问顶点
+            Vertex vet = que.Dequeue(); // Dequeue the front vertex
+            res.Add(vet);               // Record visited vertex
             foreach (Vertex adjVet in graph.adjList[vet]) {
                 if (visited.Contains(adjVet)) {
-                    continue;          // 跳过已被访问的顶点
+                    continue;          // Skip vertices that have been visited
                 }
-                que.Enqueue(adjVet);   // 只入队未访问的顶点
-                visited.Add(adjVet);   // 标记该顶点已被访问
+                que.Enqueue(adjVet);   // Only enqueue unvisited vertices
+                visited.Add(adjVet);   // Mark this vertex as visited
             }
         }
 
-        // 返回顶点遍历序列
+        // Return vertex traversal sequence
         return res;
     }
 
     [Test]
     public void Test() {
-        /* 初始化无向图 */
+        /* Add edge */
         Vertex[] v = Vertex.ValsToVets([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
         Vertex[][] edges =
         [
@@ -47,12 +47,12 @@ public class graph_bfs {
         ];
 
         GraphAdjList graph = new(edges);
-        Console.WriteLine("\n初始化后，图为");
+        Console.WriteLine("\nAfter initialization, graph is");
         graph.Print();
 
-        /* 广度优先遍历 */
+        /* Breadth-first traversal */
         List<Vertex> res = GraphBFS(graph, v[0]);
-        Console.WriteLine("\n广度优先遍历（BFS）顶点序列为");
+        Console.WriteLine("\nBreadth-first traversal (BFS) vertex sequence is");
         Console.WriteLine(string.Join(" ", Vertex.VetsToVals(res)));
     }
 }

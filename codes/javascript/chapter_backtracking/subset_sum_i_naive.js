@@ -4,33 +4,33 @@
  * Author: yuan0221 (yl1452491917@gmail.com)
  */
 
-/* 回溯算法：子集和 I */
+/* Backtracking algorithm: Subset sum I */
 function backtrack(state, target, total, choices, res) {
-    // 子集和等于 target 时，记录解
+    // When the subset sum equals target, record the solution
     if (total === target) {
         res.push([...state]);
         return;
     }
-    // 遍历所有选择
+    // Traverse all choices
     for (let i = 0; i < choices.length; i++) {
-        // 剪枝：若子集和超过 target ，则跳过该选择
+        // Pruning: if the subset sum exceeds target, skip this choice
         if (total + choices[i] > target) {
             continue;
         }
-        // 尝试：做出选择，更新元素和 total
+        // Attempt: make choice, update element sum total
         state.push(choices[i]);
-        // 进行下一轮选择
+        // Proceed to the next round of selection
         backtrack(state, target, total + choices[i], choices, res);
-        // 回退：撤销选择，恢复到之前的状态
+        // Backtrack: undo choice, restore to previous state
         state.pop();
     }
 }
 
-/* 求解子集和 I（包含重复子集） */
+/* Solve subset sum I (including duplicate subsets) */
 function subsetSumINaive(nums, target) {
-    const state = []; // 状态（子集）
-    const total = 0; // 子集和
-    const res = []; // 结果列表（子集列表）
+    const state = []; // State (subset)
+    const total = 0; // Subset sum
+    const res = []; // Result list (subset list)
     backtrack(state, target, total, nums, res);
     return res;
 }
@@ -39,6 +39,6 @@ function subsetSumINaive(nums, target) {
 const nums = [3, 4, 5];
 const target = 9;
 const res = subsetSumINaive(nums, target);
-console.log(`输入数组 nums = ${JSON.stringify(nums)}, target = ${target}`);
-console.log(`所有和等于 ${target} 的子集 res = ${JSON.stringify(res)}`);
-console.log('请注意，该方法输出的结果包含重复集合');
+console.log(`Input array nums = ${JSON.stringify(nums)}, target = ${target}`);
+console.log(`All subsets with sum equal to ${target} res = ${JSON.stringify(res)}`);
+console.log('Please note that this method outputs results containing duplicate sets');

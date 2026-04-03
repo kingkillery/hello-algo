@@ -8,59 +8,59 @@ package chapter_array_and_linkedlist
 
 import java.util.concurrent.ThreadLocalRandom
 
-/* 随机访问元素 */
+/* Random access to element */
 fun randomAccess(nums: IntArray): Int {
-    // 在区间 [0, nums.size) 中随机抽取一个数字
+    // Randomly select a number in interval [0, nums.size)
     val randomIndex = ThreadLocalRandom.current().nextInt(0, nums.size)
-    // 获取并返回随机元素
+    // Retrieve and return the random element
     val randomNum = nums[randomIndex]
     return randomNum
 }
 
-/* 扩展数组长度 */
+/* Extend array length */
 fun extend(nums: IntArray, enlarge: Int): IntArray {
-    // 初始化一个扩展长度后的数组
+    // Initialize an array with extended length
     val res = IntArray(nums.size + enlarge)
-    // 将原数组中的所有元素复制到新数组
+    // Copy all elements from the original array to the new array
     for (i in nums.indices) {
         res[i] = nums[i]
     }
-    // 返回扩展后的新数组
+    // Return the extended new array
     return res
 }
 
-/* 在数组的索引 index 处插入元素 num */
+/* Insert element num at index index in the array */
 fun insert(nums: IntArray, num: Int, index: Int) {
-    // 把索引 index 以及之后的所有元素向后移动一位
+    // Move all elements at and after index index backward by one position
     for (i in nums.size - 1 downTo index + 1) {
         nums[i] = nums[i - 1]
     }
-    // 将 num 赋给 index 处的元素
+    // Assign num to the element at index index
     nums[index] = num
 }
 
-/* 删除索引 index 处的元素 */
+/* Remove the element at index index */
 fun remove(nums: IntArray, index: Int) {
-    // 把索引 index 之后的所有元素向前移动一位
+    // Move all elements after index index forward by one position
     for (i in index..<nums.size - 1) {
         nums[i] = nums[i + 1]
     }
 }
 
-/* 遍历数组 */
+/* Traverse array */
 fun traverse(nums: IntArray) {
     var count = 0
-    // 通过索引遍历数组
+    // Traverse array by index
     for (i in nums.indices) {
         count += nums[i]
     }
-    // 直接遍历数组元素
+    // Direct traversal of array elements
     for (j in nums) {
         count += j
     }
 }
 
-/* 在数组中查找指定元素 */
+/* Find the specified element in the array */
 fun find(nums: IntArray, target: Int): Int {
     for (i in nums.indices) {
         if (nums[i] == target)
@@ -71,32 +71,32 @@ fun find(nums: IntArray, target: Int): Int {
 
 /* Driver Code */
 fun main() {
-    /* 初始化数组 */
+    /* Initialize array */
     val arr = IntArray(5)
-    println("数组 arr = ${arr.contentToString()}")
+    println("Array arr = ${arr.contentToString()}")
     var nums = intArrayOf(1, 3, 2, 5, 4)
-    println("数组 nums = ${nums.contentToString()}")
+    println("Array nums = ${nums.contentToString()}")
 
-    /* 随机访问 */
+    /* Insert element */
     val randomNum: Int = randomAccess(nums)
-    println("在 nums 中获取随机元素 $randomNum")
+    println("Get random element $randomNum from nums")
 
-    /* 长度扩展 */
+    /* Traverse array */
     nums = extend(nums, 3)
-    println("将数组长度扩展至 8 ，得到 nums = ${nums.contentToString()}")
+    println("Extend array length to 8, get nums = ${nums.contentToString()}")
 
-    /* 插入元素 */
+    /* Insert element */
     insert(nums, 6, 3)
-    println("在索引 3 处插入数字 6 ，得到 nums = ${nums.contentToString()}")
+    println("Insert number 6 at index 3, get nums = ${nums.contentToString()}")
 
-    /* 删除元素 */
+    /* Remove element */
     remove(nums, 2)
-    println("删除索引 2 处的元素，得到 nums = ${nums.contentToString()}")
+    println("Delete element at index 2, get nums = ${nums.contentToString()}")
 
-    /* 遍历数组 */
+    /* Traverse array */
     traverse(nums)
 
-    /* 查找元素 */
+    /* Find element */
     val index: Int = find(nums, 3)
-    println("在 nums 中查找元素 3 ，得到索引 = $index")
+    println("Find element 3 in nums, index = $index")
 }

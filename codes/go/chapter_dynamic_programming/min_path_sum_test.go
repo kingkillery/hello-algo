@@ -18,11 +18,11 @@ func TestMinPathSum(t *testing.T) {
 	}
 	n, m := len(grid), len(grid[0])
 
-	// 暴力搜索
+	// Brute-force search
 	res := minPathSumDFS(grid, n-1, m-1)
-	fmt.Printf("从左上角到右下角的最小路径和为  %d\n", res)
+	fmt.Printf("Minimum path sum from top-left to bottom-right is %d\n", res)
 
-	// 记忆化搜索
+	// Memoization search
 	mem := make([][]int, n)
 	for i := 0; i < n; i++ {
 		mem[i] = make([]int, m)
@@ -31,13 +31,13 @@ func TestMinPathSum(t *testing.T) {
 		}
 	}
 	res = minPathSumDFSMem(grid, mem, n-1, m-1)
-	fmt.Printf("从左上角到右下角的最小路径和为  %d\n", res)
+	fmt.Printf("Minimum path sum from top-left to bottom-right is %d\n", res)
 
-	// 动态规划
+	// Dynamic programming
 	res = minPathSumDP(grid)
-	fmt.Printf("从左上角到右下角的最小路径和为  %d\n", res)
+	fmt.Printf("Minimum path sum from top-left to bottom-right is %d\n", res)
 
-	// 空间优化后的动态规划
+	// Space-optimized dynamic programming
 	res = minPathSumDPComp(grid)
-	fmt.Printf("从左上角到右下角的最小路径和为  %d\n", res)
+	fmt.Printf("Minimum path sum from top-left to bottom-right is %d\n", res)
 }

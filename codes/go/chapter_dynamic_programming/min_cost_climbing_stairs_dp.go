@@ -4,7 +4,7 @@
 
 package chapter_dynamic_programming
 
-/* 爬楼梯最小代价：动态规划 */
+/* Minimum cost climbing stairs: Dynamic programming */
 func minCostClimbingStairsDP(cost []int) int {
 	n := len(cost) - 1
 	if n == 1 || n == 2 {
@@ -16,19 +16,19 @@ func minCostClimbingStairsDP(cost []int) int {
 		}
 		return b
 	}
-	// 初始化 dp 表，用于存储子问题的解
+	// Initialize dp table, used to store solutions to subproblems
 	dp := make([]int, n+1)
-	// 初始状态：预设最小子问题的解
+	// Initial state: preset the solution to the smallest subproblem
 	dp[1] = cost[1]
 	dp[2] = cost[2]
-	// 状态转移：从较小子问题逐步求解较大子问题
+	// State transition: gradually solve larger subproblems from smaller ones
 	for i := 3; i <= n; i++ {
 		dp[i] = min(dp[i-1], dp[i-2]) + cost[i]
 	}
 	return dp[n]
 }
 
-/* 爬楼梯最小代价：空间优化后的动态规划 */
+/* Minimum cost climbing stairs: Space-optimized dynamic programming */
 func minCostClimbingStairsDPComp(cost []int) int {
 	n := len(cost) - 1
 	if n == 1 || n == 2 {
@@ -40,9 +40,9 @@ func minCostClimbingStairsDPComp(cost []int) int {
 		}
 		return b
 	}
-	// 初始状态：预设最小子问题的解
+	// Initial state: preset the solution to the smallest subproblem
 	a, b := cost[1], cost[2]
-	// 状态转移：从较小子问题逐步求解较大子问题
+	// State transition: gradually solve larger subproblems from smaller ones
 	for i := 3; i <= n; i++ {
 		tmp := b
 		b = min(a, tmp) + cost[i]

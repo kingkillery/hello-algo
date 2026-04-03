@@ -4,34 +4,34 @@
 
 package chapter_backtracking
 
-/* 回溯算法：子集和 I */
+/* Backtracking algorithm: Subset sum I */
 func backtrackSubsetSumINaive(total, target int, state, choices *[]int, res *[][]int) {
-	// 子集和等于 target 时，记录解
+	// When the subset sum equals target, record the solution
 	if target == total {
 		newState := append([]int{}, *state...)
 		*res = append(*res, newState)
 		return
 	}
-	// 遍历所有选择
+	// Traverse all choices
 	for i := 0; i < len(*choices); i++ {
-		// 剪枝：若子集和超过 target ，则跳过该选择
+		// Pruning: if the subset sum exceeds target, skip this choice
 		if total+(*choices)[i] > target {
 			continue
 		}
-		// 尝试：做出选择，更新元素和 total
+		// Attempt: make choice, update element sum total
 		*state = append(*state, (*choices)[i])
-		// 进行下一轮选择
+		// Proceed to the next round of selection
 		backtrackSubsetSumINaive(total+(*choices)[i], target, state, choices, res)
-		// 回退：撤销选择，恢复到之前的状态
+		// Backtrack: undo choice, restore to previous state
 		*state = (*state)[:len(*state)-1]
 	}
 }
 
-/* 求解子集和 I（包含重复子集） */
+/* Solve subset sum I (including duplicate subsets) */
 func subsetSumINaive(nums []int, target int) [][]int {
-	state := make([]int, 0) // 状态（子集）
-	total := 0              // 子集和
-	res := make([][]int, 0) // 结果列表（子集列表）
+	state := make([]int, 0) // State (subset)
+	total := 0              // Subset sum
+	res := make([][]int, 0) // Result list (subset list)
 	backtrackSubsetSumINaive(total, target, &state, &nums, &res)
 	return res
 }

@@ -6,12 +6,12 @@
 
 #include "../utils/common.h"
 
-// 假设最多有 1000 个排列
+// Assume at most 1000 permutations
 #define MAX_SIZE 1000
 
-/* 回溯算法：全排列 I */
+/* Backtracking algorithm: Permutations I */
 void backtrack(int *state, int stateSize, int *choices, int choicesSize, bool *selected, int **res, int *resSize) {
-    // 当状态长度等于元素数量时，记录解
+    // When the state length equals the number of elements, record the solution
     if (stateSize == choicesSize) {
         res[*resSize] = (int *)malloc(choicesSize * sizeof(int));
         for (int i = 0; i < choicesSize; i++) {
@@ -20,23 +20,23 @@ void backtrack(int *state, int stateSize, int *choices, int choicesSize, bool *s
         (*resSize)++;
         return;
     }
-    // 遍历所有选择
+    // Traverse all choices
     for (int i = 0; i < choicesSize; i++) {
         int choice = choices[i];
-        // 剪枝：不允许重复选择元素
+        // Pruning: do not allow repeated selection of elements
         if (!selected[i]) {
-            // 尝试：做出选择，更新状态
+            // Attempt: make choice, update state
             selected[i] = true;
             state[stateSize] = choice;
-            // 进行下一轮选择
+            // Proceed to the next round of selection
             backtrack(state, stateSize + 1, choices, choicesSize, selected, res, resSize);
-            // 回退：撤销选择，恢复到之前的状态
+            // Backtrack: undo choice, restore to previous state
             selected[i] = false;
         }
     }
 }
 
-/* 全排列 I */
+/* Permutations I */
 int **permutationsI(int *nums, int numsSize, int *returnSize) {
     int *state = (int *)malloc(numsSize * sizeof(int));
     bool *selected = (bool *)malloc(numsSize * sizeof(bool));
@@ -62,14 +62,14 @@ int main() {
 
     int **res = permutationsI(nums, numsSize, &returnSize);
 
-    printf("输入数组 nums = ");
+    printf("Input array nums = ");
     printArray(nums, numsSize);
-    printf("\n所有排列 res = \n");
+    printf("\nAll permutations res = \n");
     for (int i = 0; i < returnSize; i++) {
         printArray(res[i], numsSize);
     }
 
-    // 释放内存
+    // Free memory
     for (int i = 0; i < returnSize; i++) {
         free(res[i]);
     }

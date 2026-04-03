@@ -4,26 +4,26 @@
  * Author: Gaofer Chou (gaofer-chou@qq.com)
  */
 
-/* 零钱兑换：动态规划 */
+/* Coin change: Dynamic programming */
 function coinChangeDP(coins: Array<number>, amt: number): number {
     const n = coins.length;
     const MAX = amt + 1;
-    // 初始化 dp 表
+    // Initialize dp table
     const dp = Array.from({ length: n + 1 }, () =>
         Array.from({ length: amt + 1 }, () => 0)
     );
-    // 状态转移：首行首列
+    // State transition: first row and first column
     for (let a = 1; a <= amt; a++) {
         dp[0][a] = MAX;
     }
-    // 状态转移：其余行和列
+    // State transition: rest of the rows and columns
     for (let i = 1; i <= n; i++) {
         for (let a = 1; a <= amt; a++) {
             if (coins[i - 1] > a) {
-                // 若超过目标金额，则不选硬币 i
+                // If exceeds target amount, don't select coin i
                 dp[i][a] = dp[i - 1][a];
             } else {
-                // 不选和选硬币 i 这两种方案的较小值
+                // The smaller value between not selecting and selecting coin i
                 dp[i][a] = Math.min(dp[i - 1][a], dp[i][a - coins[i - 1]] + 1);
             }
         }
@@ -31,21 +31,21 @@ function coinChangeDP(coins: Array<number>, amt: number): number {
     return dp[n][amt] !== MAX ? dp[n][amt] : -1;
 }
 
-/* 零钱兑换：空间优化后的动态规划 */
+/* Coin change: Space-optimized dynamic programming */
 function coinChangeDPComp(coins: Array<number>, amt: number): number {
     const n = coins.length;
     const MAX = amt + 1;
-    // 初始化 dp 表
+    // Initialize dp table
     const dp = Array.from({ length: amt + 1 }, () => MAX);
     dp[0] = 0;
-    // 状态转移
+    // State transition
     for (let i = 1; i <= n; i++) {
         for (let a = 1; a <= amt; a++) {
             if (coins[i - 1] > a) {
-                // 若超过目标金额，则不选硬币 i
+                // If exceeds target amount, don't select coin i
                 dp[a] = dp[a];
             } else {
-                // 不选和选硬币 i 这两种方案的较小值
+                // The smaller value between not selecting and selecting coin i
                 dp[a] = Math.min(dp[a], dp[a - coins[i - 1]] + 1);
             }
         }
@@ -57,12 +57,12 @@ function coinChangeDPComp(coins: Array<number>, amt: number): number {
 const coins = [1, 2, 5];
 const amt = 4;
 
-// 动态规划
+// Dynamic programming
 let res = coinChangeDP(coins, amt);
-console.log(`凑到目标金额所需的最少硬币数量为 ${res}`);
+console.log(`Minimum coins needed to make target amount is ${res}`);
 
-// 空间优化后的动态规划
+// Space-optimized dynamic programming
 res = coinChangeDPComp(coins, amt);
-console.log(`凑到目标金额所需的最少硬币数量为 ${res}`);
+console.log(`Minimum coins needed to make target amount is ${res}`);
 
 export {};

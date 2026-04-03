@@ -6,14 +6,14 @@
 
 package chapter_computational_complexity.worst_best_time_complexity
 
-/* 生成一个数组，元素为 { 1, 2, ..., n }，顺序被打乱 */
+/* Generate an array with elements { 1, 2, ..., n }, order shuffled */
 fun randomNumbers(n: Int): Array<Int?> {
     val nums = IntArray(n)
-    // 生成数组 nums = { 1, 2, 3, ..., n }
+    // Generate array nums = { 1, 2, 3, ..., n }
     for (i in 0..<n) {
         nums[i] = i + 1
     }
-    // 随机打乱数组元素
+    // Randomly shuffle array elements
     nums.shuffle()
     val res = arrayOfNulls<Int>(n)
     for (i in 0..<n) {
@@ -22,11 +22,11 @@ fun randomNumbers(n: Int): Array<Int?> {
     return res
 }
 
-/* 查找数组 nums 中数字 1 所在索引 */
+/* Find the index of number 1 in array nums */
 fun findOne(nums: Array<Int?>): Int {
     for (i in nums.indices) {
-        // 当元素 1 在数组头部时，达到最佳时间复杂度 O(1)
-        // 当元素 1 在数组尾部时，达到最差时间复杂度 O(n)
+        // When element 1 is at the head of the array, best time complexity O(1) is achieved
+        // When element 1 is at the tail of the array, worst time complexity O(n) is achieved
         if (nums[i] == 1)
             return i
     }
@@ -39,7 +39,7 @@ fun main() {
         val n = 100
         val nums = randomNumbers(n)
         val index = findOne(nums)
-        println("\n数组 [ 1, 2, ..., n ] 被打乱后 = ${nums.contentToString()}")
-        println("数字 1 的索引为 $index")
+        println("\nArray [ 1, 2, ..., n ] after shuffling = ${nums.contentToString()}")
+        println("Index of number 1 is $index")
     }
 }

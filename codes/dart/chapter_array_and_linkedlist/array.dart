@@ -8,63 +8,63 @@
 
 import 'dart:math';
 
-/* 随机访问元素 */
+/* Random access to element */
 int randomAccess(List<int> nums) {
-  // 在区间 [0, nums.length) 中随机抽取一个数字
+  // Randomly select a number in the interval [0, nums.length)
   int randomIndex = Random().nextInt(nums.length);
-  // 获取并返回随机元素
+  // Retrieve and return the random element
   int randomNum = nums[randomIndex];
   return randomNum;
 }
 
-/* 扩展数组长度 */
+/* Extend array length */
 List<int> extend(List<int> nums, int enlarge) {
-  // 初始化一个扩展长度后的数组
+  // Initialize an array with extended length
   List<int> res = List.filled(nums.length + enlarge, 0);
-  // 将原数组中的所有元素复制到新数组
+  // Copy all elements from the original array to the new array
   for (var i = 0; i < nums.length; i++) {
     res[i] = nums[i];
   }
-  // 返回扩展后的新数组
+  // Return the extended new array
   return res;
 }
 
-/* 在数组的索引 index 处插入元素 _num */
+/* Insert element _num at array index index */
 void insert(List<int> nums, int _num, int index) {
-  // 把索引 index 以及之后的所有元素向后移动一位
+  // Move all elements at and after index index backward by one position
   for (var i = nums.length - 1; i > index; i--) {
     nums[i] = nums[i - 1];
   }
-  // 将 _num 赋给 index 处元素
+  // Assign _num to element at index
   nums[index] = _num;
 }
 
-/* 删除索引 index 处的元素 */
+/* Remove the element at index index */
 void remove(List<int> nums, int index) {
-  // 把索引 index 之后的所有元素向前移动一位
+  // Move all elements after index index forward by one position
   for (var i = index; i < nums.length - 1; i++) {
     nums[i] = nums[i + 1];
   }
 }
 
-/* 遍历数组元素 */
+/* Traverse array elements */
 void traverse(List<int> nums) {
   int count = 0;
-  // 通过索引遍历数组
+  // Traverse array by index
   for (var i = 0; i < nums.length; i++) {
     count += nums[i];
   }
-  // 直接遍历数组元素
+  // Direct traversal of array elements
   for (int _num in nums) {
     count += _num;
   }
-  // 通过 forEach 方法遍历数组
+  // Traverse array using forEach method
   nums.forEach((_num) {
     count += _num;
   });
 }
 
-/* 在数组中查找指定元素 */
+/* Find the specified element in the array */
 int find(List<int> nums, int target) {
   for (var i = 0; i < nums.length; i++) {
     if (nums[i] == target) return i;
@@ -74,32 +74,32 @@ int find(List<int> nums, int target) {
 
 /* Driver Code */
 void main() {
-  /* 初始化数组 */
+  /* Initialize array */
   var arr = List.filled(5, 0);
-  print('数组 arr = $arr');
+  print('Array arr = $arr');
   List<int> nums = [1, 3, 2, 5, 4];
-  print('数组 nums = $nums');
+  print('Array nums = $nums');
 
-  /* 随机访问 */
+  /* Insert element */
   int randomNum = randomAccess(nums);
-  print('在 nums 中获取随机元素 $randomNum');
+  print('Get random element $randomNum from nums');
 
-  /* 长度扩展 */
+  /* Traverse array */
   nums = extend(nums, 3);
-  print('将数组长度扩展至 8 ，得到 nums = $nums');
+  print('Extend array length to 8, get nums = $nums');
 
-  /* 插入元素 */
+  /* Insert element */
   insert(nums, 6, 3);
-  print("在索引 3 处插入数字 6 ，得到 nums = $nums");
+  print("Insert number 6 at index 3, get nums = $nums");
 
-  /* 删除元素 */
+  /* Remove element */
   remove(nums, 2);
-  print("删除索引 2 处的元素，得到 nums = $nums");
+  print("Delete element at index 2, get nums = $nums");
 
-  /* 遍历数组 */
+  /* Traverse array */
   traverse(nums);
 
-  /* 查找元素 */
+  /* Find element */
   int index = find(nums, 3);
-  print("在 nums 中查找元素 3 ，得到索引 = $index");
+  print("Find element 3 in nums, index = $index");
 }

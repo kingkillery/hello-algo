@@ -6,95 +6,95 @@
 
 namespace hello_algo.chapter_array_and_linkedlist;
 
-/* 列表类 */
+/* List class */
 class MyList {
-    private int[] arr;           // 数组（存储列表元素）
-    private int arrCapacity = 10;    // 列表容量
-    private int arrSize = 0;         // 列表长度（当前元素数量）
-    private readonly int extendRatio = 2;  // 每次列表扩容的倍数
+    private int[] arr;           // Array (stores list elements)
+    private int arrCapacity = 10;    // List capacity
+    private int arrSize = 0;         // List length (current number of elements)
+    private readonly int extendRatio = 2;  // Multiple by which the list capacity is extended each time
 
-    /* 构造方法 */
+    /* Constructor */
     public MyList() {
         arr = new int[arrCapacity];
     }
 
-    /* 获取列表长度（当前元素数量）*/
+    /* Get list length (current number of elements) */
     public int Size() {
         return arrSize;
     }
 
-    /* 获取列表容量 */
+    /* Get list capacity */
     public int Capacity() {
         return arrCapacity;
     }
 
-    /* 访问元素 */
+    /* Update element */
     public int Get(int index) {
-        // 索引如果越界，则抛出异常，下同
+        // If the index is out of bounds, throw an exception, as below
         if (index < 0 || index >= arrSize)
-            throw new IndexOutOfRangeException("索引越界");
+            throw new IndexOutOfRangeException("Index out of bounds");
         return arr[index];
     }
 
-    /* 更新元素 */
+    /* Add elements at the end */
     public void Set(int index, int num) {
         if (index < 0 || index >= arrSize)
-            throw new IndexOutOfRangeException("索引越界");
+            throw new IndexOutOfRangeException("Index out of bounds");
         arr[index] = num;
     }
 
-    /* 在尾部添加元素 */
+    /* Direct traversal of list elements */
     public void Add(int num) {
-        // 元素数量超出容量时，触发扩容机制
+        // When the number of elements exceeds capacity, trigger the extension mechanism
         if (arrSize == arrCapacity)
             ExtendCapacity();
         arr[arrSize] = num;
-        // 更新元素数量
+        // Update the number of elements
         arrSize++;
     }
 
-    /* 在中间插入元素 */
+    /* Sort list */
     public void Insert(int index, int num) {
         if (index < 0 || index >= arrSize)
-            throw new IndexOutOfRangeException("索引越界");
-        // 元素数量超出容量时，触发扩容机制
+            throw new IndexOutOfRangeException("Index out of bounds");
+        // When the number of elements exceeds capacity, trigger the extension mechanism
         if (arrSize == arrCapacity)
             ExtendCapacity();
-        // 将索引 index 以及之后的元素都向后移动一位
+        // Move all elements after index index forward by one position
         for (int j = arrSize - 1; j >= index; j--) {
             arr[j + 1] = arr[j];
         }
         arr[index] = num;
-        // 更新元素数量
+        // Update the number of elements
         arrSize++;
     }
 
-    /* 删除元素 */
+    /* Remove element */
     public int Remove(int index) {
         if (index < 0 || index >= arrSize)
-            throw new IndexOutOfRangeException("索引越界");
+            throw new IndexOutOfRangeException("Index out of bounds");
         int num = arr[index];
-        // 将将索引 index 之后的元素都向前移动一位
+        // Move all elements after index forward by one position
         for (int j = index; j < arrSize - 1; j++) {
             arr[j] = arr[j + 1];
         }
-        // 更新元素数量
+        // Update the number of elements
         arrSize--;
-        // 返回被删除的元素
+        // Return the removed element
         return num;
     }
 
-    /* 列表扩容 */
+    /* Driver Code */
     public void ExtendCapacity() {
-        // 新建一个长度为 arrCapacity * extendRatio 的数组，并将原数组复制到新数组
+        // Create new array of length arrCapacity * extendRatio and copy original array to new array
         Array.Resize(ref arr, arrCapacity * extendRatio);
-        // 更新列表容量
+        // Add elements at the end
         arrCapacity = arr.Length;
     }
 
-    /* 将列表转换为数组 */
+    /* Convert list to array */
     public int[] ToArray() {
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         int[] arr = new int[arrSize];
         for (int i = 0; i < arrSize; i++) {
             arr[i] = Get(i);
@@ -106,39 +106,39 @@ class MyList {
 public class my_list {
     [Test]
     public void Test() {
-        /* 初始化列表 */
+        /* Initialize list */
         MyList nums = new();
-        /* 在尾部添加元素 */
+        /* Direct traversal of list elements */
         nums.Add(1);
         nums.Add(3);
         nums.Add(2);
         nums.Add(5);
         nums.Add(4);
-        Console.WriteLine("列表 nums = " + string.Join(",", nums.ToArray()) +
-                           " ，容量 = " + nums.Capacity() + " ，长度 = " + nums.Size());
+        Console.WriteLine("List nums = " + string.Join(",", nums.ToArray()) +
+                           ", capacity = " + nums.Capacity() + ", length = " + nums.Size());
 
-        /* 在中间插入元素 */
+        /* Sort list */
         nums.Insert(3, 6);
-        Console.WriteLine("在索引 3 处插入数字 6 ，得到 nums = " + string.Join(",", nums.ToArray()));
+        Console.WriteLine("Insert number 6 at index 3, resulting in nums = " + string.Join(",", nums.ToArray()));
 
-        /* 删除元素 */
+        /* Remove element */
         nums.Remove(3);
-        Console.WriteLine("删除索引 3 处的元素，得到 nums = " + string.Join(",", nums.ToArray()));
+        Console.WriteLine("Remove element at index 3, resulting in nums = " + string.Join(",", nums.ToArray()));
 
-        /* 访问元素 */
+        /* Update element */
         int num = nums.Get(1);
-        Console.WriteLine("访问索引 1 处的元素，得到 num = " + num);
+        Console.WriteLine("Access element at index 1, get num = " + num);
 
-        /* 更新元素 */
+        /* Add elements at the end */
         nums.Set(1, 0);
-        Console.WriteLine("将索引 1 处的元素更新为 0 ，得到 nums = " + string.Join(",", nums.ToArray()));
+        Console.WriteLine("Update element at index 1 to 0, resulting in nums = " + string.Join(",", nums.ToArray()));
 
-        /* 测试扩容机制 */
+        /* Test capacity expansion mechanism */
         for (int i = 0; i < 10; i++) {
-            // 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
+            // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
             nums.Add(i);
         }
-        Console.WriteLine("扩容后的列表 nums = " + string.Join(",", nums.ToArray()) +
-                           " ，容量 = " + nums.Capacity() + " ，长度 = " + nums.Size());
+        Console.WriteLine("List nums after expansion = " + string.Join(",", nums.ToArray()) +
+                           ", capacity = " + nums.Capacity() + ", length = " + nums.Size());
     }
 }

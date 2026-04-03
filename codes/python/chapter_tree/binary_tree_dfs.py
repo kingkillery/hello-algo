@@ -12,30 +12,30 @@ from modules import TreeNode, list_to_tree, print_tree
 
 
 def pre_order(root: TreeNode | None):
-    """前序遍历"""
+    """Preorder traversal"""
     if root is None:
         return
-    # 访问优先级：根节点 -> 左子树 -> 右子树
+    # Visit priority: root node -> left subtree -> right subtree
     res.append(root.val)
     pre_order(root=root.left)
     pre_order(root=root.right)
 
 
 def in_order(root: TreeNode | None):
-    """中序遍历"""
+    """Inorder traversal"""
     if root is None:
         return
-    # 访问优先级：左子树 -> 根节点 -> 右子树
+    # Visit priority: left subtree -> root node -> right subtree
     in_order(root=root.left)
     res.append(root.val)
     in_order(root=root.right)
 
 
 def post_order(root: TreeNode | None):
-    """后序遍历"""
+    """Postorder traversal"""
     if root is None:
         return
-    # 访问优先级：左子树 -> 右子树 -> 根节点
+    # Visit priority: left subtree -> right subtree -> root node
     post_order(root=root.left)
     post_order(root=root.right)
     res.append(root.val)
@@ -43,23 +43,23 @@ def post_order(root: TreeNode | None):
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化二叉树
-    # 这里借助了一个从数组直接生成二叉树的函数
+    # Initialize binary tree
+    # Here we use a function to generate a binary tree directly from an array
     root = list_to_tree(arr=[1, 2, 3, 4, 5, 6, 7])
-    print("\n初始化二叉树\n")
+    print("\nInitialize binary tree\n")
     print_tree(root)
 
-    # 前序遍历
+    # Preorder traversal
     res = []
     pre_order(root)
-    print("\n前序遍历的节点打印序列 = ", res)
+    print("\nPreorder traversal node print sequence = ", res)
 
-    # 中序遍历
+    # Inorder traversal
     res.clear()
     in_order(root)
-    print("\n中序遍历的节点打印序列 = ", res)
+    print("\nInorder traversal node print sequence = ", res)
 
-    # 后序遍历
+    # Postorder traversal
     res.clear()
     post_order(root)
-    print("\n后序遍历的节点打印序列 = ", res)
+    print("\nPostorder traversal node print sequence = ", res)

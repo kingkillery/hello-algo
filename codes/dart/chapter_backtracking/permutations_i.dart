@@ -4,36 +4,36 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* 回溯算法：全排列 I */
+/* Backtracking algorithm: Permutations I */
 void backtrack(
   List<int> state,
   List<int> choices,
   List<bool> selected,
   List<List<int>> res,
 ) {
-  // 当状态长度等于元素数量时，记录解
+  // When the state length equals the number of elements, record the solution
   if (state.length == choices.length) {
     res.add(List.from(state));
     return;
   }
-  // 遍历所有选择
+  // Traverse all choices
   for (int i = 0; i < choices.length; i++) {
     int choice = choices[i];
-    // 剪枝：不允许重复选择元素
+    // Pruning: do not allow repeated selection of elements
     if (!selected[i]) {
-      // 尝试：做出选择，更新状态
+      // Attempt: make choice, update state
       selected[i] = true;
       state.add(choice);
-      // 进行下一轮选择
+      // Proceed to the next round of selection
       backtrack(state, choices, selected, res);
-      // 回退：撤销选择，恢复到之前的状态
+      // Backtrack: undo choice, restore to previous state
       selected[i] = false;
       state.removeLast();
     }
   }
 }
 
-/* 全排列 I */
+/* Permutations I */
 List<List<int>> permutationsI(List<int> nums) {
   List<List<int>> res = [];
   backtrack([], nums, List.filled(nums.length, false), res);
@@ -46,6 +46,6 @@ void main() {
 
   List<List<int>> res = permutationsI(nums);
 
-  print("输入数组 nums = $nums");
-  print("所有排列 res = $res");
+  print("Input array nums = $nums");
+  print("All permutations res = $res");
 }

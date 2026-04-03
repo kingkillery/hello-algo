@@ -8,17 +8,17 @@ package chapter_searching
 
 import utils.ListNode
 
-/* 哈希查找（数组） */
+/* Hash search (array) */
 fun hashingSearchArray(map: Map<Int?, Int>, target: Int): Int {
-    // 哈希表的 key: 目标元素，_val: 索引
-    // 若哈希表中无此 key ，返回 -1
+    // Hash table key: target element, _val: index
+    // If this key does not exist in the hash table, return -1
     return map.getOrDefault(target, -1)
 }
 
-/* 哈希查找（链表） */
+/* Hash search (linked list) */
 fun hashingSearchLinkedList(map: Map<Int?, ListNode?>, target: Int): ListNode? {
-    // 哈希表的 key: 目标节点值，_val: 节点对象
-    // 若哈希表中无此 key ，返回 null
+    // Hash table key: target node value, _val: node object
+    // If key is not in hash table, return null
     return map.getOrDefault(target, null)
 }
 
@@ -26,24 +26,24 @@ fun hashingSearchLinkedList(map: Map<Int?, ListNode?>, target: Int): ListNode? {
 fun main() {
     val target = 3
 
-    /* 哈希查找（数组） */
+    /* Hash search (array) */
     val nums = intArrayOf(1, 5, 3, 2, 4, 7, 5, 9, 10, 8)
-    // 初始化哈希表
+    // Initialize hash table
     val map = HashMap<Int?, Int>()
     for (i in nums.indices) {
-        map[nums[i]] = i // key: 元素，_val: 索引
+        map[nums[i]] = i // key: element, _val: index
     }
     val index = hashingSearchArray(map, target)
-    println("目标元素 3 的索引 = $index")
+    println("Index of target element 3 = $index")
 
-    /* 哈希查找（链表） */
+    /* Hash search (linked list) */
     var head = ListNode.arrToLinkedList(nums)
-    // 初始化哈希表
+    // Initialize hash table
     val map1 = HashMap<Int?, ListNode?>()
     while (head != null) {
-        map1[head._val] = head // key: 节点值，_val: 节点
+        map1[head._val] = head // key: node value, _val: node
         head = head.next
     }
     val node = hashingSearchLinkedList(map1, target)
-    println("目标节点值 3 的对应节点对象为 $node")
+    println("Node object corresponding to target node value 3 is $node")
 }

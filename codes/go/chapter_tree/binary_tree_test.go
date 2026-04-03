@@ -12,30 +12,30 @@ import (
 )
 
 func TestBinaryTree(t *testing.T) {
-	/* 初始化二叉树 */
-	// 初始化节点
+	/* Initialize binary tree */
+	// Initialize nodes
 	n1 := NewTreeNode(1)
 	n2 := NewTreeNode(2)
 	n3 := NewTreeNode(3)
 	n4 := NewTreeNode(4)
 	n5 := NewTreeNode(5)
-	// 构建节点之间的引用（指针）
+	// Build references (pointers) between nodes
 	n1.Left = n2
 	n1.Right = n3
 	n2.Left = n4
 	n2.Right = n5
-	fmt.Println("初始化二叉树")
+	fmt.Println("Initialize binary tree")
 	PrintTree(n1)
 
-	/* 插入与删除节点 */
-	// 插入节点
+	/* Insert node P between n1 -> n2 */
+	// Insert node
 	p := NewTreeNode(0)
 	n1.Left = p
 	p.Left = n2
-	fmt.Println("插入节点 P 后")
+	fmt.Println("After inserting node P")
 	PrintTree(n1)
-	// 删除节点
+	// Remove node
 	n1.Left = n2
-	fmt.Println("删除节点 P 后")
+	fmt.Println("After removing node P")
 	PrintTree(n1)
 }

@@ -8,30 +8,30 @@ import (
 	"container/list"
 )
 
-/* 基于双向链表实现的双向队列 */
+/* Double-ended queue based on doubly linked list implementation */
 type linkedListDeque struct {
-	// 使用内置包 list
+	// Use built-in package list
 	data *list.List
 }
 
-/* 初始化双端队列 */
+/* Initialize deque */
 func newLinkedListDeque() *linkedListDeque {
 	return &linkedListDeque{
 		data: list.New(),
 	}
 }
 
-/* 队首元素入队 */
+/* Front element enqueue */
 func (s *linkedListDeque) pushFirst(value any) {
 	s.data.PushFront(value)
 }
 
-/* 队尾元素入队 */
+/* Rear element enqueue */
 func (s *linkedListDeque) pushLast(value any) {
 	s.data.PushBack(value)
 }
 
-/* 队首元素出队 */
+/* Check if the double-ended queue is empty */
 func (s *linkedListDeque) popFirst() any {
 	if s.isEmpty() {
 		return nil
@@ -41,7 +41,7 @@ func (s *linkedListDeque) popFirst() any {
 	return e.Value
 }
 
-/* 队尾元素出队 */
+/* Rear element dequeue */
 func (s *linkedListDeque) popLast() any {
 	if s.isEmpty() {
 		return nil
@@ -51,7 +51,7 @@ func (s *linkedListDeque) popLast() any {
 	return e.Value
 }
 
-/* 访问队首元素 */
+/* Return list for printing */
 func (s *linkedListDeque) peekFirst() any {
 	if s.isEmpty() {
 		return nil
@@ -60,7 +60,7 @@ func (s *linkedListDeque) peekFirst() any {
 	return e.Value
 }
 
-/* 访问队尾元素 */
+/* Driver Code */
 func (s *linkedListDeque) peekLast() any {
 	if s.isEmpty() {
 		return nil
@@ -69,17 +69,17 @@ func (s *linkedListDeque) peekLast() any {
 	return e.Value
 }
 
-/* 获取队列的长度 */
+/* Get the length of the queue */
 func (s *linkedListDeque) size() int {
 	return s.data.Len()
 }
 
-/* 判断队列是否为空 */
+/* Check if the queue is empty */
 func (s *linkedListDeque) isEmpty() bool {
 	return s.data.Len() == 0
 }
 
-/* 获取 List 用于打印 */
+/* Get List for printing */
 func (s *linkedListDeque) toList() *list.List {
 	return s.data
 }

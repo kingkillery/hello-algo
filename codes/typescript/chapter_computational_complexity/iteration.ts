@@ -4,48 +4,48 @@
  * Author: Gaofer Chou (gaofer-chou@qq.com)
  */
 
-/* for 循环 */
+/* for loop */
 function forLoop(n: number): number {
     let res = 0;
-    // 循环求和 1, 2, ..., n-1, n
+    // Sum 1, 2, ..., n-1, n
     for (let i = 1; i <= n; i++) {
         res += i;
     }
     return res;
 }
 
-/* while 循环 */
+/* while loop */
 function whileLoop(n: number): number {
     let res = 0;
-    let i = 1; // 初始化条件变量
-    // 循环求和 1, 2, ..., n-1, n
+    let i = 1; // Initialize condition variable
+    // Sum 1, 2, ..., n-1, n
     while (i <= n) {
         res += i;
-        i++; // 更新条件变量
+        i++; // Update condition variable
     }
     return res;
 }
 
-/* while 循环（两次更新） */
+/* while loop (two updates) */
 function whileLoopII(n: number): number {
     let res = 0;
-    let i = 1; // 初始化条件变量
-    // 循环求和 1, 4, 10, ...
+    let i = 1; // Initialize condition variable
+    // Sum 1, 4, 10, ...
     while (i <= n) {
         res += i;
-        // 更新条件变量
+        // Update condition variable
         i++;
         i *= 2;
     }
     return res;
 }
 
-/* 双层 for 循环 */
+/* Nested for loop */
 function nestedForLoop(n: number): string {
     let res = '';
-    // 循环 i = 1, 2, ..., n-1, n
+    // Loop i = 1, 2, ..., n-1, n
     for (let i = 1; i <= n; i++) {
-        // 循环 j = 1, 2, ..., n-1, n
+        // Loop j = 1, 2, ..., n-1, n
         for (let j = 1; j <= n; j++) {
             res += `(${i}, ${j}), `;
         }
@@ -58,15 +58,15 @@ const n = 5;
 let res: number;
 
 res = forLoop(n);
-console.log(`for 循环的求和结果 res = ${res}`);
+console.log(`For loop sum result res = ${res}`);
 
 res = whileLoop(n);
-console.log(`while 循环的求和结果 res = ${res}`);
+console.log(`While loop sum result res = ${res}`);
 
 res = whileLoopII(n);
-console.log(`while 循环（两次更新）求和结果 res = ${res}`);
+console.log(`While loop (two updates) sum result res = ${res}`);
 
 const resStr = nestedForLoop(n);
-console.log(`双层 for 循环的遍历结果 ${resStr}`);
+console.log(`Nested for loop traversal result ${resStr}`);
 
 export {};

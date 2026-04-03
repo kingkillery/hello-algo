@@ -5,14 +5,14 @@
 const std = @import("std");
 const inc = @import("include");
 
-// 双向链表节点
+// Doubly linked list node
 pub fn ListNode(comptime T: type) type {
     return struct {
         const Self = @This();
         
-        val: T = undefined,     // 节点值
-        next: ?*Self = null,    // 后继节点指针
-        prev: ?*Self = null,    // 前驱节点指针
+        val: T = undefined,     // Node value
+        next: ?*Self = null,    // Successor node pointer
+        prev: ?*Self = null,    // Predecessor node pointer
 
         // Initialize a list node with specific value
         pub fn init(self: *Self, x: i32) void {
@@ -23,18 +23,18 @@ pub fn ListNode(comptime T: type) type {
     };
 }
 
-// 基于双向链表实现的双向队列
+// Double-ended queue based on doubly linked list implementation
 pub fn LinkedListDeque(comptime T: type) type {
     return struct {
         const Self = @This();
 
-        front: ?*ListNode(T) = null,                    // 头节点 front
-        rear: ?*ListNode(T) = null,                     // 尾节点 rear
-        que_size: usize = 0,                             // 双向队列的长度
+        front: ?*ListNode(T) = null,                    // Head node front
+        rear: ?*ListNode(T) = null,                     // Tail node rear
+        que_size: usize = 0,                             // Length of the double-ended queue
         mem_arena: ?std.heap.ArenaAllocator = null,
-        mem_allocator: std.mem.Allocator = undefined,   // 内存分配器
+        mem_allocator: std.mem.Allocator = undefined,   // Memory allocator
 
-        // 构造函数（分配内存+初始化队列）
+        // Constructor (allocate memory + initialize queue)
         pub fn init(self: *Self, allocator: std.mem.Allocator) !void {
             if (self.mem_arena == null) {
                 self.mem_arena = std.heap.ArenaAllocator.init(allocator);
@@ -45,108 +45,108 @@ pub fn LinkedListDeque(comptime T: type) type {
             self.que_size = 0;
         }
 
-        // 析构函数（释放内存）
+        // Destructor (free memory)
         pub fn deinit(self: *Self) void {
             if (self.mem_arena == null) return;
             self.mem_arena.?.deinit();
         }
 
-        // 获取双向队列的长度
+        // Elements dequeue
         pub fn size(self: *Self) usize {
             return self.que_size;
         }
 
-        // 判断双向队列是否为空
+        // Get the length of the double-ended queue
         pub fn isEmpty(self: *Self) bool {
             return self.size() == 0;
         }
 
-        // 入队操作
+        // Enqueue operation
         pub fn push(self: *Self, num: T, is_front: bool) !void {
             var node = try self.mem_allocator.create(ListNode(T));
             node.init(num);
-            // 若链表为空，则令 front 和 rear 都指向 node
+            // If the linked list is empty, make both front and rear point to node
             if (self.isEmpty()) {
                 self.front = node;
                 self.rear = node;
-            // 队首入队操作
+            // Front of the queue enqueue operation
             } else if (is_front) {
-                // 将 node 添加至链表头部
+                // Add node to the head of the linked list
                 self.front.?.prev = node;
                 node.next = self.front;
-                self.front = node;  // 更新头节点
-            // 队尾入队操作
+                self.front = node;  // Update head node
+            // Rear of the queue enqueue operation
             } else {
-                // 将 node 添加至链表尾部
+                // Add node to the tail of the linked list
                 self.rear.?.next = node;
                 node.prev = self.rear;
-                self.rear = node;   // 更新尾节点
+                self.rear = node;   // Update tail node
             }
-            self.que_size += 1;      // 更新队列长度
+            self.que_size += 1;      // Update queue length
         } 
 
-        // 队首入队
+        // Front of the queue enqueue
         pub fn pushFirst(self: *Self, num: T) !void {
             try self.push(num, true);
         } 
 
-        // 队尾入队
+        // Rear of the queue enqueue
         pub fn pushLast(self: *Self, num: T) !void {
             try self.push(num, false);
         } 
         
-        // 出队操作
+        // Dequeue operation
         pub fn pop(self: *Self, is_front: bool) T {
-            if (self.isEmpty()) @panic("双向队列为空");
+            if (self.isEmpty()) @panic("Double-ended queue is empty");
             var val: T = undefined;
-            // 队首出队操作
+            // Front of the queue dequeue operation
             if (is_front) {
-                val = self.front.?.val;     // 暂存头节点值
-                // 删除头节点
+                val = self.front.?.val;     // Temporarily store head node value
+                // Delete head node
                 var fNext = self.front.?.next;
                 if (fNext != null) {
                     fNext.?.prev = null;
                     self.front.?.next = null;
                 }
-                self.front = fNext;         // 更新头节点
-            // 队尾出队操作
+                self.front = fNext;         // Update head node
+            // Rear of the queue dequeue operation
             } else {
-                val = self.rear.?.val;      // 暂存尾节点值
-                // 删除尾节点
+                val = self.rear.?.val;      // Temporarily store tail node value
+                // Delete tail node
                 var rPrev = self.rear.?.prev;
                 if (rPrev != null) {
                     rPrev.?.next = null;
                     self.rear.?.prev = null;
                 }
-                self.rear = rPrev;          // 更新尾节点
+                self.rear = rPrev;          // Update tail node
             }
-            self.que_size -= 1;              // 更新队列长度
+            self.que_size -= 1;              // Update queue length
             return val;
         } 
 
-        // 队首出队
+        // Front of the queue dequeue
         pub fn popFirst(self: *Self) T {
             return self.pop(true);
         } 
 
-        // 队尾出队
+        // Rear of the queue dequeue
         pub fn popLast(self: *Self) T {
             return self.pop(false);
         } 
 
-        // 访问队首元素
+        // Elements enqueue
         pub fn peekFirst(self: *Self) T {
-            if (self.isEmpty()) @panic("双向队列为空");
+            if (self.isEmpty()) @panic("Double-ended queue is empty");
             return self.front.?.val;
         }  
 
-        // 访问队尾元素
+        // Access rear of the queue element
         pub fn peekLast(self: *Self) T {
-            if (self.isEmpty()) @panic("双向队列为空");
+            if (self.isEmpty()) @panic("Double-ended queue is empty");
             return self.rear.?.val;
         }
 
-        // 返回数组用于打印
+        // Return array for printing
         pub fn toArray(self: *Self) ![]T {
             var node = self.front;
             var res = try self.mem_allocator.alloc(T, self.size());
@@ -163,45 +163,45 @@ pub fn LinkedListDeque(comptime T: type) type {
 
 // Driver Code
 pub fn main() !void {
-    // 初始化双向队列
+    // Driver Code
     var deque = LinkedListDeque(i32){};
     try deque.init(std.heap.page_allocator);
     defer deque.deinit();
     try deque.pushLast(3);
     try deque.pushLast(2);
     try deque.pushLast(5);
-    std.debug.print("双向队列 deque = ", .{});
+    std.debug.print("Double-ended queue deque = ", .{});
     inc.PrintUtil.printArray(i32, try deque.toArray());
 
-    // 访问元素
+    // Initialize double-ended queue
     var peek_first = deque.peekFirst();
-    std.debug.print("\n队首元素 peek_first = {}", .{peek_first});
+    std.debug.print("\nQueue front element peek_first = {}", .{peek_first});
     var peek_last = deque.peekLast();
-    std.debug.print("\n队尾元素 peek_last = {}", .{peek_last});
+    std.debug.print("\nQueue rear element peek_last = {}", .{peek_last});
 
-    // 元素入队
+    // Although queue.Queue() is a proper queue class, it is not very convenient to use
     try deque.pushLast(4);
-    std.debug.print("\n元素 4 队尾入队后 deque = ", .{});
+    std.debug.print("\nAfter adding element 4 to the rear, deque = ", .{});
     inc.PrintUtil.printArray(i32, try deque.toArray());
     try deque.pushFirst(1);
-    std.debug.print("\n元素 1 队首入队后 deque = ", .{});
+    std.debug.print("\nAfter adding element 1 to the front, deque = ", .{});
     inc.PrintUtil.printArray(i32, try deque.toArray());
 
-    // 元素出队
+    // Access front of the queue element
     var pop_last = deque.popLast();
-    std.debug.print("\n队尾出队元素 = {}，队尾出队后 deque = ", .{pop_last});
+    std.debug.print("\nRear dequeue element = {}, deque after rear dequeue = ", .{pop_last});
     inc.PrintUtil.printArray(i32, try deque.toArray());
     var pop_first = deque.popFirst();
-    std.debug.print("\n队首出队元素 = {}，队首出队后 deque = ", .{pop_first});
+    std.debug.print("\nFront dequeue element = {}, deque after front dequeue = ", .{pop_first});
     inc.PrintUtil.printArray(i32, try deque.toArray());
 
-    // 获取双向队列的长度
+    // Elements dequeue
     var size = deque.size();
-    std.debug.print("\n双向队列长度 size = {}", .{size});
+    std.debug.print("\nDouble-ended queue size = {}", .{size});
 
-    // 判断双向队列是否为空
+    // Get the length of the double-ended queue
     var is_empty = deque.isEmpty();
-    std.debug.print("\n双向队列是否为空 = {}", .{is_empty});
+    std.debug.print("\nIs double-ended queue empty = {}", .{is_empty});
 
     _ = try std.io.getStdIn().reader().readByte();
 }

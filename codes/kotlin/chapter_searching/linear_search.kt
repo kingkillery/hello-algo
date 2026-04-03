@@ -8,29 +8,29 @@ package chapter_searching
 
 import utils.ListNode
 
-/* 线性查找（数组） */
+/* Linear search (array) */
 fun linearSearchArray(nums: IntArray, target: Int): Int {
-    // 遍历数组
+    // Traverse array
     for (i in nums.indices) {
-        // 找到目标元素，返回其索引
+        // Found the target element, return its index
         if (nums[i] == target)
             return i
     }
-    // 未找到目标元素，返回 -1
+    // Target element not found, return -1
     return -1
 }
 
-/* 线性查找（链表） */
+/* Linear search (linked list) */
 fun linearSearchLinkedList(h: ListNode?, target: Int): ListNode? {
-    // 遍历链表
+    // Traverse the linked list
     var head = h
     while (head != null) {
-        // 找到目标节点，返回之
+        // Found the target node, return it
         if (head._val == target)
             return head
         head = head.next
     }
-    // 未找到目标节点，返回 null
+    // Target node not found, return null
     return null
 }
 
@@ -38,13 +38,13 @@ fun linearSearchLinkedList(h: ListNode?, target: Int): ListNode? {
 fun main() {
     val target = 3
 
-    /* 在数组中执行线性查找 */
+    /* Perform linear search in array */
     val nums = intArrayOf(1, 5, 3, 2, 4, 7, 5, 9, 10, 8)
     val index = linearSearchArray(nums, target)
-    println("目标元素 3 的索引 = $index")
+    println("Index of target element 3 = $index")
 
-    /* 在链表中执行线性查找 */
+    /* Perform linear search in linked list */
     val head = ListNode.arrToLinkedList(nums)
     val node = linearSearchLinkedList(head, target)
-    println("目标节点值 3 的对应节点对象为 $node")
+    println("Node object corresponding to target node value 3 is $node")
 }

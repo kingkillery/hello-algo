@@ -6,88 +6,88 @@
 
 import utils
 
-/* 基于邻接矩阵实现的无向图类 */
+/* Undirected graph class based on adjacency matrix */
 class GraphAdjMat {
-    private var vertices: [Int] // 顶点列表，元素代表“顶点值”，索引代表“顶点索引”
-    private var adjMat: [[Int]] // 邻接矩阵，行列索引对应“顶点索引”
+    private var vertices: [Int] // Vertex list, where the element represents the "vertex value" and the index represents the "vertex index"
+    private var adjMat: [[Int]] // Adjacency matrix, where the row and column indices correspond to the "vertex index"
 
-    /* 构造方法 */
+    /* Constructor */
     init(vertices: [Int], edges: [[Int]]) {
         self.vertices = []
         adjMat = []
-        // 添加顶点
+        // Add vertex
         for val in vertices {
             addVertex(val: val)
         }
-        // 添加边
-        // 请注意，edges 元素代表顶点索引，即对应 vertices 元素索引
+        // Add edge
+        // Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
         for e in edges {
             addEdge(i: e[0], j: e[1])
         }
     }
 
-    /* 获取顶点数量 */
+    /* Get the number of vertices */
     func size() -> Int {
         vertices.count
     }
 
-    /* 添加顶点 */
+    /* Add vertex */
     func addVertex(val: Int) {
         let n = size()
-        // 向顶点列表中添加新顶点的值
+        // Add the value of the new vertex to the vertex list
         vertices.append(val)
-        // 在邻接矩阵中添加一行
+        // Add a row to the adjacency matrix
         let newRow = Array(repeating: 0, count: n)
         adjMat.append(newRow)
-        // 在邻接矩阵中添加一列
+        // Add a column to the adjacency matrix
         for i in adjMat.indices {
             adjMat[i].append(0)
         }
     }
 
-    /* 删除顶点 */
+    /* Remove vertex */
     func removeVertex(index: Int) {
         if index >= size() {
-            fatalError("越界")
+            fatalError("Out of bounds")
         }
-        // 在顶点列表中移除索引 index 的顶点
+        // Remove the vertex at index from the vertex list
         vertices.remove(at: index)
-        // 在邻接矩阵中删除索引 index 的行
+        // Remove the row at index from the adjacency matrix
         adjMat.remove(at: index)
-        // 在邻接矩阵中删除索引 index 的列
+        // Remove the column at index from the adjacency matrix
         for i in adjMat.indices {
             adjMat[i].remove(at: index)
         }
     }
 
-    /* 添加边 */
-    // 参数 i, j 对应 vertices 元素索引
+    /* Add edge */
+    // Parameters i, j correspond to the vertices element indices
     func addEdge(i: Int, j: Int) {
-        // 索引越界与相等处理
+        // Handle index out of bounds and equality
         if i < 0 || j < 0 || i >= size() || j >= size() || i == j {
-            fatalError("越界")
+            fatalError("Out of bounds")
         }
-        // 在无向图中，邻接矩阵关于主对角线对称，即满足 (i, j) == (j, i)
+        // In an undirected graph, the adjacency matrix is symmetric about the main diagonal, i.e., (i, j) == (j, i)
         adjMat[i][j] = 1
         adjMat[j][i] = 1
     }
 
-    /* 删除边 */
-    // 参数 i, j 对应 vertices 元素索引
+    /* Remove edge */
+    // Parameters i, j correspond to the vertices element indices
     func removeEdge(i: Int, j: Int) {
-        // 索引越界与相等处理
+        // Handle index out of bounds and equality
         if i < 0 || j < 0 || i >= size() || j >= size() || i == j {
-            fatalError("越界")
+            fatalError("Out of bounds")
         }
         adjMat[i][j] = 0
         adjMat[j][i] = 0
     }
 
-    /* 打印邻接矩阵 */
+    /* Print adjacency matrix */
     func print() {
-        Swift.print("顶点列表 = ", terminator: "")
+        Swift.print("Vertex list = ", terminator: "")
         Swift.print(vertices)
-        Swift.print("邻接矩阵 =")
+        Swift.print("Adjacency matrix =")
         PrintUtil.printMatrix(matrix: adjMat)
     }
 }
@@ -96,35 +96,35 @@ class GraphAdjMat {
 enum GraphAdjacencyMatrix {
     /* Driver Code */
     static func main() {
-        /* 初始化无向图 */
-        // 请注意，edges 元素代表顶点索引，即对应 vertices 元素索引
+        /* Add edge */
+        // Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
         let vertices = [1, 3, 2, 5, 4]
         let edges = [[0, 1], [1, 2], [2, 3], [0, 3], [2, 4], [3, 4]]
         let graph = GraphAdjMat(vertices: vertices, edges: edges)
-        print("\n初始化后，图为")
+        print("\nAfter initialization, graph is")
         graph.print()
 
-        /* 添加边 */
-        // 顶点 1, 2 的索引分别为 0, 2
+        /* Add edge */
+        // Add vertex
         graph.addEdge(i: 0, j: 2)
-        print("\n添加边 1-2 后，图为")
+        print("\nAfter adding edge 1-2, graph is")
         graph.print()
 
-        /* 删除边 */
-        // 顶点 1, 3 的索引分别为 0, 1
+        /* Remove edge */
+        // Vertices 1, 3 have indices 0, 1 respectively
         graph.removeEdge(i: 0, j: 1)
-        print("\n删除边 1-3 后，图为")
+        print("\nAfter removing edge 1-3, graph is")
         graph.print()
 
-        /* 添加顶点 */
+        /* Add vertex */
         graph.addVertex(val: 6)
-        print("\n添加顶点 6 后，图为")
+        print("\nAfter adding vertex 6, graph is")
         graph.print()
 
-        /* 删除顶点 */
-        // 顶点 3 的索引为 1
+        /* Remove vertex */
+        // Vertex 3 has index 1
         graph.removeVertex(index: 1)
-        print("\n删除顶点 3 后，图为")
+        print("\nAfter removing vertex 3, graph is")
         graph.print()
     }
 }

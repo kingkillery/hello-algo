@@ -4,51 +4,51 @@
 
 package chapter_tree
 
-/* 数组表示下的二叉树类 */
+/* Binary tree class represented by array */
 type arrayBinaryTree struct {
 	tree []any
 }
 
-/* 构造方法 */
+/* Constructor */
 func newArrayBinaryTree(arr []any) *arrayBinaryTree {
 	return &arrayBinaryTree{
 		tree: arr,
 	}
 }
 
-/* 列表容量 */
+/* List capacity */
 func (abt *arrayBinaryTree) size() int {
 	return len(abt.tree)
 }
 
-/* 获取索引为 i 节点的值 */
+/* Get value of node at index i */
 func (abt *arrayBinaryTree) val(i int) any {
-	// 若索引越界，则返回 null ，代表空位
+	// If index out of bounds, return null to represent empty position
 	if i < 0 || i >= abt.size() {
 		return nil
 	}
 	return abt.tree[i]
 }
 
-/* 获取索引为 i 节点的左子节点的索引 */
+/* Get index of left child node of node at index i */
 func (abt *arrayBinaryTree) left(i int) int {
 	return 2*i + 1
 }
 
-/* 获取索引为 i 节点的右子节点的索引 */
+/* Get index of right child node of node at index i */
 func (abt *arrayBinaryTree) right(i int) int {
 	return 2*i + 2
 }
 
-/* 获取索引为 i 节点的父节点的索引 */
+/* Get index of parent node of node at index i */
 func (abt *arrayBinaryTree) parent(i int) int {
 	return (i - 1) / 2
 }
 
-/* 层序遍历 */
+/* Level-order traversal */
 func (abt *arrayBinaryTree) levelOrder() []any {
 	var res []any
-	// 直接遍历数组
+	// Traverse array directly
 	for i := 0; i < abt.size(); i++ {
 		if abt.val(i) != nil {
 			res = append(res, abt.val(i))
@@ -57,43 +57,43 @@ func (abt *arrayBinaryTree) levelOrder() []any {
 	return res
 }
 
-/* 深度优先遍历 */
+/* Depth-first traversal */
 func (abt *arrayBinaryTree) dfs(i int, order string, res *[]any) {
-	// 若为空位，则返回
+	// If empty position, return
 	if abt.val(i) == nil {
 		return
 	}
-	// 前序遍历
+	// Preorder traversal
 	if order == "pre" {
 		*res = append(*res, abt.val(i))
 	}
 	abt.dfs(abt.left(i), order, res)
-	// 中序遍历
+	// Inorder traversal
 	if order == "in" {
 		*res = append(*res, abt.val(i))
 	}
 	abt.dfs(abt.right(i), order, res)
-	// 后序遍历
+	// Postorder traversal
 	if order == "post" {
 		*res = append(*res, abt.val(i))
 	}
 }
 
-/* 前序遍历 */
+/* Preorder traversal */
 func (abt *arrayBinaryTree) preOrder() []any {
 	var res []any
 	abt.dfs(0, "pre", &res)
 	return res
 }
 
-/* 中序遍历 */
+/* Inorder traversal */
 func (abt *arrayBinaryTree) inOrder() []any {
 	var res []any
 	abt.dfs(0, "in", &res)
 	return res
 }
 
-/* 后序遍历 */
+/* Postorder traversal */
 func (abt *arrayBinaryTree) postOrder() []any {
 	var res []any
 	abt.dfs(0, "post", &res)

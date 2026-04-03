@@ -6,17 +6,17 @@
 
 #include "../utils/common.h"
 
-/* 列表类 */
+/* List class */
 typedef struct {
-    int *arr;        // 数组（存储列表元素）
-    int capacity;    // 列表容量
-    int size;        // 列表大小
-    int extendRatio; // 列表每次扩容的倍数
+    int *arr;        // Array (stores list elements)
+    int capacity;    // List capacity
+    int size;        // List size
+    int extendRatio; // List expansion multiplier
 } MyList;
 
 void extendCapacity(MyList *nums);
 
-/* 构造函数 */
+/* Constructor */
 MyList *newMyList() {
     MyList *nums = malloc(sizeof(MyList));
     nums->capacity = 10;
@@ -26,49 +26,49 @@ MyList *newMyList() {
     return nums;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delMyList(MyList *nums) {
     free(nums->arr);
     free(nums);
 }
 
-/* 获取列表长度 */
+/* Get list length */
 int size(MyList *nums) {
     return nums->size;
 }
 
-/* 获取列表容量 */
+/* Get list capacity */
 int capacity(MyList *nums) {
     return nums->capacity;
 }
 
-/* 访问元素 */
+/* Update element */
 int get(MyList *nums, int index) {
     assert(index >= 0 && index < nums->size);
     return nums->arr[index];
 }
 
-/* 更新元素 */
+/* Add elements at the end */
 void set(MyList *nums, int index, int num) {
     assert(index >= 0 && index < nums->size);
     nums->arr[index] = num;
 }
 
-/* 在尾部添加元素 */
+/* Direct traversal of list elements */
 void add(MyList *nums, int num) {
     if (size(nums) == capacity(nums)) {
-        extendCapacity(nums); // 扩容
+        extendCapacity(nums); // Expand capacity
     }
     nums->arr[size(nums)] = num;
     nums->size++;
 }
 
-/* 在中间插入元素 */
+/* Sort list */
 void insert(MyList *nums, int index, int num) {
     assert(index >= 0 && index < size(nums));
-    // 元素数量超出容量时，触发扩容机制
+    // When the number of elements exceeds capacity, trigger the extension mechanism
     if (size(nums) == capacity(nums)) {
-        extendCapacity(nums); // 扩容
+        extendCapacity(nums); // Expand capacity
     }
     for (int i = size(nums); i > index; --i) {
         nums->arr[i] = nums->arr[i - 1];
@@ -77,8 +77,8 @@ void insert(MyList *nums, int index, int num) {
     nums->size++;
 }
 
-/* 删除元素 */
-// 注意：stdio.h 占用了 remove 关键词
+/* Remove element */
+// Note: stdio.h occupies the remove keyword
 int removeItem(MyList *nums, int index) {
     assert(index >= 0 && index < size(nums));
     int num = nums->arr[index];
@@ -89,74 +89,74 @@ int removeItem(MyList *nums, int index) {
     return num;
 }
 
-/* 列表扩容 */
+/* Driver Code */
 void extendCapacity(MyList *nums) {
-    // 先分配空间
+    // Allocate space first
     int newCapacity = capacity(nums) * nums->extendRatio;
     int *extend = (int *)malloc(sizeof(int) * newCapacity);
     int *temp = nums->arr;
 
-    // 拷贝旧数据到新数据
+    // Copy old data to new data
     for (int i = 0; i < size(nums); i++)
         extend[i] = nums->arr[i];
 
-    // 释放旧数据
+    // Free old data
     free(temp);
 
-    // 更新新数据
+    // Update new data
     nums->arr = extend;
     nums->capacity = newCapacity;
 }
 
-/* 将列表转换为 Array 用于打印 */
+/* Convert list to Array for printing */
 int *toArray(MyList *nums) {
     return nums->arr;
 }
 
 /* Driver Code */
 int main() {
-    /* 初始化列表 */
+    /* Initialize list */
     MyList *nums = newMyList();
-    /* 在尾部添加元素 */
+    /* Direct traversal of list elements */
     add(nums, 1);
     add(nums, 3);
     add(nums, 2);
     add(nums, 5);
     add(nums, 4);
-    printf("列表 nums = ");
+    printf("List nums = ");
     printArray(toArray(nums), size(nums));
-    printf("容量 = %d ，长度 = %d\n", capacity(nums), size(nums));
+    printf("Capacity = %d, Length = %d\n", capacity(nums), size(nums));
 
-    /* 在中间插入元素 */
+    /* Sort list */
     insert(nums, 3, 6);
-    printf("在索引 3 处插入数字 6 ，得到 nums = ");
+    printf("Insert number 6 at index 3, resulting in nums = ");
     printArray(toArray(nums), size(nums));
 
-    /* 删除元素 */
+    /* Remove element */
     removeItem(nums, 3);
-    printf("删除索引 3 处的元素，得到 nums = ");
+    printf("Remove element at index 3, resulting in nums = ");
     printArray(toArray(nums), size(nums));
 
-    /* 访问元素 */
+    /* Update element */
     int num = get(nums, 1);
-    printf("访问索引 1 处的元素，得到 num = %d\n", num);
+    printf("Access element at index 1, get num = %d\n", num);
 
-    /* 更新元素 */
+    /* Add elements at the end */
     set(nums, 1, 0);
-    printf("将索引 1 处的元素更新为 0 ，得到 nums = ");
+    printf("Update element at index 1 to 0, resulting in nums = ");
     printArray(toArray(nums), size(nums));
 
-    /* 测试扩容机制 */
+    /* Test capacity expansion mechanism */
     for (int i = 0; i < 10; i++) {
-        // 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
+        // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
         add(nums, i);
     }
 
-    printf("扩容后的列表 nums = ");
+    printf("List nums after expansion = ");
     printArray(toArray(nums), size(nums));
-    printf("容量 = %d ，长度 = %d\n", capacity(nums), size(nums));
+    printf("Capacity = %d, Length = %d\n", capacity(nums), size(nums));
 
-    /* 释放分配内存 */
+    /* Free allocated memory */
     delMyList(nums);
 
     return 0;

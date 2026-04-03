@@ -6,27 +6,27 @@ package chapter_dynamic_programming
 
 import "math"
 
-/* 零钱兑换：动态规划 */
+/* Coin change: Dynamic programming */
 func coinChangeDP(coins []int, amt int) int {
 	n := len(coins)
 	max := amt + 1
-	// 初始化 dp 表
+	// Initialize dp table
 	dp := make([][]int, n+1)
 	for i := 0; i <= n; i++ {
 		dp[i] = make([]int, amt+1)
 	}
-	// 状态转移：首行首列
+	// State transition: first row and first column
 	for a := 1; a <= amt; a++ {
 		dp[0][a] = max
 	}
-	// 状态转移：其余行和列
+	// State transition: rest of the rows and columns
 	for i := 1; i <= n; i++ {
 		for a := 1; a <= amt; a++ {
 			if coins[i-1] > a {
-				// 若超过目标金额，则不选硬币 i
+				// If exceeds target amount, don't select coin i
 				dp[i][a] = dp[i-1][a]
 			} else {
-				// 不选和选硬币 i 这两种方案的较小值
+				// The smaller value between not selecting and selecting coin i
 				dp[i][a] = int(math.Min(float64(dp[i-1][a]), float64(dp[i][a-coins[i-1]]+1)))
 			}
 		}
@@ -37,24 +37,24 @@ func coinChangeDP(coins []int, amt int) int {
 	return -1
 }
 
-/* 零钱兑换：动态规划 */
+/* Coin change: Dynamic programming */
 func coinChangeDPComp(coins []int, amt int) int {
 	n := len(coins)
 	max := amt + 1
-	// 初始化 dp 表
+	// Initialize dp table
 	dp := make([]int, amt+1)
 	for i := 1; i <= amt; i++ {
 		dp[i] = max
 	}
-	// 状态转移
+	// State transition
 	for i := 1; i <= n; i++ {
-		// 正序遍历
+		// Traverse in forward order
 		for a := 1; a <= amt; a++ {
 			if coins[i-1] > a {
-				// 若超过目标金额，则不选硬币 i
+				// If exceeds target amount, don't select coin i
 				dp[a] = dp[a]
 			} else {
-				// 不选和选硬币 i 这两种方案的较小值
+				// The smaller value between not selecting and selecting coin i
 				dp[a] = int(math.Min(float64(dp[a]), float64(dp[a-coins[i-1]]+1)))
 			}
 		}

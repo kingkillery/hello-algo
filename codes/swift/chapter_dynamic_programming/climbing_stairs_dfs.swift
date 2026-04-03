@@ -4,9 +4,9 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 搜索 */
+/* Search */
 func dfs(i: Int) -> Int {
-    // 已知 dp[1] 和 dp[2] ，返回之
+    // Known dp[1] and dp[2], return them
     if i == 1 || i == 2 {
         return i
     }
@@ -15,7 +15,7 @@ func dfs(i: Int) -> Int {
     return count
 }
 
-/* 爬楼梯：搜索 */
+/* Climbing stairs: Search */
 func climbingStairsDFS(n: Int) -> Int {
     dfs(i: n)
 }
@@ -27,6 +27,6 @@ enum ClimbingStairsDFS {
         let n = 9
 
         let res = climbingStairsDFS(n: n)
-        print("爬 \(n) 阶楼梯共有 \(res) 种方案")
+        print("Climbing \(n) stairs has \(res) solutions")
     }
 }

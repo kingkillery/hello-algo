@@ -6,26 +6,26 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* 基于链表实现的栈 */
+/* Stack based on linked list implementation */
 class LinkedListStack {
-    ListNode? stackPeek;  // 将头节点作为栈顶
-    int stkSize = 0;   // 栈的长度
+    ListNode? stackPeek;  // Use head node as stack top
+    int stkSize = 0;   // Stack length
 
     public LinkedListStack() {
         stackPeek = null;
     }
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     public int Size() {
         return stkSize;
     }
 
-    /* 判断栈是否为空 */
+    /* Check if the stack is empty */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* 入栈 */
+    /* Push */
     public void Push(int num) {
         ListNode node = new(num) {
             next = stackPeek
@@ -34,7 +34,7 @@ class LinkedListStack {
         stkSize++;
     }
 
-    /* 出栈 */
+    /* Pop */
     public int Pop() {
         int num = Peek();
         stackPeek = stackPeek!.next;
@@ -42,14 +42,14 @@ class LinkedListStack {
         return num;
     }
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     public int Peek() {
         if (IsEmpty())
             throw new Exception();
         return stackPeek!.val;
     }
 
-    /* 将 List 转化为 Array 并返回 */
+    /* Convert List to Array and return */
     public int[] ToArray() {
         if (stackPeek == null)
             return [];
@@ -67,31 +67,31 @@ class LinkedListStack {
 public class linkedlist_stack {
     [Test]
     public void Test() {
-        /* 初始化栈 */
+        /* Access top of the stack element */
         LinkedListStack stack = new();
 
-        /* 元素入栈 */
+        /* Elements push onto stack */
         stack.Push(1);
         stack.Push(3);
         stack.Push(2);
         stack.Push(5);
         stack.Push(4);
-        Console.WriteLine("栈 stack = " + string.Join(",", stack.ToArray()));
+        Console.WriteLine("Stack stack = " + string.Join(",", stack.ToArray()));
 
-        /* 访问栈顶元素 */
+        /* Return list for printing */
         int peek = stack.Peek();
-        Console.WriteLine("栈顶元素 peek = " + peek);
+        Console.WriteLine("Stack top element peek = " + peek);
 
-        /* 元素出栈 */
+        /* Element pop from stack */
         int pop = stack.Pop();
-        Console.WriteLine("出栈元素 pop = " + pop + "，出栈后 stack = " + string.Join(",", stack.ToArray()));
+        Console.WriteLine("Pop element pop = " + pop + ", after pop, stack = " + string.Join(",", stack.ToArray()));
 
-        /* 获取栈的长度 */
+        /* Get the length of the stack */
         int size = stack.Size();
-        Console.WriteLine("栈的长度 size = " + size);
+        Console.WriteLine("Stack length size = " + size);
 
-        /* 判断是否为空 */
+        /* Check if empty */
         bool isEmpty = stack.IsEmpty();
-        Console.WriteLine("栈是否为空 = " + isEmpty);
+        Console.WriteLine("Stack is empty = " + isEmpty);
     }
 }

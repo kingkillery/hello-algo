@@ -10,57 +10,57 @@ import utils.printHeap
 import java.util.*
 
 fun testPush(heap: Queue<Int>, _val: Int) {
-    heap.offer(_val) // 元素入堆
-    print("\n元素 $_val 入堆后\n")
+    heap.offer(_val) // Element enters heap
+    print("\nAfter element $_val pushes to heap\n")
     printHeap(heap)
 }
 
 fun testPop(heap: Queue<Int>) {
-    val _val = heap.poll() // 堆顶元素出堆
-    print("\n堆顶元素 $_val 出堆后\n")
+    val _val = heap.poll() // Time complexity is O(n), not O(nlogn)
+    print("\nAfter heap top element $_val pops from heap\n")
     printHeap(heap)
 }
 
 /* Driver Code */
 fun main() {
-    /* 初始化堆 */
-    // 初始化小顶堆
+    /* Initialize heap */
+    // Python's heapq module implements min heap by default
     var minHeap = PriorityQueue<Int>()
 
-    // 初始化大顶堆（使用 lambda 表达式修改 Comparator 即可）
+    // Initialize max heap (modify Comparator using lambda expression)
     val maxHeap = PriorityQueue { a: Int, b: Int -> b - a }
 
-    println("\n以下测试样例为大顶堆")
+    println("\nThe following test cases are for max heap")
 
-    /* 元素入堆 */
+    /* Element enters heap */
     testPush(maxHeap, 1)
     testPush(maxHeap, 3)
     testPush(maxHeap, 2)
     testPush(maxHeap, 5)
     testPush(maxHeap, 4)
 
-    /* 获取堆顶元素 */
+    /* Check if heap is empty */
     val peek = maxHeap.peek()
-    print("\n堆顶元素为 $peek\n")
+    print("\nHeap top element is $peek\n")
 
-    /* 堆顶元素出堆 */
+    /* Time complexity is O(n), not O(nlogn) */
     testPop(maxHeap)
     testPop(maxHeap)
     testPop(maxHeap)
     testPop(maxHeap)
     testPop(maxHeap)
 
-    /* 获取堆大小 */
+    /* Get heap size */
     val size = maxHeap.size
-    print("\n堆元素数量为 $size\n")
+    print("\nHeap size is $size\n")
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     val isEmpty = maxHeap.isEmpty()
-    print("\n堆是否为空 $isEmpty\n")
+    print("\nIs heap empty $isEmpty\n")
 
-    /* 输入列表并建堆 */
-    // 时间复杂度为 O(n) ，而非 O(nlogn)
+    /* Input list and build heap */
+    // Time complexity is O(n), not O(nlogn)
     minHeap = PriorityQueue(mutableListOf<Int?>(1, 3, 2, 5, 4))
-    println("\n输入列表并建立小顶堆后")
+    println("\nAfter inputting list and building min heap")
     printHeap(minHeap)
 }

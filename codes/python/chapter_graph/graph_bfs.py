@@ -14,31 +14,31 @@ from graph_adjacency_list import GraphAdjList
 
 
 def graph_bfs(graph: GraphAdjList, start_vet: Vertex) -> list[Vertex]:
-    """广度优先遍历"""
-    # 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
-    # 顶点遍历序列
+    """Breadth-first traversal"""
+    # Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
+    # Vertex traversal sequence
     res = []
-    # 哈希集合，用于记录已被访问过的顶点
+    # Hash set for recording vertices that have been visited
     visited = set[Vertex]([start_vet])
-    # 队列用于实现 BFS
+    # Queue used to implement BFS
     que = deque[Vertex]([start_vet])
-    # 以顶点 vet 为起点，循环直至访问完所有顶点
+    # Starting from vertex vet, loop until all vertices are visited
     while len(que) > 0:
-        vet = que.popleft()  # 队首顶点出队
-        res.append(vet)  # 记录访问顶点
-        # 遍历该顶点的所有邻接顶点
+        vet = que.popleft()  # Dequeue the front vertex
+        res.append(vet)  # Record visited vertex
+        # Traverse all adjacent vertices of this vertex
         for adj_vet in graph.adj_list[vet]:
             if adj_vet in visited:
-                continue  # 跳过已被访问的顶点
-            que.append(adj_vet)  # 只入队未访问的顶点
-            visited.add(adj_vet)  # 标记该顶点已被访问
-    # 返回顶点遍历序列
+                continue  # Skip vertices that have been visited
+            que.append(adj_vet)  # Only enqueue unvisited vertices
+            visited.add(adj_vet)  # Mark this vertex as visited
+    # Return vertex traversal sequence
     return res
 
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化无向图
+    # Initialize undirected graph
     v = vals_to_vets([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
     edges = [
         [v[0], v[1]],
@@ -55,10 +55,10 @@ if __name__ == "__main__":
         [v[7], v[8]],
     ]
     graph = GraphAdjList(edges)
-    print("\n初始化后，图为")
+    print("\nAfter initialization, the graph is")
     graph.print()
 
-    # 广度优先遍历
+    # Breadth-first traversal
     res = graph_bfs(graph, v[0])
-    print("\n广度优先遍历（BFS）顶点序列为")
+    print("\nBreadth-first traversal (BFS) vertex sequence is")
     print(vets_to_vals(res))

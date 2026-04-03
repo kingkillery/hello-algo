@@ -11,12 +11,12 @@
 extern "C" {
 #endif
 
-/* 顶点结构体 */
+/* Vertex structure */
 typedef struct {
     int val;
 } Vertex;
 
-/* 构造函数，初始化一个新节点 */
+/* Constructor, initialize a new node */
 Vertex *newVertex(int val) {
     Vertex *vet;
     vet = (Vertex *)malloc(sizeof(Vertex));
@@ -24,7 +24,7 @@ Vertex *newVertex(int val) {
     return vet;
 }
 
-/* 将值数组转换为顶点数组 */
+/* Convert value array to vertex array */
 Vertex **valsToVets(int *vals, int size) {
     Vertex **vertices = (Vertex **)malloc(size * sizeof(Vertex *));
     for (int i = 0; i < size; ++i) {
@@ -33,7 +33,7 @@ Vertex **valsToVets(int *vals, int size) {
     return vertices;
 }
 
-/* 将顶点数组转换为值数组 */
+/* Convert vertex array to value array */
 int *vetsToVals(Vertex **vertices, int size) {
     int *vals = (int *)malloc(size * sizeof(int));
     for (int i = 0; i < size; ++i) {

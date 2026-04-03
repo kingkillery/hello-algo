@@ -6,8 +6,8 @@ Author: krahets (krahets@163.com)
 
 
 def dfs(i: int) -> int:
-    """搜索"""
-    # 已知 dp[1] 和 dp[2] ，返回之
+    """Search"""
+    # Known dp[1] and dp[2], return them
     if i == 1 or i == 2:
         return i
     # dp[i] = dp[i-1] + dp[i-2]
@@ -16,7 +16,7 @@ def dfs(i: int) -> int:
 
 
 def climbing_stairs_dfs(n: int) -> int:
-    """爬楼梯：搜索"""
+    """Climbing stairs: Search"""
     return dfs(n)
 
 
@@ -25,4 +25,4 @@ if __name__ == "__main__":
     n = 9
 
     res = climbing_stairs_dfs(n)
-    print(f"爬 {n} 阶楼梯共有 {res} 种方案")
+    print(f"Climbing {n} stairs has {res} solutions")

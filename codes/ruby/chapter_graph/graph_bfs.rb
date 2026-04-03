@@ -8,33 +8,33 @@ require 'set'
 require_relative './graph_adjacency_list'
 require_relative '../utils/vertex'
 
-### 广度优先遍历 ###
+### Breadth-first traversal ###
 def graph_bfs(graph, start_vet)
-  # 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
-  # 顶点遍历序列
+  # Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
+  # Vertex traversal sequence
   res = []
-  # 哈希集合，用于记录已被访问过的顶点
+  # Hash set for recording vertices that have been visited
   visited = Set.new([start_vet])
-  # 队列用于实现 BFS
+  # Queue used to implement BFS
   que = [start_vet]
-  # 以顶点 vet 为起点，循环直至访问完所有顶点
+  # Starting from vertex vet, loop until all vertices are visited
   while que.length > 0
-    vet = que.shift # 队首顶点出队
-    res << vet # 记录访问顶点
-    # 遍历该顶点的所有邻接顶点
+    vet = que.shift # Dequeue the front vertex
+    res << vet # Record visited vertex
+    # Traverse all adjacent vertices of this vertex
     for adj_vet in graph.adj_list[vet]
-      next if visited.include?(adj_vet) # 跳过已被访问的顶点
-      que << adj_vet # 只入队未访问的顶点
-      visited.add(adj_vet) # 标记该顶点已被访问
+      next if visited.include?(adj_vet) # Skip vertices that have been visited
+      que << adj_vet # Only enqueue unvisited vertices
+      visited.add(adj_vet) # Mark this vertex as visited
     end
   end
-  # 返回顶点遍历序列
+  # Return vertex traversal sequence
   res
 end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化无向图
+  # Add edge
   v = vals_to_vets([0, 1, 2, 3, 4, 5, 6, 7, 8, 9])
   edges = [
     [v[0], v[1]],
@@ -51,11 +51,11 @@ if __FILE__ == $0
     [v[7], v[8]],
   ]
   graph = GraphAdjList.new(edges)
-  puts "\n初始化后，图为"
+  puts "\nAfter initialization, graph is"
   graph.__print__
 
-  # 广度优先遍历
+  # Breadth-first traversal
   res = graph_bfs(graph, v.first)
-  puts "\n广度优先便利（BFS）顶点序列为"
+  puts "\nBreadth-first traversal (BFS) vertex sequence is"
   p vets_to_vals(res)
 end

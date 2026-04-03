@@ -4,13 +4,13 @@
 
 package pkg
 
-// ListNode 链表节点
+// ListNode linked list node
 type ListNode struct {
 	Next *ListNode
 	Val  int
 }
 
-// NewListNode 链表节点构造函数
+// NewListNode linked list node constructor
 func NewListNode(v int) *ListNode {
 	return &ListNode{
 		Next: nil,
@@ -18,7 +18,7 @@ func NewListNode(v int) *ListNode {
 	}
 }
 
-// ArrayToLinkedList 将数组反序列化为链表
+// ArrayToLinkedList deserialize array to linked list
 func ArrayToLinkedList(arr []int) *ListNode {
 	// dummy header of linked list
 	dummy := NewListNode(0)

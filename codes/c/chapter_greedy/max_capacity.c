@@ -6,28 +6,28 @@
 
 #include "../utils/common.h"
 
-/* 求最小值 */
+/* Find minimum value */
 int myMin(int a, int b) {
     return a < b ? a : b;
 }
-/* 求最大值 */
+/* Find maximum value */
 int myMax(int a, int b) {
     return a > b ? a : b;
 }
 
-/* 最大容量：贪心 */
+/* Max capacity: Greedy algorithm */
 int maxCapacity(int ht[], int htLength) {
-    // 初始化 i, j，使其分列数组两端
+    // Initialize i, j to be at both ends of the array
     int i = 0;
     int j = htLength - 1;
-    // 初始最大容量为 0
+    // Initial max capacity is 0
     int res = 0;
-    // 循环贪心选择，直至两板相遇
+    // Loop for greedy selection until the two boards meet
     while (i < j) {
-        // 更新最大容量
+        // Update max capacity
         int capacity = myMin(ht[i], ht[j]) * (j - i);
         res = myMax(res, capacity);
-        // 向内移动短板
+        // Move the shorter board inward
         if (ht[i] < ht[j]) {
             i++;
         } else {
@@ -41,9 +41,9 @@ int maxCapacity(int ht[], int htLength) {
 int main(void) {
     int ht[] = {3, 8, 5, 2, 7, 7, 3, 4};
 
-    // 贪心算法
+    // Greedy algorithm
     int res = maxCapacity(ht, sizeof(ht) / sizeof(int));
-    printf("最大容量为 %d\n", res);
+    printf("Maximum capacity is %d\n", res);
 
     return 0;
 }

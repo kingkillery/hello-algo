@@ -4,7 +4,7 @@
 
 package chapter_computational_complexity
 
-/* 常数阶 */
+/* Constant order */
 func constant(n int) int {
 	count := 0
 	size := 100000
@@ -14,7 +14,7 @@ func constant(n int) int {
 	return count
 }
 
-/* 线性阶 */
+/* Linear order */
 func linear(n int) int {
 	count := 0
 	for i := 0; i < n; i++ {
@@ -23,20 +23,20 @@ func linear(n int) int {
 	return count
 }
 
-/* 线性阶（遍历数组） */
+/* Linear order (traversing array) */
 func arrayTraversal(nums []int) int {
 	count := 0
-	// 循环次数与数组长度成正比
+	// Number of iterations is proportional to the array length
 	for range nums {
 		count++
 	}
 	return count
 }
 
-/* 平方阶 */
+/* Exponential order */
 func quadratic(n int) int {
 	count := 0
-	// 循环次数与数据大小 n 成平方关系
+	// Number of iterations is quadratically related to the data size n
 	for i := 0; i < n; i++ {
 		for j := 0; j < n; j++ {
 			count++
@@ -45,29 +45,29 @@ func quadratic(n int) int {
 	return count
 }
 
-/* 平方阶（冒泡排序） */
+/* Quadratic order (bubble sort) */
 func bubbleSort(nums []int) int {
-	count := 0 // 计数器
-	// 外循环：未排序区间为 [0, i]
+	count := 0 // Counter
+	// Outer loop: unsorted range is [0, i]
 	for i := len(nums) - 1; i > 0; i-- {
-		// 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+		// Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
 		for j := 0; j < i; j++ {
 			if nums[j] > nums[j+1] {
-				// 交换 nums[j] 与 nums[j + 1]
+				// Swap nums[j] and nums[j + 1]
 				tmp := nums[j]
 				nums[j] = nums[j+1]
 				nums[j+1] = tmp
-				count += 3 // 元素交换包含 3 个单元操作
+				count += 3 // Element swap includes 3 unit operations
 			}
 		}
 	}
 	return count
 }
 
-/* 指数阶（循环实现）*/
+/* Exponential order (loop implementation) */
 func exponential(n int) int {
 	count, base := 0, 1
-	// 细胞每轮一分为二，形成数列 1, 2, 4, 8, ..., 2^(n-1)
+	// Cells divide into two every round, forming sequence 1, 2, 4, 8, ..., 2^(n-1)
 	for i := 0; i < n; i++ {
 		for j := 0; j < base; j++ {
 			count++
@@ -78,7 +78,7 @@ func exponential(n int) int {
 	return count
 }
 
-/* 指数阶（递归实现）*/
+/* Exponential order (recursive implementation) */
 func expRecur(n int) int {
 	if n == 1 {
 		return 1
@@ -86,7 +86,7 @@ func expRecur(n int) int {
 	return expRecur(n-1) + expRecur(n-1) + 1
 }
 
-/* 对数阶（循环实现）*/
+/* Logarithmic order (loop implementation) */
 func logarithmic(n int) int {
 	count := 0
 	for n > 1 {
@@ -96,7 +96,7 @@ func logarithmic(n int) int {
 	return count
 }
 
-/* 对数阶（递归实现）*/
+/* Logarithmic order (recursive implementation) */
 func logRecur(n int) int {
 	if n <= 1 {
 		return 0
@@ -104,7 +104,7 @@ func logRecur(n int) int {
 	return logRecur(n/2) + 1
 }
 
-/* 线性对数阶 */
+/* Linearithmic order */
 func linearLogRecur(n int) int {
 	if n <= 1 {
 		return 1
@@ -116,13 +116,13 @@ func linearLogRecur(n int) int {
 	return count
 }
 
-/* 阶乘阶（递归实现） */
+/* Factorial order (recursive implementation) */
 func factorialRecur(n int) int {
 	if n == 0 {
 		return 1
 	}
 	count := 0
-	// 从 1 个分裂出 n 个
+	// Split from 1 into n
 	for i := 0; i < n; i++ {
 		count += factorialRecur(n - 1)
 	}

@@ -10,42 +10,42 @@ import (
 )
 
 func TestArrayHashMap(t *testing.T) {
-	/* 初始化哈希表 */
+	/* Initialize hash table */
 	hmap := newArrayHashMap()
 
-	/* 添加操作 */
-	// 在哈希表中添加键值对 (key, value)
-	hmap.put(12836, "小哈")
-	hmap.put(15937, "小啰")
-	hmap.put(16750, "小算")
-	hmap.put(13276, "小法")
-	hmap.put(10583, "小鸭")
-	fmt.Println("\n添加完成后，哈希表为\nKey -> Value")
+	/* Add operation */
+	// Add key-value pair (key, value) to the hash table
+	hmap.put(12836, "Xiao Ha")
+	hmap.put(15937, "Xiao Luo")
+	hmap.put(16750, "Xiao Suan")
+	hmap.put(13276, "Xiao Fa")
+	hmap.put(10583, "Xiao Ya")
+	fmt.Println("\nAfter adding is complete, hash table is\nKey -> Value")
 	hmap.print()
 
-	/* 查询操作 */
-	// 向哈希表中输入键 key ，得到值 value
+	/* Query operation */
+	// Input key into hash table to get value
 	name := hmap.get(15937)
-	fmt.Println("\n输入学号 15937 ，查询到姓名 " + name)
+	fmt.Println("\nInput student ID 15937, query name " + name)
 
-	/* 删除操作 */
-	// 在哈希表中删除键值对 (key, value)
+	/* Remove operation */
+	// Remove key-value pair (key, value) from hash table
 	hmap.remove(10583)
-	fmt.Println("\n删除 10583 后，哈希表为\nKey -> Value")
+	fmt.Println("\nAfter removing 10583, hash table is\nKey -> Value")
 	hmap.print()
 
-	/* 遍历哈希表 */
-	fmt.Println("\n遍历键值对 Key->Value")
+	/* Traverse hash table */
+	fmt.Println("\nTraverse key-value pairs Key->Value")
 	for _, kv := range hmap.pairSet() {
 		fmt.Println(kv.key, " -> ", kv.val)
 	}
 
-	fmt.Println("\n单独遍历键 Key")
+	fmt.Println("\nTraverse keys only Key")
 	for _, key := range hmap.keySet() {
 		fmt.Println(key)
 	}
 
-	fmt.Println("\n单独遍历值 Value")
+	fmt.Println("\nTraverse values only Value")
 	for _, val := range hmap.valueSet() {
 		fmt.Println(val)
 	}

@@ -15,47 +15,47 @@ func TestBinarySearch(t *testing.T) {
 		nums     = []int{1, 3, 6, 8, 12, 15, 23, 26, 31, 35}
 		expected = 2
 	)
-	// 在数组中执行二分查找
+	// Perform binary search in array
 	actual := binarySearch(nums, target)
-	fmt.Println("目标元素 6 的索引 =", actual)
+	fmt.Println("Index of target element 6 =", actual)
 	if actual != expected {
-		t.Errorf("目标元素 6 的索引 = %d, 应该为 %d", actual, expected)
+		t.Errorf("Index of target element 6 = %d, should be %d", actual, expected)
 	}
 }
 
 func TestBinarySearchEdge(t *testing.T) {
-	// 包含重复元素的数组
+	// Array with duplicate elements
 	nums := []int{1, 3, 6, 8, 12, 15, 23, 26, 31, 35}
-	fmt.Println("\n数组 nums = ", nums)
+	fmt.Println("\nArray nums = ", nums)
 
-	// 二分查找左边界和右边界
+	// Binary search left and right boundaries
 	for _, target := range []int{6, 7} {
 		index := binarySearchLeftEdge(nums, target)
-		fmt.Println("最左一个元素", target, "的索引为", index)
+		fmt.Println("Leftmost element", target, " index is", index)
 
 		index = binarySearchRightEdge(nums, target)
-		fmt.Println("最右一个元素", target, "的索引为", index)
+		fmt.Println("Rightmost element", target, " index is", index)
 	}
 }
 
 func TestBinarySearchInsertion(t *testing.T) {
-	// 无重复元素的数组
+	// Array without duplicate elements
 	nums := []int{1, 3, 6, 8, 12, 15, 23, 26, 31, 35}
-	fmt.Println("数组 nums =", nums)
+	fmt.Println("Array nums =", nums)
 
-	// 二分查找插入点
+	// Binary search for insertion point
 	for _, target := range []int{6, 9} {
 		index := binarySearchInsertionSimple(nums, target)
-		fmt.Println("元素", target, "的插入点的索引为", index)
+		fmt.Println("Element", target, " insertion point index is", index)
 	}
 
-	// 包含重复元素的数组
+	// Array with duplicate elements
 	nums = []int{1, 3, 6, 6, 6, 6, 6, 10, 12, 15}
-	fmt.Println("\n数组 nums =", nums)
+	fmt.Println("\nArray nums =", nums)
 
-	// 二分查找插入点
+	// Binary search for insertion point
 	for _, target := range []int{2, 6, 20} {
 		index := binarySearchInsertion(nums, target)
-		fmt.Println("元素", target, "的插入点的索引为", index)
+		fmt.Println("Element", target, " insertion point index is", index)
 	}
 }

@@ -5,31 +5,31 @@
  */
 
 void main() {
-  /* 初始化栈 */
-  // Dart 没有内置的栈类，可以把 List 当作栈来使用
+  /* Access top of the stack element */
+  // Dart has no built-in stack class, can use List as stack
   final List<int> stack = [];
 
-  /* 元素入栈 */
+  /* Elements push onto stack */
   stack.add(1);
   stack.add(3);
   stack.add(2);
   stack.add(5);
   stack.add(4);
-  print("栈 stack = $stack");
+  print("Stack stack = $stack");
 
-  /* 访问栈顶元素 */
+  /* Return list for printing */
   final int peek = stack.last;
-  print("栈顶元素 peek = $peek");
+  print("Top element peek = $peek");
 
-  /* 元素出栈 */
+  /* Element pop from stack */
   final int pop = stack.removeLast();
-  print("出栈元素 pop = $pop ，出栈后 stack = $stack");
+  print("Pop element pop = $pop, after pop stack = $stack");
 
-  /* 获取栈的长度 */
+  /* Get the length of the stack */
   final int size = stack.length;
-  print("栈的长度 size = $size");
+  print("Stack length size = $size");
 
-  /* 判断是否为空 */
+  /* Check if empty */
   final bool isEmpty = stack.isEmpty;
-  print("栈是否为空 = $isEmpty");
+  print("Is stack empty = $isEmpty");
 }

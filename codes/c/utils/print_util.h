@@ -18,7 +18,7 @@
 extern "C" {
 #endif
 
-/* 打印数组 */
+/* Print array */
 void printArray(int arr[], int size) {
     if (arr == NULL || size == 0) {
         printf("[]");
@@ -31,7 +31,7 @@ void printArray(int arr[], int size) {
     printf("%d]\n", arr[size - 1]);
 }
 
-/* 打印数组 */
+/* Print array */
 void printArrayFloat(float arr[], int size) {
     if (arr == NULL || size == 0) {
         printf("[]");
@@ -44,7 +44,7 @@ void printArrayFloat(float arr[], int size) {
     printf("%.2f]\n", arr[size - 1]);
 }
 
-/* 打印链表 */
+/* Print linked list */
 void printLinkedList(ListNode *node) {
     if (node == NULL) {
         return;
@@ -78,7 +78,7 @@ void showTrunks(Trunk *trunk) {
 }
 
 /**
- * 打印二叉树
+ * Print binary tree
  * This tree printer is borrowed from TECHIE DELIGHT
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
@@ -109,17 +109,17 @@ void printTreeHelper(TreeNode *node, Trunk *prev, bool isRight) {
     printTreeHelper(node->left, trunk, false);
 }
 
-/* 打印二叉树 */
+/* Print binary tree */
 void printTree(TreeNode *root) {
     printTreeHelper(root, NULL, false);
 }
 
-/* 打印堆 */
+/* Print heap */
 void printHeap(int arr[], int size) {
     TreeNode *root;
-    printf("堆的数组表示：");
+    printf("Heap array representation:");
     printArray(arr, size);
-    printf("堆的树状表示：\n");
+    printf("Heap tree representation:\n");
     root = arrayToTree(arr, size);
     printTree(root);
 }

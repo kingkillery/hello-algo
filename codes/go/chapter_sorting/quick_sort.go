@@ -4,127 +4,127 @@
 
 package chapter_sorting
 
-// 快速排序
+// Quick sort
 type quickSort struct{}
 
-// 快速排序（中位基准数优化）
+// Quick sort (recursion depth optimization)
 type quickSortMedian struct{}
 
-// 快速排序（递归深度优化）
+// Quick sort (recursion depth optimization)
 type quickSortTailCall struct{}
 
-/* 哨兵划分 */
+/* Sentinel partition */
 func (q *quickSort) partition(nums []int, left, right int) int {
-	// 以 nums[left] 为基准数
+	// Use nums[left] as the pivot
 	i, j := left, right
 	for i < j {
 		for i < j && nums[j] >= nums[left] {
-			j-- // 从右向左找首个小于基准数的元素
+			j-- // Search from right to left for the first element smaller than the pivot
 		}
 		for i < j && nums[i] <= nums[left] {
-			i++ // 从左向右找首个大于基准数的元素
+			i++ // Search from left to right for the first element greater than the pivot
 		}
-		// 元素交换
+		// Swap elements
 		nums[i], nums[j] = nums[j], nums[i]
 	}
-	// 将基准数交换至两子数组的分界线
+	// Swap the pivot to the boundary between the two subarrays
 	nums[i], nums[left] = nums[left], nums[i]
-	return i // 返回基准数的索引
+	return i // Return the index of the pivot
 }
 
-/* 快速排序 */
+/* Quick sort */
 func (q *quickSort) quickSort(nums []int, left, right int) {
-	// 子数组长度为 1 时终止递归
+	// Terminate recursion when subarray length is 1
 	if left >= right {
 		return
 	}
-	// 哨兵划分
+	// Sentinel partition
 	pivot := q.partition(nums, left, right)
-	// 递归左子数组、右子数组
+	// Recursively process the left subarray and right subarray
 	q.quickSort(nums, left, pivot-1)
 	q.quickSort(nums, pivot+1, right)
 }
 
-/* 选取三个候选元素的中位数 */
+/* Select the median of three candidate elements */
 func (q *quickSortMedian) medianThree(nums []int, left, mid, right int) int {
 	l, m, r := nums[left], nums[mid], nums[right]
 	if (l <= m && m <= r) || (r <= m && m <= l) {
-		return mid // m 在 l 和 r 之间
+		return mid // m is between l and r
 	}
 	if (m <= l && l <= r) || (r <= l && l <= m) {
-		return left // l 在 m 和 r 之间
+		return left // l is between m and r
 	}
 	return right
 }
 
-/* 哨兵划分（三数取中值）*/
+/* Sentinel partition (median of three) */
 func (q *quickSortMedian) partition(nums []int, left, right int) int {
-	// 以 nums[left] 为基准数
+	// Use nums[left] as the pivot
 	med := q.medianThree(nums, left, (left+right)/2, right)
-	// 将中位数交换至数组最左端
+	// Swap the median to the array's leftmost position
 	nums[left], nums[med] = nums[med], nums[left]
-	// 以 nums[left] 为基准数
+	// Use nums[left] as the pivot
 	i, j := left, right
 	for i < j {
 		for i < j && nums[j] >= nums[left] {
-			j-- //从右向左找首个小于基准数的元素
+			j-- // Search from right to left for the first element smaller than the pivot
 		}
 		for i < j && nums[i] <= nums[left] {
-			i++ //从左向右找首个大于基准数的元素
+			i++ // Search from left to right for the first element greater than the pivot
 		}
-		//元素交换
+		// Swap elements
 		nums[i], nums[j] = nums[j], nums[i]
 	}
-	//将基准数交换至两子数组的分界线
+	// Swap the pivot to the boundary between the two subarrays
 	nums[i], nums[left] = nums[left], nums[i]
-	return i //返回基准数的索引
+	return i // Return the index of the pivot
 }
 
-/* 快速排序 */
+/* Quick sort */
 func (q *quickSortMedian) quickSort(nums []int, left, right int) {
-	// 子数组长度为 1 时终止递归
+	// Terminate recursion when subarray length is 1
 	if left >= right {
 		return
 	}
-	// 哨兵划分
+	// Sentinel partition
 	pivot := q.partition(nums, left, right)
-	// 递归左子数组、右子数组
+	// Recursively process the left subarray and right subarray
 	q.quickSort(nums, left, pivot-1)
 	q.quickSort(nums, pivot+1, right)
 }
 
-/* 哨兵划分 */
+/* Sentinel partition */
 func (q *quickSortTailCall) partition(nums []int, left, right int) int {
-	// 以 nums[left] 为基准数
+	// Use nums[left] as the pivot
 	i, j := left, right
 	for i < j {
 		for i < j && nums[j] >= nums[left] {
-			j-- // 从右向左找首个小于基准数的元素
+			j-- // Search from right to left for the first element smaller than the pivot
 		}
 		for i < j && nums[i] <= nums[left] {
-			i++ // 从左向右找首个大于基准数的元素
+			i++ // Search from left to right for the first element greater than the pivot
 		}
-		// 元素交换
+		// Swap elements
 		nums[i], nums[j] = nums[j], nums[i]
 	}
-	// 将基准数交换至两子数组的分界线
+	// Swap the pivot to the boundary between the two subarrays
 	nums[i], nums[left] = nums[left], nums[i]
-	return i // 返回基准数的索引
+	return i // Return the index of the pivot
 }
 
-/* 快速排序（递归深度优化）*/
+/* Quick sort (recursion depth optimization) */
 func (q *quickSortTailCall) quickSort(nums []int, left, right int) {
-	// 子数组长度为 1 时终止
+	// Terminate when subarray length is 1
 	for left < right {
-		// 哨兵划分操作
+		// Sentinel partition operation
 		pivot := q.partition(nums, left, right)
-		// 对两个子数组中较短的那个执行快速排序
+		// Perform quick sort on the shorter of the two subarrays
 		if pivot-left < right-pivot {
-			q.quickSort(nums, left, pivot-1) // 递归排序左子数组
-			left = pivot + 1                 // 剩余未排序区间为 [pivot + 1, right]
+			q.quickSort(nums, left, pivot-1) // Recursively sort the left subarray
+			left = pivot + 1                 // Remaining unsorted interval is [pivot + 1, right]
 		} else {
-			q.quickSort(nums, pivot+1, right) // 递归排序右子数组
-			right = pivot - 1                 // 剩余未排序区间为 [left, pivot - 1]
+			q.quickSort(nums, pivot+1, right) // Recursively sort the right subarray
+			right = pivot - 1                 // Remaining unsorted interval is [left, pivot - 1]
 		}
 	}
 }

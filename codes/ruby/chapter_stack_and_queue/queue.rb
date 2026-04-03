@@ -6,33 +6,33 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化队列
-  # Ruby 内置的队列（Thread::Queue) 没有 peek 和遍历方法，可以把 Array 当作队列来使用
+  # Access front of the queue element
+  # Ruby's built-in queue (Thread::Queue) has no peek and traversal methods, can use Array as queue
   queue = []
 
-  # 元素入队
+  # Elements enqueue
   queue.push(1)
   queue.push(3)
   queue.push(2)
   queue.push(5)
   queue.push(4)
-  puts "队列 queue = #{queue}"
+  puts "Queue queue = #{queue}"
 
-  # 访问队列元素
+  # Access queue elements
   peek = queue.first
-  puts "队首元素 peek = #{peek}"
+  puts "Front element peek = #{peek}"
 
-  # 元素出队
-  # 清注意，由于是数组，Array#shift 方法时间复杂度为 O(n)
+  # Element dequeue
+  # Note: due to array, Array#shift method has O(n) time complexity
   pop = queue.shift
-  puts "出队元素 pop = #{pop}"
-  puts "出队后 queue = #{queue}"
+  puts "Dequeue element pop = #{pop}"
+  puts "After dequeue, queue = #{queue}"
 
-  # 获取队列的长度
+  # Get the length of the queue
   size = queue.length
-  puts "队列长度 size = #{size}"
+  puts "Queue length size = #{size}"
 
-  # 判断队列是否为空
+  # Check if the queue is empty
   is_empty = queue.empty?
-  puts "队列是否为空 = #{is_empty}"
+  puts "Is queue empty = #{is_empty}"
 end

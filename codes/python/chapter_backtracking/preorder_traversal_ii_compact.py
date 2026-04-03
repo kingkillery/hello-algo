@@ -12,31 +12,31 @@ from modules import TreeNode, print_tree, list_to_tree
 
 
 def pre_order(root: TreeNode):
-    """前序遍历：例题二"""
+    """Preorder traversal: Example 2"""
     if root is None:
         return
-    # 尝试
+    # Attempt
     path.append(root)
     if root.val == 7:
-        # 记录解
+        # Record solution
         res.append(list(path))
     pre_order(root.left)
     pre_order(root.right)
-    # 回退
+    # Backtrack
     path.pop()
 
 
 """Driver Code"""
 if __name__ == "__main__":
     root = list_to_tree([1, 7, 3, 4, 5, 6, 7])
-    print("\n初始化二叉树")
+    print("\nInitialize binary tree")
     print_tree(root)
 
-    # 前序遍历
+    # Preorder traversal
     path = list[TreeNode]()
     res = list[list[TreeNode]]()
     pre_order(root)
 
-    print("\n输出所有根节点到节点 7 的路径")
+    print("\nOutput all paths from root node to node 7")
     for path in res:
         print([node.val for node in path])

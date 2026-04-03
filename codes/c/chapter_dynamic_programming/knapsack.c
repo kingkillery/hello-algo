@@ -6,95 +6,95 @@
 
 #include "../utils/common.h"
 
-/* 求最大值 */
+/* Find maximum value */
 int myMax(int a, int b) {
     return a > b ? a : b;
 }
 
-/* 0-1 背包：暴力搜索 */
+/* 0-1 knapsack: Brute-force search */
 int knapsackDFS(int wgt[], int val[], int i, int c) {
-    // 若已选完所有物品或背包无剩余容量，则返回价值 0
+    // If all items have been selected or knapsack has no remaining capacity, return value 0
     if (i == 0 || c == 0) {
         return 0;
     }
-    // 若超过背包容量，则只能选择不放入背包
+    // If exceeds knapsack capacity, can only choose not to put it in
     if (wgt[i - 1] > c) {
         return knapsackDFS(wgt, val, i - 1, c);
     }
-    // 计算不放入和放入物品 i 的最大价值
+    // Calculate the maximum value of not putting in and putting in item i
     int no = knapsackDFS(wgt, val, i - 1, c);
     int yes = knapsackDFS(wgt, val, i - 1, c - wgt[i - 1]) + val[i - 1];
-    // 返回两种方案中价值更大的那一个
+    // Return the larger value of the two options
     return myMax(no, yes);
 }
 
-/* 0-1 背包：记忆化搜索 */
+/* 0-1 knapsack: Memoization search */
 int knapsackDFSMem(int wgt[], int val[], int memCols, int **mem, int i, int c) {
-    // 若已选完所有物品或背包无剩余容量，则返回价值 0
+    // If all items have been selected or knapsack has no remaining capacity, return value 0
     if (i == 0 || c == 0) {
         return 0;
     }
-    // 若已有记录，则直接返回
+    // If there's a record, return it directly
     if (mem[i][c] != -1) {
         return mem[i][c];
     }
-    // 若超过背包容量，则只能选择不放入背包
+    // If exceeds knapsack capacity, can only choose not to put it in
     if (wgt[i - 1] > c) {
         return knapsackDFSMem(wgt, val, memCols, mem, i - 1, c);
     }
-    // 计算不放入和放入物品 i 的最大价值
+    // Calculate the maximum value of not putting in and putting in item i
     int no = knapsackDFSMem(wgt, val, memCols, mem, i - 1, c);
     int yes = knapsackDFSMem(wgt, val, memCols, mem, i - 1, c - wgt[i - 1]) + val[i - 1];
-    // 记录并返回两种方案中价值更大的那一个
+    // Record and return the larger value of the two options
     mem[i][c] = myMax(no, yes);
     return mem[i][c];
 }
 
-/* 0-1 背包：动态规划 */
+/* 0-1 knapsack: Dynamic programming */
 int knapsackDP(int wgt[], int val[], int cap, int wgtSize) {
     int n = wgtSize;
-    // 初始化 dp 表
+    // Initialize dp table
     int **dp = malloc((n + 1) * sizeof(int *));
     for (int i = 0; i <= n; i++) {
         dp[i] = calloc(cap + 1, sizeof(int));
     }
-    // 状态转移
+    // State transition
     for (int i = 1; i <= n; i++) {
         for (int c = 1; c <= cap; c++) {
             if (wgt[i - 1] > c) {
-                // 若超过背包容量，则不选物品 i
+                // If exceeds knapsack capacity, don't select item i
                 dp[i][c] = dp[i - 1][c];
             } else {
-                // 不选和选物品 i 这两种方案的较大值
+                // The larger value between not selecting and selecting item i
                 dp[i][c] = myMax(dp[i - 1][c], dp[i - 1][c - wgt[i - 1]] + val[i - 1]);
             }
         }
     }
     int res = dp[n][cap];
-    // 释放内存
+    // Free memory
     for (int i = 0; i <= n; i++) {
         free(dp[i]);
     }
     return res;
 }
 
-/* 0-1 背包：空间优化后的动态规划 */
+/* 0-1 knapsack: Space-optimized dynamic programming */
 int knapsackDPComp(int wgt[], int val[], int cap, int wgtSize) {
     int n = wgtSize;
-    // 初始化 dp 表
+    // Initialize dp table
     int *dp = calloc(cap + 1, sizeof(int));
-    // 状态转移
+    // State transition
     for (int i = 1; i <= n; i++) {
-        // 倒序遍历
+        // Traverse in reverse order
         for (int c = cap; c >= 1; c--) {
             if (wgt[i - 1] <= c) {
-                // 不选和选物品 i 这两种方案的较大值
+                // The larger value between not selecting and selecting item i
                 dp[c] = myMax(dp[c], dp[c - wgt[i - 1]] + val[i - 1]);
             }
         }
     }
     int res = dp[cap];
-    // 释放内存
+    // Free memory
     free(dp);
     return res;
 }
@@ -107,31 +107,31 @@ int main() {
     int n = sizeof(wgt) / sizeof(wgt[0]);
     int wgtSize = n;
 
-    // 暴力搜索
+    // Brute-force search
     int res = knapsackDFS(wgt, val, n, cap);
-    printf("不超过背包容量的最大物品价值为 %d\n", res);
+    printf("Maximum item value not exceeding knapsack capacity is %d\n", res);
 
-    // 记忆化搜索
+    // Memoization search
     int **mem = malloc((n + 1) * sizeof(int *));
     for (int i = 0; i <= n; i++) {
         mem[i] = malloc((cap + 1) * sizeof(int));
         memset(mem[i], -1, (cap + 1) * sizeof(int));
     }
     res = knapsackDFSMem(wgt, val, cap + 1, mem, n, cap);
-    printf("不超过背包容量的最大物品价值为 %d\n", res);
-    // 释放内存
+    printf("Maximum item value not exceeding knapsack capacity is %d\n", res);
+    // Free memory
     for (int i = 0; i <= n; i++) {
         free(mem[i]);
     }
     free(mem);
 
-    // 动态规划
+    // Dynamic programming
     res = knapsackDP(wgt, val, cap, wgtSize);
-    printf("不超过背包容量的最大物品价值为 %d\n", res);
+    printf("Maximum item value not exceeding knapsack capacity is %d\n", res);
 
-    // 空间优化后的动态规划
+    // Space-optimized dynamic programming
     res = knapsackDPComp(wgt, val, cap, wgtSize);
-    printf("不超过背包容量的最大物品价值为 %d\n", res);
+    printf("Maximum item value not exceeding knapsack capacity is %d\n", res);
 
     return 0;
 }

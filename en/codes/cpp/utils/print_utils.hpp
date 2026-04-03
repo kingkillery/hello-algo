@@ -104,7 +104,7 @@ void showTrunks(Trunk *p) {
 }
 
 /**
- * 打印二叉树
+ * Print binary tree
  * This tree printer is borrowed from TECHIE DELIGHT
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */

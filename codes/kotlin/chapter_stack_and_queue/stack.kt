@@ -10,30 +10,30 @@ import java.util.*
 
 /* Driver Code */
 fun main() {
-    /* 初始化栈 */
+    /* Access top of the stack element */
     val stack = Stack<Int>()
 
-    /* 元素入栈 */
+    /* Elements push onto stack */
     stack.push(1)
     stack.push(3)
     stack.push(2)
     stack.push(5)
     stack.push(4)
-    println("栈 stack = $stack")
+    println("Stack stack = $stack")
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     val peek = stack.peek()
-    println("栈顶元素 peek = $peek")
+    println("Top element peek = $peek")
 
-    /* 元素出栈 */
+    /* Element pop from stack */
     val pop = stack.pop()
-    println("出栈元素 pop = $pop，出栈后 stack = $stack")
+    println("Pop element pop = $pop, after pop stack = $stack")
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     val size = stack.size
-    println("栈的长度 size = $size")
+    println("Stack length size = $size")
 
-    /* 判断是否为空 */
+    /* Check if empty */
     val isEmpty = stack.isEmpty()
-    println("栈是否为空 = $isEmpty")
+    println("Is stack empty = $isEmpty")
 }

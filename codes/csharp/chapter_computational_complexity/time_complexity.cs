@@ -8,13 +8,13 @@ namespace hello_algo.chapter_computational_complexity;
 
 public class time_complexity {
     void Algorithm(int n) {
-        int a = 1;  // +0（技巧 1）
-        a += n;  // +0（技巧 1）
-        // +n（技巧 2）
+        int a = 1;  // +0 (technique 1)
+        a += n;  // +0 (technique 1)
+        // +n (technique 2)
         for (int i = 0; i < 5 * n + 1; i++) {
             Console.WriteLine(0);
         }
-        // +n*n（技巧 3）
+        // +n*n (technique 3)
         for (int i = 0; i < 2 * n; i++) {
             for (int j = 0; j < n + 1; j++) {
                 Console.WriteLine(0);
@@ -22,26 +22,26 @@ public class time_complexity {
         }
     }
 
-    // 算法 A 时间复杂度：常数阶
+    // Algorithm A time complexity: constant
     void AlgorithmA(int n) {
         Console.WriteLine(0);
     }
 
-    // 算法 B 时间复杂度：线性阶
+    // Algorithm B time complexity: linear
     void AlgorithmB(int n) {
         for (int i = 0; i < n; i++) {
             Console.WriteLine(0);
         }
     }
 
-    // 算法 C 时间复杂度：常数阶
+    // Algorithm C time complexity: constant
     void AlgorithmC(int n) {
         for (int i = 0; i < 1000000; i++) {
             Console.WriteLine(0);
         }
     }
 
-    /* 常数阶 */
+    /* Constant order */
     int Constant(int n) {
         int count = 0;
         int size = 100000;
@@ -50,7 +50,7 @@ public class time_complexity {
         return count;
     }
 
-    /* 线性阶 */
+    /* Linear order */
     int Linear(int n) {
         int count = 0;
         for (int i = 0; i < n; i++)
@@ -58,20 +58,20 @@ public class time_complexity {
         return count;
     }
 
-    /* 线性阶（遍历数组） */
+    /* Linear order (traversing array) */
     int ArrayTraversal(int[] nums) {
         int count = 0;
-        // 循环次数与数组长度成正比
+        // Number of iterations is proportional to the array length
         foreach (int num in nums) {
             count++;
         }
         return count;
     }
 
-    /* 平方阶 */
+    /* Exponential order */
     int Quadratic(int n) {
         int count = 0;
-        // 循环次数与数据大小 n 成平方关系
+        // Number of iterations is quadratically related to the data size n
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
                 count++;
@@ -80,27 +80,27 @@ public class time_complexity {
         return count;
     }
 
-    /* 平方阶（冒泡排序） */
+    /* Quadratic order (bubble sort) */
     int BubbleSort(int[] nums) {
-        int count = 0;  // 计数器
-        // 外循环：未排序区间为 [0, i]
+        int count = 0;  // Counter
+        // Outer loop: unsorted range is [0, i]
         for (int i = nums.Length - 1; i > 0; i--) {
-            // 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+            // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
             for (int j = 0; j < i; j++) {
                 if (nums[j] > nums[j + 1]) {
-                    // 交换 nums[j] 与 nums[j + 1]
+                    // Swap nums[j] and nums[j + 1]
                     (nums[j + 1], nums[j]) = (nums[j], nums[j + 1]);
-                    count += 3;  // 元素交换包含 3 个单元操作
+                    count += 3;  // Element swap includes 3 unit operations
                 }
             }
         }
         return count;
     }
 
-    /* 指数阶（循环实现） */
+    /* Exponential order (loop implementation) */
     int Exponential(int n) {
         int count = 0, bas = 1;
-        // 细胞每轮一分为二，形成数列 1, 2, 4, 8, ..., 2^(n-1)
+        // Cells divide into two every round, forming sequence 1, 2, 4, 8, ..., 2^(n-1)
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < bas; j++) {
                 count++;
@@ -111,13 +111,13 @@ public class time_complexity {
         return count;
     }
 
-    /* 指数阶（递归实现） */
+    /* Exponential order (recursive implementation) */
     int ExpRecur(int n) {
         if (n == 1) return 1;
         return ExpRecur(n - 1) + ExpRecur(n - 1) + 1;
     }
 
-    /* 对数阶（循环实现） */
+    /* Logarithmic order (loop implementation) */
     int Logarithmic(int n) {
         int count = 0;
         while (n > 1) {
@@ -127,13 +127,13 @@ public class time_complexity {
         return count;
     }
 
-    /* 对数阶（递归实现） */
+    /* Logarithmic order (recursive implementation) */
     int LogRecur(int n) {
         if (n <= 1) return 0;
         return LogRecur(n / 2) + 1;
     }
 
-    /* 线性对数阶 */
+    /* Linearithmic order */
     int LinearLogRecur(int n) {
         if (n <= 1) return 1;
         int count = LinearLogRecur(n / 2) + LinearLogRecur(n / 2);
@@ -143,11 +143,11 @@ public class time_complexity {
         return count;
     }
 
-    /* 阶乘阶（递归实现） */
+    /* Factorial order (recursive implementation) */
     int FactorialRecur(int n) {
         if (n == 0) return 1;
         int count = 0;
-        // 从 1 个分裂出 n 个
+        // Split from 1 into n
         for (int i = 0; i < n; i++) {
             count += FactorialRecur(n - 1);
         }
@@ -156,40 +156,40 @@ public class time_complexity {
 
     [Test]
     public void Test() {
-        // 可以修改 n 运行，体会一下各种复杂度的操作数量变化趋势
+        // You can modify n to run and observe the trend of the number of operations for various complexities
         int n = 8;
-        Console.WriteLine("输入数据大小 n = " + n);
+        Console.WriteLine("Input data size n = " + n);
 
         int count = Constant(n);
-        Console.WriteLine("常数阶的操作数量 = " + count);
+        Console.WriteLine("Constant order operation count = " + count);
 
         count = Linear(n);
-        Console.WriteLine("线性阶的操作数量 = " + count);
+        Console.WriteLine("Linear order operation count = " + count);
         count = ArrayTraversal(new int[n]);
-        Console.WriteLine("线性阶（遍历数组）的操作数量 = " + count);
+        Console.WriteLine("Linear order (array traversal) operation count = " + count);
 
         count = Quadratic(n);
-        Console.WriteLine("平方阶的操作数量 = " + count);
+        Console.WriteLine("Quadratic order operation count = " + count);
         int[] nums = new int[n];
         for (int i = 0; i < n; i++)
             nums[i] = n - i;  // [n,n-1,...,2,1]
         count = BubbleSort(nums);
-        Console.WriteLine("平方阶（冒泡排序）的操作数量 = " + count);
+        Console.WriteLine("Quadratic order (bubble sort) operation count = " + count);
 
         count = Exponential(n);
-        Console.WriteLine("指数阶（循环实现）的操作数量 = " + count);
+        Console.WriteLine("Exponential order (loop implementation) operation count = " + count);
         count = ExpRecur(n);
-        Console.WriteLine("指数阶（递归实现）的操作数量 = " + count);
+        Console.WriteLine("Exponential order (recursive implementation) operation count = " + count);
 
         count = Logarithmic(n);
-        Console.WriteLine("对数阶（循环实现）的操作数量 = " + count);
+        Console.WriteLine("Logarithmic order (loop implementation) operation count = " + count);
         count = LogRecur(n);
-        Console.WriteLine("对数阶（递归实现）的操作数量 = " + count);
+        Console.WriteLine("Logarithmic order (recursive implementation) operation count = " + count);
 
         count = LinearLogRecur(n);
-        Console.WriteLine("线性对数阶（递归实现）的操作数量 = " + count);
+        Console.WriteLine("Linearithmic order (recursive implementation) operation count = " + count);
 
         count = FactorialRecur(n);
-        Console.WriteLine("阶乘阶（递归实现）的操作数量 = " + count);
+        Console.WriteLine("Factorial order (recursive implementation) operation count = " + count);
     }
 }

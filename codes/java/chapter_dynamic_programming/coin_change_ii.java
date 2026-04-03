@@ -7,23 +7,23 @@
 package chapter_dynamic_programming;
 
 public class coin_change_ii {
-    /* 零钱兑换 II：动态规划 */
+    /* Coin change II: Dynamic programming */
     static int coinChangeIIDP(int[] coins, int amt) {
         int n = coins.length;
-        // 初始化 dp 表
+        // Initialize dp table
         int[][] dp = new int[n + 1][amt + 1];
-        // 初始化首列
+        // Initialize first column
         for (int i = 0; i <= n; i++) {
             dp[i][0] = 1;
         }
-        // 状态转移
+        // State transition
         for (int i = 1; i <= n; i++) {
             for (int a = 1; a <= amt; a++) {
                 if (coins[i - 1] > a) {
-                    // 若超过目标金额，则不选硬币 i
+                    // If exceeds target amount, don't select coin i
                     dp[i][a] = dp[i - 1][a];
                 } else {
-                    // 不选和选硬币 i 这两种方案之和
+                    // Sum of the two options: not selecting and selecting coin i
                     dp[i][a] = dp[i - 1][a] + dp[i][a - coins[i - 1]];
                 }
             }
@@ -31,20 +31,20 @@ public class coin_change_ii {
         return dp[n][amt];
     }
 
-    /* 零钱兑换 II：空间优化后的动态规划 */
+    /* Coin change II: Space-optimized dynamic programming */
     static int coinChangeIIDPComp(int[] coins, int amt) {
         int n = coins.length;
-        // 初始化 dp 表
+        // Initialize dp table
         int[] dp = new int[amt + 1];
         dp[0] = 1;
-        // 状态转移
+        // State transition
         for (int i = 1; i <= n; i++) {
             for (int a = 1; a <= amt; a++) {
                 if (coins[i - 1] > a) {
-                    // 若超过目标金额，则不选硬币 i
+                    // If exceeds target amount, don't select coin i
                     dp[a] = dp[a];
                 } else {
-                    // 不选和选硬币 i 这两种方案之和
+                    // Sum of the two options: not selecting and selecting coin i
                     dp[a] = dp[a] + dp[a - coins[i - 1]];
                 }
             }
@@ -56,12 +56,12 @@ public class coin_change_ii {
         int[] coins = { 1, 2, 5 };
         int amt = 5;
 
-        // 动态规划
+        // Dynamic programming
         int res = coinChangeIIDP(coins, amt);
-        System.out.println("凑出目标金额的硬币组合数量为 " + res);
+        System.out.println("Number of coin combinations to make target amount is " + res);
 
-        // 空间优化后的动态规划
+        // Space-optimized dynamic programming
         res = coinChangeIIDPComp(coins, amt);
-        System.out.println("凑出目标金额的硬币组合数量为 " + res);
+        System.out.println("Number of coin combinations to make target amount is " + res);
     }
 }

@@ -14,88 +14,88 @@ import (
 )
 
 func testPush(h *intHeap, val int) {
-	// 调用 heap.Interface 的函数，来添加元素
+	// Call heap.Interface function to add element
 	heap.Push(h, val)
-	fmt.Printf("\n元素 %d 入堆后 \n", val)
+	fmt.Printf("\nAfter element %d pushes to heap \n", val)
 	PrintHeap(*h)
 }
 
 func testPop(h *intHeap) {
-	// 调用 heap.Interface 的函数，来移除元素
+	// Call heap.Interface function to remove element
 	val := heap.Pop(h)
-	fmt.Printf("\n堆顶元素 %d 出堆后 \n", val)
+	fmt.Printf("\nAfter heap top element %d pops from heap \n", val)
 	PrintHeap(*h)
 }
 
 func TestHeap(t *testing.T) {
-	/* 初始化堆 */
-	// 初始化大顶堆
+	/* Initialize heap */
+	// Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap
 	maxHeap := &intHeap{}
 	heap.Init(maxHeap)
-	/* 元素入堆 */
+	/* Element enters heap */
 	testPush(maxHeap, 1)
 	testPush(maxHeap, 3)
 	testPush(maxHeap, 2)
 	testPush(maxHeap, 5)
 	testPush(maxHeap, 4)
 
-	/* 获取堆顶元素 */
+	/* Check if heap is empty */
 	top := maxHeap.Top()
-	fmt.Printf("堆顶元素为 %d\n", top)
+	fmt.Printf("Heap top element is %d\n", top)
 
-	/* 堆顶元素出堆 */
+	/* Time complexity is O(n), not O(nlogn) */
 	testPop(maxHeap)
 	testPop(maxHeap)
 	testPop(maxHeap)
 	testPop(maxHeap)
 	testPop(maxHeap)
 
-	/* 获取堆大小 */
+	/* Get heap size */
 	size := len(*maxHeap)
-	fmt.Printf("堆元素数量为 %d\n", size)
+	fmt.Printf("Heap size is %d\n", size)
 
-	/* 判断堆是否为空 */
+	/* Check if heap is empty */
 	isEmpty := len(*maxHeap) == 0
-	fmt.Printf("堆是否为空 %t\n", isEmpty)
+	fmt.Printf("Is heap empty %t\n", isEmpty)
 }
 
 func TestMyHeap(t *testing.T) {
-	/* 初始化堆 */
-	// 初始化大顶堆
+	/* Initialize heap */
+	// Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap
 	maxHeap := newMaxHeap([]any{9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2})
-	fmt.Printf("输入数组并建堆后\n")
+	fmt.Printf("After input array and building heap\n")
 	maxHeap.print()
 
-	/* 获取堆顶元素 */
+	/* Check if heap is empty */
 	peek := maxHeap.peek()
-	fmt.Printf("\n堆顶元素为 %d\n", peek)
+	fmt.Printf("\nHeap top element is %d\n", peek)
 
-	/* 元素入堆 */
+	/* Element enters heap */
 	val := 7
 	maxHeap.push(val)
-	fmt.Printf("\n元素 %d 入堆后\n", val)
+	fmt.Printf("\nAfter element %d enters heap\n", val)
 	maxHeap.print()
 
-	/* 堆顶元素出堆 */
+	/* Time complexity is O(n), not O(nlogn) */
 	peek = maxHeap.pop()
-	fmt.Printf("\n堆顶元素 %d 出堆后\n", peek)
+	fmt.Printf("\nAfter heap top element %d exits heap\n", peek)
 	maxHeap.print()
 
-	/* 获取堆大小 */
+	/* Get heap size */
 	size := maxHeap.size()
-	fmt.Printf("\n堆元素数量为 %d\n", size)
+	fmt.Printf("\nHeap element count is %d\n", size)
 
-	/* 判断堆是否为空 */
+	/* Check if heap is empty */
 	isEmpty := maxHeap.isEmpty()
-	fmt.Printf("\n堆是否为空 %t\n", isEmpty)
+	fmt.Printf("\nIs heap empty %t\n", isEmpty)
 }
 
 func TestTopKHeap(t *testing.T) {
-	/* 初始化堆 */
-	// 初始化大顶堆
+	/* Initialize heap */
+	// Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap
 	nums := []int{1, 7, 6, 3, 2}
 	k := 3
 	res := topKHeap(nums, k)
-	fmt.Printf("最大的 " + strconv.Itoa(k) + " 个元素为")
+	fmt.Printf("The largest " + strconv.Itoa(k) + " elements are")
 	PrintHeap(*res)
 }

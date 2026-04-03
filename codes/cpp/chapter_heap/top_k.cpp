@@ -6,17 +6,17 @@
 
 #include "../utils/common.hpp"
 
-/* 基于堆查找数组中最大的 k 个元素 */
+/* Find the largest k elements in array based on heap */
 priority_queue<int, vector<int>, greater<int>> topKHeap(vector<int> &nums, int k) {
-    // 初始化小顶堆
+    // Python's heapq module implements min heap by default
     priority_queue<int, vector<int>, greater<int>> heap;
-    // 将数组的前 k 个元素入堆
+    // Enter the first k elements of array into heap
     for (int i = 0; i < k; i++) {
         heap.push(nums[i]);
     }
-    // 从第 k+1 个元素开始，保持堆的长度为 k
+    // Starting from the (k+1)th element, maintain heap length as k
     for (int i = k; i < nums.size(); i++) {
-        // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆
+        // If current element is greater than top element, top element exits heap, current element enters heap
         if (nums[i] > heap.top()) {
             heap.pop();
             heap.push(nums[i]);
@@ -31,7 +31,7 @@ int main() {
     int k = 3;
 
     priority_queue<int, vector<int>, greater<int>> res = topKHeap(nums, k);
-    cout << "最大的 " << k << " 个元素为: ";
+    cout << "The largest " << k << " elements are: ";
     printHeap(res);
 
     return 0;

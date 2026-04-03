@@ -6,39 +6,39 @@ Author: Blue Bean (lonnnnnnner@gmail.com)
 
 require_relative '../utils/list_node'
 
-### 线性查找（数组） ###
+### Linear search (array) ###
 def linear_search_array(nums, target)
-  # 遍历数组
+  # Traverse array
   for i in 0...nums.length
-    return i if nums[i] == target # 找到目标元素，返回其索引
+    return i if nums[i] == target # Found the target element, return its index
   end
 
-  -1 # 未找到目标元素，返回 -1
+  -1 # Target element not found, return -1
 end
 
-### 线性查找（链表） ###
+### Linear search (linked list) ###
 def linear_search_linkedlist(head, target)
-  # 遍历链表
+  # Traverse the linked list
   while head
-    return head if head.val == target # 找到目标节点，返回之
+    return head if head.val == target # Found the target node, return it
 
     head = head.next
   end
 
-  nil # 未找到目标节点，返回 None
+  nil # Target node not found, return None
 end
 
 ### Driver Code ###
 if __FILE__ == $0
   target = 3
 
-  # 在数组中执行线性查找
+  # Perform linear search in array
   nums = [1, 5, 3, 2, 4, 7, 5, 9, 10, 8]
   index = linear_search_array(nums, target)
-  puts "目标元素 3 的索引 = #{index}"
+  puts "Index of target element 3 = #{index}"
 
-  # 在链表中执行线性查找
+  # Perform linear search in linked list
   head = arr_to_linked_list(nums)
   node = linear_search_linkedlist(head, target)
-  puts "目标节点值 3 的对应节点对象为 #{node}"
+  puts "Node object for target value 3 is #{node}"
 end

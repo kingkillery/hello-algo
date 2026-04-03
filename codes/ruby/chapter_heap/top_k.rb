@@ -6,44 +6,44 @@ Author: Blue Bean (lonnnnnnner@gmail.com)
 
 require_relative "./my_heap"
 
-### 元素入堆 ###
+### Push element to heap ###
 def push_min_heap(heap, val)
-  # 元素取反
+  # Negate element
   heap.push(-val)
 end
 
-### 元素出堆 ###
+### Pop element from heap ###
 def pop_min_heap(heap)
-  # 元素取反
+  # Negate element
   -heap.pop
 end
 
-### 访问堆顶元素 ###
+### Access heap top element ###
 def peek_min_heap(heap)
-  # 元素取反
+  # Negate element
   -heap.peek
 end
 
-### 取出堆中元素 ###
+### Get elements from heap ###
 def get_min_heap(heap)
-  # 将堆中所有元素取反
+  # Negate all elements in heap
   heap.max_heap.map { |x| -x }
 end
 
-### 基于堆查找数组中最大的 k 个元素 ###
+### Find largest k elements in array using heap ###
 def top_k_heap(nums, k)
-  # 初始化小顶堆
-  # 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆
+  # Python's heapq module implements min heap by default
+  # Note: We negate all heap elements to simulate min heap using max heap
   max_heap = MaxHeap.new([])
 
-  # 将数组的前 k 个元素入堆
+  # Enter the first k elements of array into heap
   for i in 0...k
     push_min_heap(max_heap, nums[i])
   end
 
-  # 从第 k+1 个元素开始，保持堆的长度为 k
+  # Starting from the (k+1)th element, maintain heap length as k
   for i in k...nums.length
-    # 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆
+    # If current element is greater than top element, top element exits heap, current element enters heap
     if nums[i] > peek_min_heap(max_heap)
       pop_min_heap(max_heap)
       push_min_heap(max_heap, nums[i])
@@ -59,6 +59,6 @@ if __FILE__ == $0
   k = 3
 
   res = top_k_heap(nums, k)
-  puts "最大的 #{k} 个元素为"
+  puts "The largest #{k} elements are"
   print_heap(res)
 end

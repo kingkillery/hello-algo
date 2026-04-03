@@ -7,45 +7,45 @@ const inc = @import("include");
 
 // Driver Code
 pub fn main() !void {
-    // 初始化双向队列
+    // Driver Code
     const L = std.TailQueue(i32);
     var deque = L{};  
 
-    // 元素入队
+    // Although queue.Queue() is a proper queue class, it is not very convenient to use
     var node1 = L.Node{ .data = 2 };
     var node2 = L.Node{ .data = 5 };
     var node3 = L.Node{ .data = 4 };
     var node4 = L.Node{ .data = 3 };
     var node5 = L.Node{ .data = 1 };
-    deque.append(&node1);   // 添加至队尾
+    deque.append(&node1);   // Add to the rear of the queue
     deque.append(&node2);
     deque.append(&node3);
-    deque.prepend(&node4);  // 添加至队首
+    deque.prepend(&node4);  // Add to the front of the queue
     deque.prepend(&node5);
-    std.debug.print("双向队列 deque = ", .{});
+    std.debug.print("Double-ended queue deque = ", .{});
     inc.PrintUtil.printQueue(i32, deque);
 
-    // 访问元素
-    var peek_first = deque.first.?.data; // 队首元素
-    std.debug.print("\n队首元素 peek_first = {}", .{peek_first});
-    var peek_last = deque.last.?.data;   // 队尾元素
-    std.debug.print("\n队尾元素 peek_last = {}", .{peek_last});
+    // Initialize double-ended queue
+    var peek_first = deque.first.?.data; // Front element
+    std.debug.print("\nQueue front element peek_first = {}", .{peek_first});
+    var peek_last = deque.last.?.data;   // Rear element
+    std.debug.print("\nQueue rear element peek_last = {}", .{peek_last});
 
-    // 元素出队
-    var pop_first = deque.popFirst().?.data;    // 队首元素出队
-    std.debug.print("\n队首出队元素 pop_first = {}，队首出队后 deque = ", .{pop_first});
+    // Access front of the queue element
+    var pop_first = deque.popFirst().?.data;    // Dequeue front element
+    std.debug.print("\nFront dequeue element pop_first = {}, deque after front dequeue = ", .{pop_first});
     inc.PrintUtil.printQueue(i32, deque);
-    var pop_last = deque.pop().?.data;          // 队尾元素出队
-    std.debug.print("\n队尾出队元素 pop_last = {}，队尾出队后 deque = ", .{pop_last});
+    var pop_last = deque.pop().?.data;          // Dequeue rear element
+    std.debug.print("\nRear dequeue element pop_last = {}, deque after rear dequeue = ", .{pop_last});
     inc.PrintUtil.printQueue(i32, deque);
 
-    // 获取双向队列的长度
+    // Elements dequeue
     var size = deque.len;
-    std.debug.print("\n双向队列长度 size = {}", .{size});
+    std.debug.print("\nDouble-ended queue size = {}", .{size});
 
-    // 判断双向队列是否为空
+    // Get the length of the double-ended queue
     var is_empty = if (deque.len == 0) true else false;
-    std.debug.print("\n双向队列是否为空 = {}", .{is_empty});
+    std.debug.print("\nIs double-ended queue empty = {}", .{is_empty});
 
     _ = try std.io.getStdIn().reader().readByte();
 }

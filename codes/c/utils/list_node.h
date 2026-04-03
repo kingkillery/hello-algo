@@ -11,13 +11,13 @@
 extern "C" {
 #endif
 
-/* 链表节点结构体 */
+/* Linked list node structure */
 typedef struct ListNode {
-    int val;               // 节点值
-    struct ListNode *next; // 指向下一节点的引用
+    int val;               // Node value
+    struct ListNode *next; // Reference to next node
 } ListNode;
 
-/* 构造函数，初始化一个新节点 */
+/* Constructor, initialize a new node */
 ListNode *newListNode(int val) {
     ListNode *node;
     node = (ListNode *)malloc(sizeof(ListNode));
@@ -26,7 +26,7 @@ ListNode *newListNode(int val) {
     return node;
 }
 
-/* 将数组反序列化为链表 */
+/* Deserialize array to linked list */
 ListNode *arrToLinkedList(const int *arr, size_t size) {
     if (size <= 0) {
         return NULL;
@@ -41,9 +41,9 @@ ListNode *arrToLinkedList(const int *arr, size_t size) {
     return dummy->next;
 }
 
-/* 释放分配给链表的内存空间 */
+/* Free memory allocated to linked list */
 void freeMemoryLinkedList(ListNode *cur) {
-    // 释放内存
+    // Free memory
     ListNode *pre;
     while (cur != NULL) {
         pre = cur;

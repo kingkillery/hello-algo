@@ -6,107 +6,107 @@ Author: krahets (krahets@163.com)
 
 
 class ListNode:
-    """双向链表节点"""
+    """Doubly linked list node"""
 
     def __init__(self, val: int):
-        """构造方法"""
+        """Constructor"""
         self.val: int = val
-        self.next: ListNode | None = None  # 后继节点引用
-        self.prev: ListNode | None = None  # 前驱节点引用
+        self.next: ListNode | None = None  # Successor node reference
+        self.prev: ListNode | None = None  # Predecessor node reference
 
 
 class LinkedListDeque:
-    """基于双向链表实现的双向队列"""
+    """Double-ended queue based on doubly linked list implementation"""
 
     def __init__(self):
-        """构造方法"""
-        self._front: ListNode | None = None  # 头节点 front
-        self._rear: ListNode | None = None  # 尾节点 rear
-        self._size: int = 0  # 双向队列的长度
+        """Constructor"""
+        self._front: ListNode | None = None  # Head node front
+        self._rear: ListNode | None = None  # Tail node rear
+        self._size: int = 0  # Length of the double-ended queue
 
     def size(self) -> int:
-        """获取双向队列的长度"""
+        """Get the length of the double-ended queue"""
         return self._size
 
     def is_empty(self) -> bool:
-        """判断双向队列是否为空"""
+        """Check if the double-ended queue is empty"""
         return self._size == 0
 
     def push(self, num: int, is_front: bool):
-        """入队操作"""
+        """Enqueue operation"""
         node = ListNode(num)
-        # 若链表为空，则令 front 和 rear 都指向 node
+        # If the linked list is empty, make both front and rear point to node
         if self.is_empty():
             self._front = self._rear = node
-        # 队首入队操作
+        # Front of the queue enqueue operation
         elif is_front:
-            # 将 node 添加至链表头部
+            # Add node to the head of the linked list
             self._front.prev = node
             node.next = self._front
-            self._front = node  # 更新头节点
-        # 队尾入队操作
+            self._front = node  # Update head node
+        # Rear of the queue enqueue operation
         else:
-            # 将 node 添加至链表尾部
+            # Add node to the tail of the linked list
             self._rear.next = node
             node.prev = self._rear
-            self._rear = node  # 更新尾节点
-        self._size += 1  # 更新队列长度
+            self._rear = node  # Update tail node
+        self._size += 1  # Update queue length
 
     def push_first(self, num: int):
-        """队首入队"""
+        """Front of the queue enqueue"""
         self.push(num, True)
 
     def push_last(self, num: int):
-        """队尾入队"""
+        """Rear of the queue enqueue"""
         self.push(num, False)
 
     def pop(self, is_front: bool) -> int:
-        """出队操作"""
+        """Dequeue operation"""
         if self.is_empty():
-            raise IndexError("双向队列为空")
-        # 队首出队操作
+            raise IndexError("Double-ended queue is empty")
+        # Front of the queue dequeue operation
         if is_front:
-            val: int = self._front.val  # 暂存头节点值
-            # 删除头节点
+            val: int = self._front.val  # Temporarily store head node value
+            # Delete head node
             fnext: ListNode | None = self._front.next
             if fnext is not None:
                 fnext.prev = None
                 self._front.next = None
-            self._front = fnext  # 更新头节点
-        # 队尾出队操作
+            self._front = fnext  # Update head node
+        # Rear of the queue dequeue operation
         else:
-            val: int = self._rear.val  # 暂存尾节点值
-            # 删除尾节点
+            val: int = self._rear.val  # Temporarily store tail node value
+            # Delete tail node
             rprev: ListNode | None = self._rear.prev
             if rprev is not None:
                 rprev.next = None
                 self._rear.prev = None
-            self._rear = rprev  # 更新尾节点
-        self._size -= 1  # 更新队列长度
+            self._rear = rprev  # Update tail node
+        self._size -= 1  # Update queue length
         return val
 
     def pop_first(self) -> int:
-        """队首出队"""
+        """Front of the queue dequeue"""
         return self.pop(True)
 
     def pop_last(self) -> int:
-        """队尾出队"""
+        """Rear of the queue dequeue"""
         return self.pop(False)
 
     def peek_first(self) -> int:
-        """访问队首元素"""
+        """Access front of the queue element"""
         if self.is_empty():
-            raise IndexError("双向队列为空")
+            raise IndexError("Double-ended queue is empty")
         return self._front.val
 
     def peek_last(self) -> int:
-        """访问队尾元素"""
+        """Access rear of the queue element"""
         if self.is_empty():
-            raise IndexError("双向队列为空")
+            raise IndexError("Double-ended queue is empty")
         return self._rear.val
 
     def to_array(self) -> list[int]:
-        """返回数组用于打印"""
+        """Return array for printing"""
         node = self._front
         res = [0] * self.size()
         for i in range(self.size()):
@@ -117,35 +117,35 @@ class LinkedListDeque:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化双向队列
+    # Initialize double-ended queue
     deque = LinkedListDeque()
     deque.push_last(3)
     deque.push_last(2)
     deque.push_last(5)
-    print("双向队列 deque =", deque.to_array())
+    print("double-ended queue deque =", deque.to_array())
 
-    # 访问元素
+    # Access elements
     peek_first: int = deque.peek_first()
-    print("队首元素 peek_first =", peek_first)
+    print("Front of the queue element peek_first =", peek_first)
     peek_last: int = deque.peek_last()
-    print("队尾元素 peek_last =", peek_last)
+    print("Rear of the queue element peek_last =", peek_last)
 
-    # 元素入队
+    # Elements enqueue
     deque.push_last(4)
-    print("元素 4 队尾入队后 deque =", deque.to_array())
+    print("Element 4 rear enqueue after deque =", deque.to_array())
     deque.push_first(1)
-    print("元素 1 队首入队后 deque =", deque.to_array())
+    print("Element 1 front enqueue after deque =", deque.to_array())
 
-    # 元素出队
+    # Elements dequeue
     pop_last: int = deque.pop_last()
-    print("队尾出队元素 =", pop_last, "，队尾出队后 deque =", deque.to_array())
+    print("Rear dequeued element =", pop_last, ", rear dequeue after deque =", deque.to_array())
     pop_first: int = deque.pop_first()
-    print("队首出队元素 =", pop_first, "，队首出队后 deque =", deque.to_array())
+    print("Front dequeued element =", pop_first, ", front dequeue after deque =", deque.to_array())
 
-    # 获取双向队列的长度
+    # Get the length of the double-ended queue
     size: int = deque.size()
-    print("双向队列长度 size =", size)
+    print("Length of the double-ended queue size =", size)
 
-    # 判断双向队列是否为空
+    # Check if the double-ended queue is empty
     is_empty: bool = deque.is_empty()
-    print("双向队列是否为空 =", is_empty)
+    print("Is the double-ended queue empty =", is_empty)

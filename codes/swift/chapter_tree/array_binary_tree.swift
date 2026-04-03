@@ -6,48 +6,48 @@
 
 import utils
 
-/* 数组表示下的二叉树类 */
+/* Binary tree class represented by array */
 class ArrayBinaryTree {
     private var tree: [Int?]
 
-    /* 构造方法 */
+    /* Constructor */
     init(arr: [Int?]) {
         tree = arr
     }
 
-    /* 列表容量 */
+    /* List capacity */
     func size() -> Int {
         tree.count
     }
 
-    /* 获取索引为 i 节点的值 */
+    /* Get value of node at index i */
     func val(i: Int) -> Int? {
-        // 若索引越界，则返回 null ，代表空位
+        // If index out of bounds, return null to represent empty position
         if i < 0 || i >= size() {
             return nil
         }
         return tree[i]
     }
 
-    /* 获取索引为 i 节点的左子节点的索引 */
+    /* Get index of left child node of node at index i */
     func left(i: Int) -> Int {
         2 * i + 1
     }
 
-    /* 获取索引为 i 节点的右子节点的索引 */
+    /* Get index of right child node of node at index i */
     func right(i: Int) -> Int {
         2 * i + 2
     }
 
-    /* 获取索引为 i 节点的父节点的索引 */
+    /* Get index of parent node of node at index i */
     func parent(i: Int) -> Int {
         (i - 1) / 2
     }
 
-    /* 层序遍历 */
+    /* Level-order traversal */
     func levelOrder() -> [Int] {
         var res: [Int] = []
-        // 直接遍历数组
+        // Traverse array directly
         for i in 0 ..< size() {
             if let val = val(i: i) {
                 res.append(val)
@@ -56,43 +56,43 @@ class ArrayBinaryTree {
         return res
     }
 
-    /* 深度优先遍历 */
+    /* Depth-first traversal */
     private func dfs(i: Int, order: String, res: inout [Int]) {
-        // 若为空位，则返回
+        // If empty position, return
         guard let val = val(i: i) else {
             return
         }
-        // 前序遍历
+        // Preorder traversal
         if order == "pre" {
             res.append(val)
         }
         dfs(i: left(i: i), order: order, res: &res)
-        // 中序遍历
+        // Inorder traversal
         if order == "in" {
             res.append(val)
         }
         dfs(i: right(i: i), order: order, res: &res)
-        // 后序遍历
+        // Postorder traversal
         if order == "post" {
             res.append(val)
         }
     }
 
-    /* 前序遍历 */
+    /* Preorder traversal */
     func preOrder() -> [Int] {
         var res: [Int] = []
         dfs(i: 0, order: "pre", res: &res)
         return res
     }
 
-    /* 中序遍历 */
+    /* Inorder traversal */
     func inOrder() -> [Int] {
         var res: [Int] = []
         dfs(i: 0, order: "in", res: &res)
         return res
     }
 
-    /* 后序遍历 */
+    /* Postorder traversal */
     func postOrder() -> [Int] {
         var res: [Int] = []
         dfs(i: 0, order: "post", res: &res)
@@ -104,38 +104,38 @@ class ArrayBinaryTree {
 enum _ArrayBinaryTree {
     /* Driver Code */
     static func main() {
-        // 初始化二叉树
-        // 这里借助了一个从数组直接生成二叉树的函数
+        // Initialize binary tree
+        // Here we use a function to generate a binary tree directly from an array
         let arr = [1, 2, 3, 4, nil, 6, 7, 8, 9, nil, nil, 12, nil, nil, 15]
 
         let root = TreeNode.listToTree(arr: arr)
-        print("\n初始化二叉树\n")
-        print("二叉树的数组表示：")
+        print("\nInitialize binary tree\n")
+        print("Array representation of binary tree:")
         print(arr)
-        print("二叉树的链表表示：")
+        print("Linked list representation of binary tree:")
         PrintUtil.printTree(root: root)
 
-        // 数组表示下的二叉树类
+        // Binary tree class represented by array
         let abt = ArrayBinaryTree(arr: arr)
 
-        // 访问节点
+        // Access node
         let i = 1
         let l = abt.left(i: i)
         let r = abt.right(i: i)
         let p = abt.parent(i: i)
-        print("\n当前节点的索引为 \(i) ，值为 \(abt.val(i: i) as Any)")
-        print("其左子节点的索引为 \(l) ，值为 \(abt.val(i: l) as Any)")
-        print("其右子节点的索引为 \(r) ，值为 \(abt.val(i: r) as Any)")
-        print("其父节点的索引为 \(p) ，值为 \(abt.val(i: p) as Any)")
+        print("\nCurrent node index is \(i), value is \(abt.val(i: i) as Any)")
+        print("Its left child index is \(l), value is \(abt.val(i: l) as Any)")
+        print("Its right child index is \(r), value is \(abt.val(i: r) as Any)")
+        print("Its parent node index is \(p), value is \(abt.val(i: p) as Any)")
 
-        // 遍历树
+        // Traverse tree
         var res = abt.levelOrder()
-        print("\n层序遍历为：\(res)")
+        print("\nLevel-order traversal is: \(res)")
         res = abt.preOrder()
-        print("前序遍历为：\(res)")
+        print("Pre-order traversal is: \(res)")
         res = abt.inOrder()
-        print("中序遍历为：\(res)")
+        print("In-order traversal is: \(res)")
         res = abt.postOrder()
-        print("后序遍历为：\(res)")
+        print("Post-order traversal is: \(res)")
     }
 }

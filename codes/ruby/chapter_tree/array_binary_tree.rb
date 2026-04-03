@@ -7,46 +7,46 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 require_relative '../utils/tree_node'
 require_relative '../utils/print_util'
 
-### 数组表示下的二叉树类 ###
+### Array representation of binary tree class ###
 class ArrayBinaryTree
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize(arr)
     @tree = arr.to_a
   end
 
-  ### 列表容量 ###
+  ### List capacity ###
   def size
     @tree.length
   end
 
-  ### 获取索引为 i 节点的值 ###
+  ### Get value of node at index i ###
   def val(i)
-    # 若索引越界，则返回 nil ，代表空位
+    # Return nil if index out of bounds, representing empty position
     return if i < 0 || i >= size
 
     @tree[i]
   end
 
-  ### 获取索引为 i 节点的左子节点的索引 ###
+  ### Get left child index of node at index i ###
   def left(i)
     2 * i + 1
   end
 
-  ### 获取索引为 i 节点的右子节点的索引 ###
+  ### Get right child index of node at index i ###
   def right(i)
     2 * i + 2
   end
 
-  ### 获取索引为 i 节点的父节点的索引 ###
+  ### Get parent node index of node at index i ###
   def parent(i)
     (i - 1) / 2
   end
 
-  ### 层序遍历 ###
+  ### Level-order traversal ###
   def level_order
     @res = []
 
-    # 直接遍历数组
+    # Traverse array directly
     for i in 0...size
       @res << val(i) unless val(i).nil?
     end
@@ -54,34 +54,34 @@ class ArrayBinaryTree
     @res
   end
 
-  ### 深度优先遍历 ###
+  ### Depth-first traversal ###
   def dfs(i, order)
     return if val(i).nil?
-    # 前序遍历
+    # Preorder traversal
     @res << val(i) if order == :pre
     dfs(left(i), order)
-    # 中序遍历
+    # Inorder traversal
     @res << val(i) if order == :in
     dfs(right(i), order)
-    # 后序遍历
+    # Postorder traversal
     @res << val(i) if order == :post
   end
 
-  ### 前序遍历 ###
+  ### Pre-order traversal ###
   def pre_order
     @res = []
     dfs(0, :pre)
     @res
   end
 
-  ### 中序遍历 ###
+  ### In-order traversal ###
   def in_order
     @res = []
     dfs(0, :in)
     @res
   end
 
-  ### 后序遍历 ###
+  ### Post-order traversal ###
   def post_order
     @res = []
     dfs(0, :post)
@@ -91,34 +91,34 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化二叉树
-  # 这里借助了一个从数组直接生成二叉树的函数
+  # Initialize binary tree
+  # Here we use a function to generate a binary tree directly from an array
   arr = [1, 2, 3, 4, nil, 6, 7, 8, 9, nil, nil, 12, nil, nil, 15]
   root = arr_to_tree(arr)
-  puts "\n初始化二叉树\n\n"
-  puts '二叉树的数组表示：'
+  puts "\nInitialize binary tree\n\n"
+  puts 'Array representation of binary tree:'
   pp arr
-  puts '二叉树的链表表示：'
+  puts 'Linked list representation of binary tree:'
   print_tree(root)
 
-  # 数组表示下的二叉树类
+  # Binary tree class represented by array
   abt = ArrayBinaryTree.new(arr)
 
-  # 访问节点
+  # Access node
   i = 1
   l, r, _p = abt.left(i), abt.right(i), abt.parent(i)
-  puts "\n当前节点的索引为 #{i} ，值为 #{abt.val(i).inspect}"
-  puts "其左子节点的索引为 #{l} ，值为 #{abt.val(l).inspect}"
-  puts "其右子节点的索引为 #{r} ，值为 #{abt.val(r).inspect}"
-  puts "其父节点的索引为 #{_p} ，值为 #{abt.val(_p).inspect}"
+  puts "\nCurrent node index is #{i}, value is #{abt.val(i).inspect}"
+  puts "Left child index is #{l}, value is #{abt.val(l).inspect}"
+  puts "Right child index is #{r}, value is #{abt.val(r).inspect}"
+  puts "Parent node index is #{_p}, value is #{abt.val(_p).inspect}"
 
-  # 遍历树
+  # Traverse tree
   res = abt.level_order
-  puts "\n层序遍历为： #{res}"
+  puts "\nLevel-order traversal is: #{res}"
   res = abt.pre_order
-  puts "前序遍历为： #{res}"
+  puts "Pre-order traversal is: #{res}"
   res = abt.in_order
-  puts "中序遍历为： #{res}"
+  puts "In-order traversal is: #{res}"
   res = abt.post_order
-  puts "后序遍历为： #{res}"
+  puts "Post-order traversal is: #{res}"
 end

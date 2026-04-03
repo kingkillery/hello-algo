@@ -11,7 +11,7 @@
 
 using namespace std;
 
-/* 链表节点 */
+/* Linked list node */
 struct ListNode {
     int val;
     ListNode *next;
@@ -19,7 +19,7 @@ struct ListNode {
     }
 };
 
-/* 将列表反序列化为链表 */
+/* Deserialize a list into a linked list */
 ListNode *vecToLinkedList(vector<int> list) {
     ListNode *dum = new ListNode(0);
     ListNode *head = dum;
@@ -30,9 +30,9 @@ ListNode *vecToLinkedList(vector<int> list) {
     return dum->next;
 }
 
-/* 释放分配给链表的内存空间 */
+/* Free memory allocated to linked list */
 void freeMemoryLinkedList(ListNode *cur) {
-    // 释放内存
+    // Free memory
     ListNode *pre;
     while (cur != nullptr) {
         pre = cur;

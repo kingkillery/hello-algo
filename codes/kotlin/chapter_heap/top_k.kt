@@ -9,17 +9,17 @@ package chapter_heap
 import utils.printHeap
 import java.util.*
 
-/* 基于堆查找数组中最大的 k 个元素 */
+/* Find the largest k elements in array based on heap */
 fun topKHeap(nums: IntArray, k: Int): Queue<Int> {
-    // 初始化小顶堆
+    // Python's heapq module implements min heap by default
     val heap = PriorityQueue<Int>()
-    // 将数组的前 k 个元素入堆
+    // Enter the first k elements of array into heap
     for (i in 0..<k) {
         heap.offer(nums[i])
     }
-    // 从第 k+1 个元素开始，保持堆的长度为 k
+    // Starting from the (k+1)th element, maintain heap length as k
     for (i in k..<nums.size) {
-        // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆
+        // If current element is greater than top element, top element exits heap, current element enters heap
         if (nums[i] > heap.peek()) {
             heap.poll()
             heap.offer(nums[i])
@@ -33,6 +33,6 @@ fun main() {
     val nums = intArrayOf(1, 7, 6, 3, 2)
     val k = 3
     val res = topKHeap(nums, k)
-    println("最大的 $k 个元素为")
+    println("The largest $k elements are")
     printHeap(res)
 }

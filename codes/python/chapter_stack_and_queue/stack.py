@@ -6,31 +6,31 @@ Author: Peng Chen (pengchzn@gmail.com)
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化栈
-    # Python 没有内置的栈类，可以把 list 当作栈来使用
+    # Initialize stack
+    # Python does not have a built-in stack class, we can use list as a stack
     stack: list[int] = []
 
-    # 元素入栈
+    # Elements push onto stack
     stack.append(1)
     stack.append(3)
     stack.append(2)
     stack.append(5)
     stack.append(4)
-    print("栈 stack =", stack)
+    print("stack =", stack)
 
-    # 访问栈顶元素
+    # Access top of the stack element
     peek: int = stack[-1]
-    print("栈顶元素 peek =", peek)
+    print("Top of the stack element peek =", peek)
 
-    # 元素出栈
+    # Element pop from stack
     pop: int = stack.pop()
-    print("出栈元素 pop =", pop)
-    print("出栈后 stack =", stack)
+    print("Popped element pop =", pop)
+    print("After pop stack =", stack)
 
-    # 获取栈的长度
+    # Get the length of the stack
     size: int = len(stack)
-    print("栈的长度 size =", size)
+    print("Length of the stack size =", size)
 
-    # 判断是否为空
+    # Check if it is empty
     is_empty: bool = len(stack) == 0
-    print("栈是否为空 =", is_empty)
+    print("Is the stack empty =", is_empty)

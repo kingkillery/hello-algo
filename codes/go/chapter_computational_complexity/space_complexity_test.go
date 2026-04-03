@@ -12,15 +12,15 @@ import (
 
 func TestSpaceComplexity(t *testing.T) {
 	n := 5
-	// 常数阶
+	// Constant order
 	spaceConstant(n)
-	// 线性阶
+	// Linear order
 	spaceLinear(n)
 	spaceLinearRecur(n)
-	// 平方阶
+	// Exponential order
 	spaceQuadratic(n)
 	spaceQuadraticRecur(n)
-	// 指数阶
+	// Exponential order
 	root := buildTree(n)
 	PrintTree(root)
 }

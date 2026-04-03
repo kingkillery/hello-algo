@@ -6,7 +6,7 @@
 
 #include "../utils/common.h"
 
-/* 方法一：暴力枚举 */
+/* Method 1: Brute force enumeration */
 int *twoSumBruteForce(int *nums, int numsSize, int target, int *returnSize) {
     for (int i = 0; i < numsSize; ++i) {
         for (int j = i + 1; j < numsSize; ++j) {
@@ -22,21 +22,21 @@ int *twoSumBruteForce(int *nums, int numsSize, int target, int *returnSize) {
     return NULL;
 }
 
-/* 哈希表 */
+/* Hash table */
 typedef struct {
     int key;
     int val;
-    UT_hash_handle hh; // 基于 uthash.h 实现
+    UT_hash_handle hh; // Implemented using uthash.h
 } HashTable;
 
-/* 哈希表查询 */
+/* Hash table lookup */
 HashTable *find(HashTable *h, int key) {
     HashTable *tmp;
     HASH_FIND_INT(h, &key, tmp);
     return tmp;
 }
 
-/* 哈希表元素插入 */
+/* Hash table element insertion */
 void insert(HashTable **h, int key, int val) {
     HashTable *t = find(*h, key);
     if (t == NULL) {
@@ -48,7 +48,7 @@ void insert(HashTable **h, int key, int val) {
     }
 }
 
-/* 方法二：辅助哈希表 */
+/* Method 2: Auxiliary hash table */
 int *twoSumHashTable(int *nums, int numsSize, int target, int *returnSize) {
     HashTable *hashtable = NULL;
     for (int i = 0; i < numsSize; i++) {
@@ -73,13 +73,13 @@ int main() {
     // ====== Driver Code ======
     int returnSize;
     int *res = twoSumBruteForce(nums, sizeof(nums) / sizeof(int), target, &returnSize);
-    // 方法一
-    printf("方法一 res = ");
+    // Method 1
+    printf("Method 1 res = ");
     printArray(res, returnSize);
 
-    // 方法二
+    // Method 2
     res = twoSumHashTable(nums, sizeof(nums) / sizeof(int), target, &returnSize);
-    printf("方法二 res = ");
+    printf("Method 2 res = ");
     printArray(res, returnSize);
 
     return 0;

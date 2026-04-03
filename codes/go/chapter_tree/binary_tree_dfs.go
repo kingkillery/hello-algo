@@ -10,34 +10,34 @@ import (
 
 var nums []any
 
-/* 前序遍历 */
+/* Preorder traversal */
 func preOrder(node *TreeNode) {
 	if node == nil {
 		return
 	}
-	// 访问优先级：根节点 -> 左子树 -> 右子树
+	// Visit priority: root node -> left subtree -> right subtree
 	nums = append(nums, node.Val)
 	preOrder(node.Left)
 	preOrder(node.Right)
 }
 
-/* 中序遍历 */
+/* Inorder traversal */
 func inOrder(node *TreeNode) {
 	if node == nil {
 		return
 	}
-	// 访问优先级：左子树 -> 根节点 -> 右子树
+	// Visit priority: left subtree -> root node -> right subtree
 	inOrder(node.Left)
 	nums = append(nums, node.Val)
 	inOrder(node.Right)
 }
 
-/* 后序遍历 */
+/* Postorder traversal */
 func postOrder(node *TreeNode) {
 	if node == nil {
 		return
 	}
-	// 访问优先级：左子树 -> 右子树 -> 根节点
+	// Visit priority: left subtree -> right subtree -> root node
 	postOrder(node.Left)
 	postOrder(node.Right)
 	nums = append(nums, node.Val)

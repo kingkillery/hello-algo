@@ -13,11 +13,11 @@ func TestCoinChange(t *testing.T) {
 	coins := []int{1, 2, 5}
 	amt := 4
 
-	// 动态规划
+	// Dynamic programming
 	res := coinChangeDP(coins, amt)
-	fmt.Printf("凑到目标金额所需的最少硬币数量为 %d\n", res)
+	fmt.Printf("Minimum number of coins needed to make target amount is %d\n", res)
 
-	// 空间优化后的动态规划
+	// Space-optimized dynamic programming
 	res = coinChangeDPComp(coins, amt)
-	fmt.Printf("凑到目标金额所需的最少硬币数量为 %d\n", res)
+	fmt.Printf("Minimum number of coins needed to make target amount is %d\n", res)
 }

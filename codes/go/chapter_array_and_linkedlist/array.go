@@ -8,65 +8,65 @@ import (
 	"math/rand"
 )
 
-/* 随机访问元素 */
+/* Random access to element */
 func randomAccess(nums []int) (randomNum int) {
-	// 在区间 [0, nums.length) 中随机抽取一个数字
+	// Randomly select a number in the interval [0, nums.length)
 	randomIndex := rand.Intn(len(nums))
-	// 获取并返回随机元素
+	// Retrieve and return the random element
 	randomNum = nums[randomIndex]
 	return
 }
 
-/* 扩展数组长度 */
+/* Extend array length */
 func extend(nums []int, enlarge int) []int {
-	// 初始化一个扩展长度后的数组
+	// Initialize an array with extended length
 	res := make([]int, len(nums)+enlarge)
-	// 将原数组中的所有元素复制到新数组
+	// Copy all elements from the original array to the new array
 	for i, num := range nums {
 		res[i] = num
 	}
-	// 返回扩展后的新数组
+	// Return the extended new array
 	return res
 }
 
-/* 在数组的索引 index 处插入元素 num */
+/* Insert element num at index index in the array */
 func insert(nums []int, num int, index int) {
-	// 把索引 index 以及之后的所有元素向后移动一位
+	// Move all elements at and after index index backward by one position
 	for i := len(nums) - 1; i > index; i-- {
 		nums[i] = nums[i-1]
 	}
-	// 将 num 赋给 index 处的元素
+	// Assign num to the element at index index
 	nums[index] = num
 }
 
-/* 删除索引 index 处的元素 */
+/* Remove the element at index index */
 func remove(nums []int, index int) {
-	// 把索引 index 之后的所有元素向前移动一位
+	// Move all elements after index index forward by one position
 	for i := index; i < len(nums)-1; i++ {
 		nums[i] = nums[i+1]
 	}
 }
 
-/* 遍历数组 */
+/* Traverse array */
 func traverse(nums []int) {
 	count := 0
-	// 通过索引遍历数组
+	// Traverse array by index
 	for i := 0; i < len(nums); i++ {
 		count += nums[i]
 	}
 	count = 0
-	// 直接遍历数组元素
+	// Direct traversal of array elements
 	for _, num := range nums {
 		count += num
 	}
-	// 同时遍历数据索引和元素
+	// Traverse simultaneously data index and elements
 	for i, num := range nums {
 		count += nums[i]
 		count += num
 	}
 }
 
-/* 在数组中查找指定元素 */
+/* Find the specified element in the array */
 func find(nums []int, target int) (index int) {
 	index = -1
 	for i := 0; i < len(nums); i++ {

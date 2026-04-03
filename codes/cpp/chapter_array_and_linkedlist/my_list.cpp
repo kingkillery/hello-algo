@@ -6,109 +6,109 @@
 
 #include "../utils/common.hpp"
 
-/* 列表类 */
+/* List class */
 class MyList {
   private:
-    int *arr;             // 数组（存储列表元素）
-    int arrCapacity = 10; // 列表容量
-    int arrSize = 0;      // 列表长度（当前元素数量）
-    int extendRatio = 2;   // 每次列表扩容的倍数
+    int *arr;             // Array (stores list elements)
+    int arrCapacity = 10; // List capacity
+    int arrSize = 0;      // List length (current number of elements)
+    int extendRatio = 2;   // Multiple by which the list capacity is extended each time
 
   public:
-    /* 构造方法 */
+    /* Constructor */
     MyList() {
         arr = new int[arrCapacity];
     }
 
-    /* 析构方法 */
+    /* Destructor */
     ~MyList() {
         delete[] arr;
     }
 
-    /* 获取列表长度（当前元素数量）*/
+    /* Get list length (current number of elements)*/
     int size() {
         return arrSize;
     }
 
-    /* 获取列表容量 */
+    /* Get list capacity */
     int capacity() {
         return arrCapacity;
     }
 
-    /* 访问元素 */
+    /* Update element */
     int get(int index) {
-        // 索引如果越界，则抛出异常，下同
+        // If the index is out of bounds, throw an exception, as below
         if (index < 0 || index >= size())
-            throw out_of_range("索引越界");
+            throw out_of_range("Index out of bounds");
         return arr[index];
     }
 
-    /* 更新元素 */
+    /* Add elements at the end */
     void set(int index, int num) {
         if (index < 0 || index >= size())
-            throw out_of_range("索引越界");
+            throw out_of_range("Index out of bounds");
         arr[index] = num;
     }
 
-    /* 在尾部添加元素 */
+    /* Direct traversal of list elements */
     void add(int num) {
-        // 元素数量超出容量时，触发扩容机制
+        // When the number of elements exceeds capacity, trigger the extension mechanism
         if (size() == capacity())
             extendCapacity();
         arr[size()] = num;
-        // 更新元素数量
+        // Update the number of elements
         arrSize++;
     }
 
-    /* 在中间插入元素 */
+    /* Sort list */
     void insert(int index, int num) {
         if (index < 0 || index >= size())
-            throw out_of_range("索引越界");
-        // 元素数量超出容量时，触发扩容机制
+            throw out_of_range("Index out of bounds");
+        // When the number of elements exceeds capacity, trigger the extension mechanism
         if (size() == capacity())
             extendCapacity();
-        // 将索引 index 以及之后的元素都向后移动一位
+        // Move all elements after index index forward by one position
         for (int j = size() - 1; j >= index; j--) {
             arr[j + 1] = arr[j];
         }
         arr[index] = num;
-        // 更新元素数量
+        // Update the number of elements
         arrSize++;
     }
 
-    /* 删除元素 */
+    /* Remove element */
     int remove(int index) {
         if (index < 0 || index >= size())
-            throw out_of_range("索引越界");
+            throw out_of_range("Index out of bounds");
         int num = arr[index];
-        // 将索引 index 之后的元素都向前移动一位
+        // Create a new array with length _extend_ratio times the original array, and copy the original array to the new array
         for (int j = index; j < size() - 1; j++) {
             arr[j] = arr[j + 1];
         }
-        // 更新元素数量
+        // Update the number of elements
         arrSize--;
-        // 返回被删除的元素
+        // Return the removed element
         return num;
     }
 
-    /* 列表扩容 */
+    /* Driver Code */
     void extendCapacity() {
-        // 新建一个长度为原数组 extendRatio 倍的新数组
+        // Create a new array with length extendRatio times the original array
         int newCapacity = capacity() * extendRatio;
         int *tmp = arr;
         arr = new int[newCapacity];
-        // 将原数组中的所有元素复制到新数组
+        // Copy all elements from the original array to the new array
         for (int i = 0; i < size(); i++) {
             arr[i] = tmp[i];
         }
-        // 释放内存
+        // Free memory
         delete[] tmp;
         arrCapacity = newCapacity;
     }
 
-    /* 将列表转换为 Vector 用于打印 */
+    /* Convert list to Vector for printing */
     vector<int> toVector() {
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         vector<int> vec(size());
         for (int i = 0; i < size(); i++) {
             vec[i] = arr[i];
@@ -119,52 +119,52 @@ class MyList {
 
 /* Driver Code */
 int main() {
-    /* 初始化列表 */
+    /* Initialize list */
     MyList *nums = new MyList();
-    /* 在尾部添加元素 */
+    /* Direct traversal of list elements */
     nums->add(1);
     nums->add(3);
     nums->add(2);
     nums->add(5);
     nums->add(4);
-    cout << "列表 nums = ";
+    cout << "List nums = ";
     vector<int> vec = nums->toVector();
     printVector(vec);
-    cout << "容量 = " << nums->capacity() << " ，长度 = " << nums->size() << endl;
+    cout << "Capacity = " << nums->capacity() << ", length = " << nums->size() << endl;
 
-    /* 在中间插入元素 */
+    /* Sort list */
     nums->insert(3, 6);
-    cout << "在索引 3 处插入数字 6 ，得到 nums = ";
+    cout << "Insert number 6 at index 3, resulting in nums = ";
     vec = nums->toVector();
     printVector(vec);
 
-    /* 删除元素 */
+    /* Remove element */
     nums->remove(3);
-    cout << "删除索引 3 处的元素，得到 nums = ";
+    cout << "Remove element at index 3, resulting in nums = ";
     vec = nums->toVector();
     printVector(vec);
 
-    /* 访问元素 */
+    /* Update element */
     int num = nums->get(1);
-    cout << "访问索引 1 处的元素，得到 num = " << num << endl;
+    cout << "Access element at index 1, get num = " << num << endl;
 
-    /* 更新元素 */
+    /* Add elements at the end */
     nums->set(1, 0);
-    cout << "将索引 1 处的元素更新为 0 ，得到 nums = ";
+    cout << "Update element at index 1 to 0, resulting in nums = ";
     vec = nums->toVector();
     printVector(vec);
 
-    /* 测试扩容机制 */
+    /* Test capacity expansion mechanism */
     for (int i = 0; i < 10; i++) {
-        // 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
+        // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
         nums->add(i);
     }
-    cout << "扩容后的列表 nums = ";
+    cout << "List nums after expansion = ";
     vec = nums->toVector();
     printVector(vec);
-    cout << "容量 = " << nums->capacity() << " ，长度 = " << nums->size() << endl;
+    cout << "Capacity = " << nums->capacity() << ", length = " << nums->size() << endl;
 
-    // 释放内存
+    // Free memory
     delete nums;
 
     return 0;

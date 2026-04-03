@@ -11,20 +11,20 @@ import (
 	"strings"
 )
 
-// PrintSlice 打印切片
+// PrintSlice print slice
 func PrintSlice[T any](nums []T) {
 	fmt.Printf("%v", nums)
 	fmt.Println()
 }
 
-// PrintList 打印列表
+// PrintList print list
 func PrintList(list *list.List) {
 	if list.Len() == 0 {
 		fmt.Print("[]\n")
 		return
 	}
 	e := list.Front()
-	// 强转为 string, 会影响效率
+	// Force conversion to string will affect efficiency
 	fmt.Print("[")
 	for e.Next() != nil {
 		fmt.Print(e.Value, " ")
@@ -33,23 +33,23 @@ func PrintList(list *list.List) {
 	fmt.Print(e.Value, "]\n")
 }
 
-// PrintMap 打印哈希表
+// PrintMap print hash table
 func PrintMap[K comparable, V any](m map[K]V) {
 	for key, value := range m {
 		fmt.Println(key, "->", value)
 	}
 }
 
-// PrintHeap 打印堆
+// PrintHeap print heap
 func PrintHeap(h []any) {
-	fmt.Printf("堆的数组表示：")
+	fmt.Printf("Heap array representation:")
 	fmt.Printf("%v", h)
-	fmt.Printf("\n堆的树状表示：\n")
+	fmt.Printf("\nTree representation of heap:\n")
 	root := SliceToTree(h)
 	PrintTree(root)
 }
 
-// PrintLinkedList 打印链表
+// PrintLinkedList print linked list
 func PrintLinkedList(node *ListNode) {
 	if node == nil {
 		return
@@ -63,12 +63,12 @@ func PrintLinkedList(node *ListNode) {
 	fmt.Println(builder.String())
 }
 
-// PrintTree 打印二叉树
+// PrintTree print binary tree
 func PrintTree(root *TreeNode) {
 	printTreeHelper(root, nil, false)
 }
 
-// printTreeHelper 打印二叉树
+// printTreeHelper print binary tree
 // This tree printer is borrowed from TECHIE DELIGHT
 // https://www.techiedelight.com/c-program-print-binary-tree/
 func printTreeHelper(root *TreeNode, prev *trunk, isRight bool) {

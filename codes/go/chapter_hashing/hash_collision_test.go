@@ -10,53 +10,53 @@ import (
 )
 
 func TestHashMapChaining(t *testing.T) {
-	/* 初始化哈希表 */
+	/* Initialize hash table */
 	hmap := newHashMapChaining()
 
-	/* 添加操作 */
-	// 在哈希表中添加键值对 (key, value)
-	hmap.put(12836, "小哈")
-	hmap.put(15937, "小啰")
-	hmap.put(16750, "小算")
-	hmap.put(13276, "小法")
-	hmap.put(10583, "小鸭")
-	fmt.Println("\n添加完成后，哈希表为\nKey -> Value")
+	/* Add operation */
+	// Add key-value pair (key, value) to the hash table
+	hmap.put(12836, "Xiao Ha")
+	hmap.put(15937, "Xiao Luo")
+	hmap.put(16750, "Xiao Suan")
+	hmap.put(13276, "Xiao Fa")
+	hmap.put(10583, "Xiao Ya")
+	fmt.Println("\nAfter adding is complete, hash table is\nKey -> Value")
 	hmap.print()
 
-	/* 查询操作 */
-	// 向哈希表中输入键 key ，得到值 value
+	/* Query operation */
+	// Input key into hash table to get value
 	name := hmap.get(15937)
-	fmt.Println("\n输入学号 15937 ，查询到姓名", name)
+	fmt.Println("\nInput student ID 15937, found name", name)
 
-	/* 删除操作 */
-	// 在哈希表中删除键值对 (key, value)
+	/* Remove operation */
+	// Remove key-value pair (key, value) from hash table
 	hmap.remove(12836)
-	fmt.Println("\n删除 12836 后，哈希表为\nKey -> Value")
+	fmt.Println("\nAfter removing 12836, hash table is\nKey -> Value")
 	hmap.print()
 }
 
 func TestHashMapOpenAddressing(t *testing.T) {
-	/* 初始化哈希表 */
+	/* Initialize hash table */
 	hmap := newHashMapOpenAddressing()
 
-	/* 添加操作 */
-	// 在哈希表中添加键值对 (key, value)
-	hmap.put(12836, "小哈")
-	hmap.put(15937, "小啰")
-	hmap.put(16750, "小算")
-	hmap.put(13276, "小法")
-	hmap.put(10583, "小鸭")
-	fmt.Println("\n添加完成后，哈希表为\nKey -> Value")
+	/* Add operation */
+	// Add key-value pair (key, value) to the hash table
+	hmap.put(12836, "Xiao Ha")
+	hmap.put(15937, "Xiao Luo")
+	hmap.put(16750, "Xiao Suan")
+	hmap.put(13276, "Xiao Fa")
+	hmap.put(10583, "Xiao Ya")
+	fmt.Println("\nAfter adding is complete, hash table is\nKey -> Value")
 	hmap.print()
 
-	/* 查询操作 */
-	// 向哈希表中输入键 key ，得到值 value
+	/* Query operation */
+	// Input key into hash table to get value
 	name := hmap.get(13276)
-	fmt.Println("\n输入学号 13276 ，查询到姓名 ", name)
+	fmt.Println("\nInput student ID 13276, query name ", name)
 
-	/* 删除操作 */
-	// 在哈希表中删除键值对 (key, value)
+	/* Remove operation */
+	// Remove key-value pair (key, value) from hash table
 	hmap.remove(16750)
-	fmt.Println("\n删除 16750 后，哈希表为\nKey -> Value")
+	fmt.Println("\nAfter removing 16750, hash table is\nKey -> Value")
 	hmap.print()
 }

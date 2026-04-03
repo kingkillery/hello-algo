@@ -5,40 +5,40 @@
  */
 
 /* Driver Code */
-/* 初始化双向队列 */
-// JavaScript 没有内置的双端队列，只能把 Array 当作双端队列来使用
+/* Get the length of the double-ended queue */
+// JavaScript has no built-in deque, can only use Array as deque
 const deque = [];
 
-/* 元素入队 */
+/* Elements enqueue */
 deque.push(2);
 deque.push(5);
 deque.push(4);
-// 请注意，由于是数组，unshift() 方法的时间复杂度为 O(n)
+// Note: due to array, unshift() method has O(n) time complexity
 deque.unshift(3);
 deque.unshift(1);
-console.log('双向队列 deque = ', deque);
+console.log('Double-ended queue deque = ', deque);
 
-/* 访问元素 */
+/* Update element */
 const peekFirst = deque[0];
-console.log('队首元素 peekFirst = ' + peekFirst);
+console.log('Front element peekFirst = ' + peekFirst);
 const peekLast = deque[deque.length - 1];
-console.log('队尾元素 peekLast = ' + peekLast);
+console.log('Rear element peekLast = ' + peekLast);
 
-/* 元素出队 */
-// 请注意，由于是数组，shift() 方法的时间复杂度为 O(n)
+/* Element dequeue */
+// Note: due to array, shift() method has O(n) time complexity
 const popFront = deque.shift();
 console.log(
-    '队首出队元素 popFront = ' + popFront + '，队首出队后 deque = ' + deque
+    'Front dequeue element popFront = ' + popFront + ', after front dequeue, deque = ' + deque
 );
 const popBack = deque.pop();
 console.log(
-    '队尾出队元素 popBack = ' + popBack + '，队尾出队后 deque = ' + deque
+    'Dequeue rear element popBack = ' + popBack + ', after rear dequeue, deque = ' + deque
 );
 
-/* 获取双向队列的长度 */
+/* Get the length of the double-ended queue */
 const size = deque.length;
-console.log('双向队列长度 size = ' + size);
+console.log('Double-ended queue length size = ' + size);
 
-/* 判断双向队列是否为空 */
+/* Check if the double-ended queue is empty */
 const isEmpty = size === 0;
-console.log('双向队列是否为空 = ' + isEmpty);
+console.log('Double-ended queue is empty = ' + isEmpty);

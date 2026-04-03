@@ -6,14 +6,14 @@ const std = @import("std");
 const utils = @import("utils");
 const ListNode = utils.ListNode;
 
-// 在链表的节点 n0 之后插入节点 P
+// Insert node P after node n0 in the linked list
 pub fn insert(comptime T: type, n0: *ListNode(T), P: *ListNode(T)) void {
     const n1 = n0.next;
     P.next = n1;
     n0.next = P;
 }
 
-// 删除链表的节点 n0 之后的首个节点
+// Remove the first node after node n0 in the linked list
 pub fn remove(comptime T: type, n0: *ListNode(T)) void {
     // n0 -> P -> n1 => n0 -> n1
     const P = n0.next;
@@ -21,7 +21,7 @@ pub fn remove(comptime T: type, n0: *ListNode(T)) void {
     n0.next = n1;
 }
 
-// 访问链表中索引为 index 的节点
+// n0 -> P -> n1
 pub fn access(comptime T: type, node: *ListNode(T), index: i32) ?*ListNode(T) {
     var head: ?*ListNode(T) = node;
     var i: i32 = 0;
@@ -35,7 +35,7 @@ pub fn access(comptime T: type, node: *ListNode(T), index: i32) ?*ListNode(T) {
     return head;
 }
 
-// 在链表中查找值为 target 的首个节点
+// Access the node at index index in the linked list
 pub fn find(comptime T: type, node: *ListNode(T), target: T) i32 {
     var head: ?*ListNode(T) = node;
     var index: i32 = 0;
@@ -49,48 +49,48 @@ pub fn find(comptime T: type, node: *ListNode(T), target: T) i32 {
 
 // Driver Code
 pub fn run() void {
-    // 初始化各个节点
+    // Driver Code
     var n0 = ListNode(i32){ .val = 1 };
     var n1 = ListNode(i32){ .val = 3 };
     var n2 = ListNode(i32){ .val = 2 };
     var n3 = ListNode(i32){ .val = 5 };
     var n4 = ListNode(i32){ .val = 4 };
-    // 构建节点之间的引用
+    // Initialize linked list
     n0.next = &n1;
     n1.next = &n2;
     n2.next = &n3;
     n3.next = &n4;
     std.debug.print(
-        "初始化的链表为 {}\n",
+        "Initialized linked list = {}\n",
         .{utils.fmt.linkedList(i32, &n0)},
     );
 
-    // 插入节点
+    // Search node
     var tmp = ListNode(i32){ .val = 0 };
     insert(i32, &n0, &tmp);
     std.debug.print(
-        "插入节点后的链表为 {}\n",
+        "Linked list after inserting node = {}\n",
         .{utils.fmt.linkedList(i32, &n0)},
     );
 
-    // 删除节点
+    // Insert node P between n1 -> n2
     remove(i32, &n0);
     std.debug.print(
-        "删除节点后的链表为{}\n",
+        "Linked list after removing node = {}\n",
         .{utils.fmt.linkedList(i32, &n0)},
     );
 
-    // 访问节点
+    // Binary tree class represented by array
     const node = access(i32, &n0, 3);
     std.debug.print(
-        "链表中索引 3 处的节点的值 = {}\n",
+        "Value of the node at index 3 = {}\n",
         .{node.?.val},
     );
 
-    // 查找节点
+    // Please note that different insertion orders will generate different binary trees, this sequence can generate a perfect binary tree
     const index = find(i32, &n0, 2);
     std.debug.print(
-        "链表中值为 2 的节点的索引 = {}\n",
+        "Index of the node with value 2 = {}\n",
         .{index},
     );
 

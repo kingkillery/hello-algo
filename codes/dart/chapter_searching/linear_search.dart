@@ -6,28 +6,28 @@
 
 import '../utils/list_node.dart';
 
-/* 线性查找（数组） */
+/* Linear search (array) */
 int linearSearchArray(List<int> nums, int target) {
-  // 遍历数组
+  // Traverse array
   for (int i = 0; i < nums.length; i++) {
-    // 找到目标元素，返回其索引
+    // Found the target element, return its index
     if (nums[i] == target) {
       return i;
     }
   }
-  // 未找到目标元素，返回 -1
+  // Target element not found, return -1
   return -1;
 }
 
-/* 线性查找（链表） */
+/* Linear search (linked list) */
 ListNode? linearSearchList(ListNode? head, int target) {
-  // 遍历链表
+  // Traverse the linked list
   while (head != null) {
-    // 找到目标节点，返回之
+    // Found the target node, return it
     if (head.val == target) return head;
     head = head.next;
   }
-  // 未找到目标元素，返回 null
+  // Target element not found, return null
   return null;
 }
 
@@ -35,13 +35,13 @@ ListNode? linearSearchList(ListNode? head, int target) {
 void main() {
   int target = 3;
 
-  /* 在数组中执行线性查找 */
+  /* Perform linear search in array */
   List<int> nums = [1, 5, 3, 2, 4, 7, 5, 9, 10, 8];
   int index = linearSearchArray(nums, target);
-  print('目标元素 3 的索引 = $index');
+  print('Index of target element 3 = $index');
 
-  /* 在链表中执行线性查找 */
+  /* Perform linear search in linked list */
   ListNode? head = listToLinkedList(nums);
   ListNode? node = linearSearchList(head, target);
-  print('目标节点值 3 的对应节点对象为 $node');
+  print('Node object corresponding to target node value 3 is $node');
 }

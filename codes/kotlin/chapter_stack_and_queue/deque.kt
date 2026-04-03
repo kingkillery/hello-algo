@@ -10,36 +10,36 @@ import java.util.*
 
 /* Driver Code */
 fun main() {
-    /* 初始化双向队列 */
+    /* Get the length of the double-ended queue */
     val deque = LinkedList<Int>()
     deque.offerLast(3)
     deque.offerLast(2)
     deque.offerLast(5)
-    println("双向队列 deque = $deque")
+    println("Deque deque = $deque")
 
-    /* 访问元素 */
+    /* Update element */
     val peekFirst = deque.peekFirst()
-    println("队首元素 peekFirst = $peekFirst")
+    println("Front element peekFirst = $peekFirst")
     val peekLast = deque.peekLast()
-    println("队尾元素 peekLast = $peekLast")
+    println("Rear element peekLast = $peekLast")
 
-    /* 元素入队 */
+    /* Elements enqueue */
     deque.offerLast(4)
-    println("元素 4 队尾入队后 deque = $deque")
+    println("After element 4 enqueues at rear, deque = $deque")
     deque.offerFirst(1)
-    println("元素 1 队首入队后 deque = $deque")
+    println("After element 1 enqueues at front, deque = $deque")
 
-    /* 元素出队 */
+    /* Element dequeue */
     val popLast = deque.pollLast()
-    println("队尾出队元素 = $popLast，队尾出队后 deque = $deque")
+    println("Dequeue rear element = $popLast, after rear dequeue deque = $deque")
     val popFirst = deque.pollFirst()
-    println("队首出队元素 = $popFirst，队首出队后 deque = $deque")
+    println("Dequeue front element = $popFirst, after front dequeue deque = $deque")
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     val size = deque.size
-    println("双向队列长度 size = $size")
+    println("Deque length size = $size")
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     val isEmpty = deque.isEmpty()
-    println("双向队列是否为空 = $isEmpty")
+    println("Is deque empty = $isEmpty")
 }

@@ -1,6 +1,6 @@
-# 图
+# Graph
 
-<u>图（graph）</u>是一种非线性数据结构，由<u>顶点（vertex）</u>和<u>边（edge）</u>组成。我们可以将图 $G$ 抽象地表示为一组顶点 $V$ 和一组边 $E$ 的集合。以下示例展示了一个包含 5 个顶点和 7 条边的图。
+A <u>graph</u> is a nonlinear data structure consisting of <u>vertices</u> and <u>edges</u>. We can abstractly represent a graph $G$ as a set of vertices $V$ and a set of edges $E$. The following example shows a graph containing 5 vertices and 7 edges.
 
 $$
 \begin{aligned}
@@ -10,74 +10,74 @@ G & = \{ V, E \} \newline
 \end{aligned}
 $$
 
-如果将顶点看作节点，将边看作连接各个节点的引用（指针），我们就可以将图看作一种从链表拓展而来的数据结构。如下图所示，**相较于线性关系（链表）和分治关系（树），网络关系（图）的自由度更高**，因而更为复杂。
+If we view vertices as nodes and edges as references (pointers) connecting the nodes, we can see graphs as a data structure extended from linked lists. As shown in the figure below, **compared to linear relationships (linked lists) and divide-and-conquer relationships (trees), network relationships (graphs) have a higher degree of freedom and are therefore more complex**.
 
-![链表、树、图之间的关系](graph.assets/linkedlist_tree_graph.png)
+![Relationships among linked lists, trees, and graphs](graph.assets/linkedlist_tree_graph.png)
 
-## 图的常见类型与术语
+## Common Types and Terminology of Graphs
 
-根据边是否具有方向，可分为<u>无向图（undirected graph）</u>和<u>有向图（directed graph）</u>，如下图所示。
+Graphs can be divided into <u>undirected graphs</u> and <u>directed graphs</u> based on whether edges have direction, as shown in the figure below.
 
-- 在无向图中，边表示两顶点之间的“双向”连接关系，例如微信或 QQ 中的“好友关系”。
-- 在有向图中，边具有方向性，即 $A \rightarrow B$ 和 $A \leftarrow B$ 两个方向的边是相互独立的，例如微博或抖音上的“关注”与“被关注”关系。
+- In undirected graphs, edges represent a "bidirectional" connection between two vertices, such as the "friend relationship" on WeChat or QQ.
+- In directed graphs, edges have directionality, meaning edges $A \rightarrow B$ and $A \leftarrow B$ are independent of each other, such as the "follow" and "be followed" relationships on Weibo or TikTok.
 
-![有向图与无向图](graph.assets/directed_graph.png)
+![Directed and undirected graphs](graph.assets/directed_graph.png)
 
-根据所有顶点是否连通，可分为<u>连通图（connected graph）</u>和<u>非连通图（disconnected graph）</u>，如下图所示。
+Graphs can be divided into <u>connected graphs</u> and <u>disconnected graphs</u> based on whether all vertices are connected, as shown in the figure below.
 
-- 对于连通图，从某个顶点出发，可以到达其余任意顶点。
-- 对于非连通图，从某个顶点出发，至少有一个顶点无法到达。
+- For connected graphs, starting from any vertex, all other vertices can be reached.
+- For disconnected graphs, starting from a certain vertex, at least one vertex cannot be reached.
 
-![连通图与非连通图](graph.assets/connected_graph.png)
+![Connected and disconnected graphs](graph.assets/connected_graph.png)
 
-我们还可以为边添加“权重”变量，从而得到如下图所示的<u>有权图（weighted graph）</u>。例如在《王者荣耀》等手游中，系统会根据共同游戏时间来计算玩家之间的“亲密度”，这种亲密度网络就可以用有权图来表示。
+We can also add a "weight" variable to edges, resulting in <u>weighted graphs</u> as shown in the figure below. For example, in mobile games like "Honor of Kings", the system calculates the "intimacy" between players based on their shared game time, and such intimacy networks can be represented using weighted graphs.
 
-![有权图与无权图](graph.assets/weighted_graph.png)
+![Weighted and unweighted graphs](graph.assets/weighted_graph.png)
 
-图数据结构包含以下常用术语。
+Graph data structures include the following commonly used terms.
 
-- <u>邻接（adjacency）</u>：当两顶点之间存在边相连时，称这两顶点“邻接”。在上图中，顶点 1 的邻接顶点为顶点 2、3、5。
-- <u>路径（path）</u>：从顶点 A 到顶点 B 经过的边构成的序列被称为从 A 到 B 的“路径”。在上图中，边序列 1-5-2-4 是顶点 1 到顶点 4 的一条路径。
-- <u>度（degree）</u>：一个顶点拥有的边数。对于有向图，<u>入度（in-degree）</u>表示有多少条边指向该顶点，<u>出度（out-degree）</u>表示有多少条边从该顶点指出。
+- <u>Adjacency</u>: When two vertices are connected by an edge, these two vertices are said to be "adjacent". In the figure above, the adjacent vertices of vertex 1 are vertices 2, 3, and 5.
+- <u>Path</u>: The sequence of edges from vertex A to vertex B is called a "path" from A to B. In the figure above, the edge sequence 1-5-2-4 is a path from vertex 1 to vertex 4.
+- <u>Degree</u>: The number of edges a vertex has. For directed graphs, <u>in-degree</u> indicates how many edges point to the vertex, and <u>out-degree</u> indicates how many edges point out from the vertex.
 
-## 图的表示
+## Representation of Graphs
 
-图的常用表示方式包括“邻接矩阵”和“邻接表”。以下使用无向图进行举例。
+Common representations of graphs include "adjacency matrices" and "adjacency lists". The following uses undirected graphs as examples.
 
-### 邻接矩阵
+### Adjacency Matrix
 
-设图的顶点数量为 $n$ ，<u>邻接矩阵（adjacency matrix）</u>使用一个 $n \times n$ 大小的矩阵来表示图，每一行（列）代表一个顶点，矩阵元素代表边，用 $1$ 或 $0$ 表示两个顶点之间是否存在边。
+Given a graph with $n$ vertices, an <u>adjacency matrix</u> uses an $n \times n$ matrix to represent the graph, where each row (column) represents a vertex, and matrix elements represent edges, using $1$ or $0$ to indicate whether an edge exists between two vertices.
 
-如下图所示，设邻接矩阵为 $M$、顶点列表为 $V$ ，那么矩阵元素 $M[i, j] = 1$ 表示顶点 $V[i]$ 到顶点 $V[j]$ 之间存在边，反之 $M[i, j] = 0$ 表示两顶点之间无边。
+As shown in the figure below, let the adjacency matrix be $M$ and the vertex list be $V$. Then matrix element $M[i, j] = 1$ indicates that an edge exists between vertex $V[i]$ and vertex $V[j]$, whereas $M[i, j] = 0$ indicates no edge between the two vertices.
 
-![图的邻接矩阵表示](graph.assets/adjacency_matrix.png)
+![Adjacency matrix representation of a graph](graph.assets/adjacency_matrix.png)
 
-邻接矩阵具有以下特性。
+Adjacency matrices have the following properties.
 
-- 在简单图中，顶点不能与自身相连，此时邻接矩阵主对角线元素没有意义。
-- 对于无向图，两个方向的边等价，此时邻接矩阵关于主对角线对称。
-- 将邻接矩阵的元素从 $1$ 和 $0$ 替换为权重，则可表示有权图。
+- In simple graphs, vertices cannot connect to themselves, so the elements on the main diagonal of the adjacency matrix are meaningless.
+- For undirected graphs, edges in both directions are equivalent, so the adjacency matrix is symmetric about the main diagonal.
+- Replacing the elements of the adjacency matrix from $1$ and $0$ to weights allows representation of weighted graphs.
 
-使用邻接矩阵表示图时，我们可以直接访问矩阵元素以获取边，因此增删查改操作的效率很高，时间复杂度均为 $O(1)$ 。然而，矩阵的空间复杂度为 $O(n^2)$ ，内存占用较多。
+When using adjacency matrices to represent graphs, we can directly access matrix elements to obtain edges, resulting in highly efficient addition, deletion, lookup, and modification operations, all with a time complexity of $O(1)$. However, the space complexity of the matrix is $O(n^2)$, which consumes significant memory.
 
-### 邻接表
+### Adjacency List
 
-<u>邻接表（adjacency list）</u>使用 $n$ 个链表来表示图，链表节点表示顶点。第 $i$ 个链表对应顶点 $i$ ，其中存储了该顶点的所有邻接顶点（与该顶点相连的顶点）。下图展示了一个使用邻接表存储的图的示例。
+An <u>adjacency list</u> uses $n$ linked lists to represent a graph, with linked list nodes representing vertices. The $i$-th linked list corresponds to vertex $i$ and stores all adjacent vertices of that vertex (vertices connected to that vertex). The figure below shows an example of a graph stored using an adjacency list.
 
-![图的邻接表表示](graph.assets/adjacency_list.png)
+![Adjacency list representation of a graph](graph.assets/adjacency_list.png)
 
-邻接表仅存储实际存在的边，而边的总数通常远小于 $n^2$ ，因此它更加节省空间。然而，在邻接表中需要通过遍历链表来查找边，因此其时间效率不如邻接矩阵。
+Adjacency lists only store edges that actually exist, and the total number of edges is typically much less than $n^2$, making them more space-efficient. However, finding edges in an adjacency list requires traversing the linked list, so its time efficiency is inferior to that of adjacency matrices.
 
-观察上图，**邻接表结构与哈希表中的“链式地址”非常相似，因此我们也可以采用类似的方法来优化效率**。比如当链表较长时，可以将链表转化为 AVL 树或红黑树，从而将时间效率从 $O(n)$ 优化至 $O(\log n)$ ；还可以把链表转换为哈希表，从而将时间复杂度降至 $O(1)$ 。
+Observing the figure above, **the structure of adjacency lists is very similar to "chaining" in hash tables, so we can adopt similar methods to optimize efficiency**. For example, when linked lists are long, they can be converted to AVL trees or red-black trees, thereby optimizing time efficiency from $O(n)$ to $O(\log n)$; linked lists can also be converted to hash tables, thereby reducing time complexity to $O(1)$.
 
-## 图的常见应用
+## Common Applications of Graphs
 
-如下表所示，许多现实系统可以用图来建模，相应的问题也可以约化为图计算问题。
+As shown in the table below, many real-world systems can be modeled using graphs, and corresponding problems can be reduced to graph computation problems.
 
-<p align="center"> 表 <id> &nbsp; 现实生活中常见的图 </p>
+<p align="center"> Table <id> &nbsp; Common graphs in real life </p>
 
-|          | 顶点 | 边                   | 图计算问题   |
-| -------- | ---- | -------------------- | ------------ |
-| 社交网络 | 用户 | 好友关系             | 潜在好友推荐 |
-| 地铁线路 | 站点 | 站点间的连通性       | 最短路线推荐 |
-| 太阳系   | 星体 | 星体间的万有引力作用 | 行星轨道计算 |
+|                | Vertices        | Edges                                  | Graph Computation Problem     |
+| -------------- | --------------- | -------------------------------------- | ----------------------------- |
+| Social network | Users           | Friend relationships                   | Potential friend recommendation |
+| Subway lines   | Stations        | Connectivity between stations          | Shortest route recommendation |
+| Solar system   | Celestial bodies | Gravitational forces between celestial bodies | Planetary orbit calculation   |

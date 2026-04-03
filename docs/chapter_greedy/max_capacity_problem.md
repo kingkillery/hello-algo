@@ -1,52 +1,52 @@
-# 最大容量问题
+# Max Capacity Problem
 
 !!! question
 
-    输入一个数组 $ht$ ，其中的每个元素代表一个垂直隔板的高度。数组中的任意两个隔板，以及它们之间的空间可以组成一个容器。
-    
-    容器的容量等于高度和宽度的乘积（面积），其中高度由较短的隔板决定，宽度是两个隔板的数组索引之差。
-    
-    请在数组中选择两个隔板，使得组成的容器的容量最大，返回最大容量。示例如下图所示。
+    Input an array $ht$, where each element represents the height of a vertical partition. Any two partitions in the array, along with the space between them, can form a container.
 
-![最大容量问题的示例数据](max_capacity_problem.assets/max_capacity_example.png)
+    The capacity of the container equals the product of height and width (area), where the height is determined by the shorter partition, and the width is the difference in array indices between the two partitions.
 
-容器由任意两个隔板围成，**因此本题的状态为两个隔板的索引，记为 $[i, j]$** 。
+    Please select two partitions in the array such that the capacity of the formed container is maximized, and return the maximum capacity. An example is shown in the figure below.
 
-根据题意，容量等于高度乘以宽度，其中高度由短板决定，宽度是两隔板的数组索引之差。设容量为 $cap[i, j]$ ，则可得计算公式：
+![Example data for the max capacity problem](max_capacity_problem.assets/max_capacity_example.png)
+
+The container is formed by any two partitions, **therefore the state of this problem is the indices of two partitions, denoted as $[i, j]$**.
+
+According to the problem description, capacity equals height multiplied by width, where height is determined by the shorter partition, and width is the difference in array indices between the two partitions. Let the capacity be $cap[i, j]$, then the calculation formula is:
 
 $$
 cap[i, j] = \min(ht[i], ht[j]) \times (j - i)
 $$
 
-设数组长度为 $n$ ，两个隔板的组合数量（状态总数）为 $C_n^2 = \frac{n(n - 1)}{2}$ 个。最直接地，**我们可以穷举所有状态**，从而求得最大容量，时间复杂度为 $O(n^2)$ 。
+Let the array length be $n$, then the number of combinations of two partitions (total number of states) is $C_n^2 = \frac{n(n - 1)}{2}$. Most directly, **we can exhaustively enumerate all states** to find the maximum capacity, with time complexity $O(n^2)$.
 
-### 贪心策略确定
+### Greedy Strategy Determination
 
-这道题还有更高效率的解法。如下图所示，现选取一个状态 $[i, j]$ ，其满足索引 $i < j$ 且高度 $ht[i] < ht[j]$ ，即 $i$ 为短板、$j$ 为长板。
+This problem has a more efficient solution. As shown in the figure below, select a state $[i, j]$ where index $i < j$ and height $ht[i] < ht[j]$, meaning $i$ is the short partition and $j$ is the long partition.
 
-![初始状态](max_capacity_problem.assets/max_capacity_initial_state.png)
+![Initial state](max_capacity_problem.assets/max_capacity_initial_state.png)
 
-如下图所示，**若此时将长板 $j$ 向短板 $i$ 靠近，则容量一定变小**。
+As shown in the figure below, **if we now move the long partition $j$ closer to the short partition $i$, the capacity will definitely decrease**.
 
-这是因为在移动长板 $j$ 后，宽度 $j-i$ 肯定变小；而高度由短板决定，因此高度只可能不变（ $i$ 仍为短板）或变小（移动后的 $j$ 成为短板）。
+This is because after moving the long partition $j$, the width $j-i$ definitely decreases; and since height is determined by the short partition, the height can only remain unchanged ($i$ is still the short partition) or decrease (the moved $j$ becomes the short partition).
 
-![向内移动长板后的状态](max_capacity_problem.assets/max_capacity_moving_long_board.png)
+![State after moving the long partition inward](max_capacity_problem.assets/max_capacity_moving_long_board.png)
 
-反向思考，**我们只有向内收缩短板 $i$ ，才有可能使容量变大**。因为虽然宽度一定变小，**但高度可能会变大**（移动后的短板 $i$ 可能会变长）。例如在下图中，移动短板后面积变大。
+Conversely, **we can only possibly increase capacity by contracting the short partition $i$ inward**. Because although width will definitely decrease, **height may increase** (the moved short partition $i$ may become taller). For example, in the figure below, the area increases after moving the short partition.
 
-![向内移动短板后的状态](max_capacity_problem.assets/max_capacity_moving_short_board.png)
+![State after moving the short partition inward](max_capacity_problem.assets/max_capacity_moving_short_board.png)
 
-由此便可推出本题的贪心策略：初始化两指针，使其分列容器两端，每轮向内收缩短板对应的指针，直至两指针相遇。
+From this we can derive the greedy strategy for this problem: initialize two pointers at both ends of the container, and in each round contract the pointer corresponding to the short partition inward, until the two pointers meet.
 
-下图展示了贪心策略的执行过程。
+The figure below shows the execution process of the greedy strategy.
 
-1. 初始状态下，指针 $i$ 和 $j$ 分列数组两端。
-2. 计算当前状态的容量 $cap[i, j]$ ，并更新最大容量。
-3. 比较板 $i$ 和板 $j$ 的高度，并将短板向内移动一格。
-4. 循环执行第 `2.` 步和第 `3.` 步，直至 $i$ 和 $j$ 相遇时结束。
+1. In the initial state, pointers $i$ and $j$ are at both ends of the array.
+2. Calculate the capacity of the current state $cap[i, j]$, and update the maximum capacity.
+3. Compare the heights of partition $i$ and partition $j$, and move the short partition inward by one position.
+4. Loop through steps `2.` and `3.` until $i$ and $j$ meet.
 
 === "<1>"
-    ![最大容量问题的贪心过程](max_capacity_problem.assets/max_capacity_greedy_step1.png)
+    ![Greedy process for the max capacity problem](max_capacity_problem.assets/max_capacity_greedy_step1.png)
 
 === "<2>"
     ![max_capacity_greedy_step2](max_capacity_problem.assets/max_capacity_greedy_step2.png)
@@ -72,28 +72,28 @@ $$
 === "<9>"
     ![max_capacity_greedy_step9](max_capacity_problem.assets/max_capacity_greedy_step9.png)
 
-### 代码实现
+### Code Implementation
 
-代码循环最多 $n$ 轮，**因此时间复杂度为 $O(n)$** 。
+The code loops at most $n$ rounds, **therefore the time complexity is $O(n)$**.
 
-变量 $i$、$j$、$res$ 使用常数大小的额外空间，**因此空间复杂度为 $O(1)$** 。
+Variables $i$, $j$, and $res$ use a constant amount of extra space, **therefore the space complexity is $O(1)$**.
 
 ```src
 [file]{max_capacity}-[class]{}-[func]{max_capacity}
 ```
 
-### 正确性证明
+### Correctness Proof
 
-之所以贪心比穷举更快，是因为每轮的贪心选择都会“跳过”一些状态。
+The reason greedy is faster than exhaustive enumeration is that each round of greedy selection "skips" some states.
 
-比如在状态 $cap[i, j]$ 下，$i$ 为短板、$j$ 为长板。若贪心地将短板 $i$ 向内移动一格，会导致下图所示的状态被“跳过”。**这意味着之后无法验证这些状态的容量大小**。
+For example, in state $cap[i, j]$ where $i$ is the short partition and $j$ is the long partition, if we greedily move the short partition $i$ inward by one position, the states shown in the figure below will be "skipped". **This means that the capacities of these states cannot be verified later**.
 
 $$
 cap[i, i+1], cap[i, i+2], \dots, cap[i, j-2], cap[i, j-1]
 $$
 
-![移动短板导致被跳过的状态](max_capacity_problem.assets/max_capacity_skipped_states.png)
+![States skipped by moving the short partition](max_capacity_problem.assets/max_capacity_skipped_states.png)
 
-观察发现，**这些被跳过的状态实际上就是将长板 $j$ 向内移动的所有状态**。前面我们已经证明内移长板一定会导致容量变小。也就是说，被跳过的状态都不可能是最优解，**跳过它们不会导致错过最优解**。
+Observing carefully, **these skipped states are actually all the states obtained by moving the long partition $j$ inward**. We have already proven that moving the long partition inward will definitely decrease capacity. That is, the skipped states cannot possibly be the optimal solution, **skipping them will not cause us to miss the optimal solution**.
 
-以上分析说明，移动短板的操作是“安全”的，贪心策略是有效的。
+The above analysis shows that the operation of moving the short partition is "safe", and the greedy strategy is effective.

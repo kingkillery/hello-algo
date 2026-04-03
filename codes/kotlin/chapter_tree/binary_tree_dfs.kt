@@ -9,31 +9,31 @@ package chapter_tree
 import utils.TreeNode
 import utils.printTree
 
-// 初始化列表，用于存储遍历序列
+// Initialize list for storing traversal sequence
 var list = mutableListOf<Int>()
 
-/* 前序遍历 */
+/* Preorder traversal */
 fun preOrder(root: TreeNode?) {
     if (root == null) return
-    // 访问优先级：根节点 -> 左子树 -> 右子树
+    // Visit priority: root node -> left subtree -> right subtree
     list.add(root._val)
     preOrder(root.left)
     preOrder(root.right)
 }
 
-/* 中序遍历 */
+/* Inorder traversal */
 fun inOrder(root: TreeNode?) {
     if (root == null) return
-    // 访问优先级：左子树 -> 根节点 -> 右子树
+    // Visit priority: left subtree -> root node -> right subtree
     inOrder(root.left)
     list.add(root._val)
     inOrder(root.right)
 }
 
-/* 后序遍历 */
+/* Postorder traversal */
 fun postOrder(root: TreeNode?) {
     if (root == null) return
-    // 访问优先级：左子树 -> 右子树 -> 根节点
+    // Visit priority: left subtree -> right subtree -> root node
     postOrder(root.left)
     postOrder(root.right)
     list.add(root._val)
@@ -41,24 +41,24 @@ fun postOrder(root: TreeNode?) {
 
 /* Driver Code */
 fun main() {
-    /* 初始化二叉树 */
-    // 这里借助了一个从列表直接生成二叉树的函数
+    /* Initialize binary tree */
+    // Here we use a function to generate binary tree directly from list
     val root = TreeNode.listToTree(mutableListOf(1, 2, 3, 4, 5, 6, 7))
-    println("\n初始化二叉树\n")
+    println("\nInitialize binary tree\n")
     printTree(root)
 
-    /* 前序遍历 */
+    /* Preorder traversal */
     list.clear()
     preOrder(root)
-    println("\n前序遍历的节点打印序列 = $list")
+    println("\nPre-order traversal node print sequence = $list")
 
-    /* 中序遍历 */
+    /* Inorder traversal */
     list.clear()
     inOrder(root)
-    println("\n中序遍历的节点打印序列 = $list")
+    println("\nIn-order traversal node print sequence = $list")
 
-    /* 后序遍历 */
+    /* Postorder traversal */
     list.clear()
     postOrder(root)
-    println("\n后序遍历的节点打印序列 = $list")
+    println("\nPost-order traversal node print sequence = $list")
 }

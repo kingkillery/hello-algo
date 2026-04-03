@@ -9,18 +9,18 @@
 #define MAX_SIZE 100
 #define MAX_RES_SIZE 100
 
-// 状态（子集）
+// State (subset)
 int state[MAX_SIZE];
 int stateSize = 0;
 
-// 结果列表（子集列表）
+// Result list (subset list)
 int res[MAX_RES_SIZE][MAX_SIZE];
 int resColSizes[MAX_RES_SIZE];
 int resSize = 0;
 
-/* 回溯算法：子集和 I */
+/* Backtracking algorithm: Subset sum I */
 void backtrack(int target, int *choices, int choicesSize, int start) {
-    // 子集和等于 target 时，记录解
+    // When the subset sum equals target, record the solution
     if (target == 0) {
         for (int i = 0; i < stateSize; ++i) {
             res[resSize][i] = state[i];
@@ -28,33 +28,33 @@ void backtrack(int target, int *choices, int choicesSize, int start) {
         resColSizes[resSize++] = stateSize;
         return;
     }
-    // 遍历所有选择
-    // 剪枝二：从 start 开始遍历，避免生成重复子集
+    // Traverse all choices
+    // Pruning 2: start traversing from start to avoid generating duplicate subsets
     for (int i = start; i < choicesSize; i++) {
-        // 剪枝一：若子集和超过 target ，则直接结束循环
-        // 这是因为数组已排序，后边元素更大，子集和一定超过 target
+        // Pruning 1: if the subset sum exceeds target, end the loop directly
+        // This is because the array is sorted, and later elements are larger, so the subset sum will definitely exceed target
         if (target - choices[i] < 0) {
             break;
         }
-        // 尝试：做出选择，更新 target, start
+        // Attempt: make choice, update target, start
         state[stateSize] = choices[i];
         stateSize++;
-        // 进行下一轮选择
+        // Proceed to the next round of selection
         backtrack(target - choices[i], choices, choicesSize, i);
-        // 回退：撤销选择，恢复到之前的状态
+        // Backtrack: undo choice, restore to previous state
         stateSize--;
     }
 }
 
-/* 比较函数 */
+/* Comparison function */
 int cmp(const void *a, const void *b) {
     return (*(int *)a - *(int *)b);
 }
 
-/* 求解子集和 I */
+/* Solve subset sum I */
 void subsetSumI(int *nums, int numsSize, int target) {
-    qsort(nums, numsSize, sizeof(int), cmp); // 对 nums 进行排序
-    int start = 0;                           // 遍历起始点
+    qsort(nums, numsSize, sizeof(int), cmp); // Sort nums
+    int start = 0;                           // Start point for traversal
     backtrack(target, nums, numsSize, start);
 }
 
@@ -66,10 +66,10 @@ int main() {
 
     subsetSumI(nums, numsSize, target);
 
-    printf("输入数组 nums = ");
+    printf("Input array nums = ");
     printArray(nums, numsSize);
     printf("target = %d\n", target);
-    printf("所有和等于 %d 的子集 res = \n", target);
+    printf("All subsets with sum equal to %d res = \n", target);
     for (int i = 0; i < resSize; ++i) {
         printArray(res[i], resColSizes[i]);
     }

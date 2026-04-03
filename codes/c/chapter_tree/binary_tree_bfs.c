@@ -8,65 +8,65 @@
 
 #define MAX_SIZE 100
 
-/* 层序遍历 */
+/* Level-order traversal */
 int *levelOrder(TreeNode *root, int *size) {
-    /* 辅助队列 */
+    /* Auxiliary queue */
     int front, rear;
     int index, *arr;
     TreeNode *node;
     TreeNode **queue;
 
-    /* 辅助队列 */
+    /* Auxiliary queue */
     queue = (TreeNode **)malloc(sizeof(TreeNode *) * MAX_SIZE);
-    // 队列指针
+    // Queue pointer
     front = 0, rear = 0;
-    // 加入根节点
+    // Add root node
     queue[rear++] = root;
-    // 初始化一个列表，用于保存遍历序列
-    /* 辅助数组 */
+    // Initialize a list to save the traversal sequence
+    /* Auxiliary array */
     arr = (int *)malloc(sizeof(int) * MAX_SIZE);
-    // 数组指针
+    // Array pointer
     index = 0;
     while (front < rear) {
-        // 队列出队
+        // Dequeue
         node = queue[front++];
-        // 保存节点值
+        // Save node value
         arr[index++] = node->val;
         if (node->left != NULL) {
-            // 左子节点入队
+            // Left child node enqueue
             queue[rear++] = node->left;
         }
         if (node->right != NULL) {
-            // 右子节点入队
+            // Right child node enqueue
             queue[rear++] = node->right;
         }
     }
-    // 更新数组长度的值
+    // Update array length value
     *size = index;
     arr = realloc(arr, sizeof(int) * (*size));
 
-    // 释放辅助数组空间
+    // Free auxiliary array space
     free(queue);
     return arr;
 }
 
 /* Driver Code */
 int main() {
-    /* 初始化二叉树 */
-    // 这里借助了一个从数组直接生成二叉树的函数
+    /* Initialize binary tree */
+    // Here we use a function to generate a binary tree directly from an array
     int nums[] = {1, 2, 3, 4, 5, 6, 7};
     int size = sizeof(nums) / sizeof(int);
     TreeNode *root = arrayToTree(nums, size);
-    printf("初始化二叉树\n");
+    printf("Initialize binary tree\n");
     printTree(root);
 
-    /* 层序遍历 */
-    // 需要传入数组的长度
+    /* Level-order traversal */
+    // Need to pass array length
     int *arr = levelOrder(root, &size);
-    printf("层序遍历的节点打印序列 = ");
+    printf("Level-order traversal node print sequence = ");
     printArray(arr, size);
 
-    // 释放内存
+    // Free memory
     freeMemoryTree(root);
     free(arr);
     return 0;

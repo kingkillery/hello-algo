@@ -1,46 +1,46 @@
-# AVL 树 *
+# Avl Tree *
 
-在“二叉搜索树”章节中我们提到，在多次插入和删除操作后，二叉搜索树可能退化为链表。在这种情况下，所有操作的时间复杂度将从 $O(\log n)$ 劣化为 $O(n)$ 。
+In the "Binary Search Tree" section, we mentioned that after multiple insertion and removal operations, a binary search tree may degenerate into a linked list. In this case, the time complexity of all operations degrades from $O(\log n)$ to $O(n)$.
 
-如下图所示，经过两次删除节点操作，这棵二叉搜索树便会退化为链表。
+As shown in the figure below, after two node removal operations, this binary search tree will degrade into a linked list.
 
-![AVL 树在删除节点后发生退化](avl_tree.assets/avltree_degradation_from_removing_node.png)
+![Degradation of an AVL tree after removing nodes](avl_tree.assets/avltree_degradation_from_removing_node.png)
 
-再例如，在下图所示的完美二叉树中插入两个节点后，树将严重向左倾斜，查找操作的时间复杂度也随之劣化。
+For example, in the perfect binary tree shown in the figure below, after inserting two nodes, the tree will lean heavily to the left, and the time complexity of search operations will also degrade.
 
-![AVL 树在插入节点后发生退化](avl_tree.assets/avltree_degradation_from_inserting_node.png)
+![Degradation of an AVL tree after inserting nodes](avl_tree.assets/avltree_degradation_from_inserting_node.png)
 
-1962 年 G. M. Adelson-Velsky 和 E. M. Landis 在论文“An algorithm for the organization of information”中提出了 <u>AVL 树</u>。论文中详细描述了一系列操作，确保在持续添加和删除节点后，AVL 树不会退化，从而使得各种操作的时间复杂度保持在 $O(\log n)$ 级别。换句话说，在需要频繁进行增删查改操作的场景中，AVL 树能始终保持高效的数据操作性能，具有很好的应用价值。
+In 1962, G. M. Adelson-Velsky and E. M. Landis proposed the <u>AVL tree</u> in their paper "An algorithm for the organization of information". The paper described in detail a series of operations ensuring that after continuously adding and removing nodes, the AVL tree does not degenerate, thus keeping the time complexity of various operations at the $O(\log n)$ level. In other words, in scenarios requiring frequent insertions, deletions, searches, and modifications, the AVL tree can always maintain efficient data operation performance, making it very valuable in applications.
 
-## AVL 树常见术语
+## Common Terminology in Avl Trees
 
-AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二叉树的所有性质，因此是一种<u>平衡二叉搜索树（balanced binary search tree）</u>。
+An AVL tree is both a binary search tree and a balanced binary tree, simultaneously satisfying all the properties of these two types of binary trees, hence it is a <u>balanced binary search tree</u>.
 
-### 节点高度
+### Node Height
 
-由于 AVL 树的相关操作需要获取节点高度，因此我们需要为节点类添加 `height` 变量：
+Since the operations related to AVL trees require obtaining node heights, we need to add a `height` variable to the node class:
 
 === "Python"
 
     ```python title=""
     class TreeNode:
-        """AVL 树节点类"""
+        """AVL tree node"""
         def __init__(self, val: int):
-            self.val: int = val                 # 节点值
-            self.height: int = 0                # 节点高度
-            self.left: TreeNode | None = None   # 左子节点引用
-            self.right: TreeNode | None = None  # 右子节点引用
+            self.val: int = val                 # Node value
+            self.height: int = 0                # Node height
+            self.left: TreeNode | None = None   # Left child reference
+            self.right: TreeNode | None = None  # Right child reference
     ```
 
 === "C++"
 
     ```cpp title=""
-    /* AVL 树节点类 */
+    /* AVL tree node */
     struct TreeNode {
-        int val{};          // 节点值
-        int height = 0;     // 节点高度
-        TreeNode *left{};   // 左子节点
-        TreeNode *right{};  // 右子节点
+        int val{};          // Node value
+        int height = 0;     // Node height
+        TreeNode *left{};   // Left child
+        TreeNode *right{};  // Right child
         TreeNode() = default;
         explicit TreeNode(int x) : val(x){}
     };
@@ -49,12 +49,12 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
 === "Java"
 
     ```java title=""
-    /* AVL 树节点类 */
+    /* AVL tree node */
     class TreeNode {
-        public int val;        // 节点值
-        public int height;     // 节点高度
-        public TreeNode left;  // 左子节点
-        public TreeNode right; // 右子节点
+        public int val;        // Node value
+        public int height;     // Node height
+        public TreeNode left;  // Left child
+        public TreeNode right; // Right child
         public TreeNode(int x) { val = x; }
     }
     ```
@@ -62,36 +62,36 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
 === "C#"
 
     ```csharp title=""
-    /* AVL 树节点类 */
+    /* AVL tree node */
     class TreeNode(int? x) {
-        public int? val = x;    // 节点值
-        public int height;      // 节点高度
-        public TreeNode? left;  // 左子节点引用
-        public TreeNode? right; // 右子节点引用
+        public int? val = x;    // Node value
+        public int height;      // Node height
+        public TreeNode? left;  // Left child reference
+        public TreeNode? right; // Right child reference
     }
     ```
 
 === "Go"
 
     ```go title=""
-    /* AVL 树节点结构体 */
+    /* AVL tree node */
     type TreeNode struct {
-        Val    int       // 节点值
-        Height int       // 节点高度
-        Left   *TreeNode // 左子节点引用
-        Right  *TreeNode // 右子节点引用
+        Val    int       // Node value
+        Height int       // Node height
+        Left   *TreeNode // Left child reference
+        Right  *TreeNode // Right child reference
     }
     ```
 
 === "Swift"
 
     ```swift title=""
-    /* AVL 树节点类 */
+    /* AVL tree node */
     class TreeNode {
-        var val: Int // 节点值
-        var height: Int // 节点高度
-        var left: TreeNode? // 左子节点
-        var right: TreeNode? // 右子节点
+        var val: Int // Node value
+        var height: Int // Node height
+        var left: TreeNode? // Left child
+        var right: TreeNode? // Right child
 
         init(x: Int) {
             val = x
@@ -103,12 +103,12 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
 === "JS"
 
     ```javascript title=""
-    /* AVL 树节点类 */
+    /* AVL tree node */
     class TreeNode {
-        val; // 节点值
-        height; //节点高度
-        left; // 左子节点指针
-        right; // 右子节点指针
+        val; // Node value
+        height; // Node height
+        left; // Left child pointer
+        right; // Right child pointer
         constructor(val, left, right, height) {
             this.val = val === undefined ? 0 : val;
             this.height = height === undefined ? 0 : height;
@@ -121,17 +121,17 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
 === "TS"
 
     ```typescript title=""
-    /* AVL 树节点类 */
+    /* AVL tree node */
     class TreeNode {
-        val: number;            // 节点值
-        height: number;         // 节点高度
-        left: TreeNode | null;  // 左子节点指针
-        right: TreeNode | null; // 右子节点指针
+        val: number;            // Node value
+        height: number;         // Node height
+        left: TreeNode | null;  // Left child pointer
+        right: TreeNode | null; // Right child pointer
         constructor(val?: number, height?: number, left?: TreeNode | null, right?: TreeNode | null) {
             this.val = val === undefined ? 0 : val;
-            this.height = height === undefined ? 0 : height;
-            this.left = left === undefined ? null : left;
-            this.right = right === undefined ? null : right;
+            this.height = height === undefined ? 0 : height; 
+            this.left = left === undefined ? null : left; 
+            this.right = right === undefined ? null : right; 
         }
     }
     ```
@@ -139,12 +139,12 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
 === "Dart"
 
     ```dart title=""
-    /* AVL 树节点类 */
+    /* AVL tree node */
     class TreeNode {
-      int val;         // 节点值
-      int height;      // 节点高度
-      TreeNode? left;  // 左子节点
-      TreeNode? right; // 右子节点
+      int val;         // Node value
+      int height;      // Node height
+      TreeNode? left;  // Left child
+      TreeNode? right; // Right child
       TreeNode(this.val, [this.height = 0, this.left, this.right]);
     }
     ```
@@ -155,16 +155,16 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
     use std::rc::Rc;
     use std::cell::RefCell;
 
-    /* AVL 树节点结构体 */
+    /* AVL tree node */
     struct TreeNode {
-        val: i32,                               // 节点值
-        height: i32,                            // 节点高度
-        left: Option<Rc<RefCell<TreeNode>>>,    // 左子节点
-        right: Option<Rc<RefCell<TreeNode>>>,   // 右子节点
+        val: i32,                               // Node value
+        height: i32,                            // Node height
+        left: Option<Rc<RefCell<TreeNode>>>,    // Left child
+        right: Option<Rc<RefCell<TreeNode>>>,   // Right child
     }
 
     impl TreeNode {
-        /* 构造方法 */
+        /* Constructor */
         fn new(val: i32) -> Rc<RefCell<Self>> {
             Rc::new(RefCell::new(Self {
                 val,
@@ -179,7 +179,7 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
 === "C"
 
     ```c title=""
-    /* AVL 树节点结构体 */
+    /* AVL tree node */
     typedef struct TreeNode {
         int val;
         int height;
@@ -187,7 +187,7 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
         struct TreeNode *right;
     } TreeNode;
 
-    /* 构造函数 */
+    /* Constructor */
     TreeNode *newTreeNode(int val) {
         TreeNode *node;
 
@@ -203,23 +203,23 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
 === "Kotlin"
 
     ```kotlin title=""
-    /* AVL 树节点类 */
-    class TreeNode(val _val: Int) {  // 节点值
-        val height: Int = 0          // 节点高度
-        val left: TreeNode? = null   // 左子节点
-        val right: TreeNode? = null  // 右子节点
+    /* AVL tree node */
+    class TreeNode(val _val: Int) {  // Node value
+        val height: Int = 0          // Node height
+        val left: TreeNode? = null   // Left child
+        val right: TreeNode? = null  // Right child
     }
     ```
 
 === "Ruby"
 
     ```ruby title=""
-    ### AVL 树节点类 ###
+    ### AVL tree node class ###
     class TreeNode
-      attr_accessor :val    # 节点值
-      attr_accessor :height # 节点高度
-      attr_accessor :left   # 左子节点引用
-      attr_accessor :right  # 右子节点引用
+      attr_accessor :val    # Node value
+      attr_accessor :height # Node height
+      attr_accessor :left   # Left child reference
+      attr_accessor :right  # Right child reference
 
       def initialize(val)
         @val = val
@@ -228,15 +228,15 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
     end
     ```
 
-“节点高度”是指从该节点到它的最远叶节点的距离，即所经过的“边”的数量。需要特别注意的是，叶节点的高度为 $0$ ，而空节点的高度为 $-1$ 。我们将创建两个工具函数，分别用于获取和更新节点的高度：
+The "node height" refers to the distance from that node to its farthest leaf node, i.e., the number of "edges" passed. It is important to note that the height of a leaf node is $0$, and the height of a null node is $-1$. We will create two utility functions for getting and updating the height of a node:
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{update_height}
 ```
 
-### 节点平衡因子
+### Node Balance Factor
 
-节点的<u>平衡因子（balance factor）</u>定义为节点左子树的高度减去右子树的高度，同时规定空节点的平衡因子为 $0$ 。我们同样将获取节点平衡因子的功能封装成函数，方便后续使用：
+The <u>balance factor</u> of a node is defined as the height of the node's left subtree minus the height of its right subtree, and the balance factor of a null node is defined as $0$. We also encapsulate the function to obtain the node's balance factor for convenient subsequent use:
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{balance_factor}
@@ -244,20 +244,20 @@ AVL 树既是二叉搜索树，也是平衡二叉树，同时满足这两类二�
 
 !!! tip
 
-    设平衡因子为 $f$ ，则一棵 AVL 树的任意节点的平衡因子皆满足 $-1 \le f \le 1$ 。
+    Let the balance factor be $f$, then the balance factor of any node in an AVL tree satisfies $-1 \le f \le 1$.
 
-## AVL 树旋转
+## Rotations in Avl Trees
 
-AVL 树的特点在于“旋转”操作，它能够在不影响二叉树的中序遍历序列的前提下，使失衡节点重新恢复平衡。换句话说，**旋转操作既能保持“二叉搜索树”的性质，也能使树重新变为“平衡二叉树”**。
+The characteristic of AVL trees lies in the "rotation" operation, which can restore balance to unbalanced nodes without affecting the inorder traversal sequence of the binary tree. In other words, **rotation operations can both maintain the property of a "binary search tree" and make the tree return to a "balanced binary tree"**.
 
-我们将平衡因子绝对值 $> 1$ 的节点称为“失衡节点”。根据节点失衡情况的不同，旋转操作分为四种：右旋、左旋、先右旋后左旋、先左旋后右旋。下面详细介绍这些旋转操作。
+We call nodes with a balance factor absolute value $> 1$ "unbalanced nodes". Depending on the imbalance situation, rotation operations are divided into four types: right rotation, left rotation, left rotation then right rotation, and right rotation then left rotation. Below we describe these rotation operations in detail.
 
-### 右旋
+### Right Rotation
 
-如下图所示，节点下方为平衡因子。从底至顶看，二叉树中首个失衡节点是“节点 3”。我们关注以该失衡节点为根节点的子树，将该节点记为 `node` ，其左子节点记为 `child` ，执行“右旋”操作。完成右旋后，子树恢复平衡，并且仍然保持二叉搜索树的性质。
+As shown in the figure below, the value below the node is the balance factor. From bottom to top, the first unbalanced node in the binary tree is "node 3". We focus on the subtree with this unbalanced node as the root, denoting the node as `node` and its left child as `child`, and perform a "right rotation" operation. After the right rotation is completed, the subtree regains balance and still maintains the properties of a binary search tree.
 
 === "<1>"
-    ![右旋操作步骤](avl_tree.assets/avltree_right_rotate_step1.png)
+    ![Steps of right rotation](avl_tree.assets/avltree_right_rotate_step1.png)
 
 === "<2>"
     ![avltree_right_rotate_step2](avl_tree.assets/avltree_right_rotate_step2.png)
@@ -268,91 +268,91 @@ AVL 树的特点在于“旋转”操作，它能够在不影响二叉树的中�
 === "<4>"
     ![avltree_right_rotate_step4](avl_tree.assets/avltree_right_rotate_step4.png)
 
-如下图所示，当节点 `child` 有右子节点（记为 `grand_child` ）时，需要在右旋中添加一步：将 `grand_child` 作为 `node` 的左子节点。
+As shown in the figure below, when the `child` node has a right child (denoted as `grand_child`), a step needs to be added in the right rotation: set `grand_child` as the left child of `node`.
 
-![有 grand_child 的右旋操作](avl_tree.assets/avltree_right_rotate_with_grandchild.png)
+![Right rotation with grand_child](avl_tree.assets/avltree_right_rotate_with_grandchild.png)
 
-“向右旋转”是一种形象化的说法，实际上需要通过修改节点指针来实现，代码如下所示：
+"Right rotation" is a figurative term; in practice, it is achieved by modifying node pointers, as shown in the following code:
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{right_rotate}
 ```
 
-### 左旋
+### Left Rotation
 
-相应地，如果考虑上述失衡二叉树的“镜像”，则需要执行下图所示的“左旋”操作。
+Correspondingly, if considering the "mirror" of the above unbalanced binary tree, the "left rotation" operation shown in the figure below needs to be performed.
 
-![左旋操作](avl_tree.assets/avltree_left_rotate.png)
+![Left rotation operation](avl_tree.assets/avltree_left_rotate.png)
 
-同理，如下图所示，当节点 `child` 有左子节点（记为 `grand_child` ）时，需要在左旋中添加一步：将 `grand_child` 作为 `node` 的右子节点。
+Similarly, as shown in the figure below, when the `child` node has a left child (denoted as `grand_child`), a step needs to be added in the left rotation: set `grand_child` as the right child of `node`.
 
-![有 grand_child 的左旋操作](avl_tree.assets/avltree_left_rotate_with_grandchild.png)
+![Left rotation with grand_child](avl_tree.assets/avltree_left_rotate_with_grandchild.png)
 
-可以观察到，**右旋和左旋操作在逻辑上是镜像对称的，它们分别解决的两种失衡情况也是对称的**。基于对称性，我们只需将右旋的实现代码中的所有的 `left` 替换为 `right` ，将所有的 `right` 替换为 `left` ，即可得到左旋的实现代码：
+It can be observed that **right rotation and left rotation operations are mirror symmetric in logic, and the two imbalance cases they solve are also symmetric**. Based on symmetry, we only need to replace all `left` in the right rotation implementation code with `right`, and all `right` with `left`, to obtain the left rotation implementation code:
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{left_rotate}
 ```
 
-### 先左旋后右旋
+### Left Rotation Then Right Rotation
 
-对于下图中的失衡节点 3 ，仅使用左旋或右旋都无法使子树恢复平衡。此时需要先对 `child` 执行“左旋”，再对 `node` 执行“右旋”。
+For the unbalanced node 3 in the figure below, using either left rotation or right rotation alone cannot restore the subtree to balance. In this case, a "left rotation" needs to be performed on `child` first, followed by a "right rotation" on `node`.
 
-![先左旋后右旋](avl_tree.assets/avltree_left_right_rotate.png)
+![Left-right rotation](avl_tree.assets/avltree_left_right_rotate.png)
 
-### 先右旋后左旋
+### Right Rotation Then Left Rotation
 
-如下图所示，对于上述失衡二叉树的镜像情况，需要先对 `child` 执行“右旋”，再对 `node` 执行“左旋”。
+As shown in the figure below, for the mirror case of the above unbalanced binary tree, a "right rotation" needs to be performed on `child` first, then a "left rotation" on `node`.
 
-![先右旋后左旋](avl_tree.assets/avltree_right_left_rotate.png)
+![Right-left rotation](avl_tree.assets/avltree_right_left_rotate.png)
 
-### 旋转的选择
+### Choice of Rotation
 
-下图展示的四种失衡情况与上述案例逐个对应，分别需要采用右旋、先左旋后右旋、先右旋后左旋、左旋的操作。
+The four imbalances shown in the figure below correspond one-to-one with the above cases, requiring right rotation, left rotation then right rotation, right rotation then left rotation, and left rotation operations respectively.
 
-![AVL 树的四种旋转情况](avl_tree.assets/avltree_rotation_cases.png)
+![The four rotation cases of AVL tree](avl_tree.assets/avltree_rotation_cases.png)
 
-如下表所示，我们通过判断失衡节点的平衡因子以及较高一侧子节点的平衡因子的正负号，来确定失衡节点属于上图中的哪种情况。
+As shown in the table below, we determine which case the unbalanced node belongs to by judging the signs of the balance factor of the unbalanced node and the balance factor of its taller-side child node.
 
-<p align="center"> 表 <id> &nbsp; 四种旋转情况的选择条件 </p>
+<p align="center"> Table <id> &nbsp; Conditions for Choosing Among the Four Rotation Cases </p>
 
-| 失衡节点的平衡因子 | 子节点的平衡因子 | 应采用的旋转方法 |
-| ------------------ | ---------------- | ---------------- |
-| $> 1$ （左偏树）   | $\geq 0$         | 右旋             |
-| $> 1$ （左偏树）   | $<0$             | 先左旋后右旋     |
-| $< -1$ （右偏树）  | $\leq 0$         | 左旋             |
-| $< -1$ （右偏树）  | $>0$             | 先右旋后左旋     |
+| Balance factor of the unbalanced node | Balance factor of the child node | Rotation method to apply          |
+| -------------------------------------- | --------------------------------- | --------------------------------- |
+| $> 1$ (left-leaning tree)              | $\geq 0$                          | Right rotation                    |
+| $> 1$ (left-leaning tree)              | $<0$                              | Left rotation then right rotation |
+| $< -1$ (right-leaning tree)            | $\leq 0$                          | Left rotation                     |
+| $< -1$ (right-leaning tree)            | $>0$                              | Right rotation then left rotation |
 
-为了便于使用，我们将旋转操作封装成一个函数。**有了这个函数，我们就能对各种失衡情况进行旋转，使失衡节点重新恢复平衡**。代码如下所示：
+For ease of use, we encapsulate the rotation operations into a function. **With this function, we can perform rotations for various imbalance situations, restoring balance to unbalanced nodes**. The code is as follows:
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{rotate}
 ```
 
-## AVL 树常用操作
+## Common Operations in Avl Trees
 
-### 插入节点
+### Node Insertion
 
-AVL 树的节点插入操作与二叉搜索树在主体上类似。唯一的区别在于，在 AVL 树中插入节点后，从该节点到根节点的路径上可能会出现一系列失衡节点。因此，**我们需要从这个节点开始，自底向上执行旋转操作，使所有失衡节点恢复平衡**。代码如下所示：
+The node insertion operation in AVL trees is similar in principle to that in binary search trees. The only difference is that after inserting a node in an AVL tree, a series of unbalanced nodes may appear on the path from that node to the root. Therefore, **we need to start from this node and perform rotation operations from bottom to top, restoring balance to all unbalanced nodes**. The code is as follows:
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{insert_helper}
 ```
 
-### 删除节点
+### Node Removal
 
-类似地，在二叉搜索树的删除节点方法的基础上，需要从底至顶执行旋转操作，使所有失衡节点恢复平衡。代码如下所示：
+Similarly, on the basis of the binary search tree's node removal method, rotation operations need to be performed from bottom to top to restore balance to all unbalanced nodes. The code is as follows:
 
 ```src
 [file]{avl_tree}-[class]{avl_tree}-[func]{remove_helper}
 ```
 
-### 查找节点
+### Node Search
 
-AVL 树的节点查找操作与二叉搜索树一致，在此不再赘述。
+The node search operation in AVL trees is consistent with that in binary search trees, and will not be elaborated here.
 
-## AVL 树典型应用
+## Typical Applications of Avl Trees
 
-- 组织和存储大型数据，适用于高频查找、低频增删的场景。
-- 用于构建数据库中的索引系统。
-- 红黑树也是一种常见的平衡二叉搜索树。相较于 AVL 树，红黑树的平衡条件更宽松，插入与删除节点所需的旋转操作更少，节点增删操作的平均效率更高。
+- Organizing and storing large-scale data, suitable for scenarios with high-frequency searches and low-frequency insertions and deletions.
+- Used to build index systems in databases.
+- Red-black trees are also a common type of balanced binary search tree. Compared to AVL trees, red-black trees have more relaxed balance conditions, require fewer rotation operations for node insertion and deletion, and have higher average efficiency for node addition and deletion operations.

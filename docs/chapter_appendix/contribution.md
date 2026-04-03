@@ -1,46 +1,46 @@
-# 一起参与创作
+# Contributing Together
 
-由于笔者能力有限，书中难免存在一些遗漏和错误，请您谅解。如果您发现了笔误、链接失效、内容缺失、文字歧义、解释不清晰或行文结构不合理等问题，请协助我们进行修正，以给读者提供更优质的学习资源。
+Due to limited capacity, there may be inevitable omissions and errors in this book. We appreciate your understanding and are grateful for your help in correcting them. If you discover typos, broken links, missing content, ambiguous wording, unclear explanations, or structural issues, please help us make corrections to provide readers with higher-quality learning resources.
 
-所有[撰稿人](https://github.com/krahets/hello-algo/graphs/contributors)的 GitHub ID 将在本书仓库、网页版和 PDF 版的主页上进行展示，以感谢他们对开源社区的无私奉献。
+The GitHub IDs of all [contributors](https://github.com/krahets/hello-algo/graphs/contributors) will be displayed on the homepage of the book repository, the web version, and the PDF version to acknowledge their selfless contributions to the open source community.
 
-!!! success "开源的魅力"
+!!! success "The Charm of Open Source"
 
-    纸质图书的两次印刷的间隔时间往往较久，内容更新非常不方便。
-    
-    而在本开源书中，内容更迭的时间被缩短至数日甚至几个小时。
+    The interval between two printings of a physical book is often quite long, making content updates very inconvenient.
 
-### 内容微调
+    In this open source book, the time for content updates has been shortened to just days or even hours.
 
-如下图所示，每个页面的右上角都有“编辑图标”。您可以按照以下步骤修改文本或代码。
+### Minor Content Adjustments
 
-1. 点击“编辑图标”，如果遇到“需要 Fork 此仓库”的提示，请同意该操作。
-2. 修改 Markdown 源文件内容，检查内容的正确性，并尽量保持排版格式的统一。
-3. 在页面底部填写修改说明，然后点击“Propose file change”按钮。页面跳转后，点击“Create pull request”按钮即可发起拉取请求。
+As shown in the figure below, there is an "edit icon" in the top-right corner of each page. You can modify text or code by following these steps.
 
-![页面编辑按键](contribution.assets/edit_markdown.png)
+1. Click the "edit icon". If you encounter a prompt asking you to "Fork this repository", please approve the operation.
+2. Modify the content of the Markdown source file, verify the correctness of the content, and maintain consistent formatting as much as possible.
+3. Fill in a description of your changes at the bottom of the page, then click the "Propose file change" button. After the page transitions, click the "Create pull request" button to submit your pull request.
 
-图片无法直接修改，需要通过新建 [Issue](https://github.com/krahets/hello-algo/issues) 或评论留言来描述问题，我们会尽快重新绘制并替换图片。
+![Page edit button](contribution.assets/edit_markdown.png)
 
-### 内容创作
+Images cannot be directly modified. Please describe the issue by creating a new [Issue](https://github.com/krahets/hello-algo/issues) or leaving a comment. We will promptly redraw and replace the images.
 
-如果您有兴趣参与此开源项目，包括将代码翻译成其他编程语言、扩展文章内容等，那么需要实施以下 Pull Request 工作流程。
+### Content Creation
 
-1. 登录 GitHub ，将本书的[代码仓库](https://github.com/krahets/hello-algo) Fork 到个人账号下。
-2. 进入您的 Fork 仓库网页，使用 `git clone` 命令将仓库克隆至本地。
-3. 在本地进行内容创作，并进行完整测试，验证代码的正确性。
-4. 将本地所做更改 Commit ，然后 Push 至远程仓库。
-5. 刷新仓库网页，点击“Create pull request”按钮即可发起拉取请求。
+If you are interested in contributing to this open source project, including translating code into other programming languages or expanding article content, you will need to follow the Pull Request workflow below.
 
-### Docker 部署
+1. Log in to GitHub and Fork the book's [code repository](https://github.com/krahets/hello-algo) to your personal account.
+2. Enter your forked repository webpage and use the `git clone` command to clone the repository to your local machine.
+3. Create content locally and conduct comprehensive tests to verify code correctness.
+4. Commit your local changes and push them to the remote repository.
+5. Refresh the repository webpage and click the "Create pull request" button to submit your pull request.
 
-在 `hello-algo` 根目录下，执行以下 Docker 脚本，即可在 `http://localhost:8000` 访问本项目：
+### Docker Deployment
+
+From the root directory of `hello-algo`, run the following Docker script to access the project at `http://localhost:8000`:
 
 ```shell
 docker-compose up -d
 ```
 
-使用以下命令即可删除部署：
+Use the following command to remove the deployment:
 
 ```shell
 docker-compose down

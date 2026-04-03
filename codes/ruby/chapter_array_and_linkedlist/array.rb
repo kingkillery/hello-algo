@@ -4,68 +4,68 @@ Created Time: 2024-03-18
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 随机访问元素 ###
+### Random access element ###
 def random_access(nums)
-  # 在区间 [0, nums.length) 中随机抽取一个数字
+  # Randomly select a number in the interval [0, nums.length)
   random_index = Random.rand(0...nums.length)
 
-  # 获取并返回随机元素
+  # Retrieve and return the random element
   nums[random_index]
 end
 
 
-### 扩展数组长度 ###
-# 请注意，Ruby 的 Array 是动态数组，可以直接扩展
-# 为了方便学习，本函数将 Array 看作长度不可变的数组
+### Extend array length ###
+# Note: Ruby's Array is dynamic array, can be directly expanded
+# For learning purposes, this function treats Array as fixed-length array
 def extend(nums, enlarge)
-  # 初始化一个扩展长度后的数组
+  # Initialize an array with extended length
   res = Array.new(nums.length + enlarge, 0)
 
-  # 将原数组中的所有元素复制到新数组
+  # Copy all elements from the original array to the new array
   for i in 0...nums.length
     res[i] = nums[i]
   end
 
-  # 返回扩展后的新数组
+  # Return the extended new array
   res
 end
 
-### 在数组的索引 index 处插入元素 num ###
+### Insert element num at index in array ###
 def insert(nums, num, index)
-  # 把索引 index 以及之后的所有元素向后移动一位
+  # Move all elements at and after index index backward by one position
   for i in (nums.length - 1).downto(index + 1)
     nums[i] = nums[i - 1]
   end
 
-  # 将 num 赋给 index 处的元素
+  # Assign num to the element at index index
   nums[index] = num
 end
 
 
-### 删除索引 index 处的元素 ###
+### Delete element at index ###
 def remove(nums, index)
-  # 把索引 index 之后的所有元素向前移动一位
+  # Move all elements after index index forward by one position
   for i in index...(nums.length - 1)
     nums[i] = nums[i + 1]
   end
 end
 
-### 遍历数组 ###
+### Traverse array ###
 def traverse(nums)
   count = 0
 
-  # 通过索引遍历数组
+  # Traverse array by index
   for i in 0...nums.length
     count += nums[i]
   end
 
-  # 直接遍历数组元素
+  # Direct traversal of array elements
   for num in nums
     count += num
   end
 end
 
-### 在数组中查找指定元素 ###
+### Find specified element in array ###
 def find(nums, target)
   for i in 0...nums.length
     return i if nums[i] == target
@@ -77,32 +77,32 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化数组
+  # Initialize array
   arr = Array.new(5, 0)
-  puts "数组 arr = #{arr}"
+  puts "Array arr = #{arr}"
   nums = [1, 3, 2, 5, 4]
-  puts "数组 nums = #{nums}"
+  puts "Array nums = #{nums}"
 
-  # 随机访问
+  # Insert element
   random_num = random_access(nums)
-  puts "在 nums 中获取随机元素 #{random_num}"
+  puts "Get random element #{random_num} from nums"
 
-  # 长度扩展
+  # Traverse array
   nums = extend(nums, 3)
-  puts "将数组长度扩展至 8 ，得到 nums = #{nums}"
+  puts "Extend array length to 8, get nums = #{nums}"
 
-  # 插入元素
+  # Insert element
   insert(nums, 6, 3)
-  puts "在索引 3 处插入数字 6 ，得到 nums = #{nums}"
+  puts "Insert number 6 at index 3, get nums = #{nums}"
 
-  # 删除元素
+  # Remove element
   remove(nums, 2)
-  puts "删除索引 2 处的元素，得到 nums = #{nums}"
+  puts "Delete element at index 2, get nums = #{nums}"
 
-  # 遍历数组
+  # Traverse array
   traverse(nums)
 
-  # 查找元素
+  # Find element
   index = find(nums, 3)
-  puts "在 nums 中查找元素 3 ，得到索引 = #{index}"
+  puts "Find element 3 in nums, index = #{index}"
 end

@@ -6,110 +6,110 @@ Author: Blue Bean (lonnnnnnner@gmail.com)
 
 require_relative '../utils/print_util'
 
-### 大顶堆 ###
+### Max heap ###
 class MaxHeap
   attr_reader :max_heap
 
-  ### 构造方法，根据输入列表建堆 ###
+  ### Constructor, build heap from input list ###
   def initialize(nums)
-    # 将列表元素原封不动添加进堆
+    # Add list elements to heap as is
     @max_heap = nums
-    # 堆化除叶节点以外的其他所有节点
+    # Heapify all nodes except leaf nodes
     parent(size - 1).downto(0) do |i|
       sift_down(i)
     end
   end
 
-  ### 获取左子节点的索引 ###
+  ### Get left child index ###
   def left(i)
     2 * i + 1
   end
 
-  ### 获取右子节点的索引 ###
+  ### Get right child index ###
   def right(i)
     2 * i + 2
   end
 
-  ### 获取父节点的索引 ###
+  ### Get parent node index ###
   def parent(i)
-    (i - 1) / 2     # 向下整除
+    (i - 1) / 2     # Floor division
   end
 
-  ### 交换元素 ###
+  ### Swap elements ###
   def swap(i, j)
     @max_heap[i], @max_heap[j] = @max_heap[j], @max_heap[i]
   end
 
-  ### 获取堆大小 ###
+  ### Get heap size ###
   def size
     @max_heap.length
   end
 
-  ### 判断堆是否为空 ###
+  ### Check if heap is empty ###
   def is_empty?
     size == 0
   end
 
-  ### 访问堆顶元素 ###
+  ### Access heap top element ###
   def peek
     @max_heap[0]
   end
 
-  ### 元素入堆 ###
+  ### Push element to heap ###
   def push(val)
-    # 添加节点
+    # Add node
     @max_heap << val
-    # 从底至顶堆化
+    # Heapify from bottom to top
     sift_up(size - 1)
   end
 
-  ### 从节点 i 开始，从底至顶堆化 ###
+  ### Heapify from node i, bottom to top ###
   def sift_up(i)
     loop do
-      # 获取节点 i 的父节点
+      # Get parent node of node i
       p = parent(i)
-      # 当“越过根节点”或“节点无须修复”时，结束堆化
+      # When "crossing root node" or "node needs no repair", end heapify
       break if p < 0 || @max_heap[i] <= @max_heap[p]
-      # 交换两节点
+      # Swap two nodes
       swap(i, p)
-      # 循环向上堆化
+      # Loop upward heapify
       i = p
     end
   end
 
-  ### 元素出堆 ###
+  ### Pop element from heap ###
   def pop
-    # 判空处理
-    raise IndexError, "堆为空" if is_empty?
-    # 交换根节点与最右叶节点（交换首元素与尾元素）
+    # Handle empty case
+    raise IndexError, "Heap is empty" if is_empty?
+    # Delete node
     swap(0, size - 1)
-    # 删除节点
+    # Remove node
     val = @max_heap.pop
-    # 从顶至底堆化
+    # Return top element
     sift_down(0)
-    # 返回堆顶元素
+    # Return heap top element
     val
   end
 
-  ### 从节点 i 开始，从顶至底堆化 ###
+  ### Heapify from node i, top to bottom ###
   def sift_down(i)
     loop do
-      # 判断节点 i, l, r 中值最大的节点，记为 ma
+      # If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
       l, r, ma = left(i), right(i), i
       ma = l if l < size && @max_heap[l] > @max_heap[ma]
       ma = r if r < size && @max_heap[r] > @max_heap[ma]
 
-      # 若节点 i 最大或索引 l, r 越界，则无须继续堆化，跳出
+      # Swap two nodes
       break if ma == i
 
-      # 交换两节点
+      # Swap two nodes
       swap(i, ma)
-      # 循环向下堆化
+      # Loop downwards heapification
       i = ma
     end
   end
 
-  ### 打印堆（二叉树）###
+  ### Print heap (binary tree) ###
   def __print__
     print_heap(@max_heap)
   end
@@ -117,31 +117,31 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化大顶堆
+  # Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap
   max_heap = MaxHeap.new([9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2])
-  puts "\n输入列表并建堆后"
+  puts "\nAfter inputting list and building heap"
   max_heap.__print__
 
-  # 获取堆顶元素
+  # Check if heap is empty
   peek = max_heap.peek
-  puts "\n堆顶元素为 #{peek}"
+  puts "\nHeap top element is #{peek}"
 
-  # 元素入堆
+  # Element enters heap
   val = 7
   max_heap.push(val)
-  puts "\n元素 #{val} 入堆后"
+  puts "\nAfter element #{val} pushes to heap"
   max_heap.__print__
 
-  # 堆顶元素出堆
+  # Time complexity is O(n), not O(nlogn)
   peek = max_heap.pop
-  puts "\n堆顶元素 #{peek} 出堆后"
+  puts "\nAfter heap top element #{peek} pops from heap"
   max_heap.__print__
 
-  # 获取堆大小
+  # Get heap size
   size = max_heap.size
-  puts "\n堆元素数量为 #{size}"
+  puts "\nHeap size is #{size}"
 
-  # 判断堆是否为空
+  # Check if heap is empty
   is_empty = max_heap.is_empty?
-  puts "\n堆是否为空 #{is_empty}"
+  puts "\nIs heap empty #{is_empty}"
 end

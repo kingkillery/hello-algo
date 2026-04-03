@@ -6,48 +6,48 @@
 
 #include "../utils/common.hpp"
 
-/* 判断当前状态是否为解 */
+/* Check if the current state is a solution */
 bool isSolution(vector<TreeNode *> &state) {
     return !state.empty() && state.back()->val == 7;
 }
 
-/* 记录解 */
+/* Record solution */
 void recordSolution(vector<TreeNode *> &state, vector<vector<TreeNode *>> &res) {
     res.push_back(state);
 }
 
-/* 判断在当前状态下，该选择是否合法 */
+/* Check if the choice is valid under the current state */
 bool isValid(vector<TreeNode *> &state, TreeNode *choice) {
     return choice != nullptr && choice->val != 3;
 }
 
-/* 更新状态 */
+/* Update state */
 void makeChoice(vector<TreeNode *> &state, TreeNode *choice) {
     state.push_back(choice);
 }
 
-/* 恢复状态 */
+/* Restore state */
 void undoChoice(vector<TreeNode *> &state, TreeNode *choice) {
     state.pop_back();
 }
 
-/* 回溯算法：例题三 */
+/* Backtracking algorithm: Example 3 */
 void backtrack(vector<TreeNode *> &state, vector<TreeNode *> &choices, vector<vector<TreeNode *>> &res) {
-    // 检查是否为解
+    // Check if it is a solution
     if (isSolution(state)) {
-        // 记录解
+        // Record solution
         recordSolution(state, res);
     }
-    // 遍历所有选择
+    // Traverse all choices
     for (TreeNode *choice : choices) {
-        // 剪枝：检查选择是否合法
+        // Pruning: check if the choice is valid
         if (isValid(state, choice)) {
-            // 尝试：做出选择，更新状态
+            // Attempt: make choice, update state
             makeChoice(state, choice);
-            // 进行下一轮选择
+            // Proceed to the next round of selection
             vector<TreeNode *> nextChoices{choice->left, choice->right};
             backtrack(state, nextChoices, res);
-            // 回退：撤销选择，恢复到之前的状态
+            // Backtrack: undo choice, restore to previous state
             undoChoice(state, choice);
         }
     }
@@ -56,16 +56,16 @@ void backtrack(vector<TreeNode *> &state, vector<TreeNode *> &choices, vector<ve
 /* Driver Code */
 int main() {
     TreeNode *root = vectorToTree(vector<int>{1, 7, 3, 4, 5, 6, 7});
-    cout << "\n初始化二叉树" << endl;
+    cout << "\nInitialize binary tree" << endl;
     printTree(root);
 
-    // 回溯算法
+    // Backtracking algorithm
     vector<TreeNode *> state;
     vector<TreeNode *> choices = {root};
     vector<vector<TreeNode *>> res;
     backtrack(state, choices, res);
 
-    cout << "\n输出所有根节点到节点 7 的路径，要求路径中不包含值为 3 的节点" << endl;
+    cout << "\nOutput all paths from root node to node 7, requiring paths do not include nodes with value 3" << endl;
     for (vector<TreeNode *> &path : res) {
         vector<int> vals;
         for (TreeNode *node : path) {

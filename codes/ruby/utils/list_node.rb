@@ -4,10 +4,10 @@ Created Time: 2024-03-18
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 链表节点类 ###
+### Linked list node class ###
 class ListNode
-  attr_accessor :val  # 节点值
-  attr_accessor :next # 指向下一节点的引用
+  attr_accessor :val  # Node value
+  attr_accessor :next # Reference to next node
 
   def initialize(val=0, next_node=nil)
     @val = val
@@ -15,7 +15,7 @@ class ListNode
   end
 end
 
-### 将列表反序列化为链表 ###
+### Deserialize list to linked list ###
 def arr_to_linked_list(arr)
   head = current = ListNode.new(arr[0])
 
@@ -27,7 +27,7 @@ def arr_to_linked_list(arr)
   head
 end
 
-### 将链表序列化为列表 ###
+### Serialize linked list to list ###
 def linked_list_to_arr(head)
   arr = []
 

@@ -1,9 +1,9 @@
-# 数据结构
+# Data Structures
 
-![数据结构](../assets/covers/chapter_data_structure.jpg)
+![Data structures](../assets/covers/chapter_data_structure.jpg)
 
 !!! abstract
 
-    数据结构如同一副稳固而多样的框架。
-    
-    它为数据的有序组织提供了蓝图，算法得以在此基础上生动起来。
+    Data structure is like a sturdy and diverse framework.
+
+    It provides a blueprint for the orderly organization of data, upon which algorithms come to life.

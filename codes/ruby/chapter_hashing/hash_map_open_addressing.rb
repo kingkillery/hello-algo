@@ -6,106 +6,106 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative './array_hash_map'
 
-### 开放寻址哈希表 ###
+### Hash map with open addressing ###
 class HashMapOpenAddressing
-  TOMBSTONE = Pair.new(-1, '-1') # 删除标记
+  TOMBSTONE = Pair.new(-1, '-1') # Removal marker
 
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize
-    @size = 0 # 键值对数量
-    @capacity = 4 # 哈希表容量
-    @load_thres = 2.0 / 3.0 # 触发扩容的负载因子阈值
-    @extend_ratio = 2 # 扩容倍数
-    @buckets = Array.new(@capacity) # 桶数组
+    @size = 0 # Number of key-value pairs
+    @capacity = 4 # Hash table capacity
+    @load_thres = 2.0 / 3.0 # Load factor threshold for triggering expansion
+    @extend_ratio = 2 # Expansion multiplier
+    @buckets = Array.new(@capacity) # Bucket array
   end
 
-  ### 哈希函数 ###
+  ### Hash function ###
   def hash_func(key)
     key % @capacity
   end
 
-  ### 负载因子 ###
+  ### Load factor ###
   def load_factor
     @size / @capacity
   end
 
-  ### 搜索 key 对应的桶索引 ###
+  ### Search bucket index for key ###
   def find_bucket(key)
     index = hash_func(key)
     first_tombstone = -1
-    # 线性探测，当遇到空桶时跳出
+    # Linear probing, break when encountering an empty bucket
     while !@buckets[index].nil?
-      # 若遇到 key ，返回对应的桶索引
+      # If key is encountered, return the corresponding bucket index
       if @buckets[index].key == key
-        # 若之前遇到了删除标记，则将键值对移动至该索引处
+        # If a removal marker was encountered before, move the key-value pair to that index
         if first_tombstone != -1
           @buckets[first_tombstone] = @buckets[index]
           @buckets[index] = TOMBSTONE
-          return first_tombstone # 返回移动后的桶索引
+          return first_tombstone # Return the moved bucket index
         end
-        return index # 返回桶索引
+        return index # Return bucket index
       end
-      # 记录遇到的首个删除标记
+      # Record the first removal marker encountered
       first_tombstone = index if first_tombstone == -1 && @buckets[index] == TOMBSTONE
-      # 计算桶索引，越过尾部则返回头部
+      # Calculate bucket index, wrap around to the head if past the tail
       index = (index + 1) % @capacity
     end
-    # 若 key 不存在，则返回添加点的索引
+    # If key does not exist, return the index for insertion
     first_tombstone == -1 ? index : first_tombstone
   end
 
-  ### 查询操作 ###
+  ### Query operation ###
   def get(key)
-    # 搜索 key 对应的桶索引
+    # Search for bucket index corresponding to key
     index = find_bucket(key)
-    # 若找到键值对，则返回对应 val
+    # If key-value pair is found, return corresponding val
     return @buckets[index].val unless [nil, TOMBSTONE].include?(@buckets[index])
-    # 若键值对不存在，则返回 nil
+    # Return nil if key-value pair does not exist
     nil
   end
 
-  ### 添加操作 ###
+  ### Add operation ###
   def put(key, val)
-    # 当负载因子超过阈值时，执行扩容
+    # When load factor exceeds threshold, perform expansion
     extend if load_factor > @load_thres
-    # 搜索 key 对应的桶索引
+    # Search for bucket index corresponding to key
     index = find_bucket(key)
-    # 若找到键值对，则覆盖 val 开返回
+    # If key-value pair found, overwrite val and return
     unless [nil, TOMBSTONE].include?(@buckets[index])
       @buckets[index].val = val
       return
     end
-    # 若键值对不存在，则添加该键值对
+    # If key-value pair does not exist, add the key-value pair
     @buckets[index] = Pair.new(key, val)
     @size += 1
   end
 
-  ### 删除操作 ###
+  ### Delete operation ###
   def remove(key)
-    # 搜索 key 对应的桶索引
+    # Search for bucket index corresponding to key
     index = find_bucket(key)
-    # 若找到键值对，则用删除标记覆盖它
+    # If key-value pair is found, overwrite it with removal marker
     unless [nil, TOMBSTONE].include?(@buckets[index])
       @buckets[index] = TOMBSTONE
       @size -= 1
     end
   end
 
-  ### 扩容哈希表 ###
+  ### Expand hash table ###
   def extend
-    # 暂存原哈希表
+    # Temporarily store the original hash table
     buckets_tmp = @buckets
-    # 初始化扩容后的新哈希表
+    # Initialize expanded new hash table
     @capacity *= @extend_ratio
     @buckets = Array.new(@capacity)
     @size = 0
-    # 将键值对从原哈希表搬运至新哈希表
+    # Move key-value pairs from original hash table to new hash table
     for pair in buckets_tmp
       put(pair.key, pair.val) unless [nil, TOMBSTONE].include?(pair)
     end
   end
 
-  ### 打印哈希表 ###
+  ### Print hash table ###
   def print
     for pair in @buckets
       if pair.nil?
@@ -121,27 +121,27 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化哈希表
+  # Initialize hash table
   hashmap = HashMapOpenAddressing.new
 
-  # 添加操作
-  # 在哈希表中添加键值对 (key, val)
-  hashmap.put(12836, "小哈")
-  hashmap.put(15937, "小啰")
-  hashmap.put(16750, "小算")
-  hashmap.put(13276, "小法")
-  hashmap.put(10583, "小鸭")
-  puts "\n添加完成后，哈希表为\nKey -> Value"
+  # Add operation
+  # Add key-value pair (key, val) to the hash table
+  hashmap.put(12836, "Xiao Ha")
+  hashmap.put(15937, "Xiao Luo")
+  hashmap.put(16750, "Xiao Suan")
+  hashmap.put(13276, "Xiao Fa")
+  hashmap.put(10583, "Xiao Ya")
+  puts "\nAfter adding is complete, hash table is\nKey -> Value"
   hashmap.print
 
-  # 查询操作
-  # 向哈希表中输入键 key ，得到值 val
+  # Query operation
+  # Input key into hash table to get value val
   name = hashmap.get(13276)
-  puts "\n输入学号 13276 ，查询到姓名 #{name}"
+  puts "\nInput student ID 13276, found name #{name}"
 
-  # 删除操作
-  # 在哈希表中删除键值对 (key, val)
+  # Remove operation
+  # Remove key-value pair (key, val) from hash table
   hashmap.remove(16750)
-  puts "\n删除 16750 后，哈希表为\nKey -> Value"
+  puts "\nAfter removing 16750, hash table is\nKey -> Value"
   hashmap.print
 end

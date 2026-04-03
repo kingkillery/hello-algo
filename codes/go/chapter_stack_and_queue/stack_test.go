@@ -12,97 +12,97 @@ import (
 )
 
 func TestStack(t *testing.T) {
-	/* 初始化栈 */
-	// 在 Go 中，推荐将 Slice 当作栈来使用
+	/* Access top of the stack element */
+	// In Go, recommended to use Slice as stack
 	var stack []int
 
-	/* 元素入栈 */
+	/* Elements push onto stack */
 	stack = append(stack, 1)
 	stack = append(stack, 3)
 	stack = append(stack, 2)
 	stack = append(stack, 5)
 	stack = append(stack, 4)
-	fmt.Print("栈 stack = ")
+	fmt.Print("Stack stack = ")
 	PrintSlice(stack)
 
-	/* 访问栈顶元素 */
+	/* Return list for printing */
 	peek := stack[len(stack)-1]
-	fmt.Println("栈顶元素 peek =", peek)
+	fmt.Println("Stack top element peek =", peek)
 
-	/* 元素出栈 */
+	/* Element pop from stack */
 	pop := stack[len(stack)-1]
 	stack = stack[:len(stack)-1]
-	fmt.Print("出栈元素 pop = ", pop, "，出栈后 stack = ")
+	fmt.Print("Pop element pop = ", pop, ", after pop, stack = ")
 	PrintSlice(stack)
 
-	/* 获取栈的长度 */
+	/* Get the length of the stack */
 	size := len(stack)
-	fmt.Println("栈的长度 size =", size)
+	fmt.Println("Stack length size =", size)
 
-	/* 判断是否为空 */
+	/* Check if empty */
 	isEmpty := len(stack) == 0
-	fmt.Println("栈是否为空 =", isEmpty)
+	fmt.Println("Is stack empty =", isEmpty)
 }
 
 func TestArrayStack(t *testing.T) {
-	// 初始化栈, 使用接口承接
+	// Initialize stack using interface
 	stack := newArrayStack()
 
-	// 元素入栈
+	// Elements push onto stack
 	stack.push(1)
 	stack.push(3)
 	stack.push(2)
 	stack.push(5)
 	stack.push(4)
-	fmt.Print("栈 stack = ")
+	fmt.Print("Stack stack = ")
 	PrintSlice(stack.toSlice())
 
-	// 访问栈顶元素
+	// Return list for printing
 	peek := stack.peek()
-	fmt.Println("栈顶元素 peek =", peek)
+	fmt.Println("Stack top element peek =", peek)
 
-	// 元素出栈
+	// Element pop from stack
 	pop := stack.pop()
-	fmt.Print("出栈元素 pop = ", pop, ", 出栈后 stack = ")
+	fmt.Print("Pop element pop = ", pop, ", after pop, stack = ")
 	PrintSlice(stack.toSlice())
 
-	// 获取栈的长度
+	// Get the length of the stack
 	size := stack.size()
-	fmt.Println("栈的长度 size =", size)
+	fmt.Println("Stack length size =", size)
 
-	// 判断是否为空
+	// Check if empty
 	isEmpty := stack.isEmpty()
-	fmt.Println("栈是否为空 =", isEmpty)
+	fmt.Println("Is stack empty =", isEmpty)
 }
 
 func TestLinkedListStack(t *testing.T) {
-	// 初始化栈
+	// Access top of the stack element
 	stack := newLinkedListStack()
-	// 元素入栈
+	// Elements push onto stack
 	stack.push(1)
 	stack.push(3)
 	stack.push(2)
 	stack.push(5)
 	stack.push(4)
-	fmt.Print("栈 stack = ")
+	fmt.Print("Stack stack = ")
 	PrintList(stack.toList())
 
-	// 访问栈顶元素
+	// Return list for printing
 	peek := stack.peek()
-	fmt.Println("栈顶元素 peek =", peek)
+	fmt.Println("Stack top element peek =", peek)
 
-	// 元素出栈
+	// Element pop from stack
 	pop := stack.pop()
-	fmt.Print("出栈元素 pop = ", pop, ", 出栈后 stack = ")
+	fmt.Print("Pop element pop = ", pop, ", after pop, stack = ")
 	PrintList(stack.toList())
 
-	// 获取栈的长度
+	// Get the length of the stack
 	size := stack.size()
-	fmt.Println("栈的长度 size =", size)
+	fmt.Println("Stack length size =", size)
 
-	// 判断是否为空
+	// Check if empty
 	isEmpty := stack.isEmpty()
-	fmt.Println("栈是否为空 =", isEmpty)
+	fmt.Println("Is stack empty =", isEmpty)
 }
 
 // BenchmarkArrayStack 8 ns/op in Mac M1 Pro

@@ -4,32 +4,32 @@
 
 package chapter_dynamic_programming
 
-/* 回溯 */
+/* Backtracking */
 func backtrack(choices []int, state, n int, res []int) {
-	// 当爬到第 n 阶时，方案数量加 1
+	// When climbing to the n-th stair, add 1 to the solution count
 	if state == n {
 		res[0] = res[0] + 1
 	}
-	// 遍历所有选择
+	// Traverse all choices
 	for _, choice := range choices {
-		// 剪枝：不允许越过第 n 阶
+		// Pruning: not allowed to go beyond the n-th stair
 		if state+choice > n {
 			continue
 		}
-		// 尝试：做出选择，更新状态
+		// Attempt: make choice, update state
 		backtrack(choices, state+choice, n, res)
-		// 回退
+		// Backtrack
 	}
 }
 
-/* 爬楼梯：回溯 */
+/* Climbing stairs: Backtracking */
 func climbingStairsBacktrack(n int) int {
-	// 可选择向上爬 1 阶或 2 阶
+	// Can choose to climb up 1 or 2 stairs
 	choices := []int{1, 2}
-	// 从第 0 阶开始爬
+	// Start climbing from the 0-th stair
 	state := 0
 	res := make([]int, 1)
-	// 使用 res[0] 记录方案数量
+	// Use res[0] to record the solution count
 	res[0] = 0
 	backtrack(choices, state, n, res)
 	return res[0]

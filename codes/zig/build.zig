@@ -64,7 +64,7 @@ fn buildExeModuleFromChapterDirEntry(
     const zig_file_path = try std.fs.path.join(b.allocator, &[_][]const u8{ chapter_dir_name, chapter_dir_entry.name });
     const zig_file_name = chapter_dir_entry.name[0 .. chapter_dir_entry.name.len - 4]; // abstract zig file name from xxx.zig
 
-    // 这里临时只添加数组和链表章节部分，后续修改完后全部放开
+    // Temporarily only include array and linked list chapters, enable all after subsequent modifications
     const new_algo_names = [_][]const u8{
         "array",
         "linked_list",

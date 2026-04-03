@@ -6,26 +6,26 @@
 
 const { ListNode } = require('../modules/ListNode');
 
-/* 基于链表实现的栈 */
+/* Stack based on linked list implementation */
 class LinkedListStack {
-    #stackPeek; // 将头节点作为栈顶
-    #stkSize = 0; // 栈的长度
+    #stackPeek; // Use head node as stack top
+    #stkSize = 0; // Stack length
 
     constructor() {
         this.#stackPeek = null;
     }
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     get size() {
         return this.#stkSize;
     }
 
-    /* 判断栈是否为空 */
+    /* Check if the stack is empty */
     isEmpty() {
         return this.size === 0;
     }
 
-    /* 入栈 */
+    /* Push */
     push(num) {
         const node = new ListNode(num);
         node.next = this.#stackPeek;
@@ -33,7 +33,7 @@ class LinkedListStack {
         this.#stkSize++;
     }
 
-    /* 出栈 */
+    /* Pop */
     pop() {
         const num = this.peek();
         this.#stackPeek = this.#stackPeek.next;
@@ -41,13 +41,13 @@ class LinkedListStack {
         return num;
     }
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     peek() {
-        if (!this.#stackPeek) throw new Error('栈为空');
+        if (!this.#stackPeek) throw new Error('Stack is empty');
         return this.#stackPeek.val;
     }
 
-    /* 将链表转化为 Array 并返回 */
+    /* Convert linked list to Array and return */
     toArray() {
         let node = this.#stackPeek;
         const res = new Array(this.size);
@@ -60,29 +60,29 @@ class LinkedListStack {
 }
 
 /* Driver Code */
-/* 初始化栈 */
+/* Access top of the stack element */
 const stack = new LinkedListStack();
 
-/* 元素入栈 */
+/* Elements push onto stack */
 stack.push(1);
 stack.push(3);
 stack.push(2);
 stack.push(5);
 stack.push(4);
-console.log('栈 stack = ' + stack.toArray());
+console.log('Stack stack = ' + stack.toArray());
 
-/* 访问栈顶元素 */
+/* Return list for printing */
 const peek = stack.peek();
-console.log('栈顶元素 peek = ' + peek);
+console.log('Stack top element peek = ' + peek);
 
-/* 元素出栈 */
+/* Element pop from stack */
 const pop = stack.pop();
-console.log('出栈元素 pop = ' + pop + '，出栈后 stack = ' + stack.toArray());
+console.log('Pop element pop = ' + pop + ', after pop, stack = ' + stack.toArray());
 
-/* 获取栈的长度 */
+/* Get the length of the stack */
 const size = stack.size;
-console.log('栈的长度 size = ' + size);
+console.log('Stack length size = ' + size);
 
-/* 判断是否为空 */
+/* Check if empty */
 const isEmpty = stack.isEmpty();
-console.log('栈是否为空 = ' + isEmpty);
+console.log('Stack is empty = ' + isEmpty);

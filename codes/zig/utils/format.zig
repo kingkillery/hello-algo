@@ -86,7 +86,7 @@ pub fn TreeFormatter(comptime T: type) type {
             try printTree(self.root, null, false, writer);
         }
 
-        // 打印二叉树
+        // Print binary tree
         fn printTree(root: ?*const TreeNode(T), prev: ?*Trunk, isRight: bool, writer: anytype) !void {
             if (root == null) {
                 return;
@@ -118,7 +118,7 @@ pub fn TreeFormatter(comptime T: type) type {
             try printTree(root.?.left, &trunk, false, writer);
         }
 
-        // 打印二叉树
+        // Print binary tree
         // This tree printer is borrowed from TECHIE DELIGHT
         // https://www.techiedelight.com/c-program-print-binary-tree/
         const Trunk = struct {

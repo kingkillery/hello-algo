@@ -4,11 +4,11 @@ Created Time: 2024-03-30
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com), Cy (9738314@gmail.com)
 =end
 
-### for 循环 ###
+### for loop ###
 def for_loop(n)
   res = 0
 
-  # 循环求和 1, 2, ..., n-1, n
+  # Sum 1, 2, ..., n-1, n
   for i in 1..n
     res += i
   end
@@ -16,29 +16,29 @@ def for_loop(n)
   res
 end
 
-### while 循环 ###
+### while loop ###
 def while_loop(n)
   res = 0
-  i = 1 # 初始化条件变量
+  i = 1 # Initialize condition variable
 
-  # 循环求和 1, 2, ..., n-1, n
+  # Sum 1, 2, ..., n-1, n
   while i <= n
     res += i
-    i += 1 # 更新条件变量
+    i += 1 # Update condition variable
   end
 
   res
 end
 
-### while 循环（两次更新）###
+### while loop (two updates) ###
 def while_loop_ii(n)
   res = 0
-  i = 1 # 初始化条件变量
+  i = 1 # Initialize condition variable
 
-  # 循环求和 1, 4, 10, ...
+  # Sum 1, 4, 10, ...
   while i <= n
     res += i
-    # 更新条件变量
+    # Update condition variable
     i += 1
     i *= 2
   end
@@ -46,13 +46,13 @@ def while_loop_ii(n)
   res
 end
 
-### 双层 for 循环 ###
+### Nested for loop ###
 def nested_for_loop(n)
   res = ""
 
-  # 循环 i = 1, 2, ..., n-1, n
+  # Loop i = 1, 2, ..., n-1, n
   for i in 1..n
-    # 循环 j = 1, 2, ..., n-1, n
+    # Loop j = 1, 2, ..., n-1, n
     for j in 1..n
       res += "(#{i}, #{j}), "
     end
@@ -66,14 +66,14 @@ if __FILE__ == $0
   n = 5
 
   res = for_loop(n)
-  puts "\nfor 循环的求和结果 res = #{res}"
+  puts "\nFor loop sum result res = #{res}"
 
   res = while_loop(n)
-  puts "\nwhile 循环的求和结果 res = #{res}"
+  puts "\nWhile loop sum result res = #{res}"
 
   res = while_loop_ii(n)
-  puts "\nwhile 循环（两次更新）求和结果 res = #{res}"
+  puts "\nWhile loop (two updates) sum result res = #{res}"
 
   res = nested_for_loop(n)
-  puts "\n双层 for 循环的遍历结果 #{res}"
+  puts "\nNested for loop traversal result #{res}"
 end

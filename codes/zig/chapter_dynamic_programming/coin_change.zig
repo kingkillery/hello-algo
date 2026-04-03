@@ -4,24 +4,24 @@
 
 const std = @import("std");
 
-// 零钱兑换：动态规划
+// Coin change: Dynamic programming
 fn coinChangeDP(comptime coins: []i32, comptime amt: usize) i32 {
     comptime var n = coins.len;
     comptime var max = amt + 1;
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = [_][amt + 1]i32{[_]i32{0} ** (amt + 1)} ** (n + 1);
-    // 状态转移：首行首列
+    // State transition: first row and first column
     for (1..amt + 1) |a| {
         dp[0][a] = max;
     }
-    // 状态转移：其余行和列
+    // State transition: rest of the rows and columns
     for (1..n + 1) |i| {
         for (1..amt + 1) |a| {
             if (coins[i - 1] > @as(i32, @intCast(a))) {
-                // 若超过目标金额，则不选硬币 i
+                // If exceeds target amount, don't select coin i
                 dp[i][a] = dp[i - 1][a];
             } else {
-                // 不选和选硬币 i 这两种方案的较小值
+                // The smaller value between not selecting and selecting coin i
                 dp[i][a] = @min(dp[i - 1][a], dp[i][a - @as(usize, @intCast(coins[i - 1]))] + 1);
             }
         }
@@ -33,22 +33,22 @@ fn coinChangeDP(comptime coins: []i32, comptime amt: usize) i32 {
     }
 }
 
-// 零钱兑换：空间优化后的动态规划
+// Coin change: Space-optimized dynamic programming
 fn coinChangeDPComp(comptime coins: []i32, comptime amt: usize) i32 {
     comptime var n = coins.len;
     comptime var max = amt + 1;
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = [_]i32{0} ** (amt + 1);
     @memset(&dp, max);
     dp[0] = 0;
-    // 状态转移
+    // State transition
     for (1..n + 1) |i| {
         for (1..amt + 1) |a| {
             if (coins[i - 1] > @as(i32, @intCast(a))) {
-                // 若超过目标金额，则不选硬币 i
+                // If exceeds target amount, don't select coin i
                 dp[a] = dp[a];
             } else {
-                // 不选和选硬币 i 这两种方案的较小值
+                // The smaller value between not selecting and selecting coin i
                 dp[a] = @min(dp[a], dp[a - @as(usize, @intCast(coins[i - 1]))] + 1);
             }
         }
@@ -65,13 +65,13 @@ pub fn main() !void {
     comptime var coins = [_]i32{ 1, 2, 5 };
     comptime var amt: usize = 4;
 
-    // 动态规划
+    // Driver Code
     var res = coinChangeDP(&coins, amt);
-    std.debug.print("凑到目标金额所需的最少硬币数量为 {}\n", .{res});
+    std.debug.print("Minimum number of coins needed = {}\n", .{res});
 
-    // 空间优化后的动态规划
+    // Dynamic programming
     res = coinChangeDPComp(&coins, amt);
-    std.debug.print("凑到目标金额所需的最少硬币数量为 {}\n", .{res});
+    std.debug.print("Minimum number of coins needed = {}\n", .{res});
 
     _ = try std.io.getStdIn().reader().readByte();
 }

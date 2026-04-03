@@ -8,13 +8,13 @@ import utils
 
 var res: [TreeNode] = []
 
-/* 前序遍历：例题一 */
+/* Preorder traversal: Example 1 */
 func preOrder(root: TreeNode?) {
     guard let root = root else {
         return
     }
     if root.val == 7 {
-        // 记录解
+        // Record solution
         res.append(root)
     }
     preOrder(root: root.left)
@@ -26,14 +26,14 @@ enum PreorderTraversalICompact {
     /* Driver Code */
     static func main() {
         let root = TreeNode.listToTree(arr: [1, 7, 3, 4, 5, 6, 7])
-        print("\n初始化二叉树")
+        print("\nInitialize binary tree")
         PrintUtil.printTree(root: root)
 
-        // 前序遍历
+        // Preorder traversal
         res = []
         preOrder(root: root)
 
-        print("\n输出所有值为 7 的节点")
+        print("\nOutput all nodes with value 7")
         var vals: [Int] = []
         for node in res {
             vals.append(node.val)

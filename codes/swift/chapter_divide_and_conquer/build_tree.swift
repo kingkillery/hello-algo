@@ -6,27 +6,27 @@
 
 import utils
 
-/* 构建二叉树：分治 */
+/* Build binary tree: divide and conquer */
 func dfs(preorder: [Int], inorderMap: [Int: Int], i: Int, l: Int, r: Int) -> TreeNode? {
-    // 子树区间为空时终止
+    // Terminate when the subtree interval is empty
     if r - l < 0 {
         return nil
     }
-    // 初始化根节点
+    // Initialize the root node
     let root = TreeNode(x: preorder[i])
-    // 查询 m ，从而划分左右子树
+    // Query m to divide the left and right subtrees
     let m = inorderMap[preorder[i]]!
-    // 子问题：构建左子树
+    // Subproblem: build the left subtree
     root.left = dfs(preorder: preorder, inorderMap: inorderMap, i: i + 1, l: l, r: m - 1)
-    // 子问题：构建右子树
+    // Subproblem: build the right subtree
     root.right = dfs(preorder: preorder, inorderMap: inorderMap, i: i + 1 + m - l, l: m + 1, r: r)
-    // 返回根节点
+    // Return the root node
     return root
 }
 
-/* 构建二叉树 */
+/* Build binary tree */
 func buildTree(preorder: [Int], inorder: [Int]) -> TreeNode? {
-    // 初始化哈希表，存储 inorder 元素到索引的映射
+    // Initialize hash map, storing the mapping from inorder elements to indices
     let inorderMap = inorder.enumerated().reduce(into: [:]) { $0[$1.element] = $1.offset }
     return dfs(preorder: preorder, inorderMap: inorderMap, i: inorder.startIndex, l: inorder.startIndex, r: inorder.endIndex - 1)
 }
@@ -37,11 +37,11 @@ enum BuildTree {
     static func main() {
         let preorder = [3, 9, 2, 1, 7]
         let inorder = [9, 3, 1, 2, 7]
-        print("前序遍历 = \(preorder)")
-        print("中序遍历 = \(inorder)")
+        print("Pre-order traversal = \(preorder)")
+        print("In-order traversal = \(inorder)")
 
         let root = buildTree(preorder: preorder, inorder: inorder)
-        print("构建的二叉树为：")
+        print("The constructed binary tree is:")
         PrintUtil.printTree(root: root)
     }
 }

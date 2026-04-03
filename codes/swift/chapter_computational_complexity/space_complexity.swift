@@ -6,68 +6,68 @@
 
 import utils
 
-/* 函数 */
+/* Function */
 @discardableResult
 func function() -> Int {
-    // 执行某些操作
+    // Perform some operations
     return 0
 }
 
-/* 常数阶 */
+/* Constant order */
 func constant(n: Int) {
-    // 常量、变量、对象占用 O(1) 空间
+    // Constants, variables, objects occupy O(1) space
     let a = 0
     var b = 0
     let nums = Array(repeating: 0, count: 10000)
     let node = ListNode(x: 0)
-    // 循环中的变量占用 O(1) 空间
+    // Variables in the loop occupy O(1) space
     for _ in 0 ..< n {
         let c = 0
     }
-    // 循环中的函数占用 O(1) 空间
+    // Functions in the loop occupy O(1) space
     for _ in 0 ..< n {
         function()
     }
 }
 
-/* 线性阶 */
+/* Linear order */
 func linear(n: Int) {
-    // 长度为 n 的数组占用 O(n) 空间
+    // Array of length n uses O(n) space
     let nums = Array(repeating: 0, count: n)
-    // 长度为 n 的列表占用 O(n) 空间
+    // A list of length n occupies O(n) space
     let nodes = (0 ..< n).map { ListNode(x: $0) }
-    // 长度为 n 的哈希表占用 O(n) 空间
+    // A hash table of length n occupies O(n) space
     let map = Dictionary(uniqueKeysWithValues: (0 ..< n).map { ($0, "\($0)") })
 }
 
-/* 线性阶（递归实现） */
+/* Linear order (recursive implementation) */
 func linearRecur(n: Int) {
-    print("递归 n = \(n)")
+    print("Recursion n = \(n)")
     if n == 1 {
         return
     }
     linearRecur(n: n - 1)
 }
 
-/* 平方阶 */
+/* Exponential order */
 func quadratic(n: Int) {
-    // 二维列表占用 O(n^2) 空间
+    // 2D list uses O(n^2) space
     let numList = Array(repeating: Array(repeating: 0, count: n), count: n)
 }
 
-/* 平方阶（递归实现） */
+/* Quadratic order (recursive implementation) */
 @discardableResult
 func quadraticRecur(n: Int) -> Int {
     if n <= 0 {
         return 0
     }
-    // 数组 nums 长度为 n, n-1, ..., 2, 1
+    // Array nums has length n, n-1, ..., 2, 1
     let nums = Array(repeating: 0, count: n)
-    print("递归 n = \(n) 中的 nums 长度 = \(nums.count)")
+    print("In recursion n = \(n), nums length = \(nums.count)")
     return quadraticRecur(n: n - 1)
 }
 
-/* 指数阶（建立满二叉树） */
+/* Driver Code */
 func buildTree(n: Int) -> TreeNode? {
     if n == 0 {
         return nil
@@ -83,15 +83,15 @@ enum SpaceComplexity {
     /* Driver Code */
     static func main() {
         let n = 5
-        // 常数阶
+        // Constant order
         constant(n: n)
-        // 线性阶
+        // Linear order
         linear(n: n)
         linearRecur(n: n)
-        // 平方阶
+        // Exponential order
         quadratic(n: n)
         quadraticRecur(n: n)
-        // 指数阶
+        // Exponential order
         let root = buildTree(n: n)
         PrintUtil.printTree(root: root)
     }

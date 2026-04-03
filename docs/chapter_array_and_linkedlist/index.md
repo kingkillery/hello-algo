@@ -1,9 +1,9 @@
-# 数组与链表
+# Array and Linked List
 
-![数组与链表](../assets/covers/chapter_array_and_linkedlist.jpg)
+![Array and Linked List](../assets/covers/chapter_array_and_linkedlist.jpg)
 
 !!! abstract
 
-    数据结构的世界如同一堵厚实的砖墙。
+    The world of data structures is like a solid brick wall.
 
-    数组的砖块整齐排列，逐个紧贴。链表的砖块分散各处，连接的藤蔓自由地穿梭于砖缝之间。
+    Array bricks are neatly arranged, tightly packed one by one. Linked list bricks are scattered everywhere, with connecting vines freely weaving through the gaps between bricks.

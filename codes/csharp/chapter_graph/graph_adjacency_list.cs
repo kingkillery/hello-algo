@@ -6,15 +6,15 @@
 
 namespace hello_algo.chapter_graph;
 
-/* 基于邻接表实现的无向图类 */
+/* Undirected graph class based on adjacency list */
 public class GraphAdjList {
-    // 邻接表，key：顶点，value：该顶点的所有邻接顶点
+    // Adjacency list, key: vertex, value: all adjacent vertices of that vertex
     public Dictionary<Vertex, List<Vertex>> adjList;
 
-    /* 构造函数 */
+    /* Constructor */
     public GraphAdjList(Vertex[][] edges) {
         adjList = [];
-        // 添加所有顶点和边
+        // Add all vertices and edges
         foreach (Vertex[] edge in edges) {
             AddVertex(edge[0]);
             AddVertex(edge[1]);
@@ -22,52 +22,52 @@ public class GraphAdjList {
         }
     }
 
-    /* 获取顶点数量 */
+    /* Get the number of vertices */
     int Size() {
         return adjList.Count;
     }
 
-    /* 添加边 */
+    /* Add edge */
     public void AddEdge(Vertex vet1, Vertex vet2) {
         if (!adjList.ContainsKey(vet1) || !adjList.ContainsKey(vet2) || vet1 == vet2)
             throw new InvalidOperationException();
-        // 添加边 vet1 - vet2
+        // Add edge vet1 - vet2
         adjList[vet1].Add(vet2);
         adjList[vet2].Add(vet1);
     }
 
-    /* 删除边 */
+    /* Remove edge */
     public void RemoveEdge(Vertex vet1, Vertex vet2) {
         if (!adjList.ContainsKey(vet1) || !adjList.ContainsKey(vet2) || vet1 == vet2)
             throw new InvalidOperationException();
-        // 删除边 vet1 - vet2
+        // Remove edge vet1 - vet2
         adjList[vet1].Remove(vet2);
         adjList[vet2].Remove(vet1);
     }
 
-    /* 添加顶点 */
+    /* Add vertex */
     public void AddVertex(Vertex vet) {
         if (adjList.ContainsKey(vet))
             return;
-        // 在邻接表中添加一个新链表
+        // Add a new linked list in the adjacency list
         adjList.Add(vet, []);
     }
 
-    /* 删除顶点 */
+    /* Remove vertex */
     public void RemoveVertex(Vertex vet) {
         if (!adjList.ContainsKey(vet))
             throw new InvalidOperationException();
-        // 在邻接表中删除顶点 vet 对应的链表
+        // Remove the linked list corresponding to vertex vet in the adjacency list
         adjList.Remove(vet);
-        // 遍历其他顶点的链表，删除所有包含 vet 的边
+        // Traverse the linked lists of other vertices and remove all edges containing vet
         foreach (List<Vertex> list in adjList.Values) {
             list.Remove(vet);
         }
     }
 
-    /* 打印邻接表 */
+    /* Print adjacency list */
     public void Print() {
-        Console.WriteLine("邻接表 =");
+        Console.WriteLine("Adjacency list =");
         foreach (KeyValuePair<Vertex, List<Vertex>> pair in adjList) {
             List<int> tmp = [];
             foreach (Vertex vertex in pair.Value)
@@ -80,7 +80,7 @@ public class GraphAdjList {
 public class graph_adjacency_list {
     [Test]
     public void Test() {
-        /* 初始化无向图 */
+        /* Add edge */
         Vertex[] v = Vertex.ValsToVets([1, 3, 2, 5, 4]);
         Vertex[][] edges =
         [
@@ -92,31 +92,31 @@ public class graph_adjacency_list {
             [v[3], v[4]] 
         ];
         GraphAdjList graph = new(edges);
-        Console.WriteLine("\n初始化后，图为");
+        Console.WriteLine("\nAfter initialization, graph is");
         graph.Print();
 
-        /* 添加边 */
-        // 顶点 1, 2 即 v[0], v[2]
+        /* Add edge */
+        // Vertices 1, 3 are v[0], v[1]
         graph.AddEdge(v[0], v[2]);
-        Console.WriteLine("\n添加边 1-2 后，图为");
+        Console.WriteLine("\nAfter adding edge 1-2, graph is");
         graph.Print();
 
-        /* 删除边 */
-        // 顶点 1, 3 即 v[0], v[1]
+        /* Remove edge */
+        // Vertex 3 is v[1]
         graph.RemoveEdge(v[0], v[1]);
-        Console.WriteLine("\n删除边 1-3 后，图为");
+        Console.WriteLine("\nAfter removing edge 1-3, graph is");
         graph.Print();
 
-        /* 添加顶点 */
+        /* Add vertex */
         Vertex v5 = new(6);
         graph.AddVertex(v5);
-        Console.WriteLine("\n添加顶点 6 后，图为");
+        Console.WriteLine("\nAfter adding vertex 6, graph is");
         graph.Print();
 
-        /* 删除顶点 */
-        // 顶点 3 即 v[1]
+        /* Remove vertex */
+        // Vertex 3 is v[1]
         graph.RemoveVertex(v[1]);
-        Console.WriteLine("\n删除顶点 3 后，图为");
+        Console.WriteLine("\nAfter removing vertex 3, graph is");
         graph.Print();
     }
 }

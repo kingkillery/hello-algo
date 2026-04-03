@@ -6,116 +6,116 @@
 
 package chapter_sorting
 
-/* 元素交换 */
+/* Swap elements */
 fun swap(nums: IntArray, i: Int, j: Int) {
     val temp = nums[i]
     nums[i] = nums[j]
     nums[j] = temp
 }
 
-/* 哨兵划分 */
+/* Sentinel partition */
 fun partition(nums: IntArray, left: Int, right: Int): Int {
-    // 以 nums[left] 为基准数
+    // Use nums[left] as the pivot
     var i = left
     var j = right
     while (i < j) {
         while (i < j && nums[j] >= nums[left])
-            j--           // 从右向左找首个小于基准数的元素
+            j--           // Search from right to left for the first element smaller than the pivot
         while (i < j && nums[i] <= nums[left])
-            i++           // 从左向右找首个大于基准数的元素
-        swap(nums, i, j)  // 交换这两个元素
+            i++           // Search from left to right for the first element greater than the pivot
+        swap(nums, i, j)  // Swap these two elements
     }
-    swap(nums, i, left)   // 将基准数交换至两子数组的分界线
-    return i              // 返回基准数的索引
+    swap(nums, i, left)   // Swap the pivot to the boundary between the two subarrays
+    return i              // Return the index of the pivot
 }
 
-/* 快速排序 */
+/* Quick sort */
 fun quickSort(nums: IntArray, left: Int, right: Int) {
-    // 子数组长度为 1 时终止递归
+    // Terminate recursion when subarray length is 1
     if (left >= right) return
-    // 哨兵划分
+    // Sentinel partition
     val pivot = partition(nums, left, right)
-    // 递归左子数组、右子数组
+    // Recursively process the left subarray and right subarray
     quickSort(nums, left, pivot - 1)
     quickSort(nums, pivot + 1, right)
 }
 
-/* 选取三个候选元素的中位数 */
+/* Select the median of three candidate elements */
 fun medianThree(nums: IntArray, left: Int, mid: Int, right: Int): Int {
     val l = nums[left]
     val m = nums[mid]
     val r = nums[right]
     if ((m in l..r) || (m in r..l))
-        return mid  // m 在 l 和 r 之间
+        return mid  // m is between l and r
     if ((l in m..r) || (l in r..m))
-        return left // l 在 m 和 r 之间
+        return left // l is between m and r
     return right
 }
 
-/* 哨兵划分（三数取中值） */
+/* Sentinel partition (median of three) */
 fun partitionMedian(nums: IntArray, left: Int, right: Int): Int {
-    // 选取三个候选元素的中位数
+    // Select the median of three candidate elements
     val med = medianThree(nums, left, (left + right) / 2, right)
-    // 将中位数交换至数组最左端
+    // Swap the median to the array's leftmost position
     swap(nums, left, med)
-    // 以 nums[left] 为基准数
+    // Use nums[left] as the pivot
     var i = left
     var j = right
     while (i < j) {
         while (i < j && nums[j] >= nums[left])
-            j--                      // 从右向左找首个小于基准数的元素
+            j--                      // Search from right to left for the first element smaller than the pivot
         while (i < j && nums[i] <= nums[left])
-            i++                      // 从左向右找首个大于基准数的元素
-        swap(nums, i, j)             // 交换这两个元素
+            i++                      // Search from left to right for the first element greater than the pivot
+        swap(nums, i, j)             // Swap these two elements
     }
-    swap(nums, i, left)              // 将基准数交换至两子数组的分界线
-    return i                         // 返回基准数的索引
+    swap(nums, i, left)              // Swap the pivot to the boundary between the two subarrays
+    return i                         // Return the index of the pivot
 }
 
-/* 快速排序 */
+/* Quick sort */
 fun quickSortMedian(nums: IntArray, left: Int, right: Int) {
-    // 子数组长度为 1 时终止递归
+    // Terminate recursion when subarray length is 1
     if (left >= right) return
-    // 哨兵划分
+    // Sentinel partition
     val pivot = partitionMedian(nums, left, right)
-    // 递归左子数组、右子数组
+    // Recursively process the left subarray and right subarray
     quickSort(nums, left, pivot - 1)
     quickSort(nums, pivot + 1, right)
 }
 
-/* 快速排序（递归深度优化） */
+/* Quick sort (recursion depth optimization) */
 fun quickSortTailCall(nums: IntArray, left: Int, right: Int) {
-    // 子数组长度为 1 时终止
+    // Terminate when subarray length is 1
     var l = left
     var r = right
     while (l < r) {
-        // 哨兵划分操作
+        // Sentinel partition operation
         val pivot = partition(nums, l, r)
-        // 对两个子数组中较短的那个执行快速排序
+        // Perform quick sort on the shorter of the two subarrays
         if (pivot - l < r - pivot) {
-            quickSort(nums, l, pivot - 1) // 递归排序左子数组
-            l = pivot + 1 // 剩余未排序区间为 [pivot + 1, right]
+            quickSort(nums, l, pivot - 1) // Recursively sort the left subarray
+            l = pivot + 1 // Remaining unsorted interval is [pivot + 1, right]
         } else {
-            quickSort(nums, pivot + 1, r) // 递归排序右子数组
-            r = pivot - 1 // 剩余未排序区间为 [left, pivot - 1]
+            quickSort(nums, pivot + 1, r) // Recursively sort the right subarray
+            r = pivot - 1 // Remaining unsorted interval is [left, pivot - 1]
         }
     }
 }
 
 /* Driver Code */
 fun main() {
-    /* 快速排序 */
+    /* Quick sort */
     val nums = intArrayOf(2, 4, 1, 0, 3, 5)
     quickSort(nums, 0, nums.size - 1)
-    println("快速排序完成后 nums = ${nums.contentToString()}")
+    println("After quick sort, nums = ${nums.contentToString()}")
 
-    /* 快速排序（中位基准数优化） */
+    /* Quick sort (recursion depth optimization) */
     val nums1 = intArrayOf(2, 4, 1, 0, 3, 5)
     quickSortMedian(nums1, 0, nums1.size - 1)
-    println("快速排序（中位基准数优化）完成后 nums1 = ${nums1.contentToString()}")
+    println("After quick sort (median pivot optimization), nums1 = ${nums1.contentToString()}")
 
-    /* 快速排序（递归深度优化） */
+    /* Quick sort (recursion depth optimization) */
     val nums2 = intArrayOf(2, 4, 1, 0, 3, 5)
     quickSortTailCall(nums2, 0, nums2.size - 1)
-    println("快速排序（递归深度优化）完成后 nums2 = ${nums2.contentToString()}")
+    println("After quick sort (recursion depth optimization), nums2 = ${nums2.contentToString()}")
 }

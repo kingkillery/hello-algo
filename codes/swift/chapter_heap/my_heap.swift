@@ -6,101 +6,101 @@
 
 import utils
 
-/* 大顶堆 */
+/* Max heap */
 class MaxHeap {
     private var maxHeap: [Int]
 
-    /* 构造方法，根据输入列表建堆 */
+    /* Constructor, build heap based on input list */
     init(nums: [Int]) {
-        // 将列表元素原封不动添加进堆
+        // Add list elements to heap as is
         maxHeap = nums
-        // 堆化除叶节点以外的其他所有节点
+        // Heapify all nodes except leaf nodes
         for i in (0 ... parent(i: size() - 1)).reversed() {
             siftDown(i: i)
         }
     }
 
-    /* 获取左子节点的索引 */
+    /* Get index of left child node */
     private func left(i: Int) -> Int {
         2 * i + 1
     }
 
-    /* 获取右子节点的索引 */
+    /* Get index of right child node */
     private func right(i: Int) -> Int {
         2 * i + 2
     }
 
-    /* 获取父节点的索引 */
+    /* Get index of parent node */
     private func parent(i: Int) -> Int {
-        (i - 1) / 2 // 向下整除
+        (i - 1) / 2 // Floor division
     }
 
-    /* 交换元素 */
+    /* Swap elements */
     private func swap(i: Int, j: Int) {
         maxHeap.swapAt(i, j)
     }
 
-    /* 获取堆大小 */
+    /* Get heap size */
     func size() -> Int {
         maxHeap.count
     }
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* 访问堆顶元素 */
+    /* Access top element */
     func peek() -> Int {
         maxHeap[0]
     }
 
-    /* 元素入堆 */
+    /* Element enters heap */
     func push(val: Int) {
-        // 添加节点
+        // Add node
         maxHeap.append(val)
-        // 从底至顶堆化
+        // Heapify from bottom to top
         siftUp(i: size() - 1)
     }
 
-    /* 从节点 i 开始，从底至顶堆化 */
+    /* Starting from node i, heapify from bottom to top */
     private func siftUp(i: Int) {
         var i = i
         while true {
-            // 获取节点 i 的父节点
+            // Get parent node of node i
             let p = parent(i: i)
-            // 当“越过根节点”或“节点无须修复”时，结束堆化
+            // When "crossing root node" or "node needs no repair", end heapify
             if p < 0 || maxHeap[i] <= maxHeap[p] {
                 break
             }
-            // 交换两节点
+            // Swap two nodes
             swap(i: i, j: p)
-            // 循环向上堆化
+            // Loop upward heapify
             i = p
         }
     }
 
-    /* 元素出堆 */
+    /* Element exits heap */
     func pop() -> Int {
-        // 判空处理
+        // Handle empty case
         if isEmpty() {
-            fatalError("堆为空")
+            fatalError("Heap is empty")
         }
-        // 交换根节点与最右叶节点（交换首元素与尾元素）
+        // Delete node
         swap(i: 0, j: size() - 1)
-        // 删除节点
+        // Remove node
         let val = maxHeap.remove(at: size() - 1)
-        // 从顶至底堆化
+        // Return top element
         siftDown(i: 0)
-        // 返回堆顶元素
+        // Return heap top element
         return val
     }
 
-    /* 从节点 i 开始，从顶至底堆化 */
+    /* Starting from node i, heapify from top to bottom */
     private func siftDown(i: Int) {
         var i = i
         while true {
-            // 判断节点 i, l, r 中值最大的节点，记为 ma
+            // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
             let l = left(i: i)
             let r = right(i: i)
             var ma = i
@@ -110,18 +110,18 @@ class MaxHeap {
             if r < size(), maxHeap[r] > maxHeap[ma] {
                 ma = r
             }
-            // 若节点 i 最大或索引 l, r 越界，则无须继续堆化，跳出
+            // Swap two nodes
             if ma == i {
                 break
             }
-            // 交换两节点
+            // Swap two nodes
             swap(i: i, j: ma)
-            // 循环向下堆化
+            // Loop downwards heapification
             i = ma
         }
     }
 
-    /* 打印堆（二叉树） */
+    /* Driver Code */
     func print() {
         let queue = maxHeap
         PrintUtil.printHeap(queue: queue)
@@ -132,32 +132,32 @@ class MaxHeap {
 enum MyHeap {
     /* Driver Code */
     static func main() {
-        /* 初始化大顶堆 */
+        /* Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap */
         let maxHeap = MaxHeap(nums: [9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2])
-        print("\n输入列表并建堆后")
+        print("\nAfter inputting list and building heap")
         maxHeap.print()
 
-        /* 获取堆顶元素 */
+        /* Check if heap is empty */
         var peek = maxHeap.peek()
-        print("\n堆顶元素为 \(peek)")
+        print("\nHeap top element is \(peek)")
 
-        /* 元素入堆 */
+        /* Element enters heap */
         let val = 7
         maxHeap.push(val: val)
-        print("\n元素 \(val) 入堆后")
+        print("\nAfter element \(val) pushes to heap")
         maxHeap.print()
 
-        /* 堆顶元素出堆 */
+        /* Time complexity is O(n), not O(nlogn) */
         peek = maxHeap.pop()
-        print("\n堆顶元素 \(peek) 出堆后")
+        print("\nAfter heap top element \(peek) pops from heap")
         maxHeap.print()
 
-        /* 获取堆大小 */
+        /* Get heap size */
         let size = maxHeap.size()
-        print("\n堆元素数量为 \(size)")
+        print("\nHeap size is \(size)")
 
-        /* 判断堆是否为空 */
+        /* Check if heap is empty */
         let isEmpty = maxHeap.isEmpty()
-        print("\n堆是否为空 \(isEmpty)")
+        print("\nIs heap empty \(isEmpty)")
     }
 }

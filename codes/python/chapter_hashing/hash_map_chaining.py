@@ -12,57 +12,57 @@ from chapter_hashing.array_hash_map import Pair
 
 
 class HashMapChaining:
-    """链式地址哈希表"""
+    """Hash table with separate chaining"""
 
     def __init__(self):
-        """构造方法"""
-        self.size = 0  # 键值对数量
-        self.capacity = 4  # 哈希表容量
-        self.load_thres = 2.0 / 3.0  # 触发扩容的负载因子阈值
-        self.extend_ratio = 2  # 扩容倍数
-        self.buckets = [[] for _ in range(self.capacity)]  # 桶数组
+        """Constructor"""
+        self.size = 0  # Number of key-value pairs
+        self.capacity = 4  # Hash table capacity
+        self.load_thres = 2.0 / 3.0  # Load factor threshold for triggering expansion
+        self.extend_ratio = 2  # Expansion multiplier
+        self.buckets = [[] for _ in range(self.capacity)]  # Bucket array
 
     def hash_func(self, key: int) -> int:
-        """哈希函数"""
+        """Hash function"""
         return key % self.capacity
 
     def load_factor(self) -> float:
-        """负载因子"""
+        """Load factor"""
         return self.size / self.capacity
 
     def get(self, key: int) -> str | None:
-        """查询操作"""
+        """Query operation"""
         index = self.hash_func(key)
         bucket = self.buckets[index]
-        # 遍历桶，若找到 key ，则返回对应 val
+        # Traverse bucket, if key is found, return corresponding val
         for pair in bucket:
             if pair.key == key:
                 return pair.val
-        # 若未找到 key ，则返回 None
+        # If key is not found, return None
         return None
 
     def put(self, key: int, val: str):
-        """添加操作"""
-        # 当负载因子超过阈值时，执行扩容
+        """Add operation"""
+        # When load factor exceeds threshold, perform expansion
         if self.load_factor() > self.load_thres:
             self.extend()
         index = self.hash_func(key)
         bucket = self.buckets[index]
-        # 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+        # Traverse bucket, if specified key is encountered, update corresponding val and return
         for pair in bucket:
             if pair.key == key:
                 pair.val = val
                 return
-        # 若无该 key ，则将键值对添加至尾部
+        # If key does not exist, append key-value pair to the end
         pair = Pair(key, val)
         bucket.append(pair)
         self.size += 1
 
     def remove(self, key: int):
-        """删除操作"""
+        """Remove operation"""
         index = self.hash_func(key)
         bucket = self.buckets[index]
-        # 遍历桶，从中删除键值对
+        # Traverse bucket and remove key-value pair from it
         for pair in bucket:
             if pair.key == key:
                 bucket.remove(pair)
@@ -70,20 +70,20 @@ class HashMapChaining:
                 break
 
     def extend(self):
-        """扩容哈希表"""
-        # 暂存原哈希表
+        """Expand hash table"""
+        # Temporarily store the original hash table
         buckets = self.buckets
-        # 初始化扩容后的新哈希表
+        # Initialize expanded new hash table
         self.capacity *= self.extend_ratio
         self.buckets = [[] for _ in range(self.capacity)]
         self.size = 0
-        # 将键值对从原哈希表搬运至新哈希表
+        # Move key-value pairs from original hash table to new hash table
         for bucket in buckets:
             for pair in bucket:
                 self.put(pair.key, pair.val)
 
     def print(self):
-        """打印哈希表"""
+        """Print hash table"""
         for bucket in self.buckets:
             res = []
             for pair in bucket:
@@ -93,26 +93,26 @@ class HashMapChaining:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化哈希表
+    # Initialize hash table
     hashmap = HashMapChaining()
 
-    # 添加操作
-    # 在哈希表中添加键值对 (key, value)
-    hashmap.put(12836, "小哈")
-    hashmap.put(15937, "小啰")
-    hashmap.put(16750, "小算")
-    hashmap.put(13276, "小法")
-    hashmap.put(10583, "小鸭")
-    print("\n添加完成后，哈希表为\n[Key1 -> Value1, Key2 -> Value2, ...]")
+    # Add operation
+    # Add key-value pair (key, value) to the hash table
+    hashmap.put(12836, "Xiao Ha")
+    hashmap.put(15937, "Xiao Luo")
+    hashmap.put(16750, "Xiao Suan")
+    hashmap.put(13276, "Xiao Fa")
+    hashmap.put(10583, "Xiao Ya")
+    print("\nAfter adding, the hash table is\n[Key1 -> Value1, Key2 -> Value2, ...]")
     hashmap.print()
 
-    # 查询操作
-    # 向哈希表中输入键 key ，得到值 value
+    # Query operation
+    # Input key into the hash table to get value
     name = hashmap.get(13276)
-    print("\n输入学号 13276 ，查询到姓名 " + name)
+    print("\nInput student ID 13276, found name " + name)
 
-    # 删除操作
-    # 在哈希表中删除键值对 (key, value)
+    # Remove operation
+    # Remove key-value pair (key, value) from the hash table
     hashmap.remove(12836)
-    print("\n删除 12836 后，哈希表为\n[Key1 -> Value1, Key2 -> Value2, ...]")
+    print("\nAfter removing 12836, the hash table is\n[Key1 -> Value1, Key2 -> Value2, ...]")
     hashmap.print()

@@ -1,14 +1,14 @@
-# 术语表
+# Terminology Table
 
-下表列出了书中出现的重要术语，值得注意以下几点。
+The following table lists important terms that appear in this book. It is worth noting the following points:
 
-- 建议记住名词的英文叫法，以便阅读英文文献。
-- 部分名词在简体中文和繁体中文下的叫法不同。
+- We recommend remembering the English names of terms to help with reading English literature.
+- Some terms have different names in Simplified Chinese and Traditional Chinese.
 
-<p align="center"> 表 <id> &nbsp; 数据结构与算法的重要名词 </p>
+<p align="center"> Table <id> &nbsp; Important Terms in Data Structures and Algorithms </p>
 
-| English                        | 简体中文       | 繁体中文       |
-| ------------------------------ | -------------- | -------------- |
+| English                        | Simplified Chinese | Traditional Chinese |
+| ------------------------------ | ------------------ | ------------------- |
 | algorithm                      | 算法           | 演算法         |
 | data structure                 | 数据结构       | 資料結構       |
 | code                           | 代码           | 程式碼         |

@@ -6,15 +6,15 @@
 
 import 'array_hash_map.dart';
 
-/* 链式地址哈希表 */
+/* Hash table with separate chaining */
 class HashMapChaining {
-  late int size; // 键值对数量
-  late int capacity; // 哈希表容量
-  late double loadThres; // 触发扩容的负载因子阈值
-  late int extendRatio; // 扩容倍数
-  late List<List<Pair>> buckets; // 桶数组
+  late int size; // Number of key-value pairs
+  late int capacity; // Hash table capacity
+  late double loadThres; // Load factor threshold for triggering expansion
+  late int extendRatio; // Expansion multiplier
+  late List<List<Pair>> buckets; // Bucket array
 
-  /* 构造方法 */
+  /* Constructor */
   HashMapChaining() {
     size = 0;
     capacity = 4;
@@ -23,56 +23,56 @@ class HashMapChaining {
     buckets = List.generate(capacity, (_) => []);
   }
 
-  /* 哈希函数 */
+  /* Hash function */
   int hashFunc(int key) {
     return key % capacity;
   }
 
-  /* 负载因子 */
+  /* Load factor */
   double loadFactor() {
     return size / capacity;
   }
 
-  /* 查询操作 */
+  /* Query operation */
   String? get(int key) {
     int index = hashFunc(key);
     List<Pair> bucket = buckets[index];
-    // 遍历桶，若找到 key ，则返回对应 val
+    // Traverse bucket, if key is found, return corresponding val
     for (Pair pair in bucket) {
       if (pair.key == key) {
         return pair.val;
       }
     }
-    // 若未找到 key ，则返回 null
+    // If key is not found, return null
     return null;
   }
 
-  /* 添加操作 */
+  /* Add operation */
   void put(int key, String val) {
-    // 当负载因子超过阈值时，执行扩容
+    // When load factor exceeds threshold, perform expansion
     if (loadFactor() > loadThres) {
       extend();
     }
     int index = hashFunc(key);
     List<Pair> bucket = buckets[index];
-    // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+    // Traverse bucket, if specified key is encountered, update corresponding val and return
     for (Pair pair in bucket) {
       if (pair.key == key) {
         pair.val = val;
         return;
       }
     }
-    // 若无该 key ，则将键值对添加至尾部
+    // If key does not exist, append key-value pair to the end
     Pair pair = Pair(key, val);
     bucket.add(pair);
     size++;
   }
 
-  /* 删除操作 */
+  /* Remove operation */
   void remove(int key) {
     int index = hashFunc(key);
     List<Pair> bucket = buckets[index];
-    // 遍历桶，从中删除键值对
+    // Traverse bucket and remove key-value pair from it
     for (Pair pair in bucket) {
       if (pair.key == key) {
         bucket.remove(pair);
@@ -82,15 +82,15 @@ class HashMapChaining {
     }
   }
 
-  /* 扩容哈希表 */
+  /* Expand hash table */
   void extend() {
-    // 暂存原哈希表
+    // Temporarily store the original hash table
     List<List<Pair>> bucketsTmp = buckets;
-    // 初始化扩容后的新哈希表
+    // Initialize expanded new hash table
     capacity *= extendRatio;
     buckets = List.generate(capacity, (_) => []);
     size = 0;
-    // 将键值对从原哈希表搬运至新哈希表
+    // Move key-value pairs from original hash table to new hash table
     for (List<Pair> bucket in bucketsTmp) {
       for (Pair pair in bucket) {
         put(pair.key, pair.val);
@@ -98,7 +98,7 @@ class HashMapChaining {
     }
   }
 
-  /* 打印哈希表 */
+  /* Print hash table */
   void printHashMap() {
     for (List<Pair> bucket in buckets) {
       List<String> res = [];
@@ -112,27 +112,27 @@ class HashMapChaining {
 
 /* Driver Code */
 void main() {
-  /* 初始化哈希表 */
+  /* Initialize hash table */
   HashMapChaining map = HashMapChaining();
 
-  /* 添加操作 */
-  // 在哈希表中添加键值对 (key, value)
-  map.put(12836, "小哈");
-  map.put(15937, "小啰");
-  map.put(16750, "小算");
-  map.put(13276, "小法");
-  map.put(10583, "小鸭");
-  print("\n添加完成后，哈希表为\nKey -> Value");
+  /* Add operation */
+  // Add key-value pair (key, value) to the hash table
+  map.put(12836, "Xiao Ha");
+  map.put(15937, "Xiao Luo");
+  map.put(16750, "Xiao Suan");
+  map.put(13276, "Xiao Fa");
+  map.put(10583, "Xiao Ya");
+  print("\nAfter adding is complete, hash table is\nKey -> Value");
   map.printHashMap();
 
-  /* 查询操作 */
-  // 向哈希表中输入键 key ，得到值 value
+  /* Query operation */
+  // Input key into hash table to get value
   String? name = map.get(13276);
-  print("\n输入学号 13276 ，查询到姓名 ${name}");
+  print("\nInput student ID 13276, found name ${name}");
 
-  /* 删除操作 */
-  // 在哈希表中删除键值对 (key, value)
+  /* Remove operation */
+  // Remove key-value pair (key, value) from hash table
   map.remove(12836);
-  print("\n删除 12836 后，哈希表为\nKey -> Value");
+  print("\nAfter removing 12836, hash table is\nKey -> Value");
   map.printHashMap();
 }

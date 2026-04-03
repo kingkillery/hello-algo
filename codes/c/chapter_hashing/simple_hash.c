@@ -6,7 +6,7 @@
 
 #include "../utils/common.h"
 
-/* 加法哈希 */
+/* Additive hash */
 int addHash(char *key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -16,7 +16,7 @@ int addHash(char *key) {
     return (int)hash;
 }
 
-/* 乘法哈希 */
+/* Multiplicative hash */
 int mulHash(char *key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -26,7 +26,7 @@ int mulHash(char *key) {
     return (int)hash;
 }
 
-/* 异或哈希 */
+/* XOR hash */
 int xorHash(char *key) {
     int hash = 0;
     const int MODULUS = 1000000007;
@@ -37,7 +37,7 @@ int xorHash(char *key) {
     return hash & MODULUS;
 }
 
-/* 旋转哈希 */
+/* Rotational hash */
 int rotHash(char *key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -50,19 +50,19 @@ int rotHash(char *key) {
 
 /* Driver Code */
 int main() {
-    char *key = "Hello 算法";
+    char *key = "Hello Algo";
 
     int hash = addHash(key);
-    printf("加法哈希值为 %d\n", hash);
+    printf("Additive hash value is %d\n", hash);
 
     hash = mulHash(key);
-    printf("乘法哈希值为 %d\n", hash);
+    printf("Multiplicative hash value is %d\n", hash);
 
     hash = xorHash(key);
-    printf("异或哈希值为 %d\n", hash);
+    printf("XOR hash value is %d\n", hash);
 
     hash = rotHash(key);
-    printf("旋转哈希值为 %d\n", hash);
+    printf("Rotational hash value is %d\n", hash);
 
     return 0;
 }

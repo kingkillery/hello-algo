@@ -14,47 +14,47 @@ type binarySearchTree struct {
 
 func newBinarySearchTree() *binarySearchTree {
 	bst := &binarySearchTree{}
-	// 初始化空树
+	// Initialize empty tree
 	bst.root = nil
 	return bst
 }
 
-/* 获取根节点 */
+/* Get root node */
 func (bst *binarySearchTree) getRoot() *TreeNode {
 	return bst.root
 }
 
-/* 查找节点 */
+/* Search node */
 func (bst *binarySearchTree) search(num int) *TreeNode {
 	node := bst.root
-	// 循环查找，越过叶节点后跳出
+	// Loop search, exit after passing leaf node
 	for node != nil {
 		if node.Val.(int) < num {
-			// 目标节点在 cur 的右子树中
+			// Target node is in cur's right subtree
 			node = node.Right
 		} else if node.Val.(int) > num {
-			// 目标节点在 cur 的左子树中
+			// Target node is in cur's left subtree
 			node = node.Left
 		} else {
-			// 找到目标节点，跳出循环
+			// Found target node, exit loop
 			break
 		}
 	}
-	// 返回目标节点
+	// Return target node
 	return node
 }
 
-/* 插入节点 */
+/* Insert node */
 func (bst *binarySearchTree) insert(num int) {
 	cur := bst.root
-	// 若树为空，则初始化根节点
+	// If tree is empty, initialize root node
 	if cur == nil {
 		bst.root = NewTreeNode(num)
 		return
 	}
-	// 待插入节点之前的节点位置
+	// Node position before the node to be inserted
 	var pre *TreeNode = nil
-	// 循环查找，越过叶节点后跳出
+	// Loop search, exit after passing leaf node
 	for cur != nil {
 		if cur.Val == num {
 			return
@@ -66,7 +66,7 @@ func (bst *binarySearchTree) insert(num int) {
 			cur = cur.Left
 		}
 	}
-	// 插入节点
+	// Insert node
 	node := NewTreeNode(num)
 	if pre.Val.(int) < num {
 		pre.Right = node
@@ -75,43 +75,43 @@ func (bst *binarySearchTree) insert(num int) {
 	}
 }
 
-/* 删除节点 */
+/* Remove node */
 func (bst *binarySearchTree) remove(num int) {
 	cur := bst.root
-	// 若树为空，直接提前返回
+	// If tree is empty, return directly
 	if cur == nil {
 		return
 	}
-	// 待删除节点之前的节点位置
+	// Node position before the node to be removed
 	var pre *TreeNode = nil
-	// 循环查找，越过叶节点后跳出
+	// Loop search, exit after passing leaf node
 	for cur != nil {
 		if cur.Val == num {
 			break
 		}
 		pre = cur
 		if cur.Val.(int) < num {
-			// 待删除节点在右子树中
+			// Node to be removed is in right subtree
 			cur = cur.Right
 		} else {
-			// 待删除节点在左子树中
+			// Node to be removed is in left subtree
 			cur = cur.Left
 		}
 	}
-	// 若无待删除节点，则直接返回
+	// If no node to delete, return directly
 	if cur == nil {
 		return
 	}
-	// 子节点数为 0 或 1
+	// Number of child nodes is 0 or 1
 	if cur.Left == nil || cur.Right == nil {
 		var child *TreeNode = nil
-		// 取出待删除节点的子节点
+		// Get child node of node to be removed
 		if cur.Left != nil {
 			child = cur.Left
 		} else {
 			child = cur.Right
 		}
-		// 删除节点 cur
+		// Delete node cur
 		if cur != bst.root {
 			if pre.Left == cur {
 				pre.Left = child
@@ -119,24 +119,24 @@ func (bst *binarySearchTree) remove(num int) {
 				pre.Right = child
 			}
 		} else {
-			// 若删除节点为根节点，则重新指定根节点
+			// If deleted node is root node, reassign root node
 			bst.root = child
 		}
-		// 子节点数为 2
+		// Number of child nodes is 2
 	} else {
-		// 获取中序遍历中待删除节点 cur 的下一个节点
+		// Get next node of node cur to be removed in in-order traversal
 		tmp := cur.Right
 		for tmp.Left != nil {
 			tmp = tmp.Left
 		}
-		// 递归删除节点 tmp
+		// Recursively delete node tmp
 		bst.remove(tmp.Val.(int))
-		// 用 tmp 覆盖 cur
+		// Replace cur with tmp
 		cur.Val = tmp.Val
 	}
 }
 
-/* 打印二叉搜索树 */
+/* Print binary search tree */
 func (bst *binarySearchTree) print() {
 	PrintTree(bst.root)
 }

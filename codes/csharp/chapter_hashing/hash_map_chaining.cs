@@ -6,15 +6,15 @@
 
 namespace hello_algo.chapter_hashing;
 
-/* 链式地址哈希表 */
+/* Hash table with separate chaining */
 class HashMapChaining {
-    int size; // 键值对数量
-    int capacity; // 哈希表容量
-    double loadThres; // 触发扩容的负载因子阈值
-    int extendRatio; // 扩容倍数
-    List<List<Pair>> buckets; // 桶数组
+    int size; // Number of key-value pairs
+    int capacity; // Hash table capacity
+    double loadThres; // Load factor threshold for triggering expansion
+    int extendRatio; // Expansion multiplier
+    List<List<Pair>> buckets; // Bucket array
 
-    /* 构造方法 */
+    /* Constructor */
     public HashMapChaining() {
         size = 0;
         capacity = 4;
@@ -26,52 +26,52 @@ class HashMapChaining {
         }
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     int HashFunc(int key) {
         return key % capacity;
     }
 
-    /* 负载因子 */
+    /* Load factor */
     double LoadFactor() {
         return (double)size / capacity;
     }
 
-    /* 查询操作 */
+    /* Query operation */
     public string? Get(int key) {
         int index = HashFunc(key);
-        // 遍历桶，若找到 key ，则返回对应 val
+        // Traverse bucket, if key is found, return corresponding val
         foreach (Pair pair in buckets[index]) {
             if (pair.key == key) {
                 return pair.val;
             }
         }
-        // 若未找到 key ，则返回 null
+        // If key is not found, return null
         return null;
     }
 
-    /* 添加操作 */
+    /* Add operation */
     public void Put(int key, string val) {
-        // 当负载因子超过阈值时，执行扩容
+        // When load factor exceeds threshold, perform expansion
         if (LoadFactor() > loadThres) {
             Extend();
         }
         int index = HashFunc(key);
-        // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+        // Traverse bucket, if specified key is encountered, update corresponding val and return
         foreach (Pair pair in buckets[index]) {
             if (pair.key == key) {
                 pair.val = val;
                 return;
             }
         }
-        // 若无该 key ，则将键值对添加至尾部
+        // If key does not exist, append key-value pair to the end
         buckets[index].Add(new Pair(key, val));
         size++;
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     public void Remove(int key) {
         int index = HashFunc(key);
-        // 遍历桶，从中删除键值对
+        // Traverse bucket and remove key-value pair from it
         foreach (Pair pair in buckets[index].ToList()) {
             if (pair.key == key) {
                 buckets[index].Remove(pair);
@@ -81,18 +81,18 @@ class HashMapChaining {
         }
     }
 
-    /* 扩容哈希表 */
+    /* Expand hash table */
     void Extend() {
-        // 暂存原哈希表
+        // Temporarily store the original hash table
         List<List<Pair>> bucketsTmp = buckets;
-        // 初始化扩容后的新哈希表
+        // Initialize expanded new hash table
         capacity *= extendRatio;
         buckets = new List<List<Pair>>(capacity);
         for (int i = 0; i < capacity; i++) {
             buckets.Add([]);
         }
         size = 0;
-        // 将键值对从原哈希表搬运至新哈希表
+        // Move key-value pairs from original hash table to new hash table
         foreach (List<Pair> bucket in bucketsTmp) {
             foreach (Pair pair in bucket) {
                 Put(pair.key, pair.val);
@@ -100,7 +100,7 @@ class HashMapChaining {
         }
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     public void Print() {
         foreach (List<Pair> bucket in buckets) {
             List<string> res = [];
@@ -117,28 +117,28 @@ class HashMapChaining {
 public class hash_map_chaining {
     [Test]
     public void Test() {
-        /* 初始化哈希表 */
+        /* Initialize hash table */
         HashMapChaining map = new();
 
-        /* 添加操作 */
-        // 在哈希表中添加键值对 (key, value)
-        map.Put(12836, "小哈");
-        map.Put(15937, "小啰");
-        map.Put(16750, "小算");
-        map.Put(13276, "小法");
-        map.Put(10583, "小鸭");
-        Console.WriteLine("\n添加完成后，哈希表为\nKey -> Value");
+        /* Add operation */
+        // Add key-value pair (key, value) to the hash table
+        map.Put(12836, "Xiao Ha");
+        map.Put(15937, "Xiao Luo");
+        map.Put(16750, "Xiao Suan");
+        map.Put(13276, "Xiao Fa");
+        map.Put(10583, "Xiao Ya");
+        Console.WriteLine("\nAfter adding is complete, hash table is\nKey -> Value");
         map.Print();
 
-        /* 查询操作 */
-        // 向哈希表中输入键 key ，得到值 value
+        /* Query operation */
+        // Input key into hash table to get value
         string? name = map.Get(13276);
-        Console.WriteLine("\n输入学号 13276 ，查询到姓名 " + name);
+        Console.WriteLine("\nInput student ID 13276, query name " + name);
 
-        /* 删除操作 */
-        // 在哈希表中删除键值对 (key, value)
+        /* Remove operation */
+        // Remove key-value pair (key, value) from hash table
         map.Remove(12836);
-        Console.WriteLine("\n删除 12836 后，哈希表为\nKey -> Value");
+        Console.WriteLine("\nAfter removing 12836, hash table is\nKey -> Value");
         map.Print();
     }
 }

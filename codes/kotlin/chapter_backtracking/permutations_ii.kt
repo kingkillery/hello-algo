@@ -6,38 +6,38 @@
 
 package chapter_backtracking.permutations_ii
 
-/* 回溯算法：全排列 II */
+/* Backtracking algorithm: Permutations II */
 fun backtrack(
     state: MutableList<Int>,
     choices: IntArray,
     selected: BooleanArray,
     res: MutableList<MutableList<Int>?>
 ) {
-    // 当状态长度等于元素数量时，记录解
+    // When the state length equals the number of elements, record the solution
     if (state.size == choices.size) {
         res.add(state.toMutableList())
         return
     }
-    // 遍历所有选择
+    // Traverse all choices
     val duplicated = HashSet<Int>()
     for (i in choices.indices) {
         val choice = choices[i]
-        // 剪枝：不允许重复选择元素 且 不允许重复选择相等元素
+        // Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
         if (!selected[i] && !duplicated.contains(choice)) {
-            // 尝试：做出选择，更新状态
-            duplicated.add(choice) // 记录选择过的元素值
+            // Attempt: make choice, update state
+            duplicated.add(choice) // Record the selected element value
             selected[i] = true
             state.add(choice)
-            // 进行下一轮选择
+            // Proceed to the next round of selection
             backtrack(state, choices, selected, res)
-            // 回退：撤销选择，恢复到之前的状态
+            // Backtrack: undo choice, restore to previous state
             selected[i] = false
             state.removeAt(state.size - 1)
         }
     }
 }
 
-/* 全排列 II */
+/* Permutations II */
 fun permutationsII(nums: IntArray): MutableList<MutableList<Int>?> {
     val res = mutableListOf<MutableList<Int>?>()
     backtrack(mutableListOf(), nums, BooleanArray(nums.size), res)
@@ -49,6 +49,6 @@ fun main() {
     val nums = intArrayOf(1, 2, 2)
     val res = permutationsII(nums)
 
-    println("输入数组 nums = ${nums.contentToString()}")
-    println("所有排列 res = $res")
+    println("Input array nums = ${nums.contentToString()}")
+    println("All permutations res = $res")
 }

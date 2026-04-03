@@ -4,58 +4,58 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 0-1 背包：暴力搜索 */
+/* 0-1 knapsack: Brute-force search */
 func knapsackDFS(wgt: [Int], val: [Int], i: Int, c: Int) -> Int {
-    // 若已选完所有物品或背包无剩余容量，则返回价值 0
+    // If all items have been selected or knapsack has no remaining capacity, return value 0
     if i == 0 || c == 0 {
         return 0
     }
-    // 若超过背包容量，则只能选择不放入背包
+    // If exceeds knapsack capacity, can only choose not to put it in
     if wgt[i - 1] > c {
         return knapsackDFS(wgt: wgt, val: val, i: i - 1, c: c)
     }
-    // 计算不放入和放入物品 i 的最大价值
+    // Calculate the maximum value of not putting in and putting in item i
     let no = knapsackDFS(wgt: wgt, val: val, i: i - 1, c: c)
     let yes = knapsackDFS(wgt: wgt, val: val, i: i - 1, c: c - wgt[i - 1]) + val[i - 1]
-    // 返回两种方案中价值更大的那一个
+    // Return the larger value of the two options
     return max(no, yes)
 }
 
-/* 0-1 背包：记忆化搜索 */
+/* 0-1 knapsack: Memoization search */
 func knapsackDFSMem(wgt: [Int], val: [Int], mem: inout [[Int]], i: Int, c: Int) -> Int {
-    // 若已选完所有物品或背包无剩余容量，则返回价值 0
+    // If all items have been selected or knapsack has no remaining capacity, return value 0
     if i == 0 || c == 0 {
         return 0
     }
-    // 若已有记录，则直接返回
+    // If there's a record, return it directly
     if mem[i][c] != -1 {
         return mem[i][c]
     }
-    // 若超过背包容量，则只能选择不放入背包
+    // If exceeds knapsack capacity, can only choose not to put it in
     if wgt[i - 1] > c {
         return knapsackDFSMem(wgt: wgt, val: val, mem: &mem, i: i - 1, c: c)
     }
-    // 计算不放入和放入物品 i 的最大价值
+    // Calculate the maximum value of not putting in and putting in item i
     let no = knapsackDFSMem(wgt: wgt, val: val, mem: &mem, i: i - 1, c: c)
     let yes = knapsackDFSMem(wgt: wgt, val: val, mem: &mem, i: i - 1, c: c - wgt[i - 1]) + val[i - 1]
-    // 记录并返回两种方案中价值更大的那一个
+    // Record and return the larger value of the two options
     mem[i][c] = max(no, yes)
     return mem[i][c]
 }
 
-/* 0-1 背包：动态规划 */
+/* 0-1 knapsack: Dynamic programming */
 func knapsackDP(wgt: [Int], val: [Int], cap: Int) -> Int {
     let n = wgt.count
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = Array(repeating: Array(repeating: 0, count: cap + 1), count: n + 1)
-    // 状态转移
+    // State transition
     for i in 1 ... n {
         for c in 1 ... cap {
             if wgt[i - 1] > c {
-                // 若超过背包容量，则不选物品 i
+                // If exceeds knapsack capacity, don't select item i
                 dp[i][c] = dp[i - 1][c]
             } else {
-                // 不选和选物品 i 这两种方案的较大值
+                // The larger value between not selecting and selecting item i
                 dp[i][c] = max(dp[i - 1][c], dp[i - 1][c - wgt[i - 1]] + val[i - 1])
             }
         }
@@ -63,17 +63,17 @@ func knapsackDP(wgt: [Int], val: [Int], cap: Int) -> Int {
     return dp[n][cap]
 }
 
-/* 0-1 背包：空间优化后的动态规划 */
+/* 0-1 knapsack: Space-optimized dynamic programming */
 func knapsackDPComp(wgt: [Int], val: [Int], cap: Int) -> Int {
     let n = wgt.count
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = Array(repeating: 0, count: cap + 1)
-    // 状态转移
+    // State transition
     for i in 1 ... n {
-        // 倒序遍历
+        // Traverse in reverse order
         for c in (1 ... cap).reversed() {
             if wgt[i - 1] <= c {
-                // 不选和选物品 i 这两种方案的较大值
+                // The larger value between not selecting and selecting item i
                 dp[c] = max(dp[c], dp[c - wgt[i - 1]] + val[i - 1])
             }
         }
@@ -90,21 +90,21 @@ enum Knapsack {
         let cap = 50
         let n = wgt.count
 
-        // 暴力搜索
+        // Brute-force search
         var res = knapsackDFS(wgt: wgt, val: val, i: n, c: cap)
-        print("不超过背包容量的最大物品价值为 \(res)")
+        print("Maximum item value not exceeding knapsack capacity is \(res)")
 
-        // 记忆化搜索
+        // Memoization search
         var mem = Array(repeating: Array(repeating: -1, count: cap + 1), count: n + 1)
         res = knapsackDFSMem(wgt: wgt, val: val, mem: &mem, i: n, c: cap)
-        print("不超过背包容量的最大物品价值为 \(res)")
+        print("Maximum item value not exceeding knapsack capacity is \(res)")
 
-        // 动态规划
+        // Dynamic programming
         res = knapsackDP(wgt: wgt, val: val, cap: cap)
-        print("不超过背包容量的最大物品价值为 \(res)")
+        print("Maximum item value not exceeding knapsack capacity is \(res)")
 
-        // 空间优化后的动态规划
+        // Space-optimized dynamic programming
         res = knapsackDPComp(wgt: wgt, val: val, cap: cap)
-        print("不超过背包容量的最大物品价值为 \(res)")
+        print("Maximum item value not exceeding knapsack capacity is \(res)")
     }
 }

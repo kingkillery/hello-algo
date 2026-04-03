@@ -9,30 +9,30 @@ require_relative '../utils/print_util'
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化二叉树
-  # 初始化节点
+  # Initialize binary tree
+  # Initialize nodes
   n1 = TreeNode.new(1)
   n2 = TreeNode.new(2)
   n3 = TreeNode.new(3)
   n4 = TreeNode.new(4)
   n5 = TreeNode.new(5)
-  # 构建节点之间的引用（指针）
+  # Build references (pointers) between nodes
   n1.left = n2
   n1.right = n3
   n2.left = n4
   n2.right = n5
-  puts "\n初始化二叉树\n\n"
+  puts "\nInitialize binary tree\n\n"
   print_tree(n1)
 
-  # 插入与删除节点
+  # Insert node P between n1 -> n2
   _p = TreeNode.new(0)
-  # 在 n1 -> n2 中间插入节点 _p
+  # Insert node _p between n1 -> n2
   n1.left = _p
   _p.left = n2
-  puts "\n插入节点 _p 后\n\n"
+  puts "\nAfter inserting node _p\n\n"
   print_tree(n1)
-  # 删除节点
+  # Remove node
   n1.left = n2
-  puts "\n删除节点 _p 后\n\n"
+  puts "\nAfter deleting node _p\n\n"
   print_tree(n1)
 end

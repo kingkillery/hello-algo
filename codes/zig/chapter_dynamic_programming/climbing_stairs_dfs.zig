@@ -4,9 +4,9 @@
 
 const std = @import("std");
 
-// 搜索
+// Search
 fn dfs(i: usize) i32 {
-    // 已知 dp[1] 和 dp[2] ，返回之
+    // Known dp[1] and dp[2], return them
     if (i == 1 or i == 2) {
         return @intCast(i);
     }
@@ -15,7 +15,7 @@ fn dfs(i: usize) i32 {
     return count;
 }
 
-// 爬楼梯：搜索
+// dp[i] = dp[i-1] + dp[i-2]
 fn climbingStairsDFS(comptime n: usize) i32 {
     return dfs(n);
 }
@@ -25,7 +25,7 @@ pub fn main() !void {
     comptime var n: usize = 9;
 
     var res = climbingStairsDFS(n);
-    std.debug.print("爬 {} 阶楼梯共有 {} 种方案\n", .{ n, res });
+    std.debug.print("There are {} ways to climb {} stairs\n", .{ n, res });
 
     _ = try std.io.getStdIn().reader().readByte();
 }

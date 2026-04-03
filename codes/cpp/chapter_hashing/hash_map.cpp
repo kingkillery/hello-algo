@@ -8,36 +8,36 @@
 
 /* Driver Code */
 int main() {
-    /* 初始化哈希表 */
+    /* Initialize hash table */
     unordered_map<int, string> map;
 
-    /* 添加操作 */
-    // 在哈希表中添加键值对 (key, value)
-    map[12836] = "小哈";
-    map[15937] = "小啰";
-    map[16750] = "小算";
-    map[13276] = "小法";
-    map[10583] = "小鸭";
-    cout << "\n添加完成后，哈希表为\nKey -> Value" << endl;
+    /* Add operation */
+    // Add key-value pair (key, value) to the hash table
+    map[12836] = "Xiao Ha";
+    map[15937] = "Xiao Luo";
+    map[16750] = "Xiao Suan";
+    map[13276] = "Xiao Fa";
+    map[10583] = "Xiao Ya";
+    cout << "\nAfter adding is complete, hash table is\nKey -> Value" << endl;
     printHashMap(map);
 
-    /* 查询操作 */
-    // 向哈希表中输入键 key ，得到值 value
+    /* Query operation */
+    // Input key into hash table to get value
     string name = map[15937];
-    cout << "\n输入学号 15937 ，查询到姓名 " << name << endl;
+    cout << "\nInput student ID 15937, query name " << name << endl;
 
-    /* 删除操作 */
-    // 在哈希表中删除键值对 (key, value)
+    /* Remove operation */
+    // Remove key-value pair (key, value) from hash table
     map.erase(10583);
-    cout << "\n删除 10583 后，哈希表为\nKey -> Value" << endl;
+    cout << "\nAfter removing 10583, hash table is\nKey -> Value" << endl;
     printHashMap(map);
 
-    /* 遍历哈希表 */
-    cout << "\n遍历键值对 Key->Value" << endl;
+    /* Traverse hash table */
+    cout << "\nTraverse key-value pairs Key->Value" << endl;
     for (auto kv : map) {
         cout << kv.first << " -> " << kv.second << endl;
     }
-    cout << "\n使用迭代器遍历 Key->Value" << endl;
+    cout << "\nTraverse Key->Value using iterator" << endl;
     for (auto iter = map.begin(); iter != map.end(); iter++) {
         cout << iter->first << "->" << iter->second << endl;
     }

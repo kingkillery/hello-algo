@@ -15,11 +15,11 @@ func TestEditDistanceDFS(test *testing.T) {
 	n := len(s)
 	m := len(t)
 
-	// 暴力搜索
+	// Brute-force search
 	res := editDistanceDFS(s, t, n, m)
-	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res)
+	fmt.Printf("Changing %s to %s requires a minimum of %d edits\n", s, t, res)
 
-	// 记忆化搜索
+	// Memoization search
 	mem := make([][]int, n+1)
 	for i := 0; i <= n; i++ {
 		mem[i] = make([]int, m+1)
@@ -28,13 +28,13 @@ func TestEditDistanceDFS(test *testing.T) {
 		}
 	}
 	res = editDistanceDFSMem(s, t, mem, n, m)
-	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res)
+	fmt.Printf("Changing %s to %s requires a minimum of %d edits\n", s, t, res)
 
-	// 动态规划
+	// Dynamic programming
 	res = editDistanceDP(s, t)
-	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res)
+	fmt.Printf("Changing %s to %s requires a minimum of %d edits\n", s, t, res)
 
-	// 空间优化后的动态规划
+	// Space-optimized dynamic programming
 	res = editDistanceDPComp(s, t)
-	fmt.Printf("将 %s 更改为 %s 最少需要编辑 %d 步\n", s, t, res)
+	fmt.Printf("Changing %s to %s requires a minimum of %d edits\n", s, t, res)
 }

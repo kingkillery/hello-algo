@@ -6,108 +6,108 @@
 
 import 'array_hash_map.dart';
 
-/* 开放寻址哈希表 */
+/* Hash table with open addressing */
 class HashMapOpenAddressing {
-  late int _size; // 键值对数量
-  int _capacity = 4; // 哈希表容量
-  double _loadThres = 2.0 / 3.0; // 触发扩容的负载因子阈值
-  int _extendRatio = 2; // 扩容倍数
-  late List<Pair?> _buckets; // 桶数组
-  Pair _TOMBSTONE = Pair(-1, "-1"); // 删除标记
+  late int _size; // Number of key-value pairs
+  int _capacity = 4; // Hash table capacity
+  double _loadThres = 2.0 / 3.0; // Load factor threshold for triggering expansion
+  int _extendRatio = 2; // Expansion multiplier
+  late List<Pair?> _buckets; // Bucket array
+  Pair _TOMBSTONE = Pair(-1, "-1"); // Removal marker
 
-  /* 构造方法 */
+  /* Constructor */
   HashMapOpenAddressing() {
     _size = 0;
     _buckets = List.generate(_capacity, (index) => null);
   }
 
-  /* 哈希函数 */
+  /* Hash function */
   int hashFunc(int key) {
     return key % _capacity;
   }
 
-  /* 负载因子 */
+  /* Load factor */
   double loadFactor() {
     return _size / _capacity;
   }
 
-  /* 搜索 key 对应的桶索引 */
+  /* Search for bucket index corresponding to key */
   int findBucket(int key) {
     int index = hashFunc(key);
     int firstTombstone = -1;
-    // 线性探测，当遇到空桶时跳出
+    // Linear probing, break when encountering an empty bucket
     while (_buckets[index] != null) {
-      // 若遇到 key ，返回对应的桶索引
+      // If key is encountered, return the corresponding bucket index
       if (_buckets[index]!.key == key) {
-        // 若之前遇到了删除标记，则将键值对移动至该索引处
+        // If a removal marker was encountered before, move the key-value pair to that index
         if (firstTombstone != -1) {
           _buckets[firstTombstone] = _buckets[index];
           _buckets[index] = _TOMBSTONE;
-          return firstTombstone; // 返回移动后的桶索引
+          return firstTombstone; // Return the moved bucket index
         }
-        return index; // 返回桶索引
+        return index; // Return bucket index
       }
-      // 记录遇到的首个删除标记
+      // Record the first removal marker encountered
       if (firstTombstone == -1 && _buckets[index] == _TOMBSTONE) {
         firstTombstone = index;
       }
-      // 计算桶索引，越过尾部则返回头部
+      // Calculate bucket index, wrap around to the head if past the tail
       index = (index + 1) % _capacity;
     }
-    // 若 key 不存在，则返回添加点的索引
+    // If key does not exist, return the index for insertion
     return firstTombstone == -1 ? index : firstTombstone;
   }
 
-  /* 查询操作 */
+  /* Query operation */
   String? get(int key) {
-    // 搜索 key 对应的桶索引
+    // Search for bucket index corresponding to key
     int index = findBucket(key);
-    // 若找到键值对，则返回对应 val
+    // If key-value pair is found, return corresponding val
     if (_buckets[index] != null && _buckets[index] != _TOMBSTONE) {
       return _buckets[index]!.val;
     }
-    // 若键值对不存在，则返回 null
+    // If key-value pair does not exist, return null
     return null;
   }
 
-  /* 添加操作 */
+  /* Add operation */
   void put(int key, String val) {
-    // 当负载因子超过阈值时，执行扩容
+    // When load factor exceeds threshold, perform expansion
     if (loadFactor() > _loadThres) {
       extend();
     }
-    // 搜索 key 对应的桶索引
+    // Search for bucket index corresponding to key
     int index = findBucket(key);
-    // 若找到键值对，则覆盖 val 并返回
+    // If key-value pair is found, overwrite val and return
     if (_buckets[index] != null && _buckets[index] != _TOMBSTONE) {
       _buckets[index]!.val = val;
       return;
     }
-    // 若键值对不存在，则添加该键值对
+    // If key-value pair does not exist, add the key-value pair
     _buckets[index] = new Pair(key, val);
     _size++;
   }
 
-  /* 删除操作 */
+  /* Remove operation */
   void remove(int key) {
-    // 搜索 key 对应的桶索引
+    // Search for bucket index corresponding to key
     int index = findBucket(key);
-    // 若找到键值对，则用删除标记覆盖它
+    // If key-value pair is found, overwrite it with removal marker
     if (_buckets[index] != null && _buckets[index] != _TOMBSTONE) {
       _buckets[index] = _TOMBSTONE;
       _size--;
     }
   }
 
-  /* 扩容哈希表 */
+  /* Expand hash table */
   void extend() {
-    // 暂存原哈希表
+    // Temporarily store the original hash table
     List<Pair?> bucketsTmp = _buckets;
-    // 初始化扩容后的新哈希表
+    // Initialize expanded new hash table
     _capacity *= _extendRatio;
     _buckets = List.generate(_capacity, (index) => null);
     _size = 0;
-    // 将键值对从原哈希表搬运至新哈希表
+    // Move key-value pairs from original hash table to new hash table
     for (Pair? pair in bucketsTmp) {
       if (pair != null && pair != _TOMBSTONE) {
         put(pair.key, pair.val);
@@ -115,7 +115,7 @@ class HashMapOpenAddressing {
     }
   }
 
-  /* 打印哈希表 */
+  /* Print hash table */
   void printHashMap() {
     for (Pair? pair in _buckets) {
       if (pair == null) {
@@ -131,27 +131,27 @@ class HashMapOpenAddressing {
 
 /* Driver Code */
 void main() {
-  /* 初始化哈希表 */
+  /* Initialize hash table */
   HashMapOpenAddressing map = HashMapOpenAddressing();
 
-  /* 添加操作 */
-  // 在哈希表中添加键值对 (key, value)
-  map.put(12836, "小哈");
-  map.put(15937, "小啰");
-  map.put(16750, "小算");
-  map.put(13276, "小法");
-  map.put(10583, "小鸭");
-  print("\n添加完成后，哈希表为\nKey -> Value");
+  /* Add operation */
+  // Add key-value pair (key, value) to the hash table
+  map.put(12836, "Xiao Ha");
+  map.put(15937, "Xiao Luo");
+  map.put(16750, "Xiao Suan");
+  map.put(13276, "Xiao Fa");
+  map.put(10583, "Xiao Ya");
+  print("\nAfter adding is complete, hash table is\nKey -> Value");
   map.printHashMap();
 
-  /* 查询操作 */
-  // 向哈希表中输入键 key ，得到值 value
+  /* Query operation */
+  // Input key into hash table to get value
   String? name = map.get(13276);
-  print("\n输入学号 13276 ，查询到姓名 $name");
+  print("\nInput student ID 13276, found name $name");
 
-  /* 删除操作 */
-  // 在哈希表中删除键值对 (key, value)
+  /* Remove operation */
+  // Remove key-value pair (key, value) from hash table
   map.remove(16750);
-  print("\n删除 16750 后，哈希表为\nKey -> Value");
+  print("\nAfter removing 16750, hash table is\nKey -> Value");
   map.printHashMap();
 }

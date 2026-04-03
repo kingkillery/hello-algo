@@ -12,39 +12,39 @@ from modules import print_dict
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化哈希表
+    # Initialize hash table
     hmap = dict[int, str]()
 
-    # 添加操作
-    # 在哈希表中添加键值对 (key, value)
-    hmap[12836] = "小哈"
-    hmap[15937] = "小啰"
-    hmap[16750] = "小算"
-    hmap[13276] = "小法"
-    hmap[10583] = "小鸭"
-    print("\n添加完成后，哈希表为\nKey -> Value")
+    # Add operation
+    # Add key-value pair (key, value) to the hash table
+    hmap[12836] = "Xiao Ha"
+    hmap[15937] = "Xiao Luo"
+    hmap[16750] = "Xiao Suan"
+    hmap[13276] = "Xiao Fa"
+    hmap[10583] = "Xiao Ya"
+    print("\nAfter adding, the hash table is\nKey -> Value")
     print_dict(hmap)
 
-    # 查询操作
-    # 向哈希表中输入键 key ，得到值 value
+    # Query operation
+    # Input key into the hash table to get value
     name: str = hmap[15937]
-    print("\n输入学号 15937 ，查询到姓名 " + name)
+    print("\nInput student ID 15937, found name " + name)
 
-    # 删除操作
-    # 在哈希表中删除键值对 (key, value)
+    # Remove operation
+    # Remove key-value pair (key, value) from the hash table
     hmap.pop(10583)
-    print("\n删除 10583 后，哈希表为\nKey -> Value")
+    print("\nAfter removing 10583, the hash table is\nKey -> Value")
     print_dict(hmap)
 
-    # 遍历哈希表
-    print("\n遍历键值对 Key->Value")
+    # Traverse hash table
+    print("\nTraverse key-value pairs Key->Value")
     for key, value in hmap.items():
         print(key, "->", value)
 
-    print("\n单独遍历键 Key")
+    print("\nTraverse keys only Key")
     for key in hmap.keys():
         print(key)
 
-    print("\n单独遍历值 Value")
+    print("\nTraverse values only Value")
     for val in hmap.values():
         print(val)

@@ -5,42 +5,42 @@
  */
 import { binarySearchInsertion } from './binary_search_insertion';
 
-/* 二分查找最左一个 target */
+/* Binary search for the leftmost target */
 function binarySearchLeftEdge(nums: Array<number>, target: number): number {
-    // 等价于查找 target 的插入点
+    // Equivalent to finding the insertion point of target
     const i = binarySearchInsertion(nums, target);
-    // 未找到 target ，返回 -1
+    // Target not found, return -1
     if (i === nums.length || nums[i] !== target) {
         return -1;
     }
-    // 找到 target ，返回索引 i
+    // Found target, return index i
     return i;
 }
 
-/* 二分查找最右一个 target */
+/* Binary search for the rightmost target */
 function binarySearchRightEdge(nums: Array<number>, target: number): number {
-    // 转化为查找最左一个 target + 1
+    // Convert to finding the leftmost target + 1
     const i = binarySearchInsertion(nums, target + 1);
-    // j 指向最右一个 target ，i 指向首个大于 target 的元素
+    // j points to the rightmost target, i points to the first element greater than target
     const j = i - 1;
-    // 未找到 target ，返回 -1
+    // Target not found, return -1
     if (j === -1 || nums[j] !== target) {
         return -1;
     }
-    // 找到 target ，返回索引 j
+    // Found target, return index j
     return j;
 }
 
 /* Driver Code */
-// 包含重复元素的数组
+// Array with duplicate elements
 let nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15];
-console.log('\n数组 nums = ' + nums);
-// 二分查找左边界和右边界
+console.log('\nArray nums = ' + nums);
+// Binary search left and right boundaries
 for (const target of [6, 7]) {
     let index = binarySearchLeftEdge(nums, target);
-    console.log('最左一个元素 ' + target + ' 的索引为 ' + index);
+    console.log('Leftmost element ' + target + ' has index ' + index);
     index = binarySearchRightEdge(nums, target);
-    console.log('最右一个元素 ' + target + ' 的索引为 ' + index);
+    console.log('Rightmost element ' + target + ' has index ' + index);
 }
 
 export {};

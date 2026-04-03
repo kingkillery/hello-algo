@@ -10,16 +10,16 @@ import (
 	"strings"
 )
 
-/* 链式地址哈希表 */
+/* Hash table with separate chaining */
 type hashMapChaining struct {
-	size        int      // 键值对数量
-	capacity    int      // 哈希表容量
-	loadThres   float64  // 触发扩容的负载因子阈值
-	extendRatio int      // 扩容倍数
-	buckets     [][]pair // 桶数组
+	size        int      // Number of key-value pairs
+	capacity    int      // Hash table capacity
+	loadThres   float64  // Load factor threshold for triggering expansion
+	extendRatio int      // Expansion multiplier
+	buckets     [][]pair // Bucket array
 }
 
-/* 构造方法 */
+/* Constructor */
 func newHashMapChaining() *hashMapChaining {
 	buckets := make([][]pair, 4)
 	for i := 0; i < 4; i++ {
@@ -34,45 +34,45 @@ func newHashMapChaining() *hashMapChaining {
 	}
 }
 
-/* 哈希函数 */
+/* Hash function */
 func (m *hashMapChaining) hashFunc(key int) int {
 	return key % m.capacity
 }
 
-/* 负载因子 */
+/* Load factor */
 func (m *hashMapChaining) loadFactor() float64 {
 	return float64(m.size) / float64(m.capacity)
 }
 
-/* 查询操作 */
+/* Query operation */
 func (m *hashMapChaining) get(key int) string {
 	idx := m.hashFunc(key)
 	bucket := m.buckets[idx]
-	// 遍历桶，若找到 key ，则返回对应 val
+	// Traverse bucket, if key is found, return corresponding val
 	for _, p := range bucket {
 		if p.key == key {
 			return p.val
 		}
 	}
-	// 若未找到 key ，则返回空字符串
+	// Return empty string if key not found
 	return ""
 }
 
-/* 添加操作 */
+/* Add operation */
 func (m *hashMapChaining) put(key int, val string) {
-	// 当负载因子超过阈值时，执行扩容
+	// When load factor exceeds threshold, perform expansion
 	if m.loadFactor() > m.loadThres {
 		m.extend()
 	}
 	idx := m.hashFunc(key)
-	// 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+	// Traverse bucket, if specified key is encountered, update corresponding val and return
 	for i := range m.buckets[idx] {
 		if m.buckets[idx][i].key == key {
 			m.buckets[idx][i].val = val
 			return
 		}
 	}
-	// 若无该 key ，则将键值对添加至尾部
+	// If key does not exist, append key-value pair to the end
 	p := pair{
 		key: key,
 		val: val,
@@ -81,13 +81,13 @@ func (m *hashMapChaining) put(key int, val string) {
 	m.size += 1
 }
 
-/* 删除操作 */
+/* Remove operation */
 func (m *hashMapChaining) remove(key int) {
 	idx := m.hashFunc(key)
-	// 遍历桶，从中删除键值对
+	// Traverse bucket and remove key-value pair from it
 	for i, p := range m.buckets[idx] {
 		if p.key == key {
-			// 切片删除
+			// Slice deletion
 			m.buckets[idx] = append(m.buckets[idx][:i], m.buckets[idx][i+1:]...)
 			m.size -= 1
 			break
@@ -95,22 +95,22 @@ func (m *hashMapChaining) remove(key int) {
 	}
 }
 
-/* 扩容哈希表 */
+/* Expand hash table */
 func (m *hashMapChaining) extend() {
-	// 暂存原哈希表
+	// Temporarily store the original hash table
 	tmpBuckets := make([][]pair, len(m.buckets))
 	for i := 0; i < len(m.buckets); i++ {
 		tmpBuckets[i] = make([]pair, len(m.buckets[i]))
 		copy(tmpBuckets[i], m.buckets[i])
 	}
-	// 初始化扩容后的新哈希表
+	// Initialize expanded new hash table
 	m.capacity *= m.extendRatio
 	m.buckets = make([][]pair, m.capacity)
 	for i := 0; i < m.capacity; i++ {
 		m.buckets[i] = make([]pair, 0)
 	}
 	m.size = 0
-	// 将键值对从原哈希表搬运至新哈希表
+	// Move key-value pairs from original hash table to new hash table
 	for _, bucket := range tmpBuckets {
 		for _, p := range bucket {
 			m.put(p.key, p.val)
@@ -118,7 +118,7 @@ func (m *hashMapChaining) extend() {
 	}
 }
 
-/* 打印哈希表 */
+/* Print hash table */
 func (m *hashMapChaining) print() {
 	var builder strings.Builder
 

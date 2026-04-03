@@ -6,7 +6,7 @@
 
 #include "../utils/common.hpp"
 
-/* 常数阶 */
+/* Constant order */
 int constant(int n) {
     int count = 0;
     int size = 100000;
@@ -15,7 +15,7 @@ int constant(int n) {
     return count;
 }
 
-/* 线性阶 */
+/* Linear order */
 int linear(int n) {
     int count = 0;
     for (int i = 0; i < n; i++)
@@ -23,20 +23,20 @@ int linear(int n) {
     return count;
 }
 
-/* 线性阶（遍历数组） */
+/* Linear order (traversing array) */
 int arrayTraversal(vector<int> &nums) {
     int count = 0;
-    // 循环次数与数组长度成正比
+    // Number of iterations is proportional to the array length
     for (int num : nums) {
         count++;
     }
     return count;
 }
 
-/* 平方阶 */
+/* Exponential order */
 int quadratic(int n) {
     int count = 0;
-    // 循环次数与数据大小 n 成平方关系
+    // Number of iterations is quadratically related to the data size n
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
             count++;
@@ -45,29 +45,29 @@ int quadratic(int n) {
     return count;
 }
 
-/* 平方阶（冒泡排序） */
+/* Quadratic order (bubble sort) */
 int bubbleSort(vector<int> &nums) {
-    int count = 0; // 计数器
-    // 外循环：未排序区间为 [0, i]
+    int count = 0; // Counter
+    // Outer loop: unsorted range is [0, i]
     for (int i = nums.size() - 1; i > 0; i--) {
-        // 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
         for (int j = 0; j < i; j++) {
             if (nums[j] > nums[j + 1]) {
-                // 交换 nums[j] 与 nums[j + 1]
+                // Swap nums[j] and nums[j + 1]
                 int tmp = nums[j];
                 nums[j] = nums[j + 1];
                 nums[j + 1] = tmp;
-                count += 3; // 元素交换包含 3 个单元操作
+                count += 3; // Element swap includes 3 unit operations
             }
         }
     }
     return count;
 }
 
-/* 指数阶（循环实现） */
+/* Exponential order (loop implementation) */
 int exponential(int n) {
     int count = 0, base = 1;
-    // 细胞每轮一分为二，形成数列 1, 2, 4, 8, ..., 2^(n-1)
+    // Cells divide into two every round, forming sequence 1, 2, 4, 8, ..., 2^(n-1)
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < base; j++) {
             count++;
@@ -78,14 +78,14 @@ int exponential(int n) {
     return count;
 }
 
-/* 指数阶（递归实现） */
+/* Exponential order (recursive implementation) */
 int expRecur(int n) {
     if (n == 1)
         return 1;
     return expRecur(n - 1) + expRecur(n - 1) + 1;
 }
 
-/* 对数阶（循环实现） */
+/* Logarithmic order (loop implementation) */
 int logarithmic(int n) {
     int count = 0;
     while (n > 1) {
@@ -95,14 +95,14 @@ int logarithmic(int n) {
     return count;
 }
 
-/* 对数阶（递归实现） */
+/* Logarithmic order (recursive implementation) */
 int logRecur(int n) {
     if (n <= 1)
         return 0;
     return logRecur(n / 2) + 1;
 }
 
-/* 线性对数阶 */
+/* Linearithmic order */
 int linearLogRecur(int n) {
     if (n <= 1)
         return 1;
@@ -113,12 +113,12 @@ int linearLogRecur(int n) {
     return count;
 }
 
-/* 阶乘阶（递归实现） */
+/* Factorial order (recursive implementation) */
 int factorialRecur(int n) {
     if (n == 0)
         return 1;
     int count = 0;
-    // 从 1 个分裂出 n 个
+    // Split from 1 into n
     for (int i = 0; i < n; i++) {
         count += factorialRecur(n - 1);
     }
@@ -127,42 +127,42 @@ int factorialRecur(int n) {
 
 /* Driver Code */
 int main() {
-    // 可以修改 n 运行，体会一下各种复杂度的操作数量变化趋势
+    // You can modify n to run and observe the trend of the number of operations for various complexities
     int n = 8;
-    cout << "输入数据大小 n = " << n << endl;
+    cout << "Input data size n = " << n << endl;
 
     int count = constant(n);
-    cout << "常数阶的操作数量 = " << count << endl;
+    cout << "Constant order operation count = " << count << endl;
 
     count = linear(n);
-    cout << "线性阶的操作数量 = " << count << endl;
+    cout << "Linear order operation count = " << count << endl;
     vector<int> arr(n);
     count = arrayTraversal(arr);
-    cout << "线性阶（遍历数组）的操作数量 = " << count << endl;
+    cout << "Linear order (array traversal) operation count = " << count << endl;
 
     count = quadratic(n);
-    cout << "平方阶的操作数量 = " << count << endl;
+    cout << "Quadratic order operation count = " << count << endl;
     vector<int> nums(n);
     for (int i = 0; i < n; i++)
         nums[i] = n - i; // [n,n-1,...,2,1]
     count = bubbleSort(nums);
-    cout << "平方阶（冒泡排序）的操作数量 = " << count << endl;
+    cout << "Quadratic order (bubble sort) operation count = " << count << endl;
 
     count = exponential(n);
-    cout << "指数阶（循环实现）的操作数量 = " << count << endl;
+    cout << "Exponential order (loop implementation) operation count = " << count << endl;
     count = expRecur(n);
-    cout << "指数阶（递归实现）的操作数量 = " << count << endl;
+    cout << "Exponential order (recursive implementation) operation count = " << count << endl;
 
     count = logarithmic(n);
-    cout << "对数阶（循环实现）的操作数量 = " << count << endl;
+    cout << "Logarithmic order (loop implementation) operation count = " << count << endl;
     count = logRecur(n);
-    cout << "对数阶（递归实现）的操作数量 = " << count << endl;
+    cout << "Logarithmic order (recursive implementation) operation count = " << count << endl;
 
     count = linearLogRecur(n);
-    cout << "线性对数阶（递归实现）的操作数量 = " << count << endl;
+    cout << "Linearithmic order (recursive implementation) operation count = " << count << endl;
 
     count = factorialRecur(n);
-    cout << "阶乘阶（递归实现）的操作数量 = " << count << endl;
+    cout << "Factorial order (recursive implementation) operation count = " << count << endl;
 
     return 0;
 }

@@ -6,27 +6,27 @@
 
 package chapter_sorting
 
-/* 桶排序 */
+/* Bucket sort */
 fun bucketSort(nums: FloatArray) {
-    // 初始化 k = n/2 个桶，预期向每个桶分配 2 个元素
+    // Initialize k = n/2 buckets, expected to allocate 2 elements per bucket
     val k = nums.size / 2
     val buckets = mutableListOf<MutableList<Float>>()
     for (i in 0..<k) {
         buckets.add(mutableListOf())
     }
-    // 1. 将数组元素分配到各个桶中
+    // 1. Distribute array elements into various buckets
     for (num in nums) {
-        // 输入数据范围为 [0, 1)，使用 num * k 映射到索引范围 [0, k-1]
+        // Input data range is [0, 1), use num * k to map to index range [0, k-1]
         val i = (num * k).toInt()
-        // 将 num 添加进桶 i
+        // Add num to bucket i
         buckets[i].add(num)
     }
-    // 2. 对各个桶执行排序
+    // 2. Sort each bucket
     for (bucket in buckets) {
-        // 使用内置排序函数，也可以替换成其他排序算法
+        // Use built-in sorting function, can also replace with other sorting algorithms
         bucket.sort()
     }
-    // 3. 遍历桶合并结果
+    // 3. Traverse buckets to merge results
     var i = 0
     for (bucket in buckets) {
         for (num in bucket) {
@@ -37,8 +37,8 @@ fun bucketSort(nums: FloatArray) {
 
 /* Driver Code */
 fun main() {
-    // 设输入数据为浮点数，范围为 [0, 1)
+    // Assume input data is floating point, interval [0, 1)
     val nums = floatArrayOf(0.49f, 0.96f, 0.82f, 0.09f, 0.57f, 0.43f, 0.91f, 0.75f, 0.15f, 0.37f)
     bucketSort(nums)
-    println("桶排序完成后 nums = ${nums.contentToString()}")
+    println("After bucket sort, nums = ${nums.contentToString()}")
 }

@@ -10,40 +10,40 @@ import utils.printHashMap
 
 /* Driver Code */
 fun main() {
-    /* 初始化哈希表 */
+    /* Initialize hash table */
     val map = HashMap<Int, String>()
 
-    /* 添加操作 */
-    // 在哈希表中添加键值对 (key, value)
-    map[12836] = "小哈"
-    map[15937] = "小啰"
-    map[16750] = "小算"
-    map[13276] = "小法"
-    map[10583] = "小鸭"
-    println("\n添加完成后，哈希表为\nKey -> Value")
+    /* Add operation */
+    // Add key-value pair (key, value) to the hash table
+    map[12836] = "Xiao Ha"
+    map[15937] = "Xiao Luo"
+    map[16750] = "Xiao Suan"
+    map[13276] = "Xiao Fa"
+    map[10583] = "Xiao Ya"
+    println("\nAfter adding is complete, hash table is\nKey -> Value")
     printHashMap(map)
 
-    /* 查询操作 */
-    // 向哈希表中输入键 key ，得到值 value
+    /* Query operation */
+    // Input key into hash table to get value
     val name = map[15937]
-    println("\n输入学号 15937 ，查询到姓名 $name")
+    println("\nInput student ID 15937, found name $name")
 
-    /* 删除操作 */
-    // 在哈希表中删除键值对 (key, value)
+    /* Remove operation */
+    // Remove key-value pair (key, value) from hash table
     map.remove(10583)
-    println("\n删除 10583 后，哈希表为\nKey -> Value")
+    println("\nAfter removing 10583, hash table is\nKey -> Value")
     printHashMap(map)
 
-    /* 遍历哈希表 */
-    println("\n遍历键值对 Key->Value")
+    /* Traverse hash table */
+    println("\nTraverse key-value pairs Key->Value")
     for ((key, value) in map) {
         println("$key -> $value")
     }
-    println("\n单独遍历键 Key")
+    println("\nTraverse keys only Key")
     for (key in map.keys) {
         println(key)
     }
-    println("\n单独遍历值 Value")
+    println("\nTraverse values only Value")
     for (_val in map.values) {
         println(_val)
     }

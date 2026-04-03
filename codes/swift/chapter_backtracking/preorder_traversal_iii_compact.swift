@@ -9,21 +9,21 @@ import utils
 var path: [TreeNode] = []
 var res: [[TreeNode]] = []
 
-/* 前序遍历：例题三 */
+/* Preorder traversal: Example 3 */
 func preOrder(root: TreeNode?) {
-    // 剪枝
+    // Pruning
     guard let root = root, root.val != 3 else {
         return
     }
-    // 尝试
+    // Attempt
     path.append(root)
     if root.val == 7 {
-        // 记录解
+        // Record solution
         res.append(path)
     }
     preOrder(root: root.left)
     preOrder(root: root.right)
-    // 回退
+    // Backtrack
     path.removeLast()
 }
 
@@ -32,15 +32,15 @@ enum PreorderTraversalIIICompact {
     /* Driver Code */
     static func main() {
         let root = TreeNode.listToTree(arr: [1, 7, 3, 4, 5, 6, 7])
-        print("\n初始化二叉树")
+        print("\nInitialize binary tree")
         PrintUtil.printTree(root: root)
 
-        // 前序遍历
+        // Preorder traversal
         path = []
         res = []
         preOrder(root: root)
 
-        print("\n输出所有根节点到节点 7 的路径，路径中不包含值为 3 的节点")
+        print("\nOutput all paths from root node to node 7, paths do not include nodes with value 3")
         for path in res {
             var vals: [Int] = []
             for node in path {

@@ -6,126 +6,126 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* 双向链表节点 */
+/* Doubly linked list node */
 public class ListNode(int val) {
-    public int val = val;       // 节点值
-    public ListNode? next = null; // 后继节点引用
-    public ListNode? prev = null; // 前驱节点引用
+    public int val = val;       // Node value
+    public ListNode? next = null; // Successor node reference
+    public ListNode? prev = null; // Predecessor node reference
 }
 
-/* 基于双向链表实现的双向队列 */
+/* Double-ended queue based on doubly linked list implementation */
 public class LinkedListDeque {
-    ListNode? front, rear; // 头节点 front, 尾节点 rear
-    int queSize = 0;      // 双向队列的长度
+    ListNode? front, rear; // Head node front, tail node rear
+    int queSize = 0;      // Length of the double-ended queue
 
     public LinkedListDeque() {
         front = null;
         rear = null;
     }
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     public int Size() {
         return queSize;
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* 入队操作 */
+    /* Enqueue operation */
     void Push(int num, bool isFront) {
         ListNode node = new(num);
-        // 若链表为空，则令 front 和 rear 都指向 node
+        // If the linked list is empty, make both front and rear point to node
         if (IsEmpty()) {
             front = node;
             rear = node;
         }
-        // 队首入队操作
+        // Front of the queue enqueue operation
         else if (isFront) {
-            // 将 node 添加至链表头部
+            // Add node to the head of the linked list
             front!.prev = node;
             node.next = front;
-            front = node; // 更新头节点                           
+            front = node; // Update head node
         }
-        // 队尾入队操作
+        // Rear of the queue enqueue operation
         else {
-            // 将 node 添加至链表尾部
+            // Add node to the tail of the linked list
             rear!.next = node;
             node.prev = rear;
-            rear = node;  // 更新尾节点
+            rear = node;  // Update tail node
         }
 
-        queSize++; // 更新队列长度
+        queSize++; // Update queue length
     }
 
-    /* 队首入队 */
+    /* Front of the queue enqueue */
     public void PushFirst(int num) {
         Push(num, true);
     }
 
-    /* 队尾入队 */
+    /* Rear of the queue enqueue */
     public void PushLast(int num) {
         Push(num, false);
     }
 
-    /* 出队操作 */
+    /* Dequeue operation */
     int? Pop(bool isFront) {
         if (IsEmpty())
             throw new Exception();
         int? val;
-        // 队首出队操作
+        // Temporarily store head node value
         if (isFront) {
-            val = front?.val; // 暂存头节点值
-            // 删除头节点
+            val = front?.val; // Delete head node
+            // Delete head node
             ListNode? fNext = front?.next;
             if (fNext != null) {
                 fNext.prev = null;
                 front!.next = null;
             }
-            front = fNext;   // 更新头节点
+            front = fNext;   // Update head node
         }
-        // 队尾出队操作
+        // Temporarily store tail node value
         else {
-            val = rear?.val;  // 暂存尾节点值
-            // 删除尾节点
+            val = rear?.val;  // Delete tail node
+            // Update tail node
             ListNode? rPrev = rear?.prev;
             if (rPrev != null) {
                 rPrev.next = null;
                 rear!.prev = null;
             }
-            rear = rPrev;    // 更新尾节点
+            rear = rPrev;    // Update tail node
         }
 
-        queSize--; // 更新队列长度
+        queSize--; // Update queue length
         return val;
     }
 
-    /* 队首出队 */
+    /* Rear of the queue dequeue */
     public int? PopFirst() {
         return Pop(true);
     }
 
-    /* 队尾出队 */
+    /* Access rear of the queue element */
     public int? PopLast() {
         return Pop(false);
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     public int? PeekFirst() {
         if (IsEmpty())
             throw new Exception();
         return front?.val;
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     public int? PeekLast() {
         if (IsEmpty())
             throw new Exception();
         return rear?.val;
     }
 
-    /* 返回数组用于打印 */
+    /* Return array for printing */
     public int?[] ToArray() {
         ListNode? node = front;
         int?[] res = new int?[Size()];
@@ -141,37 +141,37 @@ public class LinkedListDeque {
 public class linkedlist_deque {
     [Test]
     public void Test() {
-        /* 初始化双向队列 */
+        /* Get the length of the double-ended queue */
         LinkedListDeque deque = new();
         deque.PushLast(3);
         deque.PushLast(2);
         deque.PushLast(5);
-        Console.WriteLine("双向队列 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Double-ended queue deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 访问元素 */
+        /* Update element */
         int? peekFirst = deque.PeekFirst();
-        Console.WriteLine("队首元素 peekFirst = " + peekFirst);
+        Console.WriteLine("Front element peekFirst = " + peekFirst);
         int? peekLast = deque.PeekLast();
-        Console.WriteLine("队尾元素 peekLast = " + peekLast);
+        Console.WriteLine("Rear element peekLast = " + peekLast);
 
-        /* 元素入队 */
+        /* Elements enqueue */
         deque.PushLast(4);
-        Console.WriteLine("元素 4 队尾入队后 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("After element 4 enqueues at rear, deque = " + string.Join(" ", deque.ToArray()));
         deque.PushFirst(1);
-        Console.WriteLine("元素 1 队首入队后 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("After element 1 enqueues at front, deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 元素出队 */
+        /* Element dequeue */
         int? popLast = deque.PopLast();
-        Console.WriteLine("队尾出队元素 = " + popLast + "，队尾出队后 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Rear dequeue element = " + popLast + ", after rear dequeue, deque = " + string.Join(" ", deque.ToArray()));
         int? popFirst = deque.PopFirst();
-        Console.WriteLine("队首出队元素 = " + popFirst + "，队首出队后 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Front dequeue element = " + popFirst + ", after front dequeue, deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 获取双向队列的长度 */
+        /* Get the length of the double-ended queue */
         int size = deque.Size();
-        Console.WriteLine("双向队列长度 size = " + size);
+        Console.WriteLine("Double-ended queue length size = " + size);
 
-        /* 判断双向队列是否为空 */
+        /* Check if the double-ended queue is empty */
         bool isEmpty = deque.IsEmpty();
-        Console.WriteLine("双向队列是否为空 = " + isEmpty);
+        Console.WriteLine("Double-ended queue is empty = " + isEmpty);
     }
 }

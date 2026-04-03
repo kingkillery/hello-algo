@@ -10,24 +10,24 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* 层序遍历 */
+/* Level-order traversal */
 func levelOrder(root *TreeNode) []any {
-	// 初始化队列，加入根节点
+	// Initialize queue, add root node
 	queue := list.New()
 	queue.PushBack(root)
-	// 初始化一个切片，用于保存遍历序列
+	// Initialize a slice to save traversal sequence
 	nums := make([]any, 0)
 	for queue.Len() > 0 {
-		// 队列出队
+		// Dequeue
 		node := queue.Remove(queue.Front()).(*TreeNode)
-		// 保存节点值
+		// Save node value
 		nums = append(nums, node.Val)
 		if node.Left != nil {
-			// 左子节点入队
+			// Left child node enqueue
 			queue.PushBack(node.Left)
 		}
 		if node.Right != nil {
-			// 右子节点入队
+			// Right child node enqueue
 			queue.PushBack(node.Right)
 		}
 	}

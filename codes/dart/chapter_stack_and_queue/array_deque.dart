@@ -4,103 +4,103 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* 基于环形数组实现的双向队列 */
+/* Double-ended queue based on circular array implementation */
 class ArrayDeque {
-  late List<int> _nums; // 用于存储双向队列元素的数组
-  late int _front; // 队首指针，指向队首元素
-  late int _queSize; // 双向队列长度
+  late List<int> _nums; // Array for storing double-ended queue elements
+  late int _front; // Front pointer, points to the front of the queue element
+  late int _queSize; // Double-ended queue length
 
-  /* 构造方法 */
+  /* Constructor */
   ArrayDeque(int capacity) {
     this._nums = List.filled(capacity, 0);
     this._front = this._queSize = 0;
   }
 
-  /* 获取双向队列的容量 */
+  /* Get the capacity of the double-ended queue */
   int capacity() {
     return _nums.length;
   }
 
-  /* 获取双向队列的长度 */
+  /* Get the length of the double-ended queue */
   int size() {
     return _queSize;
   }
 
-  /* 判断双向队列是否为空 */
+  /* Check if the double-ended queue is empty */
   bool isEmpty() {
     return _queSize == 0;
   }
 
-  /* 计算环形数组索引 */
+  /* Calculate circular array index */
   int index(int i) {
-    // 通过取余操作实现数组首尾相连
-    // 当 i 越过数组尾部后，回到头部
-    // 当 i 越过数组头部后，回到尾部
+    // Use modulo operation to wrap the array head and tail together
+    // When i passes the tail of the array, return to the head
+    // When i passes the head of the array, return to the tail
     return (i + capacity()) % capacity();
   }
 
-  /* 队首入队 */
+  /* Front of the queue enqueue */
   void pushFirst(int _num) {
     if (_queSize == capacity()) {
-      throw Exception("双向队列已满");
+      throw Exception("Double-ended queue is full");
     }
-    // 队首指针向左移动一位
-    // 通过取余操作实现 _front 越过数组头部后回到尾部
+    // Use modulo operation to wrap front around to the tail after passing the head of the array
+    // Use modulo operation to wrap _front from array head back to tail
     _front = index(_front - 1);
-    // 将 _num 添加至队首
+    // Add _num to queue front
     _nums[_front] = _num;
     _queSize++;
   }
 
-  /* 队尾入队 */
+  /* Rear of the queue enqueue */
   void pushLast(int _num) {
     if (_queSize == capacity()) {
-      throw Exception("双向队列已满");
+      throw Exception("Double-ended queue is full");
     }
-    // 计算队尾指针，指向队尾索引 + 1
+    // Use modulo operation to wrap rear around to the head after passing the tail of the array
     int rear = index(_front + _queSize);
-    // 将 _num 添加至队尾
+    // Add _num to queue rear
     _nums[rear] = _num;
     _queSize++;
   }
 
-  /* 队首出队 */
+  /* Rear of the queue dequeue */
   int popFirst() {
     int _num = peekFirst();
-    // 队首指针向右移动一位
+    // Move front pointer right by one
     _front = index(_front + 1);
     _queSize--;
     return _num;
   }
 
-  /* 队尾出队 */
+  /* Access rear of the queue element */
   int popLast() {
     int _num = peekLast();
     _queSize--;
     return _num;
   }
 
-  /* 访问队首元素 */
+  /* Return list for printing */
   int peekFirst() {
     if (isEmpty()) {
-      throw Exception("双向队列为空");
+      throw Exception("Deque is empty");
     }
     return _nums[_front];
   }
 
-  /* 访问队尾元素 */
+  /* Driver Code */
   int peekLast() {
     if (isEmpty()) {
-      throw Exception("双向队列为空");
+      throw Exception("Deque is empty");
     }
-    // 计算尾元素索引
+    // Initialize double-ended queue
     int last = index(_front + _queSize - 1);
     return _nums[last];
   }
 
-  /* 返回数组用于打印 */
+  /* Return array for printing */
   List<int> toArray() {
-    // 仅转换有效长度范围内的列表元素
+    // Elements enqueue
     List<int> res = List.filled(_queSize, 0);
     for (int i = 0, j = _front; i < _queSize; i++, j++) {
       res[i] = _nums[index(j)];
@@ -111,36 +111,36 @@ class ArrayDeque {
 
 /* Driver Code */
 void main() {
-  /* 初始化双向队列 */
+  /* Get the length of the double-ended queue */
   final ArrayDeque deque = ArrayDeque(10);
   deque.pushLast(3);
   deque.pushLast(2);
   deque.pushLast(5);
-  print("双向队列 deque = ${deque.toArray()}");
+  print("Deque deque = ${deque.toArray()}");
 
-  /* 访问元素 */
+  /* Update element */
   final int peekFirst = deque.peekFirst();
-  print("队首元素 peekFirst = $peekFirst");
+  print("Front element peekFirst = $peekFirst");
   final int peekLast = deque.peekLast();
-  print("队尾元素 peekLast = $peekLast");
+  print("Rear element peekLast = $peekLast");
 
-  /* 元素入队 */
+  /* Elements enqueue */
   deque.pushLast(4);
-  print("元素 4 队尾入队后 deque = ${deque.toArray()}");
+  print("After element 4 enqueues at rear, deque = ${deque.toArray()}");
   deque.pushFirst(1);
-  print("元素 1 队首入队后 deque = ${deque.toArray()}");
+  print("After element 1 enqueues at front, deque = ${deque.toArray()}");
 
-  /* 元素出队 */
+  /* Element dequeue */
   final int popLast = deque.popLast();
-  print("队尾出队元素 = $popLast ，队尾出队后 deque = ${deque.toArray()}");
+  print("Dequeue rear element = $popLast, after rear dequeue deque = ${deque.toArray()}");
   final int popFirst = deque.popFirst();
-  print("队首出队元素 = $popFirst ，队首出队后 deque = ${deque.toArray()}");
+  print("Dequeue front element = $popFirst, after front dequeue deque = ${deque.toArray()}");
 
-  /* 获取双向队列的长度 */
+  /* Get the length of the double-ended queue */
   final int size = deque.size();
-  print("双向队列长度 size = $size");
+  print("Deque length size = $size");
 
-  /* 判断双向队列是否为空 */
+  /* Check if the double-ended queue is empty */
   final bool isEmpty = deque.isEmpty();
-  print("双向队列是否为空 = $isEmpty");
+  print("Is deque empty = $isEmpty");
 }

@@ -1,44 +1,44 @@
-# 分治搜索策略
+# Divide and Conquer Search Strategy
 
-我们已经学过，搜索算法分为两大类。
+We have already learned that search algorithms are divided into two major categories.
 
-- **暴力搜索**：它通过遍历数据结构实现，时间复杂度为 $O(n)$ 。
-- **自适应搜索**：它利用特有的数据组织形式或先验信息，时间复杂度可达到 $O(\log n)$ 甚至 $O(1)$ 。
+- **Brute-force search**: Implemented by traversing the data structure, with a time complexity of $O(n)$.
+- **Adaptive search**: Utilizes unique data organization forms or prior information, with time complexity reaching $O(\log n)$ or even $O(1)$.
 
-实际上，**时间复杂度为 $O(\log n)$ 的搜索算法通常是基于分治策略实现的**，例如二分查找和树。
+In fact, **search algorithms with time complexity of $O(\log n)$ are typically implemented based on the divide and conquer strategy**, such as binary search and trees.
 
-- 二分查找的每一步都将问题（在数组中搜索目标元素）分解为一个小问题（在数组的一半中搜索目标元素），这个过程一直持续到数组为空或找到目标元素为止。
-- 树是分治思想的代表，在二叉搜索树、AVL 树、堆等数据结构中，各种操作的时间复杂度皆为 $O(\log n)$ 。
+- Each step of binary search divides the problem (searching for a target element in an array) into a smaller problem (searching for the target element in half of the array), continuing until the array is empty or the target element is found.
+- Trees are representative of the divide and conquer idea. In data structures such as binary search trees, AVL trees, and heaps, the time complexity of various operations is $O(\log n)$.
 
-二分查找的分治策略如下所示。
+The divide and conquer strategy of binary search is as follows.
 
-- **问题可以分解**：二分查找递归地将原问题（在数组中进行查找）分解为子问题（在数组的一半中进行查找），这是通过比较中间元素和目标元素来实现的。
-- **子问题是独立的**：在二分查找中，每轮只处理一个子问题，它不受其他子问题的影响。
-- **子问题的解无须合并**：二分查找旨在查找一个特定元素，因此不需要将子问题的解进行合并。当子问题得到解决时，原问题也会同时得到解决。
+- **The problem can be decomposed**: Binary search recursively decomposes the original problem (searching in an array) into subproblems (searching in half of the array), achieved by comparing the middle element with the target element.
+- **Subproblems are independent**: In binary search, each round only processes one subproblem, which is not affected by other subproblems.
+- **Solutions of subproblems do not need to be merged**: Binary search aims to find a specific element, so there is no need to merge the solutions of subproblems. When a subproblem is solved, the original problem is also solved.
 
-分治能够提升搜索效率，本质上是因为暴力搜索每轮只能排除一个选项，**而分治搜索每轮可以排除一半选项**。
+Divide and conquer can improve search efficiency because brute-force search can only eliminate one option per round, **while divide and conquer search can eliminate half of the options per round**.
 
-### 基于分治实现二分查找
+### Implementing Binary Search Based on Divide and Conquer
 
-在之前的章节中，二分查找是基于递推（迭代）实现的。现在我们基于分治（递归）来实现它。
+In previous sections, binary search was implemented based on iteration. Now we implement it based on divide and conquer (recursion).
 
 !!! question
 
-    给定一个长度为 $n$ 的有序数组 `nums` ，其中所有元素都是唯一的，请查找元素 `target` 。
+    Given a sorted array `nums` of length $n$, where all elements are unique, find the element `target`.
 
-从分治角度，我们将搜索区间 $[i, j]$ 对应的子问题记为 $f(i, j)$ 。
+From a divide and conquer perspective, we denote the subproblem corresponding to the search interval $[i, j]$ as $f(i, j)$.
 
-以原问题 $f(0, n-1)$ 为起始点，通过以下步骤进行二分查找。
+Starting from the original problem $f(0, n-1)$, perform binary search through the following steps.
 
-1. 计算搜索区间 $[i, j]$ 的中点 $m$ ，根据它排除一半搜索区间。
-2. 递归求解规模减小一半的子问题，可能为 $f(i, m-1)$ 或 $f(m+1, j)$ 。
-3. 循环第 `1.` 步和第 `2.` 步，直至找到 `target` 或区间为空时返回。
+1. Calculate the midpoint $m$ of the search interval $[i, j]$, and use it to eliminate half of the search interval.
+2. Recursively solve the subproblem reduced by half in size, which could be $f(i, m-1)$ or $f(m+1, j)$.
+3. Repeat steps `1.` and `2.` until `target` is found or the interval is empty and return.
 
-下图展示了在数组中二分查找元素 $6$ 的分治过程。
+The figure below shows the divide and conquer process of binary search for element $6$ in an array.
 
-![二分查找的分治过程](binary_search_recur.assets/binary_search_recur.png)
+![Divide and conquer process of binary search](binary_search_recur.assets/binary_search_recur.png)
 
-在实现代码中，我们声明一个递归函数 `dfs()` 来求解问题 $f(i, j)$ ：
+In the implementation code, we declare a recursive function `dfs()` to solve the problem $f(i, j)$:
 
 ```src
 [file]{binary_search_recur}-[class]{}-[func]{binary_search}

@@ -12,35 +12,35 @@ import utils.printTree
 var path: MutableList<TreeNode>? = null
 var res: MutableList<MutableList<TreeNode>>? = null
 
-/* 前序遍历：例题二 */
+/* Preorder traversal: Example 2 */
 fun preOrder(root: TreeNode?) {
     if (root == null) {
         return
     }
-    // 尝试
+    // Attempt
     path!!.add(root)
     if (root._val == 7) {
-        // 记录解
+        // Record solution
         res!!.add(path!!.toMutableList())
     }
     preOrder(root.left)
     preOrder(root.right)
-    // 回退
+    // Backtrack
     path!!.removeAt(path!!.size - 1)
 }
 
 /* Driver Code */
 fun main() {
     val root = TreeNode.listToTree(mutableListOf(1, 7, 3, 4, 5, 6, 7))
-    println("\n初始化二叉树")
+    println("\nInitialize binary tree")
     printTree(root)
 
-    // 前序遍历
+    // Preorder traversal
     path = mutableListOf()
     res = mutableListOf()
     preOrder(root)
 
-    println("\n输出所有根节点到节点 7 的路径")
+    println("\nOutput all paths from root node to node 7")
     for (path in res!!) {
         val _vals = mutableListOf<Int>()
         for (node in path) {

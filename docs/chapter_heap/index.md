@@ -1,9 +1,9 @@
-# 堆
+# Heap
 
-![堆](../assets/covers/chapter_heap.jpg)
+![Heap](../assets/covers/chapter_heap.jpg)
 
 !!! abstract
 
-    堆就像是山岳峰峦，层叠起伏、形态各异。
-    
-    座座山峰高低错落，而最高的山峰总是最先映入眼帘。
+    Heaps are like mountain peaks, layered and undulating, each with its unique form.
+
+    The peaks rise and fall at varying heights, yet the tallest peak always catches the eye first.

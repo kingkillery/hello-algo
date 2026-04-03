@@ -8,54 +8,54 @@ package chapter_computational_complexity.recursion
 
 import java.util.*
 
-/* 递归 */
+/* Recursion */
 fun recur(n: Int): Int {
-    // 终止条件
+    // Termination condition
     if (n == 1)
         return 1
-    // 递: 递归调用
+    // Descend: recursive call
     val res = recur(n - 1)
-    // 归: 返回结果
+    // Return: return result
     return n + res
 }
 
-/* 使用迭代模拟递归 */
+/* Simulate recursion using iteration */
 fun forLoopRecur(n: Int): Int {
-    // 使用一个显式的栈来模拟系统调用栈
+    // Use an explicit stack to simulate the system call stack
     val stack = Stack<Int>()
     var res = 0
-    // 递: 递归调用
+    // Descend: recursive call
     for (i in n downTo 0) {
-        // 通过“入栈操作”模拟“递”
+        // Simulate "recurse" with "push"
         stack.push(i)
     }
-    // 归: 返回结果
+    // Return: return result
     while (stack.isNotEmpty()) {
-        // 通过“出栈操作”模拟“归”
+        // Simulate "return" with "pop"
         res += stack.pop()
     }
     // res = 1+2+3+...+n
     return res
 }
 
-/* 尾递归 */
+/* Tail recursion */
 tailrec fun tailRecur(n: Int, res: Int): Int {
-    // 添加 tailrec 关键词，以开启尾递归优化
-    // 终止条件
+    // Add tailrec keyword to enable tail recursion optimization
+    // Termination condition
     if (n == 0)
         return res
-    // 尾递归调用
+    // Tail recursive call
     return tailRecur(n - 1, res + n)
 }
 
-/* 斐波那契数列：递归 */
+/* Fibonacci sequence: recursion */
 fun fib(n: Int): Int {
-    // 终止条件 f(1) = 0, f(2) = 1
+    // Termination condition f(1) = 0, f(2) = 1
     if (n == 1 || n == 2)
         return n - 1
-    // 递归调用 f(n) = f(n-1) + f(n-2)
+    // Recursive call f(n) = f(n-1) + f(n-2)
     val res = fib(n - 1) + fib(n - 2)
-    // 返回结果 f(n)
+    // Return result f(n)
     return res
 }
 
@@ -65,14 +65,14 @@ fun main() {
     var res: Int
 
     res = recur(n)
-    println("\n递归函数的求和结果 res = $res")
+    println("\nRecursion sum result res = $res")
 
     res = forLoopRecur(n)
-    println("\n使用迭代模拟递归求和结果 res = $res")
+    println("\nUsing iteration to simulate recursion sum result res = $res")
 
     res = tailRecur(n, 0)
-    println("\n尾递归函数的求和结果 res = $res")
+    println("\nTail recursion sum result res = $res")
 
     res = fib(n)
-    println("\n斐波那契数列的第 $n 项为 $res")
+    println("\nThe ${n}th Fibonacci number is $res")
 }

@@ -9,36 +9,36 @@ namespace hello_algo.chapter_stack_and_queue;
 public class deque {
     [Test]
     public void Test() {
-        /* 初始化双向队列 */
-        // 在 C# 中，将链表 LinkedList 看作双向队列来使用
+        /* Get the length of the double-ended queue */
+        // In C#, use LinkedList as deque
         LinkedList<int> deque = new();
 
-        /* 元素入队 */
-        deque.AddLast(2);   // 添加至队尾
+        /* Elements enqueue */
+        deque.AddLast(2);   // Add to the rear of the queue
         deque.AddLast(5);
         deque.AddLast(4);
-        deque.AddFirst(3);  // 添加至队首
+        deque.AddFirst(3);  // Add to the front of the queue
         deque.AddFirst(1);
-        Console.WriteLine("双向队列 deque = " + string.Join(",", deque));
+        Console.WriteLine("Double-ended queue deque = " + string.Join(",", deque));
 
-        /* 访问元素 */
-        int? peekFirst = deque.First?.Value;  // 队首元素
-        Console.WriteLine("队首元素 peekFirst = " + peekFirst);
-        int? peekLast = deque.Last?.Value;    // 队尾元素
-        Console.WriteLine("队尾元素 peekLast = " + peekLast);
+        /* Update element */
+        int? peekFirst = deque.First?.Value;  // Rear of the queue element
+        Console.WriteLine("Front element peekFirst = " + peekFirst);
+        int? peekLast = deque.Last?.Value;    // Front of the queue element dequeues
+        Console.WriteLine("Rear element peekLast = " + peekLast);
 
-        /* 元素出队 */
-        deque.RemoveFirst();  // 队首元素出队
-        Console.WriteLine("队首元素出队后 deque = " + string.Join(",", deque));
-        deque.RemoveLast();   // 队尾元素出队
-        Console.WriteLine("队尾元素出队后 deque = " + string.Join(",", deque));
+        /* Element dequeue */
+        deque.RemoveFirst();  // Check if the double-ended queue is empty
+        Console.WriteLine("After front element dequeues, deque = " + string.Join(",", deque));
+        deque.RemoveLast();   // Rear element dequeue
+        Console.WriteLine("After rear element dequeues, deque = " + string.Join(",", deque));
 
-        /* 获取双向队列的长度 */
+        /* Get the length of the double-ended queue */
         int size = deque.Count;
-        Console.WriteLine("双向队列长度 size = " + size);
+        Console.WriteLine("Double-ended queue length size = " + size);
 
-        /* 判断双向队列是否为空 */
+        /* Check if the double-ended queue is empty */
         bool isEmpty = deque.Count == 0;
-        Console.WriteLine("双向队列是否为空 = " + isEmpty);
+        Console.WriteLine("Double-ended queue is empty = " + isEmpty);
     }
 }

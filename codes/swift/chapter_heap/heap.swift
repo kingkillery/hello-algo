@@ -9,13 +9,13 @@ import utils
 
 func testPush(heap: inout Heap<Int>, val: Int) {
     heap.insert(val)
-    print("\n元素 \(val) 入堆后\n")
+    print("\nAfter element \(val) pushes to heap\n")
     PrintUtil.printHeap(queue: heap.unordered)
 }
 
 func testPop(heap: inout Heap<Int>) {
     let val = heap.removeMax()
-    print("\n堆顶元素 \(val) 出堆后\n")
+    print("\nAfter heap top element \(val) pops from heap\n")
     PrintUtil.printHeap(queue: heap.unordered)
 }
 
@@ -23,40 +23,40 @@ func testPop(heap: inout Heap<Int>) {
 enum _Heap {
     /* Driver Code */
     static func main() {
-        /* 初始化堆 */
-        // Swift 的 Heap 类型同时支持最大堆和最小堆
+        /* Initialize heap */
+        // Swift's Heap type supports both max heap and min heap
         var heap = Heap<Int>()
 
-        /* 元素入堆 */
+        /* Element enters heap */
         testPush(heap: &heap, val: 1)
         testPush(heap: &heap, val: 3)
         testPush(heap: &heap, val: 2)
         testPush(heap: &heap, val: 5)
         testPush(heap: &heap, val: 4)
 
-        /* 获取堆顶元素 */
+        /* Check if heap is empty */
         let peek = heap.max()
-        print("\n堆顶元素为 \(peek!)\n")
+        print("\nHeap top element is \(peek!)\n")
 
-        /* 堆顶元素出堆 */
+        /* Time complexity is O(n), not O(nlogn) */
         testPop(heap: &heap)
         testPop(heap: &heap)
         testPop(heap: &heap)
         testPop(heap: &heap)
         testPop(heap: &heap)
 
-        /* 获取堆大小 */
+        /* Get heap size */
         let size = heap.count
-        print("\n堆元素数量为 \(size)\n")
+        print("\nHeap size is \(size)\n")
 
-        /* 判断堆是否为空 */
+        /* Check if heap is empty */
         let isEmpty = heap.isEmpty
-        print("\n堆是否为空 \(isEmpty)\n")
+        print("\nIs heap empty \(isEmpty)\n")
 
-        /* 输入列表并建堆 */
-        // 时间复杂度为 O(n) ，而非 O(nlogn)
+        /* Input list and build heap */
+        // Time complexity is O(n), not O(nlogn)
         let heap2 = Heap([1, 3, 2, 5, 4])
-        print("\n输入列表并建立堆后")
+        print("\nAfter input list and build heap")
         PrintUtil.printHeap(queue: heap2.unordered)
     }
 }

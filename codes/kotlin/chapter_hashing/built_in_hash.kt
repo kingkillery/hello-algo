@@ -12,25 +12,25 @@ import utils.ListNode
 fun main() {
     val num = 3
     val hashNum = num.hashCode()
-    println("整数 $num 的哈希值为 $hashNum")
+    println("Hash value of integer $num is $hashNum")
 
     val bol = true
     val hashBol = bol.hashCode()
-    println("布尔量 $bol 的哈希值为 $hashBol")
+    println("Hash value of boolean $bol is $hashBol")
 
     val dec = 3.14159
     val hashDec = dec.hashCode()
-    println("小数 $dec 的哈希值为 $hashDec")
+    println("Hash value of decimal $dec is $hashDec")
 
-    val str = "Hello 算法"
+    val str = "Hello Algo"
     val hashStr = str.hashCode()
-    println("字符串 $str 的哈希值为 $hashStr")
+    println("Hash value of string $str is $hashStr")
 
-    val arr = arrayOf<Any>(12836, "小哈")
+    val arr = arrayOf<Any>(12836, "Xiao Ha")
     val hashTup = arr.contentHashCode()
-    println("数组 ${arr.contentToString()} 的哈希值为 $hashTup")
+    println("Hash value of array ${arr.contentToString()} is $hashTup")
 
     val obj = ListNode(0)
     val hashObj = obj.hashCode()
-    println("节点对象 $obj 的哈希值为 $hashObj")
+    println("Hash value of node object $obj is $hashObj")
 }

@@ -4,10 +4,10 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 物品 */
+/* Item */
 class Item {
-    var w: Int // 物品重量
-    var v: Int // 物品价值
+    var w: Int // Item weight
+    var v: Int // Item value
 
     init(w: Int, v: Int) {
         self.w = w
@@ -15,24 +15,24 @@ class Item {
     }
 }
 
-/* 分数背包：贪心 */
+/* Fractional knapsack: Greedy algorithm */
 func fractionalKnapsack(wgt: [Int], val: [Int], cap: Int) -> Double {
-    // 创建物品列表，包含两个属性：重量、价值
+    // Create item list with two attributes: weight, value
     var items = zip(wgt, val).map { Item(w: $0, v: $1) }
-    // 按照单位价值 item.v / item.w 从高到低进行排序
+    // Sort by unit value item.v / item.w from high to low
     items.sort { -(Double($0.v) / Double($0.w)) < -(Double($1.v) / Double($1.w)) }
-    // 循环贪心选择
+    // Loop for greedy selection
     var res = 0.0
     var cap = cap
     for item in items {
         if item.w <= cap {
-            // 若剩余容量充足，则将当前物品整个装进背包
+            // If remaining capacity is sufficient, put the entire current item into the knapsack
             res += Double(item.v)
             cap -= item.w
         } else {
-            // 若剩余容量不足，则将当前物品的一部分装进背包
+            // If remaining capacity is insufficient, put part of the current item into the knapsack
             res += Double(item.v) / Double(item.w) * Double(cap)
-            // 已无剩余容量，因此跳出循环
+            // No remaining capacity, so break out of the loop
             break
         }
     }
@@ -43,15 +43,15 @@ func fractionalKnapsack(wgt: [Int], val: [Int], cap: Int) -> Double {
 enum FractionalKnapsack {
     /* Driver Code */
     static func main() {
-        // 物品重量
+        // Item weight
         let wgt = [10, 20, 30, 40, 50]
-        // 物品价值
+        // Item value
         let val = [50, 120, 150, 210, 240]
-        // 背包容量
+        // Knapsack capacity
         let cap = 50
 
-        // 贪心算法
+        // Greedy algorithm
         let res = fractionalKnapsack(wgt: wgt, val: val, cap: cap)
-        print("不超过背包容量的最大物品价值为 \(res)")
+        print("Maximum item value not exceeding knapsack capacity is \(res)")
     }
 }

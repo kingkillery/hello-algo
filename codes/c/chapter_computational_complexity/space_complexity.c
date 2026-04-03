@@ -6,55 +6,55 @@
 
 #include "../utils/common.h"
 
-/* 函数 */
+/* Function */
 int func() {
-    // 执行某些操作
+    // Perform some operations
     return 0;
 }
 
-/* 常数阶 */
+/* Constant order */
 void constant(int n) {
-    // 常量、变量、对象占用 O(1) 空间
+    // Constants, variables, objects occupy O(1) space
     const int a = 0;
     int b = 0;
     int nums[1000];
     ListNode *node = newListNode(0);
     free(node);
-    // 循环中的变量占用 O(1) 空间
+    // Variables in the loop occupy O(1) space
     for (int i = 0; i < n; i++) {
         int c = 0;
     }
-    // 循环中的函数占用 O(1) 空间
+    // Functions in the loop occupy O(1) space
     for (int i = 0; i < n; i++) {
         func();
     }
 }
 
-/* 哈希表 */
+/* Hash table */
 typedef struct {
     int key;
     int val;
-    UT_hash_handle hh; // 基于 uthash.h 实现
+    UT_hash_handle hh; // Implemented using uthash.h
 } HashTable;
 
-/* 线性阶 */
+/* Linear order */
 void linear(int n) {
-    // 长度为 n 的数组占用 O(n) 空间
+    // Array of length n uses O(n) space
     int *nums = malloc(sizeof(int) * n);
     free(nums);
 
-    // 长度为 n 的列表占用 O(n) 空间
+    // A list of length n occupies O(n) space
     ListNode **nodes = malloc(sizeof(ListNode *) * n);
     for (int i = 0; i < n; i++) {
         nodes[i] = newListNode(i);
     }
-    // 内存释放
+    // Memory release
     for (int i = 0; i < n; i++) {
         free(nodes[i]);
     }
     free(nodes);
 
-    // 长度为 n 的哈希表占用 O(n) 空间
+    // A hash table of length n occupies O(n) space
     HashTable *h = NULL;
     for (int i = 0; i < n; i++) {
         HashTable *tmp = malloc(sizeof(HashTable));
@@ -63,7 +63,7 @@ void linear(int n) {
         HASH_ADD_INT(h, key, tmp);
     }
 
-    // 内存释放
+    // Memory release
     HashTable *curr, *tmp;
     HASH_ITER(hh, h, curr, tmp) {
         HASH_DEL(h, curr);
@@ -71,17 +71,17 @@ void linear(int n) {
     }
 }
 
-/* 线性阶（递归实现） */
+/* Linear order (recursive implementation) */
 void linearRecur(int n) {
-    printf("递归 n = %d\r\n", n);
+    printf("Recursion n = %d\r\n", n);
     if (n == 1)
         return;
     linearRecur(n - 1);
 }
 
-/* 平方阶 */
+/* Exponential order */
 void quadratic(int n) {
-    // 二维列表占用 O(n^2) 空间
+    // 2D list uses O(n^2) space
     int **numMatrix = malloc(sizeof(int *) * n);
     for (int i = 0; i < n; i++) {
         int *tmp = malloc(sizeof(int) * n);
@@ -91,25 +91,25 @@ void quadratic(int n) {
         numMatrix[i] = tmp;
     }
 
-    // 内存释放
+    // Memory release
     for (int i = 0; i < n; i++) {
         free(numMatrix[i]);
     }
     free(numMatrix);
 }
 
-/* 平方阶（递归实现） */
+/* Quadratic order (recursive implementation) */
 int quadraticRecur(int n) {
     if (n <= 0)
         return 0;
     int *nums = malloc(sizeof(int) * n);
-    printf("递归 n = %d 中的 nums 长度 = %d\r\n", n, n);
+    printf("In recursion n = %d, nums length = %d\r\n", n, n);
     int res = quadraticRecur(n - 1);
     free(nums);
     return res;
 }
 
-/* 指数阶（建立满二叉树） */
+/* Driver Code */
 TreeNode *buildTree(int n) {
     if (n == 0)
         return NULL;
@@ -122,19 +122,19 @@ TreeNode *buildTree(int n) {
 /* Driver Code */
 int main() {
     int n = 5;
-    // 常数阶
+    // Constant order
     constant(n);
-    // 线性阶
+    // Linear order
     linear(n);
     linearRecur(n);
-    // 平方阶
+    // Exponential order
     quadratic(n);
     quadraticRecur(n);
-    // 指数阶
+    // Exponential order
     TreeNode *root = buildTree(n);
     printTree(root);
 
-    // 释放内存
+    // Free memory
     freeMemoryTree(root);
 
     return 0;

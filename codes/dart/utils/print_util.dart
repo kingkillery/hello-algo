@@ -16,7 +16,7 @@ class Trunk {
   Trunk(this.prev, this.str);
 }
 
-/* 打印矩阵 (Array) */
+/* Print matrix (Array) */
 void printMatrix(List<List<int>> matrix) {
   print("[");
   for (List<int> row in matrix) {
@@ -25,7 +25,7 @@ void printMatrix(List<List<int>> matrix) {
   print("]");
 }
 
-/* 打印链表 */
+/* Print linked list */
 void printLinkedList(ListNode? head) {
   List<String> list = [];
 
@@ -38,7 +38,7 @@ void printLinkedList(ListNode? head) {
 }
 
 /**
- * 打印二叉树
+ * Print binary tree
  * This tree printer is borrowed from TECHIE DELIGHT
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
@@ -81,10 +81,10 @@ void showTrunks(Trunk? p) {
   stdout.write(p.str);
 }
 
-/* 打印堆 */
+/* Print heap */
 void printHeap(List<int> heap) {
-  print("堆的数组表示：$heap");
-  print("堆的树状表示：");
+  print("Array representation of heap: $heap");
+  print("Heap tree representation:");
   TreeNode? root = listToTree(heap);
   printTree(root);
 }

@@ -9,36 +9,36 @@ package chapter_graph
 import utils.Vertex
 import java.util.*
 
-/* 广度优先遍历 */
-// 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+/* Breadth-first traversal */
+// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
 fun graphBFS(graph: GraphAdjList, startVet: Vertex): MutableList<Vertex?> {
-    // 顶点遍历序列
+    // Vertex traversal sequence
     val res = mutableListOf<Vertex?>()
-    // 哈希集合，用于记录已被访问过的顶点
+    // Hash set for recording vertices that have been visited
     val visited = HashSet<Vertex>()
     visited.add(startVet)
-    // 队列用于实现 BFS
+    // Queue used to implement BFS
     val que = LinkedList<Vertex>()
     que.offer(startVet)
-    // 以顶点 vet 为起点，循环直至访问完所有顶点
+    // Starting from vertex vet, loop until all vertices are visited
     while (!que.isEmpty()) {
-        val vet = que.poll() // 队首顶点出队
-        res.add(vet)         // 记录访问顶点
-        // 遍历该顶点的所有邻接顶点
+        val vet = que.poll() // Dequeue the front vertex
+        res.add(vet)         // Record visited vertex
+        // Traverse all adjacent vertices of this vertex
         for (adjVet in graph.adjList[vet]!!) {
             if (visited.contains(adjVet))
-                continue        // 跳过已被访问的顶点
-            que.offer(adjVet)   // 只入队未访问的顶点
-            visited.add(adjVet) // 标记该顶点已被访问
+                continue        // Skip vertices that have been visited
+            que.offer(adjVet)   // Only enqueue unvisited vertices
+            visited.add(adjVet) // Mark this vertex as visited
         }
     }
-    // 返回顶点遍历序列
+    // Return vertex traversal sequence
     return res
 }
 
 /* Driver Code */
 fun main() {
-    /* 初始化无向图 */
+    /* Add edge */
     val v = Vertex.valsToVets(intArrayOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9))
     val edges = arrayOf(
         arrayOf(v[0], v[1]),
@@ -55,11 +55,11 @@ fun main() {
         arrayOf(v[7], v[8])
     )
     val graph = GraphAdjList(edges)
-    println("\n初始化后，图为")
+    println("\nAfter initialization, graph is")
     graph.print()
 
-    /* 广度优先遍历 */
+    /* Breadth-first traversal */
     val res = graphBFS(graph, v[0]!!)
-    println("\n广度优先遍历（BFS）顶点序列为")
+    println("\nBreadth-first traversal (BFS) vertex sequence is")
     println(Vertex.vetsToVals(res))
 }

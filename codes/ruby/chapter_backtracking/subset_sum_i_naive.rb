@@ -4,32 +4,32 @@ Created Time: 2024-05-22
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 回溯算法：子集和 I ###
+### Backtracking: subset sum I ###
 def backtrack(state, target, total, choices, res)
-  # 子集和等于 target 时，记录解
+  # When the subset sum equals target, record the solution
   if total == target
     res << state.dup
     return
   end
 
-  # 遍历所有选择
+  # Traverse all choices
   for i in 0...choices.length
-    # 剪枝：若子集和超过 target ，则跳过该选择
+    # Pruning: if the subset sum exceeds target, skip this choice
     next if total + choices[i] > target
-    # 尝试：做出选择，更新元素和 total
+    # Attempt: make choice, update element sum total
     state << choices[i]
-    # 进行下一轮选择
+    # Proceed to the next round of selection
     backtrack(state, target, total + choices[i], choices, res)
-    # 回退：撤销选择，恢复到之前的状态
+    # Backtrack: undo choice, restore to previous state
     state.pop
   end
 end
 
-### 求解子集和 I（包含重复子集）###
+### Solve subset sum I (with duplicate subsets) ###
 def subset_sum_i_naive(nums, target)
-  state = [] # 状态（子集）
-  total = 0 # 子集和
-  res = [] # 结果列表（子集列表）
+  state = [] # State (subset)
+  total = 0 # Subset sum
+  res = [] # Result list (subset list)
   backtrack(state, target, total, nums, res)
   res
 end
@@ -40,7 +40,7 @@ if __FILE__ == $0
   target = 9
   res = subset_sum_i_naive(nums, target)
 
-  puts "输入数组 nums = #{nums}, target = #{target}"
-  puts "所有和等于 #{target} 的子集 res = #{res}"
-  puts "请注意，该方法输出的结果包含重复集合"
+  puts "Input array nums = #{nums}, target = #{target}"
+  puts "All subsets with sum equal to #{target} res = #{res}"
+  puts "Please note that this method outputs results containing duplicate sets"
 end

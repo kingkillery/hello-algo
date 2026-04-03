@@ -6,50 +6,50 @@
 
 #include "../utils/common.h"
 
-/* for 循环 */
+/* for loop */
 int forLoop(int n) {
     int res = 0;
-    // 循环求和 1, 2, ..., n-1, n
+    // Sum 1, 2, ..., n-1, n
     for (int i = 1; i <= n; i++) {
         res += i;
     }
     return res;
 }
 
-/* while 循环 */
+/* while loop */
 int whileLoop(int n) {
     int res = 0;
-    int i = 1; // 初始化条件变量
-    // 循环求和 1, 2, ..., n-1, n
+    int i = 1; // Initialize condition variable
+    // Sum 1, 2, ..., n-1, n
     while (i <= n) {
         res += i;
-        i++; // 更新条件变量
+        i++; // Update condition variable
     }
     return res;
 }
 
-/* while 循环（两次更新） */
+/* while loop (two updates) */
 int whileLoopII(int n) {
     int res = 0;
-    int i = 1; // 初始化条件变量
-    // 循环求和 1, 4, 10, ...
+    int i = 1; // Initialize condition variable
+    // Sum 1, 4, 10, ...
     while (i <= n) {
         res += i;
-        // 更新条件变量
+        // Update condition variable
         i++;
         i *= 2;
     }
     return res;
 }
 
-/* 双层 for 循环 */
+/* Nested for loop */
 char *nestedForLoop(int n) {
-    // n * n 为对应点数量，"(i, j), " 对应字符串长最大为 6+10*2，加上最后一个空字符 \0 的额外空间
+    // n * n is the number of points, "(i, j), " string max length is 6+10*2, plus extra space for null character \0
     int size = n * n * 26 + 1;
     char *res = malloc(size * sizeof(char));
-    // 循环 i = 1, 2, ..., n-1, n
+    // Loop i = 1, 2, ..., n-1, n
     for (int i = 1; i <= n; i++) {
-        // 循环 j = 1, 2, ..., n-1, n
+        // Loop j = 1, 2, ..., n-1, n
         for (int j = 1; j <= n; j++) {
             char tmp[26];
             snprintf(tmp, sizeof(tmp), "(%d, %d), ", i, j);
@@ -65,16 +65,16 @@ int main() {
     int res;
 
     res = forLoop(n);
-    printf("\nfor 循环的求和结果 res = %d\n", res);
+    printf("\nFor loop sum result res = %d\n", res);
 
     res = whileLoop(n);
-    printf("\nwhile 循环的求和结果 res = %d\n", res);
+    printf("\nWhile loop sum result res = %d\n", res);
 
     res = whileLoopII(n);
-    printf("\nwhile 循环（两次更新）求和结果 res = %d\n", res);
+    printf("\nWhile loop (two updates) sum result res = %d\n", res);
 
     char *resStr = nestedForLoop(n);
-    printf("\n双层 for 循环的遍历结果 %s\r\n", resStr);
+    printf("\nNested for loop traversal result %s\r\n", resStr);
     free(resStr);
 
     return 0;

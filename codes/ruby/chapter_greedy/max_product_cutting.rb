@@ -4,17 +4,17 @@ Created Time: 2024-05-07
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 最大切分乘积：贪心 ###
+### Maximum cutting product: greedy ###
 def max_product_cutting(n)
-  # 当 n <= 3 时，必须切分出一个 1
+  # When n <= 3, must cut out a 1
   return 1 * (n - 1) if n <= 3
-  # 贪心地切分出 3 ，a 为 3 的个数，b 为余数
+  # Greedily cut out 3, a is the number of 3s, b is the remainder
   a, b = n / 3, n % 3
-  # 当余数为 1 时，将一对 1 * 3 转化为 2 * 2
+  # When the remainder is 1, convert a pair of 1 * 3 to 2 * 2
   return (3.pow(a - 1) * 2 * 2).to_i if b == 1
-  # 当余数为 2 时，不做处理
+  # When the remainder is 2, do nothing
   return (3.pow(a) * 2).to_i if b == 2
-  # 当余数为 0 时，不做处理
+  # When the remainder is 0, do nothing
   3.pow(a).to_i
 end
 
@@ -22,7 +22,7 @@ end
 if __FILE__ == $0
   n = 58
 
-  # 贪心算法
+  # Greedy algorithm
   res = max_product_cutting(n)
-  puts "最大切分乘积为 #{res}"
+  puts "Maximum cutting product is #{res}"
 end

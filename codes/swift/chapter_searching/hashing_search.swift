@@ -6,17 +6,17 @@
 
 import utils
 
-/* 哈希查找（数组） */
+/* Hash search (array) */
 func hashingSearchArray(map: [Int: Int], target: Int) -> Int {
-    // 哈希表的 key: 目标元素，value: 索引
-    // 若哈希表中无此 key ，返回 -1
+    // Hash table's key: target element, value: index
+    // If this key does not exist in the hash table, return -1
     return map[target, default: -1]
 }
 
-/* 哈希查找（链表） */
+/* Hash search (linked list) */
 func hashingSearchLinkedList(map: [Int: ListNode], target: Int) -> ListNode? {
-    // 哈希表的 key: 目标节点值，value: 节点对象
-    // 若哈希表中无此 key ，返回 null
+    // Hash table key: target node value, value: node object
+    // If key is not in hash table, return null
     return map[target]
 }
 
@@ -26,25 +26,25 @@ enum HashingSearch {
     static func main() {
         let target = 3
 
-        /* 哈希查找（数组） */
+        /* Hash search (array) */
         let nums = [1, 5, 3, 2, 4, 7, 5, 9, 10, 8]
-        // 初始化哈希表
+        // Initialize hash table
         var map: [Int: Int] = [:]
         for i in nums.indices {
-            map[nums[i]] = i // key: 元素，value: 索引
+            map[nums[i]] = i // key: element, value: index
         }
         let index = hashingSearchArray(map: map, target: target)
-        print("目标元素 3 的索引 = \(index)")
+        print("Index of target element 3 = \(index)")
 
-        /* 哈希查找（链表） */
+        /* Hash search (linked list) */
         var head = ListNode.arrToLinkedList(arr: nums)
-        // 初始化哈希表
+        // Initialize hash table
         var map1: [Int: ListNode] = [:]
         while head != nil {
-            map1[head!.val] = head! // key: 节点值，value: 节点
+            map1[head!.val] = head! // key: node value, value: node
             head = head?.next
         }
         let node = hashingSearchLinkedList(map: map1, target: target)
-        print("目标节点值 3 的对应节点对象为 \(node!)")
+        print("Node object corresponding to target node value 3 is \(node!)")
     }
 }

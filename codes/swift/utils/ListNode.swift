@@ -5,8 +5,8 @@
  */
 
 public class ListNode: Hashable {
-    public var val: Int // 节点值
-    public var next: ListNode? // 后继节点引用
+    public var val: Int // Node value
+    public var next: ListNode? // Successor node reference
 
     public init(x: Int) {
         val = x

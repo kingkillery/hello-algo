@@ -10,24 +10,24 @@ func pow(_ x: Int, _ y: Int) -> Int {
     Int(Double(truncating: pow(Decimal(x), y) as NSDecimalNumber))
 }
 
-/* 最大切分乘积：贪心 */
+/* Max product cutting: Greedy algorithm */
 func maxProductCutting(n: Int) -> Int {
-    // 当 n <= 3 时，必须切分出一个 1
+    // When n <= 3, must cut out a 1
     if n <= 3 {
         return 1 * (n - 1)
     }
-    // 贪心地切分出 3 ，a 为 3 的个数，b 为余数
+    // Greedily cut out 3, a is the number of 3s, b is the remainder
     let a = n / 3
     let b = n % 3
     if b == 1 {
-        // 当余数为 1 时，将一对 1 * 3 转化为 2 * 2
+        // When the remainder is 1, convert a pair of 1 * 3 to 2 * 2
         return pow(3, a - 1) * 2 * 2
     }
     if b == 2 {
-        // 当余数为 2 时，不做处理
+        // When the remainder is 2, do nothing
         return pow(3, a) * 2
     }
-    // 当余数为 0 时，不做处理
+    // When the remainder is 0, do nothing
     return pow(3, a)
 }
 
@@ -36,8 +36,8 @@ enum MaxProductCutting {
     static func main() {
         let n = 58
 
-        // 贪心算法
+        // Greedy algorithm
         let res = maxProductCutting(n: n)
-        print("最大切分乘积为 \(res)")
+        print("Maximum cutting product is \(res)")
     }
 }

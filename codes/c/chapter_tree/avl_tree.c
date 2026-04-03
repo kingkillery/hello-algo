@@ -6,38 +6,38 @@
 
 #include "../utils/common.h"
 
-/* AVL 树结构体 */
+/* AVL tree structure */
 typedef struct {
     TreeNode *root;
 } AVLTree;
 
-/* 构造函数 */
+/* Constructor */
 AVLTree *newAVLTree() {
     AVLTree *tree = (AVLTree *)malloc(sizeof(AVLTree));
     tree->root = NULL;
     return tree;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delAVLTree(AVLTree *tree) {
     freeMemoryTree(tree->root);
     free(tree);
 }
 
-/* 获取节点高度 */
+/* Get node height */
 int height(TreeNode *node) {
-    // 空节点高度为 -1 ，叶节点高度为 0
+    // Empty node height is -1, leaf node height is 0
     if (node != NULL) {
         return node->height;
     }
     return -1;
 }
 
-/* 更新节点高度 */
+/* Update node height */
 void updateHeight(TreeNode *node) {
     int lh = height(node->left);
     int rh = height(node->right);
-    // 节点高度等于最高子树高度 + 1
+    // Node height equals the height of the tallest subtree + 1
     if (lh > rh) {
         node->height = lh + 1;
     } else {
@@ -45,110 +45,110 @@ void updateHeight(TreeNode *node) {
     }
 }
 
-/* 获取平衡因子 */
+/* Get balance factor */
 int balanceFactor(TreeNode *node) {
-    // 空节点平衡因子为 0
+    // Empty node balance factor is 0
     if (node == NULL) {
         return 0;
     }
-    // 节点平衡因子 = 左子树高度 - 右子树高度
+    // Node balance factor = left subtree height - right subtree height
     return height(node->left) - height(node->right);
 }
 
-/* 右旋操作 */
+/* Right rotation operation */
 TreeNode *rightRotate(TreeNode *node) {
     TreeNode *child, *grandChild;
     child = node->left;
     grandChild = child->right;
-    // 以 child 为原点，将 node 向右旋转
+    // Using child as pivot, rotate node to the right
     child->right = node;
     node->left = grandChild;
-    // 更新节点高度
+    // Update node height
     updateHeight(node);
     updateHeight(child);
-    // 返回旋转后子树的根节点
+    // Return root node of subtree after rotation
     return child;
 }
 
-/* 左旋操作 */
+/* Left rotation operation */
 TreeNode *leftRotate(TreeNode *node) {
     TreeNode *child, *grandChild;
     child = node->right;
     grandChild = child->left;
-    // 以 child 为原点，将 node 向左旋转
+    // Using child as pivot, rotate node to the left
     child->left = node;
     node->right = grandChild;
-    // 更新节点高度
+    // Update node height
     updateHeight(node);
     updateHeight(child);
-    // 返回旋转后子树的根节点
+    // Return root node of subtree after rotation
     return child;
 }
 
-/* 执行旋转操作，使该子树重新恢复平衡 */
+/* Perform rotation operation to restore balance to this subtree */
 TreeNode *rotate(TreeNode *node) {
-    // 获取节点 node 的平衡因子
+    // Get balance factor of node
     int bf = balanceFactor(node);
-    // 左偏树
+    // Left-leaning tree
     if (bf > 1) {
         if (balanceFactor(node->left) >= 0) {
-            // 右旋
+            // Right rotation
             return rightRotate(node);
         } else {
-            // 先左旋后右旋
+            // First left rotation then right rotation
             node->left = leftRotate(node->left);
             return rightRotate(node);
         }
     }
-    // 右偏树
+    // Right-leaning tree
     if (bf < -1) {
         if (balanceFactor(node->right) <= 0) {
-            // 左旋
+            // Left rotation
             return leftRotate(node);
         } else {
-            // 先右旋后左旋
+            // First right rotation then left rotation
             node->right = rightRotate(node->right);
             return leftRotate(node);
         }
     }
-    // 平衡树，无须旋转，直接返回
+    // Balanced tree, no rotation needed, return directly
     return node;
 }
 
-/* 递归插入节点（辅助函数） */
+/* Recursively insert node (helper function) */
 TreeNode *insertHelper(TreeNode *node, int val) {
     if (node == NULL) {
         return newTreeNode(val);
     }
-    /* 1. 查找插入位置并插入节点 */
+    /* 1. Find insertion position and insert node */
     if (val < node->val) {
         node->left = insertHelper(node->left, val);
     } else if (val > node->val) {
         node->right = insertHelper(node->right, val);
     } else {
-        // 重复节点不插入，直接返回
+        // Duplicate node not inserted, return directly
         return node;
     }
-    // 更新节点高度
+    // Update node height
     updateHeight(node);
-    /* 2. 执行旋转操作，使该子树重新恢复平衡 */
+    /* 2. Perform rotation operation to restore balance to this subtree */
     node = rotate(node);
-    // 返回子树的根节点
+    // Return root node of subtree
     return node;
 }
 
-/* 插入节点 */
+/* Insert node */
 void insert(AVLTree *tree, int val) {
     tree->root = insertHelper(tree->root, val);
 }
 
-/* 递归删除节点（辅助函数） */
+/* Recursively remove node (helper function) */
 TreeNode *removeHelper(TreeNode *node, int val) {
     TreeNode *child, *grandChild;
     if (node == NULL) {
         return NULL;
     }
-    /* 1. 查找节点并删除 */
+    /* 1. Find node and delete */
     if (val < node->val) {
         node->left = removeHelper(node->left, val);
     } else if (val > node->val) {
@@ -159,15 +159,15 @@ TreeNode *removeHelper(TreeNode *node, int val) {
             if (node->right != NULL) {
                 child = node->right;
             }
-            // 子节点数量 = 0 ，直接删除 node 并返回
+            // Number of child nodes = 0, delete node directly and return
             if (child == NULL) {
                 return NULL;
             } else {
-                // 子节点数量 = 1 ，直接删除 node
+                // Number of child nodes = 1, delete node directly
                 node = child;
             }
         } else {
-            // 子节点数量 = 2 ，则将中序遍历的下个节点删除，并用该节点替换当前节点
+            // Number of child nodes = 2, delete the next node in inorder traversal and replace current node with it
             TreeNode *temp = node->right;
             while (temp->left != NULL) {
                 temp = temp->left;
@@ -177,58 +177,58 @@ TreeNode *removeHelper(TreeNode *node, int val) {
             node->val = tempVal;
         }
     }
-    // 更新节点高度
+    // Update node height
     updateHeight(node);
-    /* 2. 执行旋转操作，使该子树重新恢复平衡 */
+    /* 2. Perform rotation operation to restore balance to this subtree */
     node = rotate(node);
-    // 返回子树的根节点
+    // Return root node of subtree
     return node;
 }
 
-/* 删除节点 */
-// 由于引入了 stdio.h ，此处无法使用 remove 关键词
+/* Remove node */
+// Cannot use remove keyword here due to stdio.h inclusion
 void removeItem(AVLTree *tree, int val) {
     TreeNode *root = removeHelper(tree->root, val);
 }
 
-/* 查找节点 */
+/* Search node */
 TreeNode *search(AVLTree *tree, int val) {
     TreeNode *cur = tree->root;
-    // 循环查找，越过叶节点后跳出
+    // Loop search, exit after passing leaf node
     while (cur != NULL) {
         if (cur->val < val) {
-            // 目标节点在 cur 的右子树中
+            // Target node is in cur's right subtree
             cur = cur->right;
         } else if (cur->val > val) {
-            // 目标节点在 cur 的左子树中
+            // Target node is in cur's left subtree
             cur = cur->left;
         } else {
-            // 找到目标节点，跳出循环
+            // Found target node, exit loop
             break;
         }
     }
-    // 找到目标节点，跳出循环
+    // Found target node, exit loop
     return cur;
 }
 
 void testInsert(AVLTree *tree, int val) {
     insert(tree, val);
-    printf("\n插入节点 %d 后，AVL 树为 \n", val);
+    printf("\nAfter inserting node %d, AVL tree is \n", val);
     printTree(tree->root);
 }
 
 void testRemove(AVLTree *tree, int val) {
     removeItem(tree, val);
-    printf("\n删除节点 %d 后，AVL 树为 \n", val);
+    printf("\nAfter removing node %d, AVL tree is \n", val);
     printTree(tree->root);
 }
 
 /* Driver Code */
 int main() {
-    /* 初始化空 AVL 树 */
+    /* Please pay attention to how the AVL tree maintains balance after inserting nodes */
     AVLTree *tree = (AVLTree *)newAVLTree();
-    /* 插入节点 */
-    // 请关注插入节点后，AVL 树是如何保持平衡的
+    /* Insert node */
+    // Delete nodes
     testInsert(tree, 1);
     testInsert(tree, 2);
     testInsert(tree, 3);
@@ -240,20 +240,20 @@ int main() {
     testInsert(tree, 10);
     testInsert(tree, 6);
 
-    /* 插入重复节点 */
+    /* Please pay attention to how the AVL tree maintains balance after deleting nodes */
     testInsert(tree, 7);
 
-    /* 删除节点 */
-    // 请关注删除节点后，AVL 树是如何保持平衡的
-    testRemove(tree, 8); // 删除度为 0 的节点
-    testRemove(tree, 5); // 删除度为 1 的节点
-    testRemove(tree, 4); // 删除度为 2 的节点
+    /* Remove node */
+    // Delete node with degree 1
+    testRemove(tree, 8); // Delete node with degree 2
+    testRemove(tree, 5); // Remove node with degree 1
+    testRemove(tree, 4); // Remove node with degree 2
 
-    /* 查询节点 */
+    /* Search node */
     TreeNode *node = search(tree, 7);
-    printf("\n查找到的节点对象节点值 = %d \n", node->val);
+    printf("\nFound node object value = %d \n", node->val);
 
-    // 释放内存
+    // Free memory
     delAVLTree(tree);
     return 0;
 }

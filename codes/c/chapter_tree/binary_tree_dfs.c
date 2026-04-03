@@ -8,34 +8,34 @@
 
 #define MAX_SIZE 100
 
-// 辅助数组，用于存储遍历序列
+// Auxiliary array for storing traversal sequence
 int arr[MAX_SIZE];
 
-/* 前序遍历 */
+/* Preorder traversal */
 void preOrder(TreeNode *root, int *size) {
     if (root == NULL)
         return;
-    // 访问优先级：根节点 -> 左子树 -> 右子树
+    // Visit priority: root node -> left subtree -> right subtree
     arr[(*size)++] = root->val;
     preOrder(root->left, size);
     preOrder(root->right, size);
 }
 
-/* 中序遍历 */
+/* Inorder traversal */
 void inOrder(TreeNode *root, int *size) {
     if (root == NULL)
         return;
-    // 访问优先级：左子树 -> 根节点 -> 右子树
+    // Visit priority: left subtree -> root node -> right subtree
     inOrder(root->left, size);
     arr[(*size)++] = root->val;
     inOrder(root->right, size);
 }
 
-/* 后序遍历 */
+/* Postorder traversal */
 void postOrder(TreeNode *root, int *size) {
     if (root == NULL)
         return;
-    // 访问优先级：左子树 -> 右子树 -> 根节点
+    // Visit priority: left subtree -> right subtree -> root node
     postOrder(root->left, size);
     postOrder(root->right, size);
     arr[(*size)++] = root->val;
@@ -43,31 +43,31 @@ void postOrder(TreeNode *root, int *size) {
 
 /* Driver Code */
 int main() {
-    /* 初始化二叉树 */
-    // 这里借助了一个从数组直接生成二叉树的函数
+    /* Initialize binary tree */
+    // Here we use a function to generate a binary tree directly from an array
     int nums[] = {1, 2, 3, 4, 5, 6, 7};
     int size = sizeof(nums) / sizeof(int);
     TreeNode *root = arrayToTree(nums, size);
-    printf("初始化二叉树\n");
+    printf("Initialize binary tree\n");
     printTree(root);
 
-    /* 前序遍历 */
-    // 初始化辅助数组
+    /* Preorder traversal */
+    // Initialize auxiliary array
     size = 0;
     preOrder(root, &size);
-    printf("前序遍历的节点打印序列 = ");
+    printf("Pre-order traversal node print sequence = ");
     printArray(arr, size);
 
-    /* 中序遍历 */
+    /* Inorder traversal */
     size = 0;
     inOrder(root, &size);
-    printf("中序遍历的节点打印序列 = ");
+    printf("In-order traversal node print sequence = ");
     printArray(arr, size);
 
-    /* 后序遍历 */
+    /* Postorder traversal */
     size = 0;
     postOrder(root, &size);
-    printf("后序遍历的节点打印序列 = ");
+    printf("Post-order traversal node print sequence = ");
     printArray(arr, size);
 
     freeMemoryTree(root);

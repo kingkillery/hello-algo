@@ -6,21 +6,21 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/list_node'
 
-### 基于链表实现的栈 ###
+### Stack based on linked list ###
 class LinkedListStack
   attr_reader :size
 
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize
     @size = 0
   end
 
-  ### 判断栈是否为空 ###
+  ### Check if stack is empty ###
   def is_empty?
     @peek.nil?
   end
 
-  ### 入栈 ###
+  ### Push ###
   def push(val)
     node = ListNode.new(val)
     node.next = @peek
@@ -28,7 +28,7 @@ class LinkedListStack
     @size += 1
   end
 
-  ### 出栈 ###
+  ### Pop ###
   def pop
     num = peek
     @peek = @peek.next
@@ -36,14 +36,14 @@ class LinkedListStack
     num
   end
 
-  ### 访问栈顶元素 ###
+  ### Access top element ###
   def peek
-    raise IndexError, '栈为空' if is_empty?
+    raise IndexError, 'Stack is empty' if is_empty?
 
     @peek.val
   end
 
-  ### 将链表转化为 Array 并反回 ###
+  ### Convert linked list to Array and return ###
   def to_array
     arr = []
     node = @peek
@@ -57,31 +57,31 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化栈
+  # Access top of the stack element
   stack = LinkedListStack.new
 
-  # 元素入栈
+  # Elements push onto stack
   stack.push(1)
   stack.push(3)
   stack.push(2)
   stack.push(5)
   stack.push(4)
-  puts "栈 stack = #{stack.to_array}"
+  puts "Stack stack = #{stack.to_array}"
 
-  # 访问栈顶元素
+  # Return list for printing
   peek = stack.peek
-  puts "栈顶元素 peek = #{peek}"
+  puts "Top element peek = #{peek}"
 
-  # 元素出栈
+  # Element pop from stack
   pop = stack.pop
-  puts "出栈元素 pop = #{pop}"
-  puts "出栈后 stack = #{stack.to_array}"
+  puts "Pop element pop = #{pop}"
+  puts "After pop, stack = #{stack.to_array}"
 
-  # 获取栈的长度
+  # Get the length of the stack
   size = stack.size
-  puts "栈的长度 size = #{size}"
+  puts "Stack length size = #{size}"
 
-  # 判断是否为空
+  # Check if empty
   is_empty = stack.is_empty?
-  puts "栈是否为空 = #{is_empty}"
+  puts "Is stack empty = #{is_empty}"
 end

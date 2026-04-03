@@ -1,22 +1,22 @@
-# 时间复杂度
+# Time Complexity
 
-运行时间可以直观且准确地反映算法的效率。如果我们想准确预估一段代码的运行时间，应该如何操作呢？
+Runtime can intuitively and accurately reflect the efficiency of an algorithm. If we want to accurately estimate the runtime of a piece of code, how should we proceed?
 
-1. **确定运行平台**，包括硬件配置、编程语言、系统环境等，这些因素都会影响代码的运行效率。
-2. **评估各种计算操作所需的运行时间**，例如加法操作 `+` 需要 1 ns ，乘法操作 `*` 需要 10 ns ，打印操作 `print()` 需要 5 ns 等。
-3. **统计代码中所有的计算操作**，并将所有操作的执行时间求和，从而得到运行时间。
+1. **Determine the running platform**, including hardware configuration, programming language, system environment, etc., as these factors all affect code execution efficiency.
+2. **Evaluate the runtime required for various computational operations**, for example, an addition operation `+` requires 1 ns, a multiplication operation `*` requires 10 ns, a print operation `print()` requires 5 ns, etc.
+3. **Count all computational operations in the code**, and sum the execution times of all operations to obtain the runtime.
 
-例如在以下代码中，输入数据大小为 $n$ ：
+For example, in the following code, the input data size is $n$:
 
 === "Python"
 
     ```python title=""
-    # 在某运行平台下
+    # On a certain running platform
     def algorithm(n: int):
         a = 2      # 1 ns
         a = a + 1  # 1 ns
         a = a * 2  # 10 ns
-        # 循环 n 次
+        # Loop n times
         for _ in range(n):  # 1 ns
             print(0)        # 5 ns
     ```
@@ -24,12 +24,12 @@
 === "C++"
 
     ```cpp title=""
-    // 在某运行平台下
+    // On a certain running platform
     void algorithm(int n) {
         int a = 2;  // 1 ns
         a = a + 1;  // 1 ns
         a = a * 2;  // 10 ns
-        // 循环 n 次
+        // Loop n times
         for (int i = 0; i < n; i++) {  // 1 ns
             cout << 0 << endl;         // 5 ns
         }
@@ -39,12 +39,12 @@
 === "Java"
 
     ```java title=""
-    // 在某运行平台下
+    // On a certain running platform
     void algorithm(int n) {
         int a = 2;  // 1 ns
         a = a + 1;  // 1 ns
         a = a * 2;  // 10 ns
-        // 循环 n 次
+        // Loop n times
         for (int i = 0; i < n; i++) {  // 1 ns
             System.out.println(0);     // 5 ns
         }
@@ -54,12 +54,12 @@
 === "C#"
 
     ```csharp title=""
-    // 在某运行平台下
+    // On a certain running platform
     void Algorithm(int n) {
         int a = 2;  // 1 ns
         a = a + 1;  // 1 ns
         a = a * 2;  // 10 ns
-        // 循环 n 次
+        // Loop n times
         for (int i = 0; i < n; i++) {  // 1 ns
             Console.WriteLine(0);      // 5 ns
         }
@@ -69,12 +69,12 @@
 === "Go"
 
     ```go title=""
-    // 在某运行平台下
+    // On a certain running platform
     func algorithm(n int) {
         a := 2     // 1 ns
         a = a + 1  // 1 ns
         a = a * 2  // 10 ns
-        // 循环 n 次
+        // Loop n times
         for i := 0; i < n; i++ {  // 1 ns
             fmt.Println(a)        // 5 ns
         }
@@ -84,12 +84,12 @@
 === "Swift"
 
     ```swift title=""
-    // 在某运行平台下
+    // On a certain running platform
     func algorithm(n: Int) {
         var a = 2 // 1 ns
         a = a + 1 // 1 ns
         a = a * 2 // 10 ns
-        // 循环 n 次
+        // Loop n times
         for _ in 0 ..< n { // 1 ns
             print(0) // 5 ns
         }
@@ -99,12 +99,12 @@
 === "JS"
 
     ```javascript title=""
-    // 在某运行平台下
+    // On a certain running platform
     function algorithm(n) {
         var a = 2; // 1 ns
         a = a + 1; // 1 ns
         a = a * 2; // 10 ns
-        // 循环 n 次
+        // Loop n times
         for(let i = 0; i < n; i++) { // 1 ns
             console.log(0); // 5 ns
         }
@@ -114,12 +114,12 @@
 === "TS"
 
     ```typescript title=""
-    // 在某运行平台下
+    // On a certain running platform
     function algorithm(n: number): void {
         var a: number = 2; // 1 ns
         a = a + 1; // 1 ns
         a = a * 2; // 10 ns
-        // 循环 n 次
+        // Loop n times
         for(let i = 0; i < n; i++) { // 1 ns
             console.log(0); // 5 ns
         }
@@ -129,12 +129,12 @@
 === "Dart"
 
     ```dart title=""
-    // 在某运行平台下
+    // On a certain running platform
     void algorithm(int n) {
       int a = 2; // 1 ns
       a = a + 1; // 1 ns
       a = a * 2; // 10 ns
-      // 循环 n 次
+      // Loop n times
       for (int i = 0; i < n; i++) { // 1 ns
         print(0); // 5 ns
       }
@@ -144,12 +144,12 @@
 === "Rust"
 
     ```rust title=""
-    // 在某运行平台下
+    // On a certain running platform
     fn algorithm(n: i32) {
         let mut a = 2;      // 1 ns
         a = a + 1;          // 1 ns
         a = a * 2;          // 10 ns
-        // 循环 n 次
+        // Loop n times
         for _ in 0..n {     // 1 ns
             println!("{}", 0);  // 5 ns
         }
@@ -159,12 +159,12 @@
 === "C"
 
     ```c title=""
-    // 在某运行平台下
+    // On a certain running platform
     void algorithm(int n) {
         int a = 2;  // 1 ns
         a = a + 1;  // 1 ns
         a = a * 2;  // 10 ns
-        // 循环 n 次
+        // Loop n times
         for (int i = 0; i < n; i++) {   // 1 ns
             printf("%d", 0);            // 5 ns
         }
@@ -174,12 +174,12 @@
 === "Kotlin"
 
     ```kotlin title=""
-    // 在某运行平台下
+    // On a certain running platform
     fun algorithm(n: Int) {
         var a = 2 // 1 ns
         a = a + 1 // 1 ns
         a = a * 2 // 10 ns
-        // 循环 n 次
+        // Loop n times
         for (i in 0..<n) {  // 1 ns
             println(0)      // 5 ns
         }
@@ -189,43 +189,43 @@
 === "Ruby"
 
     ```ruby title=""
-    # 在某运行平台下
+    # On a certain running platform
     def algorithm(n)
         a = 2       # 1 ns
         a = a + 1   # 1 ns
         a = a * 2   # 10 ns
-        # 循环 n 次
+        # Loop n times
         (0...n).each do # 1 ns
             puts 0      # 5 ns
         end
     end
     ```
 
-根据以上方法，可以得到算法的运行时间为 $(6n + 12)$ ns ：
+According to the above method, the algorithm's runtime can be obtained as $(6n + 12)$ ns:
 
 $$
 1 + 1 + 10 + (1 + 5) \times n = 6n + 12
 $$
 
-但实际上，**统计算法的运行时间既不合理也不现实**。首先，我们不希望将预估时间和运行平台绑定，因为算法需要在各种不同的平台上运行。其次，我们很难获知每种操作的运行时间，这给预估过程带来了极大的难度。
+In reality, however, **counting an algorithm's runtime is neither reasonable nor realistic**. First, we do not want to tie the estimated time to the running platform, because algorithms need to run on various different platforms. Second, it is difficult to know the runtime of each type of operation, which brings great difficulty to the estimation process.
 
-## 统计时间增长趋势
+## Counting Time Growth Trends
 
-时间复杂度分析统计的不是算法运行时间，**而是算法运行时间随着数据量变大时的增长趋势**。
+Time complexity analysis does not count the algorithm's runtime, **but rather counts the growth trend of the algorithm's runtime as the data volume increases**.
 
-“时间增长趋势”这个概念比较抽象，我们通过一个例子来加以理解。假设输入数据大小为 $n$ ，给定三个算法 `A`、`B` 和 `C` ：
+The concept of "time growth trend" is rather abstract; let us understand it through an example. Suppose the input data size is $n$, and given three algorithms `A`, `B`, and `C`:
 
 === "Python"
 
     ```python title=""
-    # 算法 A 的时间复杂度：常数阶
+    # Time complexity of algorithm A: constant order
     def algorithm_A(n: int):
         print(0)
-    # 算法 B 的时间复杂度：线性阶
+    # Time complexity of algorithm B: linear order
     def algorithm_B(n: int):
         for _ in range(n):
             print(0)
-    # 算法 C 的时间复杂度：常数阶
+    # Time complexity of algorithm C: constant order
     def algorithm_C(n: int):
         for _ in range(1000000):
             print(0)
@@ -234,17 +234,17 @@ $$
 === "C++"
 
     ```cpp title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     void algorithm_A(int n) {
         cout << 0 << endl;
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     void algorithm_B(int n) {
         for (int i = 0; i < n; i++) {
             cout << 0 << endl;
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     void algorithm_C(int n) {
         for (int i = 0; i < 1000000; i++) {
             cout << 0 << endl;
@@ -255,17 +255,17 @@ $$
 === "Java"
 
     ```java title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     void algorithm_A(int n) {
         System.out.println(0);
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     void algorithm_B(int n) {
         for (int i = 0; i < n; i++) {
             System.out.println(0);
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     void algorithm_C(int n) {
         for (int i = 0; i < 1000000; i++) {
             System.out.println(0);
@@ -276,17 +276,17 @@ $$
 === "C#"
 
     ```csharp title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     void AlgorithmA(int n) {
         Console.WriteLine(0);
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     void AlgorithmB(int n) {
         for (int i = 0; i < n; i++) {
             Console.WriteLine(0);
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     void AlgorithmC(int n) {
         for (int i = 0; i < 1000000; i++) {
             Console.WriteLine(0);
@@ -297,17 +297,17 @@ $$
 === "Go"
 
     ```go title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     func algorithm_A(n int) {
         fmt.Println(0)
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     func algorithm_B(n int) {
         for i := 0; i < n; i++ {
             fmt.Println(0)
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     func algorithm_C(n int) {
         for i := 0; i < 1000000; i++ {
             fmt.Println(0)
@@ -318,19 +318,19 @@ $$
 === "Swift"
 
     ```swift title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     func algorithmA(n: Int) {
         print(0)
     }
 
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     func algorithmB(n: Int) {
         for _ in 0 ..< n {
             print(0)
         }
     }
 
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     func algorithmC(n: Int) {
         for _ in 0 ..< 1_000_000 {
             print(0)
@@ -341,17 +341,17 @@ $$
 === "JS"
 
     ```javascript title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     function algorithm_A(n) {
         console.log(0);
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     function algorithm_B(n) {
         for (let i = 0; i < n; i++) {
             console.log(0);
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     function algorithm_C(n) {
         for (let i = 0; i < 1000000; i++) {
             console.log(0);
@@ -363,17 +363,17 @@ $$
 === "TS"
 
     ```typescript title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     function algorithm_A(n: number): void {
         console.log(0);
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     function algorithm_B(n: number): void {
         for (let i = 0; i < n; i++) {
             console.log(0);
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     function algorithm_C(n: number): void {
         for (let i = 0; i < 1000000; i++) {
             console.log(0);
@@ -384,17 +384,17 @@ $$
 === "Dart"
 
     ```dart title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     void algorithmA(int n) {
       print(0);
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     void algorithmB(int n) {
       for (int i = 0; i < n; i++) {
         print(0);
       }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     void algorithmC(int n) {
       for (int i = 0; i < 1000000; i++) {
         print(0);
@@ -405,17 +405,17 @@ $$
 === "Rust"
 
     ```rust title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     fn algorithm_A(n: i32) {
         println!("{}", 0);
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     fn algorithm_B(n: i32) {
         for _ in 0..n {
             println!("{}", 0);
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     fn algorithm_C(n: i32) {
         for _ in 0..1000000 {
             println!("{}", 0);
@@ -426,17 +426,17 @@ $$
 === "C"
 
     ```c title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     void algorithm_A(int n) {
         printf("%d", 0);
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     void algorithm_B(int n) {
         for (int i = 0; i < n; i++) {
             printf("%d", 0);
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     void algorithm_C(int n) {
         for (int i = 0; i < 1000000; i++) {
             printf("%d", 0);
@@ -447,17 +447,17 @@ $$
 === "Kotlin"
 
     ```kotlin title=""
-    // 算法 A 的时间复杂度：常数阶
+    // Time complexity of algorithm A: constant order
     fun algoritm_A(n: Int) {
         println(0)
     }
-    // 算法 B 的时间复杂度：线性阶
+    // Time complexity of algorithm B: linear order
     fun algorithm_B(n: Int) {
         for (i in 0..<n){
             println(0)
         }
     }
-    // 算法 C 的时间复杂度：常数阶
+    // Time complexity of algorithm C: constant order
     fun algorithm_C(n: Int) {
         for (i in 0..<1000000) {
             println(0)
@@ -468,39 +468,39 @@ $$
 === "Ruby"
 
     ```ruby title=""
-    # 算法 A 的时间复杂度：常数阶
+    # Time complexity of algorithm A: constant order
     def algorithm_A(n)
         puts 0
     end
 
-    # 算法 B 的时间复杂度：线性阶
+    # Time complexity of algorithm B: linear order
     def algorithm_B(n)
         (0...n).each { puts 0 }
     end
 
-    # 算法 C 的时间复杂度：常数阶
+    # Time complexity of algorithm C: constant order
     def algorithm_C(n)
         (0...1_000_000).each { puts 0 }
     end
     ```
 
-下图展示了以上三个算法函数的时间复杂度。
+The figure below shows the time complexity of the above three algorithm functions.
 
-- 算法 `A` 只有 $1$ 个打印操作，算法运行时间不随着 $n$ 增大而增长。我们称此算法的时间复杂度为“常数阶”。
-- 算法 `B` 中的打印操作需要循环 $n$ 次，算法运行时间随着 $n$ 增大呈线性增长。此算法的时间复杂度被称为“线性阶”。
-- 算法 `C` 中的打印操作需要循环 $1000000$ 次，虽然运行时间很长，但它与输入数据大小 $n$ 无关。因此 `C` 的时间复杂度和 `A` 相同，仍为“常数阶”。
+- Algorithm `A` has only $1$ print operation, and the algorithm's runtime does not grow as $n$ increases. We call the time complexity of this algorithm "constant order".
+- In algorithm `B`, the print operation needs to loop $n$ times, and the algorithm's runtime grows linearly as $n$ increases. The time complexity of this algorithm is called "linear order".
+- In algorithm `C`, the print operation needs to loop $1000000$ times. Although the runtime is very long, it is independent of the input data size $n$. Therefore, the time complexity of `C` is the same as `A`, still "constant order".
 
-![算法 A、B 和 C 的时间增长趋势](time_complexity.assets/time_complexity_simple_example.png)
+![Time growth trends of algorithms A, B, and C](time_complexity.assets/time_complexity_simple_example.png)
 
-相较于直接统计算法的运行时间，时间复杂度分析有哪些特点呢？
+Compared to directly counting the algorithm's runtime, what are the characteristics of time complexity analysis?
 
-- **时间复杂度能够有效评估算法效率**。例如，算法 `B` 的运行时间呈线性增长，在 $n > 1$ 时比算法 `A` 更慢，在 $n > 1000000$ 时比算法 `C` 更慢。事实上，只要输入数据大小 $n$ 足够大，复杂度为“常数阶”的算法一定优于“线性阶”的算法，这正是时间增长趋势的含义。
-- **时间复杂度的推算方法更简便**。显然，运行平台和计算操作类型都与算法运行时间的增长趋势无关。因此在时间复杂度分析中，我们可以简单地将所有计算操作的执行时间视为相同的“单位时间”，从而将“计算操作运行时间统计”简化为“计算操作数量统计”，这样一来估算难度就大大降低了。
-- **时间复杂度也存在一定的局限性**。例如，尽管算法 `A` 和 `C` 的时间复杂度相同，但实际运行时间差别很大。同样，尽管算法 `B` 的时间复杂度比 `C` 高，但在输入数据大小 $n$ 较小时，算法 `B` 明显优于算法 `C` 。对于此类情况，我们时常难以仅凭时间复杂度判断算法效率的高低。当然，尽管存在上述问题，复杂度分析仍然是评判算法效率最有效且常用的方法。
+- **Time complexity can effectively evaluate algorithm efficiency**. For example, the runtime of algorithm `B` grows linearly; when $n > 1$ it is slower than algorithm `A`, and when $n > 1000000$ it is slower than algorithm `C`. In fact, as long as the input data size $n$ is sufficiently large, an algorithm with "constant order" complexity will always be superior to one with "linear order" complexity, which is precisely the meaning of time growth trend.
+- **The derivation method for time complexity is simpler**. Obviously, the running platform and the types of computational operations are both unrelated to the growth trend of the algorithm's runtime. Therefore, in time complexity analysis, we can simply treat the execution time of all computational operations as the same "unit time", thus simplifying "counting computational operation runtime" to "counting the number of computational operations", which greatly reduces the difficulty of estimation.
+- **Time complexity also has certain limitations**. For example, although algorithms `A` and `C` have the same time complexity, their actual runtimes differ significantly. Similarly, although algorithm `B` has a higher time complexity than `C`, when the input data size $n$ is small, algorithm `B` is clearly superior to algorithm `C`. In such cases, it is often difficult to judge the efficiency of algorithms based solely on time complexity. Of course, despite the above issues, complexity analysis remains the most effective and commonly used method for evaluating algorithm efficiency.
 
-## 函数渐近上界
+## Asymptotic Upper Bound of Functions
 
-给定一个输入大小为 $n$ 的函数：
+Given a function with input size $n$:
 
 === "Python"
 
@@ -509,7 +509,7 @@ $$
         a = 1      # +1
         a = a + 1  # +1
         a = a * 2  # +1
-        # 循环 n 次
+        # Loop n times
         for i in range(n):  # +1
             print(0)        # +1
     ```
@@ -521,8 +521,8 @@ $$
         int a = 1;  // +1
         a = a + 1;  // +1
         a = a * 2;  // +1
-        // 循环 n 次
-        for (int i = 0; i < n; i++) { // +1（每轮都执行 i ++）
+        // Loop n times
+        for (int i = 0; i < n; i++) { // +1 (i++ is executed each round)
             cout << 0 << endl;    // +1
         }
     }
@@ -535,8 +535,8 @@ $$
         int a = 1;  // +1
         a = a + 1;  // +1
         a = a * 2;  // +1
-        // 循环 n 次
-        for (int i = 0; i < n; i++) { // +1（每轮都执行 i ++）
+        // Loop n times
+        for (int i = 0; i < n; i++) { // +1 (i++ is executed each round)
             System.out.println(0);    // +1
         }
     }
@@ -549,8 +549,8 @@ $$
         int a = 1;  // +1
         a = a + 1;  // +1
         a = a * 2;  // +1
-        // 循环 n 次
-        for (int i = 0; i < n; i++) {   // +1（每轮都执行 i ++）
+        // Loop n times
+        for (int i = 0; i < n; i++) {   // +1 (i++ is executed each round)
             Console.WriteLine(0);   // +1
         }
     }
@@ -563,7 +563,7 @@ $$
         a := 1      // +1
         a = a + 1   // +1
         a = a * 2   // +1
-        // 循环 n 次
+        // Loop n times
         for i := 0; i < n; i++ {   // +1
             fmt.Println(a)         // +1
         }
@@ -577,7 +577,7 @@ $$
         var a = 1 // +1
         a = a + 1 // +1
         a = a * 2 // +1
-        // 循环 n 次
+        // Loop n times
         for _ in 0 ..< n { // +1
             print(0) // +1
         }
@@ -591,8 +591,8 @@ $$
         var a = 1; // +1
         a += 1; // +1
         a *= 2; // +1
-        // 循环 n 次
-        for(let i = 0; i < n; i++){ // +1（每轮都执行 i ++）
+        // Loop n times
+        for(let i = 0; i < n; i++){ // +1 (i++ is executed each round)
             console.log(0); // +1
         }
     }
@@ -605,8 +605,8 @@ $$
         var a: number = 1; // +1
         a += 1; // +1
         a *= 2; // +1
-        // 循环 n 次
-        for(let i = 0; i < n; i++){ // +1（每轮都执行 i ++）
+        // Loop n times
+        for(let i = 0; i < n; i++){ // +1 (i++ is executed each round)
             console.log(0); // +1
         }
     }
@@ -619,8 +619,8 @@ $$
       int a = 1; // +1
       a = a + 1; // +1
       a = a * 2; // +1
-      // 循环 n 次
-      for (int i = 0; i < n; i++) { // +1（每轮都执行 i ++）
+      // Loop n times
+      for (int i = 0; i < n; i++) { // +1 (i++ is executed each round)
         print(0); // +1
       }
     }
@@ -634,8 +634,8 @@ $$
         a = a + 1;      // +1
         a = a * 2;      // +1
 
-        // 循环 n 次
-        for _ in 0..n { // +1（每轮都执行 i ++）
+        // Loop n times
+        for _ in 0..n { // +1 (i++ is executed each round)
             println!("{}", 0); // +1
         }
     }
@@ -648,8 +648,8 @@ $$
         int a = 1;  // +1
         a = a + 1;  // +1
         a = a * 2;  // +1
-        // 循环 n 次
-        for (int i = 0; i < n; i++) {   // +1（每轮都执行 i ++）
+        // Loop n times
+        for (int i = 0; i < n; i++) {   // +1 (i++ is executed each round)
             printf("%d", 0);            // +1
         }
     }
@@ -662,8 +662,8 @@ $$
         var a = 1 // +1
         a = a + 1 // +1
         a = a * 2 // +1
-        // 循环 n 次
-        for (i in 0..<n) { // +1（每轮都执行 i ++）
+        // Loop n times
+        for (i in 0..<n) { // +1 (i++ is executed each round)
             println(0) // +1
         }
     }
@@ -676,59 +676,59 @@ $$
         a = 1       # +1
         a = a + 1   # +1
         a = a * 2   # +1
-        # 循环 n 次
+        # Loop n times
         (0...n).each do # +1
             puts 0      # +1
         end
     end
     ```
 
-设算法的操作数量是一个关于输入数据大小 $n$ 的函数，记为 $T(n)$ ，则以上函数的操作数量为：
+Let the number of operations of the algorithm be a function of the input data size $n$, denoted as $T(n)$. Then the number of operations of the above function is:
 
 $$
 T(n) = 3 + 2n
 $$
 
-$T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因此它的时间复杂度是线性阶。
+$T(n)$ is a linear function, indicating that its runtime growth trend is linear, and therefore its time complexity is linear order.
 
-我们将线性阶的时间复杂度记为 $O(n)$ ，这个数学符号称为<u>大 $O$ 记号（big-$O$ notation）</u>，表示函数 $T(n)$ 的<u>渐近上界（asymptotic upper bound）</u>。
+We denote the time complexity of linear order as $O(n)$. This mathematical symbol is called <u>big-$O$ notation</u>, representing the <u>asymptotic upper bound</u> of the function $T(n)$.
 
-时间复杂度分析本质上是计算“操作数量 $T(n)$”的渐近上界，它具有明确的数学定义。
+Time complexity analysis essentially calculates the asymptotic upper bound of "the number of operations $T(n)$", which has a clear mathematical definition.
 
-!!! note "函数渐近上界"
+!!! note "Asymptotic upper bound of functions"
 
-    若存在正实数 $c$ 和实数 $n_0$ ，使得对于所有的 $n > n_0$ ，均有 $T(n) \leq c \cdot f(n)$ ，则可认为 $f(n)$ 给出了 $T(n)$ 的一个渐近上界，记为 $T(n) = O(f(n))$ 。
+    If there exist positive real numbers $c$ and $n_0$ such that for all $n > n_0$, we have $T(n) \leq c \cdot f(n)$, then $f(n)$ can be considered as an asymptotic upper bound of $T(n)$, denoted as $T(n) = O(f(n))$.
 
-如下图所示，计算渐近上界就是寻找一个函数 $f(n)$ ，使得当 $n$ 趋向于无穷大时，$T(n)$ 和 $f(n)$ 处于相同的增长级别，仅相差一个常数系数 $c$。
+As shown in the figure below, calculating the asymptotic upper bound is to find a function $f(n)$ such that when $n$ tends to infinity, $T(n)$ and $f(n)$ are at the same growth level, differing only by a constant coefficient $c$.
 
-![函数的渐近上界](time_complexity.assets/asymptotic_upper_bound.png)
+![Asymptotic upper bound of a function](time_complexity.assets/asymptotic_upper_bound.png)
 
-## 推算方法
+## Derivation Method
 
-渐近上界的数学味儿有点重，如果你感觉没有完全理解，也无须担心。我们可以先掌握推算方法，在不断的实践中，就可以逐渐领悟其数学意义。
+The asymptotic upper bound has a bit of mathematical flavor. If you feel you haven't fully understood it, don't worry. We can first master the derivation method, and gradually grasp its mathematical meaning through continuous practice.
 
-根据定义，确定 $f(n)$ 之后，我们便可得到时间复杂度 $O(f(n))$ 。那么如何确定渐近上界 $f(n)$ 呢？总体分为两步：首先统计操作数量，然后判断渐近上界。
+According to the definition, after determining $f(n)$, we can obtain the time complexity $O(f(n))$. So how do we determine the asymptotic upper bound $f(n)$? Overall, it is divided into two steps: first count the number of operations, then determine the asymptotic upper bound.
 
-### 第一步：统计操作数量
+### Step 1: Count the Number of Operations
 
-针对代码，逐行从上到下计算即可。然而，由于上述 $c \cdot f(n)$ 中的常数系数 $c$ 可以取任意大小，**因此操作数量 $T(n)$ 中的各种系数、常数项都可以忽略**。根据此原则，可以总结出以下计数简化技巧。
+For code, count from top to bottom line by line. However, since the constant coefficient $c$ in $c \cdot f(n)$ above can be of any size, **coefficients and constant terms in the number of operations $T(n)$ can all be ignored**. According to this principle, the following counting simplification techniques can be summarized.
 
-1. **忽略 $T(n)$ 中的常数**。因为它们都与 $n$ 无关，所以对时间复杂度不产生影响。
-2. **省略所有系数**。例如，循环 $2n$ 次、$5n + 1$ 次等，都可以简化记为 $n$ 次，因为 $n$ 前面的系数对时间复杂度没有影响。
-3. **循环嵌套时使用乘法**。总操作数量等于外层循环和内层循环操作数量之积，每一层循环依然可以分别套用第 `1.` 点和第 `2.` 点的技巧。
+1. **Ignore constants in $T(n)$**. Because they are all independent of $n$, they do not affect time complexity.
+2. **Omit all coefficients**. For example, looping $2n$ times, $5n + 1$ times, etc., can all be simplified as $n$ times, because the coefficient before $n$ does not affect time complexity.
+3. **Use multiplication for nested loops**. The total number of operations equals the product of the number of operations in the outer and inner loops, with each layer of loop still able to apply techniques `1.` and `2.` separately.
 
-给定一个函数，我们可以用上述技巧来统计操作数量：
+Given a function, we can use the above techniques to count the number of operations:
 
 === "Python"
 
     ```python title=""
     def algorithm(n: int):
-        a = 1      # +0（技巧 1）
-        a = a + n  # +0（技巧 1）
-        # +n（技巧 2）
+        a = 1      # +0 (Technique 1)
+        a = a + n  # +0 (Technique 1)
+        # +n (Technique 2)
         for i in range(5 * n + 1):
             print(0)
-        # +n*n（技巧 3）
+        # +n*n (Technique 3)
         for i in range(2 * n):
             for j in range(n + 1):
                 print(0)
@@ -738,13 +738,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```cpp title=""
     void algorithm(int n) {
-        int a = 1;  // +0（技巧 1）
-        a = a + n;  // +0（技巧 1）
-        // +n（技巧 2）
+        int a = 1;  // +0 (Technique 1)
+        a = a + n;  // +0 (Technique 1)
+        // +n (Technique 2)
         for (int i = 0; i < 5 * n + 1; i++) {
             cout << 0 << endl;
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for (int i = 0; i < 2 * n; i++) {
             for (int j = 0; j < n + 1; j++) {
                 cout << 0 << endl;
@@ -757,13 +757,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```java title=""
     void algorithm(int n) {
-        int a = 1;  // +0（技巧 1）
-        a = a + n;  // +0（技巧 1）
-        // +n（技巧 2）
+        int a = 1;  // +0 (Technique 1)
+        a = a + n;  // +0 (Technique 1)
+        // +n (Technique 2)
         for (int i = 0; i < 5 * n + 1; i++) {
             System.out.println(0);
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for (int i = 0; i < 2 * n; i++) {
             for (int j = 0; j < n + 1; j++) {
                 System.out.println(0);
@@ -776,13 +776,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```csharp title=""
     void Algorithm(int n) {
-        int a = 1;  // +0（技巧 1）
-        a = a + n;  // +0（技巧 1）
-        // +n（技巧 2）
+        int a = 1;  // +0 (Technique 1)
+        a = a + n;  // +0 (Technique 1)
+        // +n (Technique 2)
         for (int i = 0; i < 5 * n + 1; i++) {
             Console.WriteLine(0);
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for (int i = 0; i < 2 * n; i++) {
             for (int j = 0; j < n + 1; j++) {
                 Console.WriteLine(0);
@@ -795,13 +795,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```go title=""
     func algorithm(n int) {
-        a := 1     // +0（技巧 1）
-        a = a + n  // +0（技巧 1）
-        // +n（技巧 2）
+        a := 1     // +0 (Technique 1)
+        a = a + n  // +0 (Technique 1)
+        // +n (Technique 2)
         for i := 0; i < 5 * n + 1; i++ {
             fmt.Println(0)
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for i := 0; i < 2 * n; i++ {
             for j := 0; j < n + 1; j++ {
                 fmt.Println(0)
@@ -814,13 +814,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```swift title=""
     func algorithm(n: Int) {
-        var a = 1 // +0（技巧 1）
-        a = a + n // +0（技巧 1）
-        // +n（技巧 2）
+        var a = 1 // +0 (Technique 1)
+        a = a + n // +0 (Technique 1)
+        // +n (Technique 2)
         for _ in 0 ..< (5 * n + 1) {
             print(0)
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for _ in 0 ..< (2 * n) {
             for _ in 0 ..< (n + 1) {
                 print(0)
@@ -833,13 +833,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```javascript title=""
     function algorithm(n) {
-        let a = 1;  // +0（技巧 1）
-        a = a + n;  // +0（技巧 1）
-        // +n（技巧 2）
+        let a = 1;  // +0 (Technique 1)
+        a = a + n;  // +0 (Technique 1)
+        // +n (Technique 2)
         for (let i = 0; i < 5 * n + 1; i++) {
             console.log(0);
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for (let i = 0; i < 2 * n; i++) {
             for (let j = 0; j < n + 1; j++) {
                 console.log(0);
@@ -852,13 +852,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```typescript title=""
     function algorithm(n: number): void {
-        let a = 1;  // +0（技巧 1）
-        a = a + n;  // +0（技巧 1）
-        // +n（技巧 2）
+        let a = 1;  // +0 (Technique 1)
+        a = a + n;  // +0 (Technique 1)
+        // +n (Technique 2)
         for (let i = 0; i < 5 * n + 1; i++) {
             console.log(0);
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for (let i = 0; i < 2 * n; i++) {
             for (let j = 0; j < n + 1; j++) {
                 console.log(0);
@@ -871,13 +871,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```dart title=""
     void algorithm(int n) {
-      int a = 1; // +0（技巧 1）
-      a = a + n; // +0（技巧 1）
-      // +n（技巧 2）
+      int a = 1; // +0 (Technique 1)
+      a = a + n; // +0 (Technique 1)
+      // +n (Technique 2)
       for (int i = 0; i < 5 * n + 1; i++) {
         print(0);
       }
-      // +n*n（技巧 3）
+      // +n*n (Technique 3)
       for (int i = 0; i < 2 * n; i++) {
         for (int j = 0; j < n + 1; j++) {
           print(0);
@@ -890,15 +890,15 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```rust title=""
     fn algorithm(n: i32) {
-        let mut a = 1;     // +0（技巧 1）
-        a = a + n;        // +0（技巧 1）
+        let mut a = 1;     // +0 (Technique 1)
+        a = a + n;        // +0 (Technique 1)
 
-        // +n（技巧 2）
+        // +n (Technique 2)
         for i in 0..(5 * n + 1) {
             println!("{}", 0);
         }
 
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for i in 0..(2 * n) {
             for j in 0..(n + 1) {
                 println!("{}", 0);
@@ -911,13 +911,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```c title=""
     void algorithm(int n) {
-        int a = 1;  // +0（技巧 1）
-        a = a + n;  // +0（技巧 1）
-        // +n（技巧 2）
+        int a = 1;  // +0 (Technique 1)
+        a = a + n;  // +0 (Technique 1)
+        // +n (Technique 2)
         for (int i = 0; i < 5 * n + 1; i++) {
             printf("%d", 0);
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for (int i = 0; i < 2 * n; i++) {
             for (int j = 0; j < n + 1; j++) {
                 printf("%d", 0);
@@ -930,13 +930,13 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```kotlin title=""
     fun algorithm(n: Int) {
-        var a = 1   // +0（技巧 1）
-        a = a + n   // +0（技巧 1）
-        // +n（技巧 2）
+        var a = 1   // +0 (Technique 1)
+        a = a + n   // +0 (Technique 1)
+        // +n (Technique 2)
         for (i in 0..<5 * n + 1) {
             println(0)
         }
-        // +n*n（技巧 3）
+        // +n*n (Technique 3)
         for (i in 0..<2 * n) {
             for (j in 0..<n + 1) {
                 println(0)
@@ -949,36 +949,36 @@ $T(n)$ 是一次函数，说明其运行时间的增长趋势是线性的，因�
 
     ```ruby title=""
     def algorithm(n)
-        a = 1       # +0（技巧 1）
-        a = a + n   # +0（技巧 1）
-        # +n（技巧 2）
+        a = 1       # +0 (Technique 1)
+        a = a + n   # +0 (Technique 1)
+        # +n (Technique 2)
         (0...(5 * n + 1)).each do { puts 0 }
-        # +n*n（技巧 3）
+        # +n*n (Technique 3)
         (0...(2 * n)).each do
             (0...(n + 1)).each do { puts 0 }
         end
     end
     ```
 
-以下公式展示了使用上述技巧前后的统计结果，两者推算出的时间复杂度都为 $O(n^2)$ 。
+The following formula shows the counting results before and after using the above techniques; both derive a time complexity of $O(n^2)$.
 
 $$
 \begin{aligned}
-T(n) & = 2n(n + 1) + (5n + 1) + 2 & \text{完整统计 (-.-|||)} \newline
+T(n) & = 2n(n + 1) + (5n + 1) + 2 & \text{Complete count (-.-|||)} \newline
 & = 2n^2 + 7n + 3 \newline
-T(n) & = n^2 + n & \text{偷懒统计 (o.O)}
+T(n) & = n^2 + n & \text{Simplified count (o.O)}
 \end{aligned}
 $$
 
-### 第二步：判断渐近上界
+### Step 2: Determine the Asymptotic Upper Bound
 
-**时间复杂度由 $T(n)$ 中最高阶的项来决定**。这是因为在 $n$ 趋于无穷大时，最高阶的项将发挥主导作用，其他项的影响都可以忽略。
+**Time complexity is determined by the highest-order term in $T(n)$**. This is because as $n$ tends to infinity, the highest-order term will play a dominant role, and the influence of other terms can be ignored.
 
-下表展示了一些例子，其中一些夸张的值是为了强调“系数无法撼动阶数”这一结论。当 $n$ 趋于无穷大时，这些常数变得无足轻重。
+The table below shows some examples, where some exaggerated values are used to emphasize the conclusion that "coefficients cannot shake the order". When $n$ tends to infinity, these constants become insignificant.
 
-<p align="center"> 表 <id> &nbsp; 不同操作数量对应的时间复杂度 </p>
+<p align="center"> Table <id> &nbsp; Time complexities corresponding to different numbers of operations </p>
 
-| 操作数量 $T(n)$        | 时间复杂度 $O(f(n))$ |
+| Number of Operations $T(n)$ | Time Complexity $O(f(n))$ |
 | ---------------------- | -------------------- |
 | $100000$               | $O(1)$               |
 | $3n + 2$               | $O(n)$               |
@@ -986,166 +986,166 @@ $$
 | $n^3 + 10000n^2$       | $O(n^3)$             |
 | $2^n + 10000n^{10000}$ | $O(2^n)$             |
 
-## 常见类型
+## Common Types
 
-设输入数据大小为 $n$ ，常见的时间复杂度类型如下图所示（按照从低到高的顺序排列）。
+Let the input data size be $n$. Common time complexity types are shown in the figure below (arranged in order from low to high).
 
 $$
 \begin{aligned}
 O(1) < O(\log n) < O(n) < O(n \log n) < O(n^2) < O(2^n) < O(n!) \newline
-\text{常数阶} < \text{对数阶} < \text{线性阶} < \text{线性对数阶} < \text{平方阶} < \text{指数阶} < \text{阶乘阶}
+\text{Constant order} < \text{Logarithmic order} < \text{Linear order} < \text{Linearithmic order} < \text{Quadratic order} < \text{Exponential order} < \text{Factorial order}
 \end{aligned}
 $$
 
-![常见的时间复杂度类型](time_complexity.assets/time_complexity_common_types.png)
+![Common time complexity types](time_complexity.assets/time_complexity_common_types.png)
 
-### 常数阶 $O(1)$
+### Constant Order $O(1)$
 
-常数阶的操作数量与输入数据大小 $n$ 无关，即不随着 $n$ 的变化而变化。
+The number of operations in constant order is independent of the input data size $n$, meaning it does not change as $n$ changes.
 
-在以下函数中，尽管操作数量 `size` 可能很大，但由于其与输入数据大小 $n$ 无关，因此时间复杂度仍为 $O(1)$ ：
+In the following function, although the number of operations `size` may be large, since it is independent of the input data size $n$, the time complexity remains $O(1)$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{constant}
 ```
 
-### 线性阶 $O(n)$
+### Linear Order $O(n)$
 
-线性阶的操作数量相对于输入数据大小 $n$ 以线性级别增长。线性阶通常出现在单层循环中：
+The number of operations in linear order grows linearly relative to the input data size $n$. Linear order typically appears in single-layer loops:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{linear}
 ```
 
-遍历数组和遍历链表等操作的时间复杂度均为 $O(n)$ ，其中 $n$ 为数组或链表的长度：
+Operations such as traversing arrays and traversing linked lists have a time complexity of $O(n)$, where $n$ is the length of the array or linked list:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{array_traversal}
 ```
 
-值得注意的是，**输入数据大小 $n$ 需根据输入数据的类型来具体确定**。比如在第一个示例中，变量 $n$ 为输入数据大小；在第二个示例中，数组长度 $n$ 为数据大小。
+It is worth noting that **the input data size $n$ should be determined according to the type of input data**. For example, in the first example, the variable $n$ is the input data size; in the second example, the array length $n$ is the data size.
 
-### 平方阶 $O(n^2)$
+### Quadratic Order $O(n^2)$
 
-平方阶的操作数量相对于输入数据大小 $n$ 以平方级别增长。平方阶通常出现在嵌套循环中，外层循环和内层循环的时间复杂度都为 $O(n)$ ，因此总体的时间复杂度为 $O(n^2)$ ：
+The number of operations in quadratic order grows quadratically relative to the input data size $n$. Quadratic order typically appears in nested loops, where both the outer and inner loops have a time complexity of $O(n)$, resulting in an overall time complexity of $O(n^2)$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{quadratic}
 ```
 
-下图对比了常数阶、线性阶和平方阶三种时间复杂度。
+The figure below compares constant order, linear order, and quadratic order time complexities.
 
-![常数阶、线性阶和平方阶的时间复杂度](time_complexity.assets/time_complexity_constant_linear_quadratic.png)
+![Time complexities of constant, linear, and quadratic orders](time_complexity.assets/time_complexity_constant_linear_quadratic.png)
 
-以冒泡排序为例，外层循环执行 $n - 1$ 次，内层循环执行 $n-1$、$n-2$、$\dots$、$2$、$1$ 次，平均为 $n / 2$ 次，因此时间复杂度为 $O((n - 1) n / 2) = O(n^2)$ ：
+Taking bubble sort as an example, the outer loop executes $n - 1$ times, and the inner loop executes $n-1$, $n-2$, $\dots$, $2$, $1$ times, averaging $n / 2$ times, resulting in a time complexity of $O((n - 1) n / 2) = O(n^2)$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{bubble_sort}
 ```
 
-### 指数阶 $O(2^n)$
+### Exponential Order $O(2^n)$
 
-生物学的“细胞分裂”是指数阶增长的典型例子：初始状态为 $1$ 个细胞，分裂一轮后变为 $2$ 个，分裂两轮后变为 $4$ 个，以此类推，分裂 $n$ 轮后有 $2^n$ 个细胞。
+Biological "cell division" is a typical example of exponential order growth: the initial state is $1$ cell, after one round of division it becomes $2$, after two rounds it becomes $4$, and so on; after $n$ rounds of division there are $2^n$ cells.
 
-下图和以下代码模拟了细胞分裂的过程，时间复杂度为 $O(2^n)$ 。请注意，输入 $n$ 表示分裂轮数，返回值 `count` 表示总分裂次数。
+The figure below and the following code simulate the cell division process, with a time complexity of $O(2^n)$. Note that the input $n$ represents the number of division rounds, and the return value `count` represents the total number of divisions.
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{exponential}
 ```
 
-![指数阶的时间复杂度](time_complexity.assets/time_complexity_exponential.png)
+![Time complexity of exponential order](time_complexity.assets/time_complexity_exponential.png)
 
-在实际算法中，指数阶常出现于递归函数中。例如在以下代码中，其递归地一分为二，经过 $n$ 次分裂后停止：
+In actual algorithms, exponential order often appears in recursive functions. For example, in the following code, it recursively splits in two, stopping after $n$ splits:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{exp_recur}
 ```
 
-指数阶增长非常迅速，在穷举法（暴力搜索、回溯等）中比较常见。对于数据规模较大的问题，指数阶是不可接受的，通常需要使用动态规划或贪心算法等来解决。
+Exponential order growth is very rapid and is common in exhaustive methods (brute force search, backtracking, etc.). For problems with large data scales, exponential order is unacceptable and typically requires dynamic programming or greedy algorithms to solve.
 
-### 对数阶 $O(\log n)$
+### Logarithmic Order $O(\log n)$
 
-与指数阶相反，对数阶反映了“每轮缩减到一半”的情况。设输入数据大小为 $n$ ，由于每轮缩减到一半，因此循环次数是 $\log_2 n$ ，即 $2^n$ 的反函数。
+In contrast to exponential order, logarithmic order reflects the situation of "reducing to half each round". Let the input data size be $n$. Since it is reduced to half each round, the number of loops is $\log_2 n$, which is the inverse function of $2^n$.
 
-下图和以下代码模拟了“每轮缩减到一半”的过程，时间复杂度为 $O(\log_2 n)$ ，简记为 $O(\log n)$ ：
+The figure below and the following code simulate the process of "reducing to half each round", with a time complexity of $O(\log_2 n)$, abbreviated as $O(\log n)$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{logarithmic}
 ```
 
-![对数阶的时间复杂度](time_complexity.assets/time_complexity_logarithmic.png)
+![Time complexity of logarithmic order](time_complexity.assets/time_complexity_logarithmic.png)
 
-与指数阶类似，对数阶也常出现于递归函数中。以下代码形成了一棵高度为 $\log_2 n$ 的递归树：
+Like exponential order, logarithmic order also commonly appears in recursive functions. The following code forms a recursion tree of height $\log_2 n$:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{log_recur}
 ```
 
-对数阶常出现于基于分治策略的算法中，体现了“一分为多”和“化繁为简”的算法思想。它增长缓慢，是仅次于常数阶的理想的时间复杂度。
+Logarithmic order commonly appears in algorithms based on the divide-and-conquer strategy, embodying the algorithmic thinking of "dividing into many" and "simplifying complexity". It grows slowly and is the ideal time complexity second only to constant order.
 
-!!! tip "$O(\log n)$ 的底数是多少？"
+!!! tip "What is the base of $O(\log n)$?"
 
-    准确来说，“一分为 $m$”对应的时间复杂度是 $O(\log_m n)$ 。而通过对数换底公式，我们可以得到具有不同底数、相等的时间复杂度：
+    To be precise, "dividing into $m$" corresponds to a time complexity of $O(\log_m n)$. And through the logarithmic base change formula, we can obtain time complexities with different bases that are equal:
 
     $$
     O(\log_m n) = O(\log_k n / \log_k m) = O(\log_k n)
     $$
 
-    也就是说，底数 $m$ 可以在不影响复杂度的前提下转换。因此我们通常会省略底数 $m$ ，将对数阶直接记为 $O(\log n)$ 。
+    That is to say, the base $m$ can be converted without affecting the complexity. Therefore, we usually omit the base $m$ and denote logarithmic order simply as $O(\log n)$.
 
-### 线性对数阶 $O(n \log n)$
+### Linearithmic Order $O(n \log n)$
 
-线性对数阶常出现于嵌套循环中，两层循环的时间复杂度分别为 $O(\log n)$ 和 $O(n)$ 。相关代码如下：
+Linearithmic order commonly appears in nested loops, where the time complexities of the two layers of loops are $O(\log n)$ and $O(n)$ respectively. The relevant code is as follows:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{linear_log_recur}
 ```
 
-下图展示了线性对数阶的生成方式。二叉树的每一层的操作总数都为 $n$ ，树共有 $\log_2 n + 1$ 层，因此时间复杂度为 $O(n \log n)$ 。
+The figure below shows how linearithmic order is generated. Each level of the binary tree has a total of $n$ operations, and the tree has $\log_2 n + 1$ levels, resulting in a time complexity of $O(n \log n)$.
 
-![线性对数阶的时间复杂度](time_complexity.assets/time_complexity_logarithmic_linear.png)
+![Time complexity of linearithmic order](time_complexity.assets/time_complexity_logarithmic_linear.png)
 
-主流排序算法的时间复杂度通常为 $O(n \log n)$ ，例如快速排序、归并排序、堆排序等。
+Mainstream sorting algorithms typically have a time complexity of $O(n \log n)$, such as quicksort, merge sort, and heap sort.
 
-### 阶乘阶 $O(n!)$
+### Factorial Order $O(n!)$
 
-阶乘阶对应数学上的“全排列”问题。给定 $n$ 个互不重复的元素，求其所有可能的排列方案，方案数量为：
+Factorial order corresponds to the mathematical "permutation" problem. Given $n$ distinct elements, find all possible permutation schemes; the number of schemes is:
 
 $$
 n! = n \times (n - 1) \times (n - 2) \times \dots \times 2 \times 1
 $$
 
-阶乘通常使用递归实现。如下图和以下代码所示，第一层分裂出 $n$ 个，第二层分裂出 $n - 1$ 个，以此类推，直至第 $n$ 层时停止分裂：
+Factorials are typically implemented using recursion. As shown in the figure below and the following code, the first level splits into $n$ branches, the second level splits into $n - 1$ branches, and so on, until the $n$-th level when splitting stops:
 
 ```src
 [file]{time_complexity}-[class]{}-[func]{factorial_recur}
 ```
 
-![阶乘阶的时间复杂度](time_complexity.assets/time_complexity_factorial.png)
+![Time complexity of factorial order](time_complexity.assets/time_complexity_factorial.png)
 
-请注意，因为当 $n \geq 4$ 时恒有 $n! > 2^n$ ，所以阶乘阶比指数阶增长得更快，在 $n$ 较大时也是不可接受的。
+Note that because when $n \geq 4$ we always have $n! > 2^n$, factorial order grows faster than exponential order, and is also unacceptable for large $n$.
 
-## 最差、最佳、平均时间复杂度
+## Worst, Best, and Average Time Complexities
 
-**算法的时间效率往往不是固定的，而是与输入数据的分布有关**。假设输入一个长度为 $n$ 的数组 `nums` ，其中 `nums` 由从 $1$ 至 $n$ 的数字组成，每个数字只出现一次；但元素顺序是随机打乱的，任务目标是返回元素 $1$ 的索引。我们可以得出以下结论。
+**The time efficiency of an algorithm is often not fixed, but is related to the distribution of the input data**. Suppose we input an array `nums` of length $n$, where `nums` consists of numbers from $1$ to $n$, with each number appearing only once, but the element order is randomly shuffled. The task is to return the index of element $1$. We can draw the following conclusions.
 
-- 当 `nums = [?, ?, ..., 1]` ，即当末尾元素是 $1$ 时，需要完整遍历数组，**达到最差时间复杂度 $O(n)$** 。
-- 当 `nums = [1, ?, ?, ...]` ，即当首个元素为 $1$ 时，无论数组多长都不需要继续遍历，**达到最佳时间复杂度 $\Omega(1)$** 。
+- When `nums = [?, ?, ..., 1]`, i.e., when the last element is $1$, it requires a complete traversal of the array, **reaching worst-case time complexity $O(n)$**.
+- When `nums = [1, ?, ?, ...]`, i.e., when the first element is $1$, no matter how long the array is, there is no need to continue traversing, **reaching best-case time complexity $\Omega(1)$**.
 
-“最差时间复杂度”对应函数渐近上界，使用大 $O$ 记号表示。相应地，“最佳时间复杂度”对应函数渐近下界，用 $\Omega$ 记号表示：
+The "worst-case time complexity" corresponds to the function's asymptotic upper bound, denoted using big-$O$ notation. Correspondingly, the "best-case time complexity" corresponds to the function's asymptotic lower bound, denoted using $\Omega$ notation:
 
 ```src
 [file]{worst_best_time_complexity}-[class]{}-[func]{find_one}
 ```
 
-值得说明的是，我们在实际中很少使用最佳时间复杂度，因为通常只有在很小概率下才能达到，可能会带来一定的误导性。**而最差时间复杂度更为实用，因为它给出了一个效率安全值**，让我们可以放心地使用算法。
+It is worth noting that we rarely use best-case time complexity in practice, because it can usually only be achieved with a very small probability and may be somewhat misleading. **The worst-case time complexity is more practical because it gives a safety value for efficiency**, allowing us to use the algorithm with confidence.
 
-从上述示例可以看出，最差时间复杂度和最佳时间复杂度只出现于“特殊的数据分布”，这些情况的出现概率可能很小，并不能真实地反映算法运行效率。相比之下，**平均时间复杂度可以体现算法在随机输入数据下的运行效率**，用 $\Theta$ 记号来表示。
+From the above example, we can see that both worst-case and best-case time complexities only occur under "special data distributions", which may have a very small probability of occurrence and may not truly reflect the algorithm's running efficiency. In contrast, **average time complexity can reflect the algorithm's running efficiency under random input data**, denoted using the $\Theta$ notation.
 
-对于部分算法，我们可以简单地推算出随机数据分布下的平均情况。比如上述示例，由于输入数组是被打乱的，因此元素 $1$ 出现在任意索引的概率都是相等的，那么算法的平均循环次数就是数组长度的一半 $n / 2$ ，平均时间复杂度为 $\Theta(n / 2) = \Theta(n)$ 。
+For some algorithms, we can simply derive the average case under random data distribution. For example, in the above example, since the input array is shuffled, the probability of element $1$ appearing at any index is equal, so the algorithm's average number of loops is half the array length $n / 2$, giving an average time complexity of $\Theta(n / 2) = \Theta(n)$.
 
-但对于较为复杂的算法，计算平均时间复杂度往往比较困难，因为很难分析出在数据分布下的整体数学期望。在这种情况下，我们通常使用最差时间复杂度作为算法效率的评判标准。
+But for more complex algorithms, calculating average time complexity is often quite difficult, because it is hard to analyze the overall mathematical expectation under data distribution. In this case, we usually use worst-case time complexity as the criterion for judging algorithm efficiency.
 
-!!! question "为什么很少看到 $\Theta$ 符号？"
+!!! question "Why is the $\Theta$ symbol rarely seen?"
 
-    可能由于 $O$ 符号过于朗朗上口，因此我们常常使用它来表示平均时间复杂度。但从严格意义上讲，这种做法并不规范。在本书和其他资料中，若遇到类似“平均时间复杂度 $O(n)$”的表述，请将其直接理解为 $\Theta(n)$ 。
+    This may be because the $O$ symbol is too catchy, so we often use it to represent average time complexity. But strictly speaking, this practice is not standard. In this book and other materials, if you encounter expressions like "average time complexity $O(n)$", please understand it directly as $\Theta(n)$.

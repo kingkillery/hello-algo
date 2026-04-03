@@ -7,27 +7,27 @@
 
 #include "../utils/common.hpp"
 
-/* 回溯 */
+/* Backtracking */
 void backtrack(vector<int> &choices, int state, int n, vector<int> &res) {
-    // 当爬到第 n 阶时，方案数量加 1
+    // When climbing to the n-th stair, add 1 to the solution count
     if (state == n)
         res[0]++;
-    // 遍历所有选择
+    // Traverse all choices
     for (auto &choice : choices) {
-        // 剪枝：不允许越过第 n 阶
+        // Pruning: not allowed to go beyond the n-th stair
         if (state + choice > n)
             continue;
-        // 尝试：做出选择，更新状态
+        // Attempt: make choice, update state
         backtrack(choices, state + choice, n, res);
-        // 回退
+        // Backtrack
     }
 }
 
-/* 爬楼梯：回溯 */
+/* Climbing stairs: Backtracking */
 int climbingStairsBacktrack(int n) {
-    vector<int> choices = {1, 2}; // 可选择向上爬 1 阶或 2 阶
-    int state = 0;                // 从第 0 阶开始爬
-    vector<int> res = {0};        // 使用 res[0] 记录方案数量
+    vector<int> choices = {1, 2}; // Can choose to climb up 1 or 2 stairs
+    int state = 0;                // Start climbing from the 0-th stair
+    vector<int> res = {0};        // Use res[0] to record the solution count
     backtrack(choices, state, n, res);
     return res[0];
 }
@@ -37,7 +37,7 @@ int main() {
     int n = 9;
 
     int res = climbingStairsBacktrack(n);
-    cout << "爬 " << n << " 阶楼梯共有 " << res << " 种方案" << endl;
+    cout << "Climbing " << n << " stairs has " << res << " solutions" << endl;
 
     return 0;
 }

@@ -8,59 +8,59 @@ import { ListNode } from '../modules/ListNode';
 import { TreeNode } from '../modules/TreeNode';
 import { printTree } from '../modules/PrintUtil';
 
-/* 函数 */
+/* Function */
 function constFunc(): number {
-    // 执行某些操作
+    // Perform some operations
     return 0;
 }
 
-/* 常数阶 */
+/* Constant order */
 function constant(n: number): void {
-    // 常量、变量、对象占用 O(1) 空间
+    // Constants, variables, objects occupy O(1) space
     const a = 0;
     const b = 0;
     const nums = new Array(10000);
     const node = new ListNode(0);
-    // 循环中的变量占用 O(1) 空间
+    // Variables in the loop occupy O(1) space
     for (let i = 0; i < n; i++) {
         const c = 0;
     }
-    // 循环中的函数占用 O(1) 空间
+    // Functions in the loop occupy O(1) space
     for (let i = 0; i < n; i++) {
         constFunc();
     }
 }
 
-/* 线性阶 */
+/* Linear order */
 function linear(n: number): void {
-    // 长度为 n 的数组占用 O(n) 空间
+    // Array of length n uses O(n) space
     const nums = new Array(n);
-    // 长度为 n 的列表占用 O(n) 空间
+    // A list of length n occupies O(n) space
     const nodes: ListNode[] = [];
     for (let i = 0; i < n; i++) {
         nodes.push(new ListNode(i));
     }
-    // 长度为 n 的哈希表占用 O(n) 空间
+    // A hash table of length n occupies O(n) space
     const map = new Map();
     for (let i = 0; i < n; i++) {
         map.set(i, i.toString());
     }
 }
 
-/* 线性阶（递归实现） */
+/* Linear order (recursive implementation) */
 function linearRecur(n: number): void {
-    console.log(`递归 n = ${n}`);
+    console.log(`Recursion n = ${n}`);
     if (n === 1) return;
     linearRecur(n - 1);
 }
 
-/* 平方阶 */
+/* Exponential order */
 function quadratic(n: number): void {
-    // 矩阵占用 O(n^2) 空间
+    // Matrix uses O(n^2) space
     const numMatrix = Array(n)
         .fill(null)
         .map(() => Array(n).fill(null));
-    // 二维列表占用 O(n^2) 空间
+    // 2D list uses O(n^2) space
     const numList = [];
     for (let i = 0; i < n; i++) {
         const tmp = [];
@@ -71,15 +71,15 @@ function quadratic(n: number): void {
     }
 }
 
-/* 平方阶（递归实现） */
+/* Quadratic order (recursive implementation) */
 function quadraticRecur(n: number): number {
     if (n <= 0) return 0;
     const nums = new Array(n);
-    console.log(`递归 n = ${n} 中的 nums 长度 = ${nums.length}`);
+    console.log(`In recursion n = ${n}, nums length = ${nums.length}`);
     return quadraticRecur(n - 1);
 }
 
-/* 指数阶（建立满二叉树） */
+/* Driver Code */
 function buildTree(n: number): TreeNode | null {
     if (n === 0) return null;
     const root = new TreeNode(0);
@@ -90,14 +90,14 @@ function buildTree(n: number): TreeNode | null {
 
 /* Driver Code */
 const n = 5;
-// 常数阶
+// Constant order
 constant(n);
-// 线性阶
+// Linear order
 linear(n);
 linearRecur(n);
-// 平方阶
+// Exponential order
 quadratic(n);
 quadraticRecur(n);
-// 指数阶
+// Exponential order
 const root = buildTree(n);
 printTree(root);

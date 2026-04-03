@@ -12,36 +12,36 @@ import (
 )
 
 func TestArrayBinaryTree(t *testing.T) {
-	// 初始化二叉树
-	// 这里借助了一个从数组直接生成二叉树的函数
+	// Initialize binary tree
+	// Here we use a function to generate a binary tree directly from an array
 	arr := []any{1, 2, 3, 4, nil, 6, 7, 8, 9, nil, nil, 12, nil, nil, 15}
 	root := SliceToTree(arr)
-	fmt.Println("\n初始化二叉树")
-	fmt.Println("二叉树的数组表示：")
+	fmt.Println("\nInitialize binary tree")
+	fmt.Println("Array representation of binary tree:")
 	fmt.Println(arr)
-	fmt.Println("二叉树的链表表示：")
+	fmt.Println("Linked list representation of binary tree:")
 	PrintTree(root)
 
-	// 数组表示下的二叉树类
+	// Binary tree class represented by array
 	abt := newArrayBinaryTree(arr)
 
-	// 访问节点
+	// Access node
 	i := 1
 	l := abt.left(i)
 	r := abt.right(i)
 	p := abt.parent(i)
-	fmt.Println("\n当前节点的索引为", i, "，值为", abt.val(i))
-	fmt.Println("其左子节点的索引为", l, "，值为", abt.val(l))
-	fmt.Println("其右子节点的索引为", r, "，值为", abt.val(r))
-	fmt.Println("其父节点的索引为", p, "，值为", abt.val(p))
+	fmt.Println("\nCurrent node index is", i, ", value is", abt.val(i))
+	fmt.Println("Its left child node index is", l, ", value is", abt.val(l))
+	fmt.Println("Its right child node index is", r, ", value is", abt.val(r))
+	fmt.Println("Its parent node index is", p, ", value is", abt.val(p))
 
-	// 遍历树
+	// Traverse tree
 	res := abt.levelOrder()
-	fmt.Println("\n层序遍历为：", res)
+	fmt.Println("\nLevel-order traversal is:", res)
 	res = abt.preOrder()
-	fmt.Println("前序遍历为：", res)
+	fmt.Println("Preorder traversal is:", res)
 	res = abt.inOrder()
-	fmt.Println("中序遍历为：", res)
+	fmt.Println("Inorder traversal is:", res)
 	res = abt.postOrder()
-	fmt.Println("后序遍历为：", res)
+	fmt.Println("Postorder traversal is:", res)
 }

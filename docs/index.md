@@ -1,5 +1,5 @@
-# Hello 算法
+# Hello Algo
 
-动画图解、一键运行的数据结构与算法教程。
+Data structures and algorithms crash course with animated illustrations and off-the-shelf code
 
-[开始阅读](chapter_hello_algo/)
+[Dive in](chapter_hello_algo/)

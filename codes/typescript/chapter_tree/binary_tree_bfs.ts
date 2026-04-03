@@ -8,34 +8,34 @@ import { type TreeNode } from '../modules/TreeNode';
 import { arrToTree } from '../modules/TreeNode';
 import { printTree } from '../modules/PrintUtil';
 
-/* 层序遍历 */
+/* Level-order traversal */
 function levelOrder(root: TreeNode | null): number[] {
-    // 初始化队列，加入根节点
+    // Initialize queue, add root node
     const queue = [root];
-    // 初始化一个列表，用于保存遍历序列
+    // Initialize a list to save the traversal sequence
     const list: number[] = [];
     while (queue.length) {
-        let node = queue.shift() as TreeNode; // 队列出队
-        list.push(node.val); // 保存节点值
+        let node = queue.shift() as TreeNode; // Dequeue
+        list.push(node.val); // Save node value
         if (node.left) {
-            queue.push(node.left); // 左子节点入队
+            queue.push(node.left); // Left child node enqueue
         }
         if (node.right) {
-            queue.push(node.right); // 右子节点入队
+            queue.push(node.right); // Right child node enqueue
         }
     }
     return list;
 }
 
 /* Driver Code */
-/* 初始化二叉树 */
-// 这里借助了一个从数组直接生成二叉树的函数
+/* Initialize binary tree */
+// Here we use a function to generate a binary tree directly from an array
 const root = arrToTree([1, 2, 3, 4, 5, 6, 7]);
-console.log('\n初始化二叉树\n');
+console.log('\nInitialize binary tree\n');
 printTree(root);
 
-/* 层序遍历 */
+/* Level-order traversal */
 const list = levelOrder(root);
-console.log('\n层序遍历的节点打印序列 = ' + list);
+console.log('\nLevel-order traversal node print sequence = ' + list);
 
 export {};

@@ -9,49 +9,49 @@ package chapter_divide_and_conquer;
 import java.util.*;
 
 public class hanota {
-    /* 移动一个圆盘 */
+    /* Move a disk */
     static void move(List<Integer> src, List<Integer> tar) {
-        // 从 src 顶部拿出一个圆盘
+        // Take out a disk from the top of src
         Integer pan = src.remove(src.size() - 1);
-        // 将圆盘放入 tar 顶部
+        // Place the disk on top of tar
         tar.add(pan);
     }
 
-    /* 求解汉诺塔问题 f(i) */
+    /* Solve the Tower of Hanoi problem f(i) */
     static void dfs(int i, List<Integer> src, List<Integer> buf, List<Integer> tar) {
-        // 若 src 只剩下一个圆盘，则直接将其移到 tar
+        // If there is only one disk left in src, move it directly to tar
         if (i == 1) {
             move(src, tar);
             return;
         }
-        // 子问题 f(i-1) ：将 src 顶部 i-1 个圆盘借助 tar 移到 buf
+        // Subproblem f(i-1): move the top i-1 disks from src to buf using tar
         dfs(i - 1, src, tar, buf);
-        // 子问题 f(1) ：将 src 剩余一个圆盘移到 tar
+        // Subproblem f(1): move the remaining disk from src to tar
         move(src, tar);
-        // 子问题 f(i-1) ：将 buf 顶部 i-1 个圆盘借助 src 移到 tar
+        // Subproblem f(i-1): move the top i-1 disks from buf to tar using src
         dfs(i - 1, buf, src, tar);
     }
 
-    /* 求解汉诺塔问题 */
+    /* Solve the Tower of Hanoi problem */
     static void solveHanota(List<Integer> A, List<Integer> B, List<Integer> C) {
         int n = A.size();
-        // 将 A 顶部 n 个圆盘借助 B 移到 C
+        // Move the top n disks from A to C using B
         dfs(n, A, B, C);
     }
 
     public static void main(String[] args) {
-        // 列表尾部是柱子顶部
+        // The tail of the list is the top of the rod
         List<Integer> A = new ArrayList<>(Arrays.asList(5, 4, 3, 2, 1));
         List<Integer> B = new ArrayList<>();
         List<Integer> C = new ArrayList<>();
-        System.out.println("初始状态下：");
+        System.out.println("In initial state:");
         System.out.println("A = " + A);
         System.out.println("B = " + B);
         System.out.println("C = " + C);
 
         solveHanota(A, B, C);
 
-        System.out.println("圆盘移动完成后：");
+        System.out.println("After disk movement is complete:");
         System.out.println("A = " + A);
         System.out.println("B = " + B);
         System.out.println("C = " + C);

@@ -15,11 +15,11 @@ func TestKnapsack(t *testing.T) {
 	c := 50
 	n := len(wgt)
 
-	// 暴力搜索
+	// Brute-force search
 	res := knapsackDFS(wgt, val, n, c)
-	fmt.Printf("不超过背包容量的最大物品价值为 %d\n", res)
+	fmt.Printf("Maximum item value not exceeding knapsack capacity is %d\n", res)
 
-	// 记忆化搜索
+	// Memoization search
 	mem := make([][]int, n+1)
 	for i := 0; i <= n; i++ {
 		mem[i] = make([]int, c+1)
@@ -28,15 +28,15 @@ func TestKnapsack(t *testing.T) {
 		}
 	}
 	res = knapsackDFSMem(wgt, val, mem, n, c)
-	fmt.Printf("不超过背包容量的最大物品价值为 %d\n", res)
+	fmt.Printf("Maximum item value not exceeding knapsack capacity is %d\n", res)
 
-	// 动态规划
+	// Dynamic programming
 	res = knapsackDP(wgt, val, c)
-	fmt.Printf("不超过背包容量的最大物品价值为 %d\n", res)
+	fmt.Printf("Maximum item value not exceeding knapsack capacity is %d\n", res)
 
-	// 空间优化后的动态规划
+	// Space-optimized dynamic programming
 	res = knapsackDPComp(wgt, val, c)
-	fmt.Printf("不超过背包容量的最大物品价值为 %d\n", res)
+	fmt.Printf("Maximum item value not exceeding knapsack capacity is %d\n", res)
 }
 
 func TestUnboundedKnapsack(t *testing.T) {
@@ -44,11 +44,11 @@ func TestUnboundedKnapsack(t *testing.T) {
 	val := []int{5, 11, 15}
 	c := 4
 
-	// 动态规划
+	// Dynamic programming
 	res := unboundedKnapsackDP(wgt, val, c)
-	fmt.Printf("不超过背包容量的最大物品价值为 %d\n", res)
+	fmt.Printf("Maximum item value not exceeding knapsack capacity is %d\n", res)
 
-	// 空间优化后的动态规划
+	// Space-optimized dynamic programming
 	res = unboundedKnapsackDPComp(wgt, val, c)
-	fmt.Printf("不超过背包容量的最大物品价值为 %d\n", res)
+	fmt.Printf("Maximum item value not exceeding knapsack capacity is %d\n", res)
 }

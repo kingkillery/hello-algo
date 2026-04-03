@@ -13,111 +13,111 @@ import (
 )
 
 func TestQueue(t *testing.T) {
-	/* 初始化队列 */
-	// 在 Go 中，将 list 作为队列来使用
+	/* Access front of the queue element */
+	// In Go, use list as queue
 	queue := list.New()
 
-	/* 元素入队 */
+	/* Elements enqueue */
 	queue.PushBack(1)
 	queue.PushBack(3)
 	queue.PushBack(2)
 	queue.PushBack(5)
 	queue.PushBack(4)
-	fmt.Print("队列 queue = ")
+	fmt.Print("Queue queue = ")
 	PrintList(queue)
 
-	/* 访问队首元素 */
+	/* Return list for printing */
 	peek := queue.Front()
-	fmt.Println("队首元素 peek =", peek.Value)
+	fmt.Println("Front element peek =", peek.Value)
 
-	/* 元素出队 */
+	/* Element dequeue */
 	pop := queue.Front()
 	queue.Remove(pop)
-	fmt.Print("出队元素 pop = ", pop.Value, "，出队后 queue = ")
+	fmt.Print("Dequeue element pop = ", pop.Value, ", after dequeue, queue = ")
 	PrintList(queue)
 
-	/* 获取队列的长度 */
+	/* Get the length of the queue */
 	size := queue.Len()
-	fmt.Println("队列长度 size =", size)
+	fmt.Println("Queue length size =", size)
 
-	/* 判断队列是否为空 */
+	/* Check if the queue is empty */
 	isEmpty := queue.Len() == 0
-	fmt.Println("队列是否为空 =", isEmpty)
+	fmt.Println("Is queue empty =", isEmpty)
 }
 
 func TestArrayQueue(t *testing.T) {
 
-	// 初始化队列，使用队列的通用接口
+	// Initialize queue using queue's common interface
 	capacity := 10
 	queue := newArrayQueue(capacity)
 	if queue.pop() != nil {
 		t.Errorf("want:%v,got:%v", nil, queue.pop())
 	}
 
-	// 元素入队
+	// Elements enqueue
 	queue.push(1)
 	queue.push(3)
 	queue.push(2)
 	queue.push(5)
 	queue.push(4)
-	fmt.Print("队列 queue = ")
+	fmt.Print("Queue queue = ")
 	PrintSlice(queue.toSlice())
 
-	// 访问队首元素
+	// Return list for printing
 	peek := queue.peek()
-	fmt.Println("队首元素 peek =", peek)
+	fmt.Println("Front element peek =", peek)
 
-	// 元素出队
+	// Element dequeue
 	pop := queue.pop()
-	fmt.Print("出队元素 pop = ", pop, ", 出队后 queue = ")
+	fmt.Print("Dequeue element pop = ", pop, ", after dequeue, queue = ")
 	PrintSlice(queue.toSlice())
 
-	// 获取队的长度
+	// Get queue length
 	size := queue.size()
-	fmt.Println("队的长度 size =", size)
+	fmt.Println("Queue length size =", size)
 
-	// 判断是否为空
+	// Check if empty
 	isEmpty := queue.isEmpty()
-	fmt.Println("队是否为空 =", isEmpty)
+	fmt.Println("Is queue empty =", isEmpty)
 
-	/* 测试环形数组 */
+	/* Test circular array */
 	for i := 0; i < 10; i++ {
 		queue.push(i)
 		queue.pop()
-		fmt.Print("第", i, "轮入队 + 出队后 queue =")
+		fmt.Print("Round ", i, " enqueue + dequeue, queue =")
 		PrintSlice(queue.toSlice())
 	}
 }
 
 func TestLinkedListQueue(t *testing.T) {
-	// 初始化队
+	// Initialize queue
 	queue := newLinkedListQueue()
 
-	// 元素入队
+	// Elements enqueue
 	queue.push(1)
 	queue.push(3)
 	queue.push(2)
 	queue.push(5)
 	queue.push(4)
-	fmt.Print("队列 queue = ")
+	fmt.Print("Queue queue = ")
 	PrintList(queue.toList())
 
-	// 访问队首元素
+	// Return list for printing
 	peek := queue.peek()
-	fmt.Println("队首元素 peek =", peek)
+	fmt.Println("Front element peek =", peek)
 
-	// 元素出队
+	// Element dequeue
 	pop := queue.pop()
-	fmt.Print("出队元素 pop = ", pop, ", 出队后 queue = ")
+	fmt.Print("Dequeue element pop = ", pop, ", after dequeue, queue = ")
 	PrintList(queue.toList())
 
-	// 获取队的长度
+	// Get queue length
 	size := queue.size()
-	fmt.Println("队的长度 size =", size)
+	fmt.Println("Queue length size =", size)
 
-	// 判断是否为空
+	// Check if empty
 	isEmpty := queue.isEmpty()
-	fmt.Println("队是否为空 =", isEmpty)
+	fmt.Println("Is queue empty =", isEmpty)
 }
 
 // BenchmarkArrayQueue 8 ns/op in Mac M1 Pro

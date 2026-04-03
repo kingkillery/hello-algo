@@ -4,43 +4,43 @@ Created Time: 2024-04-06
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 基于数组实现的栈 ###
+### Stack based on array ###
 class ArrayStack
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize
     @stack = []
   end
 
-  ### 获取栈的长度 ###
+  ### Get stack length ###
   def size
     @stack.length
   end
 
-  ### 判断栈是否为空 ###
+  ### Check if stack is empty ###
   def is_empty?
     @stack.empty?
   end
 
-  ### 入栈 ###
+  ### Push ###
   def push(item)
     @stack << item
   end
 
-  ### 出栈 ###
+  ### Pop ###
   def pop
-    raise IndexError, '栈为空' if is_empty?
+    raise IndexError, 'Stack is empty' if is_empty?
 
     @stack.pop
   end
 
-  ### 访问栈顶元素 ###
+  ### Access top element ###
   def peek
-    raise IndexError, '栈为空' if is_empty?
+    raise IndexError, 'Stack is empty' if is_empty?
 
     @stack.last
   end
 
-  ### 返回列表用于打印 ###
+  ### Return list for printing ###
   def to_array
     @stack
   end
@@ -48,31 +48,31 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化栈
+  # Access top of the stack element
   stack = ArrayStack.new
 
-  # 元素入栈
+  # Elements push onto stack
   stack.push(1)
   stack.push(3)
   stack.push(2)
   stack.push(5)
   stack.push(4)
-  puts "栈 stack = #{stack.to_array}"
+  puts "Stack stack = #{stack.to_array}"
 
-  # 访问栈顶元素
+  # Return list for printing
   peek = stack.peek
-  puts "栈顶元素 peek = #{peek}"
+  puts "Top element peek = #{peek}"
 
-  # 元素出栈
+  # Element pop from stack
   pop = stack.pop
-  puts "出栈元素 pop = #{pop}"
-  puts "出栈后 stack = #{stack.to_array}"
+  puts "Pop element pop = #{pop}"
+  puts "After pop, stack = #{stack.to_array}"
 
-  # 获取栈的长度
+  # Get the length of the stack
   size = stack.size
-  puts "栈的长度 size = #{size}"
+  puts "Stack length size = #{size}"
 
-  # 判断是否为空
+  # Check if empty
   is_empty = stack.is_empty?
-  puts "栈是否为空 = #{is_empty}"
+  puts "Is stack empty = #{is_empty}"
 end

@@ -12,10 +12,10 @@ import (
 )
 
 func TestAVLTree(t *testing.T) {
-	/* 初始化空 AVL 树 */
+	/* Please pay attention to how the AVL tree maintains balance after inserting nodes */
 	tree := newAVLTree()
-	/* 插入节点 */
-	// 请关注插入节点后，AVL 树是如何保持平衡的
+	/* Insert node */
+	// Delete nodes
 	testInsert(tree, 1)
 	testInsert(tree, 2)
 	testInsert(tree, 3)
@@ -27,28 +27,28 @@ func TestAVLTree(t *testing.T) {
 	testInsert(tree, 10)
 	testInsert(tree, 6)
 
-	/* 插入重复节点 */
+	/* Please pay attention to how the AVL tree maintains balance after deleting nodes */
 	testInsert(tree, 7)
 
-	/* 删除节点 */
-	// 请关注删除节点后，AVL 树是如何保持平衡的
-	testRemove(tree, 8) // 删除度为 0 的节点
-	testRemove(tree, 5) // 删除度为 1 的节点
-	testRemove(tree, 4) // 删除度为 2 的节点
+	/* Remove node */
+	// Delete node with degree 1
+	testRemove(tree, 8) // Delete node with degree 2
+	testRemove(tree, 5) // Remove node with degree 1
+	testRemove(tree, 4) // Remove node with degree 2
 
-	/* 查询节点 */
+	/* Search node */
 	node := tree.search(7)
-	fmt.Printf("\n查找到的节点对象为 %#v ，节点值 = %d \n", node, node.Val)
+	fmt.Printf("\nFound node object is %#v, node value = %d \n", node, node.Val)
 }
 
 func testInsert(tree *aVLTree, val int) {
 	tree.insert(val)
-	fmt.Printf("\n插入节点 %d 后，AVL 树为 \n", val)
+	fmt.Printf("\nAfter inserting node %d, AVL tree is \n", val)
 	PrintTree(tree.root)
 }
 
 func testRemove(tree *aVLTree, val int) {
 	tree.remove(val)
-	fmt.Printf("\n删除节点 %d 后，AVL 树为 \n", val)
+	fmt.Printf("\nAfter removing node %d, AVL tree is \n", val)
 	PrintTree(tree.root)
 }

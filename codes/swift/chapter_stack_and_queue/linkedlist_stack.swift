@@ -6,26 +6,26 @@
 
 import utils
 
-/* 基于链表实现的栈 */
+/* Stack based on linked list implementation */
 class LinkedListStack {
-    private var _peek: ListNode? // 将头节点作为栈顶
-    private var _size: Int // 栈的长度
+    private var _peek: ListNode? // Use head node as stack top
+    private var _size: Int // Stack length
 
     init() {
         _size = 0
     }
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     func size() -> Int {
         _size
     }
 
-    /* 判断栈是否为空 */
+    /* Check if the stack is empty */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* 入栈 */
+    /* Push */
     func push(num: Int) {
         let node = ListNode(x: num)
         node.next = _peek
@@ -33,7 +33,7 @@ class LinkedListStack {
         _size += 1
     }
 
-    /* 出栈 */
+    /* Pop */
     @discardableResult
     func pop() -> Int {
         let num = peek()
@@ -42,15 +42,15 @@ class LinkedListStack {
         return num
     }
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     func peek() -> Int {
         if isEmpty() {
-            fatalError("栈为空")
+            fatalError("Stack is empty")
         }
         return _peek!.val
     }
 
-    /* 将 List 转化为 Array 并返回 */
+    /* Convert List to Array and return */
     func toArray() -> [Int] {
         var node = _peek
         var res = Array(repeating: 0, count: size())
@@ -66,31 +66,31 @@ class LinkedListStack {
 enum _LinkedListStack {
     /* Driver Code */
     static func main() {
-        /* 初始化栈 */
+        /* Access top of the stack element */
         let stack = LinkedListStack()
 
-        /* 元素入栈 */
+        /* Elements push onto stack */
         stack.push(num: 1)
         stack.push(num: 3)
         stack.push(num: 2)
         stack.push(num: 5)
         stack.push(num: 4)
-        print("栈 stack = \(stack.toArray())")
+        print("Stack stack = \(stack.toArray())")
 
-        /* 访问栈顶元素 */
+        /* Return list for printing */
         let peek = stack.peek()
-        print("栈顶元素 peek = \(peek)")
+        print("Top element peek = \(peek)")
 
-        /* 元素出栈 */
+        /* Element pop from stack */
         let pop = stack.pop()
-        print("出栈元素 pop = \(pop)，出栈后 stack = \(stack.toArray())")
+        print("Pop element pop = \(pop), after pop stack = \(stack.toArray())")
 
-        /* 获取栈的长度 */
+        /* Get the length of the stack */
         let size = stack.size()
-        print("栈的长度 size = \(size)")
+        print("Stack length size = \(size)")
 
-        /* 判断是否为空 */
+        /* Check if empty */
         let isEmpty = stack.isEmpty()
-        print("栈是否为空 = \(isEmpty)")
+        print("Is stack empty = \(isEmpty)")
     }
 }

@@ -5,31 +5,31 @@
  */
 
 /* Driver Code */
-/* 初始化栈 */
-// JavaScript 没有内置的栈类，可以把 Array 当作栈来使用
+/* Access top of the stack element */
+// JavaScript has no built-in stack class, can use Array as stack
 const stack = [];
 
-/* 元素入栈 */
+/* Elements push onto stack */
 stack.push(1);
 stack.push(3);
 stack.push(2);
 stack.push(5);
 stack.push(4);
-console.log('栈 stack =', stack);
+console.log('Stack stack =', stack);
 
-/* 访问栈顶元素 */
+/* Return list for printing */
 const peek = stack[stack.length - 1];
-console.log('栈顶元素 peek =', peek);
+console.log('Stack top element peek =', peek);
 
-/* 元素出栈 */
+/* Element pop from stack */
 const pop = stack.pop();
-console.log('出栈元素 pop =', pop);
-console.log('出栈后 stack =', stack);
+console.log('Pop element pop =', pop);
+console.log('After pop, stack =', stack);
 
-/* 获取栈的长度 */
+/* Get the length of the stack */
 const size = stack.length;
-console.log('栈的长度 size =', size);
+console.log('Stack length size =', size);
 
-/* 判断是否为空 */
+/* Check if empty */
 const isEmpty = stack.length === 0;
-console.log('栈是否为空 =', isEmpty);
+console.log('Is stack empty =', isEmpty);

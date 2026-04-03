@@ -9,28 +9,28 @@ namespace hello_algo.chapter_tree;
 public class binary_tree_dfs {
     List<int> list = [];
 
-    /* 前序遍历 */
+    /* Preorder traversal */
     void PreOrder(TreeNode? root) {
         if (root == null) return;
-        // 访问优先级：根节点 -> 左子树 -> 右子树
+        // Visit priority: root node -> left subtree -> right subtree
         list.Add(root.val!.Value);
         PreOrder(root.left);
         PreOrder(root.right);
     }
 
-    /* 中序遍历 */
+    /* Inorder traversal */
     void InOrder(TreeNode? root) {
         if (root == null) return;
-        // 访问优先级：左子树 -> 根节点 -> 右子树
+        // Visit priority: left subtree -> root node -> right subtree
         InOrder(root.left);
         list.Add(root.val!.Value);
         InOrder(root.right);
     }
 
-    /* 后序遍历 */
+    /* Postorder traversal */
     void PostOrder(TreeNode? root) {
         if (root == null) return;
-        // 访问优先级：左子树 -> 右子树 -> 根节点
+        // Visit priority: left subtree -> right subtree -> root node
         PostOrder(root.left);
         PostOrder(root.right);
         list.Add(root.val!.Value);
@@ -38,22 +38,22 @@ public class binary_tree_dfs {
 
     [Test]
     public void Test() {
-        /* 初始化二叉树 */
-        // 这里借助了一个从数组直接生成二叉树的函数
+        /* Initialize binary tree */
+        // Here we use a function to generate a binary tree directly from an array
         TreeNode? root = TreeNode.ListToTree([1, 2, 3, 4, 5, 6, 7]);
-        Console.WriteLine("\n初始化二叉树\n");
+        Console.WriteLine("\nInitialize binary tree\n");
         PrintUtil.PrintTree(root);
 
         list.Clear();
         PreOrder(root);
-        Console.WriteLine("\n前序遍历的节点打印序列 = " + string.Join(",", list));
+        Console.WriteLine("\nPreorder traversal node print sequence = " + string.Join(",", list));
 
         list.Clear();
         InOrder(root);
-        Console.WriteLine("\n中序遍历的节点打印序列 = " + string.Join(",", list));
+        Console.WriteLine("\nInorder traversal node print sequence = " + string.Join(",", list));
 
         list.Clear();
         PostOrder(root);
-        Console.WriteLine("\n后序遍历的节点打印序列 = " + string.Join(",", list));
+        Console.WriteLine("\nPostorder traversal node print sequence = " + string.Join(",", list));
     }
 }

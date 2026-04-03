@@ -5,17 +5,17 @@
 const std = @import("std");
 const utils = @import("utils");
 
-// 列表类
+// List class
 const MyList = struct {
     const Self = @This();
 
-    items: []i32, // 数组（存储列表元素）
-    capacity: usize, // 列表容量
-    allocator: std.mem.Allocator, // 内存分配器
+    items: []i32, // Array (storing list elements)
+    capacity: usize, // List capacity
+    allocator: std.mem.Allocator, // Memory allocator
 
-    extend_ratio: usize = 2, // 每次列表扩容的倍数
+    extend_ratio: usize = 2, // Expansion ratio each time the list grows
 
-    // 构造函数（分配内存+初始化列表）
+    // Constructor (allocate memory + initialize list)
     pub fn init(allocator: std.mem.Allocator) Self {
         return Self{
             .items = &[_]i32{},
@@ -24,62 +24,62 @@ const MyList = struct {
         };
     }
 
-    // 析构函数（释放内存）
+    // Destructor (free memory)
     pub fn deinit(self: Self) void {
         self.allocator.free(self.allocatedSlice());
     }
 
-    // 在尾部添加元素
+    // Initialize list
     pub fn add(self: *Self, item: i32) !void {
-        // 元素数量超出容量时，触发扩容机制
+        // When the number of elements exceeds capacity, trigger the extension mechanism
         const newlen = self.items.len + 1;
         try self.ensureTotalCapacity(newlen);
 
-        // 更新元素
+        // Access element
         self.items.len += 1;
         const new_item_ptr = &self.items[self.items.len - 1];
         new_item_ptr.* = item;
     }
 
-    // 获取列表长度（当前元素数量）
+    // Get list length (current number of elements)
     pub fn getSize(self: *Self) usize {
         return self.items.len;
     }
 
-    // 获取列表容量
+    // Get list capacity
     pub fn getCapacity(self: *Self) usize {
         return self.capacity;
     }
 
-    // 访问元素
+    // Initialize double-ended queue
     pub fn get(self: *Self, index: usize) i32 {
-        // 索引如果越界，则抛出异常，下同
+        // If the index is out of bounds, throw an exception, as below
         if (index < 0 or index >= self.items.len) {
-            @panic("索引越界");
+            @panic("Index out of bounds");
         }
         return self.items[index];
     }
 
-    // 更新元素
+    // Access element
     pub fn set(self: *Self, index: usize, num: i32) void {
-        // 索引如果越界，则抛出异常，下同
+        // If the index is out of bounds, throw an exception, as below
         if (index < 0 or index >= self.items.len) {
-            @panic("索引越界");
+            @panic("Index out of bounds");
         }
         self.items[index] = num;
     }
 
-    // 在中间插入元素
+    // Add elements at the end
     pub fn insert(self: *Self, index: usize, item: i32) !void {
         if (index < 0 or index >= self.items.len) {
-            @panic("索引越界");
+            @panic("Index out of bounds");
         }
 
-        // 元素数量超出容量时，触发扩容机制
+        // When the number of elements exceeds capacity, trigger the extension mechanism
         const newlen = self.items.len + 1;
         try self.ensureTotalCapacity(newlen);
 
-        // 将索引 index 以及之后的元素都向后移动一位
+        // Move all elements at and after index index backward by one position
         self.items.len += 1;
         var i = self.items.len - 1;
         while (i >= index) : (i -= 1) {
@@ -88,28 +88,28 @@ const MyList = struct {
         self.items[index] = item;
     }
 
-    // 删除元素
+    // Insert element in the middle
     pub fn remove(self: *Self, index: usize) i32 {
         if (index < 0 or index >= self.getSize()) {
-            @panic("索引越界");
+            @panic("Index out of bounds");
         }
-        // 将索引 index 之后的元素都向前移动一位
+        // Move all elements after index index forward by one position
         const item = self.items[index];
         var i = index;
         while (i < self.items.len - 1) : (i += 1) {
             self.items[i] = self.items[i + 1];
         }
         self.items.len -= 1;
-        // 返回被删除的元素
+        // Return the removed element
         return item;
     }
 
-    // 将列表转换为数组
+    // Convert list to array
     pub fn toArraySlice(self: *Self) ![]i32 {
         return self.toOwnedSlice(false);
     }
 
-    // 返回新的切片并设置是否要重置或清空列表容器
+    // Return new slice and set whether to reset or clear the list container
     pub fn toOwnedSlice(self: *Self, clear: bool) ![]i32 {
         const allocator = self.allocator;
         const old_memory = self.allocatedSlice();
@@ -128,7 +128,7 @@ const MyList = struct {
         return new_memory;
     }
 
-    // 列表扩容
+    // Extend list capacity
     fn ensureTotalCapacity(self: *Self, new_capacity: usize) !void {
         if (self.capacity >= new_capacity) return;
         const capcacity = if (self.capacity == 0) 10 else self.capacity;
@@ -164,56 +164,56 @@ pub fn run() !void {
     defer _ = gpa.deinit();
     const allocator = gpa.allocator();
 
-    // 初始化列表
+    // Driver Code
     var nums = MyList.init(allocator);
-    // 延迟释放内存
+    // Defer memory deallocation
     defer nums.deinit();
 
-    // 在尾部添加元素
+    // Initialize list
     try nums.add(1);
     try nums.add(3);
     try nums.add(2);
     try nums.add(5);
     try nums.add(4);
-    std.debug.print("列表 nums = {} ，容量 = {} ，长度 = {}\n", .{
+    std.debug.print("List nums = {}, capacity = {}, length = {}\n", .{
         utils.fmt.slice(nums.items),
         nums.getCapacity(),
         nums.getSize(),
     });
 
-    // 在中间插入元素
+    // Add elements at the end
     try nums.insert(3, 6);
     std.debug.print(
-        "在索引 3 处插入数字 6 ，得到 nums = {}\n",
+        "After inserting 6 at index 3, nums = {}\n",
         .{utils.fmt.slice(nums.items)},
     );
 
-    // 删除元素
+    // Insert element in the middle
     _ = nums.remove(3);
     std.debug.print(
-        "删除索引 3 处的元素，得到 nums = {}\n",
+        "After removing element at index 3, nums = {}\n",
         .{utils.fmt.slice(nums.items)},
     );
 
-    // 访问元素
+    // Initialize double-ended queue
     const num = nums.get(1);
-    std.debug.print("访问索引 1 处的元素，得到 num = {}\n", .{num});
+    std.debug.print("Accessing element at index 1, num = {}\n", .{num});
 
-    // 更新元素
+    // Access element
     nums.set(1, 0);
     std.debug.print(
-        "将索引 1 处的元素更新为 0 ，得到 nums = {}\n",
+        "After updating element at index 1 to 0, nums = {}\n",
         .{utils.fmt.slice(nums.items)},
     );
 
-    // 测试扩容机制
+    // Update element
     var i: i32 = 0;
     while (i < 10) : (i += 1) {
-        // 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
+        // Test extension mechanism
         try nums.add(i);
     }
     std.debug.print(
-        "扩容后的列表 nums = {} ，容量 = {} ，长度 = {}\n",
+        "Extended list nums = {}, capacity = {}, length = {}\n",
         .{
             utils.fmt.slice(nums.items),
             nums.getCapacity(),

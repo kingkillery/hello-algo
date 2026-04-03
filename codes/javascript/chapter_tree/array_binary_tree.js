@@ -7,81 +7,81 @@
 const { arrToTree } = require('../modules/TreeNode');
 const { printTree } = require('../modules/PrintUtil');
 
-/* 数组表示下的二叉树类 */
+/* Binary tree class represented by array */
 class ArrayBinaryTree {
     #tree;
 
-    /* 构造方法 */
+    /* Constructor */
     constructor(arr) {
         this.#tree = arr;
     }
 
-    /* 列表容量 */
+    /* List capacity */
     size() {
         return this.#tree.length;
     }
 
-    /* 获取索引为 i 节点的值 */
+    /* Get value of node at index i */
     val(i) {
-        // 若索引越界，则返回 null ，代表空位
+        // If index out of bounds, return null to represent empty position
         if (i < 0 || i >= this.size()) return null;
         return this.#tree[i];
     }
 
-    /* 获取索引为 i 节点的左子节点的索引 */
+    /* Get index of left child node of node at index i */
     left(i) {
         return 2 * i + 1;
     }
 
-    /* 获取索引为 i 节点的右子节点的索引 */
+    /* Get index of right child node of node at index i */
     right(i) {
         return 2 * i + 2;
     }
 
-    /* 获取索引为 i 节点的父节点的索引 */
+    /* Get index of parent node of node at index i */
     parent(i) {
-        return Math.floor((i - 1) / 2); // 向下整除
+        return Math.floor((i - 1) / 2); // Floor division
     }
 
-    /* 层序遍历 */
+    /* Level-order traversal */
     levelOrder() {
         let res = [];
-        // 直接遍历数组
+        // Traverse array directly
         for (let i = 0; i < this.size(); i++) {
             if (this.val(i) !== null) res.push(this.val(i));
         }
         return res;
     }
 
-    /* 深度优先遍历 */
+    /* Depth-first traversal */
     #dfs(i, order, res) {
-        // 若为空位，则返回
+        // If empty position, return
         if (this.val(i) === null) return;
-        // 前序遍历
+        // Preorder traversal
         if (order === 'pre') res.push(this.val(i));
         this.#dfs(this.left(i), order, res);
-        // 中序遍历
+        // Inorder traversal
         if (order === 'in') res.push(this.val(i));
         this.#dfs(this.right(i), order, res);
-        // 后序遍历
+        // Postorder traversal
         if (order === 'post') res.push(this.val(i));
     }
 
-    /* 前序遍历 */
+    /* Preorder traversal */
     preOrder() {
         const res = [];
         this.#dfs(0, 'pre', res);
         return res;
     }
 
-    /* 中序遍历 */
+    /* Inorder traversal */
     inOrder() {
         const res = [];
         this.#dfs(0, 'in', res);
         return res;
     }
 
-    /* 后序遍历 */
+    /* Postorder traversal */
     postOrder() {
         const res = [];
         this.#dfs(0, 'post', res);
@@ -90,8 +90,8 @@ class ArrayBinaryTree {
 }
 
 /* Driver Code */
-// 初始化二叉树
-// 这里借助了一个从数组直接生成二叉树的函数
+// Initialize binary tree
+// Here we use a function to generate a binary tree directly from an array
 const arr = Array.of(
     1,
     2,
@@ -111,37 +111,37 @@ const arr = Array.of(
 );
 
 const root = arrToTree(arr);
-console.log('\n初始化二叉树\n');
-console.log('二叉树的数组表示：');
+console.log('\nInitialize binary tree\n');
+console.log('Array representation of binary tree:');
 console.log(arr);
-console.log('二叉树的链表表示：');
+console.log('Linked list representation of binary tree:');
 printTree(root);
 
-// 数组表示下的二叉树类
+// Binary tree class represented by array
 const abt = new ArrayBinaryTree(arr);
 
-// 访问节点
+// Access node
 const i = 1;
 const l = abt.left(i);
 const r = abt.right(i);
 const p = abt.parent(i);
-console.log('\n当前节点的索引为 ' + i + ' ，值为 ' + abt.val(i));
+console.log('\nCurrent node index is ' + i + ', value is ' + abt.val(i));
 console.log(
-    '其左子节点的索引为 ' + l + ' ，值为 ' + (l === null ? 'null' : abt.val(l))
+    'Its left child node index is ' + l + ', value is ' + (l === null ? 'null' : abt.val(l))
 );
 console.log(
-    '其右子节点的索引为 ' + r + ' ，值为 ' + (r === null ? 'null' : abt.val(r))
+    'Its right child node index is ' + r + ', value is ' + (r === null ? 'null' : abt.val(r))
 );
 console.log(
-    '其父节点的索引为 ' + p + ' ，值为 ' + (p === null ? 'null' : abt.val(p))
+    'Its parent node index is ' + p + ', value is ' + (p === null ? 'null' : abt.val(p))
 );
 
-// 遍历树
+// Traverse tree
 let res = abt.levelOrder();
-console.log('\n层序遍历为：' + res);
+console.log('\nLevel-order traversal is:' + res);
 res = abt.preOrder();
-console.log('前序遍历为：' + res);
+console.log('Preorder traversal is:' + res);
 res = abt.inOrder();
-console.log('中序遍历为：' + res);
+console.log('Inorder traversal is:' + res);
 res = abt.postOrder();
-console.log('后序遍历为：' + res);
+console.log('Postorder traversal is:' + res);

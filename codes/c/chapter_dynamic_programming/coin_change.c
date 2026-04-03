@@ -6,38 +6,38 @@
 
 #include "../utils/common.h"
 
-/* 求最小值 */
+/* Find minimum value */
 int myMin(int a, int b) {
     return a < b ? a : b;
 }
 
-/* 零钱兑换：动态规划 */
+/* Coin change: Dynamic programming */
 int coinChangeDP(int coins[], int amt, int coinsSize) {
     int n = coinsSize;
     int MAX = amt + 1;
-    // 初始化 dp 表
+    // Initialize dp table
     int **dp = malloc((n + 1) * sizeof(int *));
     for (int i = 0; i <= n; i++) {
         dp[i] = calloc(amt + 1, sizeof(int));
     }
-    // 状态转移：首行首列
+    // State transition: first row and first column
     for (int a = 1; a <= amt; a++) {
         dp[0][a] = MAX;
     }
-    // 状态转移：其余行和列
+    // State transition: rest of the rows and columns
     for (int i = 1; i <= n; i++) {
         for (int a = 1; a <= amt; a++) {
             if (coins[i - 1] > a) {
-                // 若超过目标金额，则不选硬币 i
+                // If exceeds target amount, don't select coin i
                 dp[i][a] = dp[i - 1][a];
             } else {
-                // 不选和选硬币 i 这两种方案的较小值
+                // The smaller value between not selecting and selecting coin i
                 dp[i][a] = myMin(dp[i - 1][a], dp[i][a - coins[i - 1]] + 1);
             }
         }
     }
     int res = dp[n][amt] != MAX ? dp[n][amt] : -1;
-    // 释放内存
+    // Free memory
     for (int i = 0; i <= n; i++) {
         free(dp[i]);
     }
@@ -45,31 +45,31 @@ int coinChangeDP(int coins[], int amt, int coinsSize) {
     return res;
 }
 
-/* 零钱兑换：空间优化后的动态规划 */
+/* Coin change: Space-optimized dynamic programming */
 int coinChangeDPComp(int coins[], int amt, int coinsSize) {
     int n = coinsSize;
     int MAX = amt + 1;
-    // 初始化 dp 表
+    // Initialize dp table
     int *dp = malloc((amt + 1) * sizeof(int));
     for (int j = 1; j <= amt; j++) {
         dp[j] = MAX;
     } 
     dp[0] = 0;
 
-    // 状态转移
+    // State transition
     for (int i = 1; i <= n; i++) {
         for (int a = 1; a <= amt; a++) {
             if (coins[i - 1] > a) {
-                // 若超过目标金额，则不选硬币 i
+                // If exceeds target amount, don't select coin i
                 dp[a] = dp[a];
             } else {
-                // 不选和选硬币 i 这两种方案的较小值
+                // The smaller value between not selecting and selecting coin i
                 dp[a] = myMin(dp[a], dp[a - coins[i - 1]] + 1);
             }
         }
     }
     int res = dp[amt] != MAX ? dp[amt] : -1;
-    // 释放内存
+    // Free memory
     free(dp);
     return res;
 }
@@ -80,13 +80,13 @@ int main() {
     int coinsSize = sizeof(coins) / sizeof(coins[0]);
     int amt = 4;
 
-    // 动态规划
+    // Dynamic programming
     int res = coinChangeDP(coins, amt, coinsSize);
-    printf("凑到目标金额所需的最少硬币数量为 %d\n", res);
+    printf("Minimum number of coins needed to make target amount is %d\n", res);
 
-    // 空间优化后的动态规划
+    // Space-optimized dynamic programming
     res = coinChangeDPComp(coins, amt, coinsSize);
-    printf("凑到目标金额所需的最少硬币数量为 %d\n", res);
+    printf("Minimum number of coins needed to make target amount is %d\n", res);
 
     return 0;
 }

@@ -4,14 +4,14 @@
 
 package chapter_sorting
 
-/* 合并左子数组和右子数组 */
+/* Merge left subarray and right subarray */
 func merge(nums []int, left, mid, right int) {
-	// 左子数组区间为 [left, mid], 右子数组区间为 [mid+1, right]
-	// 创建一个临时数组 tmp ，用于存放合并后的结果
+	// Left subarray interval is [left, mid], right subarray interval is [mid+1, right]
+	// Create a temporary array tmp to store the merged results
 	tmp := make([]int, right-left+1)
-	// 初始化左子数组和右子数组的起始索引
+	// Initialize the start indices of the left and right subarrays
 	i, j, k := left, mid+1, 0
-	// 当左右子数组都还有元素时，进行比较并将较小的元素复制到临时数组中
+	// While both subarrays still have elements, compare and copy the smaller element into the temporary array
 	for i <= mid && j <= right {
 		if nums[i] <= nums[j] {
 			tmp[k] = nums[i]
@@ -22,7 +22,7 @@ func merge(nums []int, left, mid, right int) {
 		}
 		k++
 	}
-	// 将左子数组和右子数组的剩余元素复制到临时数组中
+	// Copy the remaining elements of the left and right subarrays into the temporary array
 	for i <= mid {
 		tmp[k] = nums[i]
 		i++
@@ -33,22 +33,22 @@ func merge(nums []int, left, mid, right int) {
 		j++
 		k++
 	}
-	// 将临时数组 tmp 中的元素复制回原数组 nums 的对应区间
+	// Copy the elements from the temporary array tmp back to the original array nums at the corresponding interval
 	for k := 0; k < len(tmp); k++ {
 		nums[left+k] = tmp[k]
 	}
 }
 
-/* 归并排序 */
+/* Merge sort */
 func mergeSort(nums []int, left, right int) {
-	// 终止条件
+	// Termination condition
 	if left >= right {
 		return
 	}
-	// 划分阶段
+	// Divide and conquer stage
 	mid := left + (right - left) / 2
 	mergeSort(nums, left, mid)
 	mergeSort(nums, mid+1, right)
-	// 合并阶段
+	// Merge stage
 	merge(nums, left, mid, right)
 }

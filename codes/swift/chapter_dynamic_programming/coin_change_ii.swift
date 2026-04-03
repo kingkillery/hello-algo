@@ -4,23 +4,23 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 零钱兑换 II：动态规划 */
+/* Coin change II: Dynamic programming */
 func coinChangeIIDP(coins: [Int], amt: Int) -> Int {
     let n = coins.count
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = Array(repeating: Array(repeating: 0, count: amt + 1), count: n + 1)
-    // 初始化首列
+    // Initialize first column
     for i in 0 ... n {
         dp[i][0] = 1
     }
-    // 状态转移
+    // State transition
     for i in 1 ... n {
         for a in 1 ... amt {
             if coins[i - 1] > a {
-                // 若超过目标金额，则不选硬币 i
+                // If exceeds target amount, don't select coin i
                 dp[i][a] = dp[i - 1][a]
             } else {
-                // 不选和选硬币 i 这两种方案之和
+                // Sum of the two options: not selecting and selecting coin i
                 dp[i][a] = dp[i - 1][a] + dp[i][a - coins[i - 1]]
             }
         }
@@ -28,20 +28,20 @@ func coinChangeIIDP(coins: [Int], amt: Int) -> Int {
     return dp[n][amt]
 }
 
-/* 零钱兑换 II：空间优化后的动态规划 */
+/* Coin change II: Space-optimized dynamic programming */
 func coinChangeIIDPComp(coins: [Int], amt: Int) -> Int {
     let n = coins.count
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = Array(repeating: 0, count: amt + 1)
     dp[0] = 1
-    // 状态转移
+    // State transition
     for i in 1 ... n {
         for a in 1 ... amt {
             if coins[i - 1] > a {
-                // 若超过目标金额，则不选硬币 i
+                // If exceeds target amount, don't select coin i
                 dp[a] = dp[a]
             } else {
-                // 不选和选硬币 i 这两种方案之和
+                // Sum of the two options: not selecting and selecting coin i
                 dp[a] = dp[a] + dp[a - coins[i - 1]]
             }
         }
@@ -56,12 +56,12 @@ enum CoinChangeII {
         let coins = [1, 2, 5]
         let amt = 5
 
-        // 动态规划
+        // Dynamic programming
         var res = coinChangeIIDP(coins: coins, amt: amt)
-        print("凑出目标金额的硬币组合数量为 \(res)")
+        print("Number of coin combinations to make target amount is \(res)")
 
-        // 空间优化后的动态规划
+        // Space-optimized dynamic programming
         res = coinChangeIIDPComp(coins: coins, amt: amt)
-        print("凑出目标金额的硬币组合数量为 \(res)")
+        print("Number of coin combinations to make target amount is \(res)")
     }
 }

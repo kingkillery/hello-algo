@@ -6,9 +6,9 @@
 
 #include "../utils/common.h"
 
-/* 搜索 */
+/* Search */
 int dfs(int i) {
-    // 已知 dp[1] 和 dp[2] ，返回之
+    // Known dp[1] and dp[2], return them
     if (i == 1 || i == 2)
         return i;
     // dp[i] = dp[i-1] + dp[i-2]
@@ -16,7 +16,7 @@ int dfs(int i) {
     return count;
 }
 
-/* 爬楼梯：搜索 */
+/* Climbing stairs: Search */
 int climbingStairsDFS(int n) {
     return dfs(n);
 }
@@ -26,7 +26,7 @@ int main() {
     int n = 9;
 
     int res = climbingStairsDFS(n);
-    printf("爬 %d 阶楼梯共有 %d 种方案\n", n, res);
+    printf("Climbing %d stairs has %d solutions\n", n, res);
 
     return 0;
 }

@@ -4,11 +4,11 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* 双向链表节点 */
+/* Doubly linked list node */
 class ListNode {
-    prev; // 前驱节点引用 (指针)
-    next; // 后继节点引用 (指针)
-    val; // 节点值
+    prev; // Predecessor node reference (pointer)
+    next; // Successor node reference (pointer)
+    val; // Node value
 
     constructor(val) {
         this.val = val;
@@ -17,11 +17,11 @@ class ListNode {
     }
 }
 
-/* 基于双向链表实现的双向队列 */
+/* Double-ended queue based on doubly linked list implementation */
 class LinkedListDeque {
-    #front; // 头节点 front
-    #rear; // 尾节点 rear
-    #queSize; // 双向队列的长度
+    #front; // Head node front
+    #rear; // Tail node rear
+    #queSize; // Length of the double-ended queue
 
     constructor() {
         this.#front = null;
@@ -29,93 +29,93 @@ class LinkedListDeque {
         this.#queSize = 0;
     }
 
-    /* 队尾入队操作 */
+    /* Rear of the queue enqueue operation */
     pushLast(val) {
         const node = new ListNode(val);
-        // 若链表为空，则令 front 和 rear 都指向 node
+        // If the linked list is empty, make both front and rear point to node
         if (this.#queSize === 0) {
             this.#front = node;
             this.#rear = node;
         } else {
-            // 将 node 添加至链表尾部
+            // Add node to the tail of the linked list
             this.#rear.next = node;
             node.prev = this.#rear;
-            this.#rear = node; // 更新尾节点
+            this.#rear = node; // Update tail node
         }
         this.#queSize++;
     }
 
-    /* 队首入队操作 */
+    /* Front of the queue enqueue operation */
     pushFirst(val) {
         const node = new ListNode(val);
-        // 若链表为空，则令 front 和 rear 都指向 node
+        // If the linked list is empty, make both front and rear point to node
         if (this.#queSize === 0) {
             this.#front = node;
             this.#rear = node;
         } else {
-            // 将 node 添加至链表头部
+            // Add node to the head of the linked list
             this.#front.prev = node;
             node.next = this.#front;
-            this.#front = node; // 更新头节点
+            this.#front = node; // Update head node
         }
         this.#queSize++;
     }
 
-    /* 队尾出队操作 */
+    /* Temporarily store tail node value */
     popLast() {
         if (this.#queSize === 0) {
             return null;
         }
-        const value = this.#rear.val; // 存储尾节点值
-        // 删除尾节点
+        const value = this.#rear.val; // Store tail node value
+        // Update tail node
         let temp = this.#rear.prev;
         if (temp !== null) {
             temp.next = null;
             this.#rear.prev = null;
         }
-        this.#rear = temp; // 更新尾节点
+        this.#rear = temp; // Update tail node
         this.#queSize--;
         return value;
     }
 
-    /* 队首出队操作 */
+    /* Temporarily store head node value */
     popFirst() {
         if (this.#queSize === 0) {
             return null;
         }
-        const value = this.#front.val; // 存储尾节点值
-        // 删除头节点
+        const value = this.#front.val; // Store tail node value
+        // Delete head node
         let temp = this.#front.next;
         if (temp !== null) {
             temp.prev = null;
             this.#front.next = null;
         }
-        this.#front = temp; // 更新头节点
+        this.#front = temp; // Update head node
         this.#queSize--;
         return value;
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     peekLast() {
         return this.#queSize === 0 ? null : this.#rear.val;
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     peekFirst() {
         return this.#queSize === 0 ? null : this.#front.val;
     }
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     size() {
         return this.#queSize;
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     isEmpty() {
         return this.#queSize === 0;
     }
 
-    /* 打印双向队列 */
+    /* Print deque */
     print() {
         const arr = [];
         let temp = this.#front;
@@ -128,40 +128,40 @@ class LinkedListDeque {
 }
 
 /* Driver Code */
-/* 初始化双向队列 */
+/* Get the length of the double-ended queue */
 const linkedListDeque = new LinkedListDeque();
 linkedListDeque.pushLast(3);
 linkedListDeque.pushLast(2);
 linkedListDeque.pushLast(5);
-console.log('双向队列 linkedListDeque = ');
+console.log('Deque linkedListDeque = ');
 linkedListDeque.print();
 
-/* 访问元素 */
+/* Update element */
 const peekFirst = linkedListDeque.peekFirst();
-console.log('队首元素 peekFirst = ' + peekFirst);
+console.log('Front element peekFirst = ' + peekFirst);
 const peekLast = linkedListDeque.peekLast();
-console.log('队尾元素 peekLast = ' + peekLast);
+console.log('Rear element peekLast = ' + peekLast);
 
-/* 元素入队 */
+/* Elements enqueue */
 linkedListDeque.pushLast(4);
-console.log('元素 4 队尾入队后 linkedListDeque = ');
+console.log('After element 4 enqueues at rear, linkedListDeque = ');
 linkedListDeque.print();
 linkedListDeque.pushFirst(1);
-console.log('元素 1 队首入队后 linkedListDeque = ');
+console.log('After element 1 enqueues at front, linkedListDeque = ');
 linkedListDeque.print();
 
-/* 元素出队 */
+/* Element dequeue */
 const popLast = linkedListDeque.popLast();
-console.log('队尾出队元素 = ' + popLast + '，队尾出队后 linkedListDeque = ');
+console.log('Rear dequeue element = ' + popLast + ', after rear dequeue linkedListDeque = ');
 linkedListDeque.print();
 const popFirst = linkedListDeque.popFirst();
-console.log('队首出队元素 = ' + popFirst + '，队首出队后 linkedListDeque = ');
+console.log('Front dequeue element = ' + popFirst + ', after front dequeue linkedListDeque = ');
 linkedListDeque.print();
 
-/* 获取双向队列的长度 */
+/* Get the length of the double-ended queue */
 const size = linkedListDeque.size();
-console.log('双向队列长度 size = ' + size);
+console.log('Double-ended queue length size = ' + size);
 
-/* 判断双向队列是否为空 */
+/* Check if the double-ended queue is empty */
 const isEmpty = linkedListDeque.isEmpty();
-console.log('双向队列是否为空 = ' + isEmpty);
+console.log('Double-ended queue is empty = ' + isEmpty);

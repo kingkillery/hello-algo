@@ -8,103 +8,103 @@ package chapter_stack_and_queue;
 
 import java.util.*;
 
-/* 基于环形数组实现的双向队列 */
+/* Double-ended queue based on circular array implementation */
 class ArrayDeque {
-    private int[] nums; // 用于存储双向队列元素的数组
-    private int front; // 队首指针，指向队首元素
-    private int queSize; // 双向队列长度
+    private int[] nums; // Array for storing double-ended queue elements
+    private int front; // Front pointer, points to the front of the queue element
+    private int queSize; // Double-ended queue length
 
-    /* 构造方法 */
+    /* Constructor */
     public ArrayDeque(int capacity) {
         this.nums = new int[capacity];
         front = queSize = 0;
     }
 
-    /* 获取双向队列的容量 */
+    /* Get the capacity of the double-ended queue */
     public int capacity() {
         return nums.length;
     }
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     public int size() {
         return queSize;
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     public boolean isEmpty() {
         return queSize == 0;
     }
 
-    /* 计算环形数组索引 */
+    /* Calculate circular array index */
     private int index(int i) {
-        // 通过取余操作实现数组首尾相连
-        // 当 i 越过数组尾部后，回到头部
-        // 当 i 越过数组头部后，回到尾部
+        // Use modulo operation to wrap the array head and tail together
+        // When i passes the tail of the array, return to the head
+        // When i passes the head of the array, return to the tail
         return (i + capacity()) % capacity();
     }
 
-    /* 队首入队 */
+    /* Front of the queue enqueue */
     public void pushFirst(int num) {
         if (queSize == capacity()) {
-            System.out.println("双向队列已满");
+            System.out.println("Double-ended queue is full");
             return;
         }
-        // 队首指针向左移动一位
-        // 通过取余操作实现 front 越过数组头部后回到尾部
+        // Use modulo operation to wrap front around to the tail after passing the head of the array
+        // Add num to the front of the queue
         front = index(front - 1);
-        // 将 num 添加至队首
+        // Add num to front of queue
         nums[front] = num;
         queSize++;
     }
 
-    /* 队尾入队 */
+    /* Rear of the queue enqueue */
     public void pushLast(int num) {
         if (queSize == capacity()) {
-            System.out.println("双向队列已满");
+            System.out.println("Double-ended queue is full");
             return;
         }
-        // 计算队尾指针，指向队尾索引 + 1
+        // Use modulo operation to wrap rear around to the head after passing the tail of the array
         int rear = index(front + queSize);
-        // 将 num 添加至队尾
+        // Front pointer moves one position backward
         nums[rear] = num;
         queSize++;
     }
 
-    /* 队首出队 */
+    /* Rear of the queue dequeue */
     public int popFirst() {
         int num = peekFirst();
-        // 队首指针向后移动一位
+        // Move front pointer backward by one position
         front = index(front + 1);
         queSize--;
         return num;
     }
 
-    /* 队尾出队 */
+    /* Access rear of the queue element */
     public int popLast() {
         int num = peekLast();
         queSize--;
         return num;
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     public int peekFirst() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
         return nums[front];
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     public int peekLast() {
         if (isEmpty())
             throw new IndexOutOfBoundsException();
-        // 计算尾元素索引
+        // Initialize double-ended queue
         int last = index(front + queSize - 1);
         return nums[last];
     }
 
-    /* 返回数组用于打印 */
+    /* Return array for printing */
     public int[] toArray() {
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[index(j)];
@@ -115,37 +115,37 @@ class ArrayDeque {
 
 public class array_deque {
     public static void main(String[] args) {
-        /* 初始化双向队列 */
+        /* Get the length of the double-ended queue */
         ArrayDeque deque = new ArrayDeque(10);
         deque.pushLast(3);
         deque.pushLast(2);
         deque.pushLast(5);
-        System.out.println("双向队列 deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("Double-ended queue deque = " + Arrays.toString(deque.toArray()));
 
-        /* 访问元素 */
+        /* Update element */
         int peekFirst = deque.peekFirst();
-        System.out.println("队首元素 peekFirst = " + peekFirst);
+        System.out.println("Front element peekFirst = " + peekFirst);
         int peekLast = deque.peekLast();
-        System.out.println("队尾元素 peekLast = " + peekLast);
+        System.out.println("Rear element peekLast = " + peekLast);
 
-        /* 元素入队 */
+        /* Elements enqueue */
         deque.pushLast(4);
-        System.out.println("元素 4 队尾入队后 deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("After element 4 enqueues at rear, deque = " + Arrays.toString(deque.toArray()));
         deque.pushFirst(1);
-        System.out.println("元素 1 队首入队后 deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("After element 1 enqueues at front, deque = " + Arrays.toString(deque.toArray()));
 
-        /* 元素出队 */
+        /* Element dequeue */
         int popLast = deque.popLast();
-        System.out.println("队尾出队元素 = " + popLast + "，队尾出队后 deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("Rear dequeue element = " + popLast + ", after rear dequeue, deque = " + Arrays.toString(deque.toArray()));
         int popFirst = deque.popFirst();
-        System.out.println("队首出队元素 = " + popFirst + "，队首出队后 deque = " + Arrays.toString(deque.toArray()));
+        System.out.println("Front dequeue element = " + popFirst + ", after front dequeue, deque = " + Arrays.toString(deque.toArray()));
 
-        /* 获取双向队列的长度 */
+        /* Get the length of the double-ended queue */
         int size = deque.size();
-        System.out.println("双向队列长度 size = " + size);
+        System.out.println("Double-ended queue length size = " + size);
 
-        /* 判断双向队列是否为空 */
+        /* Check if the double-ended queue is empty */
         boolean isEmpty = deque.isEmpty();
-        System.out.println("双向队列是否为空 = " + isEmpty);
+        System.out.println("Double-ended queue is empty = " + isEmpty);
     }
 }

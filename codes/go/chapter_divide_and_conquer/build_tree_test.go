@@ -14,12 +14,12 @@ import (
 func TestBuildTree(t *testing.T) {
 	preorder := []int{3, 9, 2, 1, 7}
 	inorder := []int{9, 3, 1, 2, 7}
-	fmt.Print("前序遍历 = ")
+	fmt.Print("Preorder traversal = ")
 	PrintSlice(preorder)
-	fmt.Print("中序遍历 = ")
+	fmt.Print("Inorder traversal = ")
 	PrintSlice(inorder)
 
 	root := buildTree(preorder, inorder)
-	fmt.Println("构建的二叉树为：")
+	fmt.Println("The constructed binary tree is:")
 	PrintTree(root)
 }

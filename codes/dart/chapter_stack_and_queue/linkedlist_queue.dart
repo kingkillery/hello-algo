@@ -6,61 +6,61 @@
 
 import '../utils/list_node.dart';
 
-/* 基于链表实现的队列 */
+/* Queue based on linked list implementation */
 class LinkedListQueue {
-  ListNode? _front; // 头节点 _front
-  ListNode? _rear; // 尾节点 _rear
-  int _queSize = 0; // 队列长度
+  ListNode? _front; // Head node _front
+  ListNode? _rear; // Tail node _rear
+  int _queSize = 0; // Queue length
 
   LinkedListQueue() {
     _front = null;
     _rear = null;
   }
 
-  /* 获取队列的长度 */
+  /* Get the length of the queue */
   int size() {
     return _queSize;
   }
 
-  /* 判断队列是否为空 */
+  /* Check if the queue is empty */
   bool isEmpty() {
     return _queSize == 0;
   }
 
-  /* 入队 */
+  /* Enqueue */
   void push(int _num) {
-    // 在尾节点后添加 _num
+    // Add _num after tail node
     final node = ListNode(_num);
-    // 如果队列为空，则令头、尾节点都指向该节点
+    // If the queue is empty, make both front and rear point to the node
     if (_front == null) {
       _front = node;
       _rear = node;
     } else {
-      // 如果队列不为空，则将该节点添加到尾节点后
+      // If the queue is not empty, add the node after the tail node
       _rear!.next = node;
       _rear = node;
     }
     _queSize++;
   }
 
-  /* 出队 */
+  /* Dequeue */
   int pop() {
     final int _num = peek();
-    // 删除头节点
+    // Delete head node
     _front = _front!.next;
     _queSize--;
     return _num;
   }
 
-  /* 访问队首元素 */
+  /* Return list for printing */
   int peek() {
     if (_queSize == 0) {
-      throw Exception('队列为空');
+      throw Exception('Queue is empty');
     }
     return _front!.val;
   }
 
-  /* 将链表转化为 Array 并返回 */
+  /* Convert linked list to Array and return */
   List<int> toArray() {
     ListNode? node = _front;
     final List<int> queue = [];
@@ -74,30 +74,30 @@ class LinkedListQueue {
 
 /* Driver Code */
 void main() {
-  /* 初始化队列 */
+  /* Access front of the queue element */
   final queue = LinkedListQueue();
 
-  /* 元素入队 */
+  /* Elements enqueue */
   queue.push(1);
   queue.push(3);
   queue.push(2);
   queue.push(5);
   queue.push(4);
-  print("队列 queue = ${queue.toArray()}");
+  print("Queue queue = ${queue.toArray()}");
 
-  /* 访问队首元素 */
+  /* Return list for printing */
   final int peek = queue.peek();
-  print("队首元素 peek = $peek");
+  print("Front element peek = $peek");
 
-  /* 元素出队 */
+  /* Element dequeue */
   final int pop = queue.pop();
-  print("出队元素 pop = $pop ，出队后 queue = ${queue.toArray()}");
+  print("Dequeue element pop = $pop, after dequeue queue = ${queue.toArray()}");
 
-  /* 获取队列的长度 */
+  /* Get the length of the queue */
   final int size = queue.size();
-  print("队列长度 size = $size");
+  print("Queue length size = $size");
 
-  /* 判断队列是否为空 */
+  /* Check if the queue is empty */
   final bool isEmpty = queue.isEmpty();
-  print("队列是否为空 = $isEmpty");
+  print("Is queue empty = $isEmpty");
 }

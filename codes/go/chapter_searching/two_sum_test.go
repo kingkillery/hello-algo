@@ -15,10 +15,10 @@ func TestTwoSum(t *testing.T) {
 	target := 13
 
 	// ====== Driver Code ======
-	// 方法一：暴力解法
+	// Method 1: Brute-force approach
 	res := twoSumBruteForce(nums, target)
-	fmt.Println("方法一 res =", res)
-	// 方法二：哈希表
+	fmt.Println("Method 1 res =", res)
+	// Method 2: Hash table
 	res = twoSumHashTable(nums, target)
-	fmt.Println("方法二 res =", res)
+	fmt.Println("Method 2 res =", res)
 }

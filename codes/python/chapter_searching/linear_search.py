@@ -12,34 +12,34 @@ from modules import ListNode, list_to_linked_list
 
 
 def linear_search_array(nums: list[int], target: int) -> int:
-    """线性查找（数组）"""
-    # 遍历数组
+    """Linear search (array)"""
+    # Traverse the array
     for i in range(len(nums)):
-        if nums[i] == target:  # 找到目标元素，返回其索引
+        if nums[i] == target:  # Found the target element, return its index
             return i
-    return -1  # 未找到目标元素，返回 -1
+    return -1  # Target element not found, return -1
 
 
 def linear_search_linkedlist(head: ListNode, target: int) -> ListNode | None:
-    """线性查找（链表）"""
-    # 遍历链表
+    """Linear search (linked list)"""
+    # Traverse the linked list
     while head:
-        if head.val == target:  # 找到目标节点，返回之
+        if head.val == target:  # Found the target node, return it
             return head
         head = head.next
-    return None  # 未找到目标节点，返回 None
+    return None  # Target node not found, return None
 
 
 """Driver Code"""
 if __name__ == "__main__":
     target = 3
 
-    # 在数组中执行线性查找
+    # Perform linear search in array
     nums = [1, 5, 3, 2, 4, 7, 5, 9, 10, 8]
     index: int = linear_search_array(nums, target)
-    print("目标元素 3 的索引 =", index)
+    print("Index of target element 3 =", index)
 
-    # 在链表中执行线性查找
+    # Perform linear search in linked list
     head: ListNode = list_to_linked_list(nums)
     node: ListNode | None = linear_search_linkedlist(head, target)
-    print("目标节点值 3 的对应节点对象为", node)
+    print("The corresponding node object for target node value 3 is", node)

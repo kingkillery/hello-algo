@@ -4,22 +4,22 @@
 
 package chapter_greedy
 
-/* 零钱兑换：贪心 */
+/* Coin change: Greedy algorithm */
 func coinChangeGreedy(coins []int, amt int) int {
-	// 假设 coins 列表有序
+	// Assume coins list is sorted
 	i := len(coins) - 1
 	count := 0
-	// 循环进行贪心选择，直到无剩余金额
+	// Loop to make greedy choices until no remaining amount
 	for amt > 0 {
-		// 找到小于且最接近剩余金额的硬币
+		// Find the coin that is less than and closest to the remaining amount
 		for i > 0 && coins[i] > amt {
 			i--
 		}
-		// 选择 coins[i]
+		// Choose coins[i]
 		amt -= coins[i]
 		count++
 	}
-	// 若未找到可行方案，则返回 -1
+	// If no feasible solution is found, return -1
 	if amt != 0 {
 		return -1
 	}

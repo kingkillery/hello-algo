@@ -4,31 +4,31 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* 物品 */
+/* Item */
 class Item {
-  int w; // 物品重量
-  int v; // 物品价值
+  int w; // Item weight
+  int v; // Item value
 
   Item(this.w, this.v);
 }
 
-/* 分数背包：贪心 */
+/* Fractional knapsack: Greedy algorithm */
 double fractionalKnapsack(List<int> wgt, List<int> val, int cap) {
-  // 创建物品列表，包含两个属性：重量、价值
+  // Create item list with two attributes: weight, value
   List<Item> items = List.generate(wgt.length, (i) => Item(wgt[i], val[i]));
-  // 按照单位价值 item.v / item.w 从高到低进行排序
+  // Sort by unit value item.v / item.w from high to low
   items.sort((a, b) => (b.v / b.w).compareTo(a.v / a.w));
-  // 循环贪心选择
+  // Loop for greedy selection
   double res = 0;
   for (Item item in items) {
     if (item.w <= cap) {
-      // 若剩余容量充足，则将当前物品整个装进背包
+      // If remaining capacity is sufficient, put the entire current item into the knapsack
       res += item.v;
       cap -= item.w;
     } else {
-      // 若剩余容量不足，则将当前物品的一部分装进背包
+      // If remaining capacity is insufficient, put part of the current item into the knapsack
       res += item.v / item.w * cap;
-      // 已无剩余容量，因此跳出循环
+      // No remaining capacity, so break out of the loop
       break;
     }
   }
@@ -41,7 +41,7 @@ void main() {
   List<int> val = [50, 120, 150, 210, 240];
   int cap = 50;
 
-  // 贪心算法
+  // Greedy algorithm
   double res = fractionalKnapsack(wgt, val, cap);
-  print("不超过背包容量的最大物品价值为 $res");
+  print("Maximum item value not exceeding knapsack capacity is $res");
 }

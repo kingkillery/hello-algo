@@ -12,18 +12,18 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* 基于邻接表实现的无向图类 */
+/* Undirected graph class based on adjacency list */
 type graphAdjList struct {
-	// 邻接表，key：顶点，value：该顶点的所有邻接顶点
+	// Adjacency list, key: vertex, value: all adjacent vertices of that vertex
 	adjList map[Vertex][]Vertex
 }
 
-/* 构造函数 */
+/* Constructor */
 func newGraphAdjList(edges [][]Vertex) *graphAdjList {
 	g := &graphAdjList{
 		adjList: make(map[Vertex][]Vertex),
 	}
-	// 添加所有顶点和边
+	// Add all vertices and edges
 	for _, edge := range edges {
 		g.addVertex(edge[0])
 		g.addVertex(edge[1])
@@ -32,63 +32,63 @@ func newGraphAdjList(edges [][]Vertex) *graphAdjList {
 	return g
 }
 
-/* 获取顶点数量 */
+/* Get the number of vertices */
 func (g *graphAdjList) size() int {
 	return len(g.adjList)
 }
 
-/* 添加边 */
+/* Add edge */
 func (g *graphAdjList) addEdge(vet1 Vertex, vet2 Vertex) {
 	_, ok1 := g.adjList[vet1]
 	_, ok2 := g.adjList[vet2]
 	if !ok1 || !ok2 || vet1 == vet2 {
 		panic("error")
 	}
-	// 添加边 vet1 - vet2, 添加匿名 struct{},
+	// Add edge vet1 - vet2, add anonymous struct{},
 	g.adjList[vet1] = append(g.adjList[vet1], vet2)
 	g.adjList[vet2] = append(g.adjList[vet2], vet1)
 }
 
-/* 删除边 */
+/* Remove edge */
 func (g *graphAdjList) removeEdge(vet1 Vertex, vet2 Vertex) {
 	_, ok1 := g.adjList[vet1]
 	_, ok2 := g.adjList[vet2]
 	if !ok1 || !ok2 || vet1 == vet2 {
 		panic("error")
 	}
-	// 删除边 vet1 - vet2
+	// Remove edge vet1 - vet2
 	g.adjList[vet1] = DeleteSliceElms(g.adjList[vet1], vet2)
 	g.adjList[vet2] = DeleteSliceElms(g.adjList[vet2], vet1)
 }
 
-/* 添加顶点 */
+/* Add vertex */
 func (g *graphAdjList) addVertex(vet Vertex) {
 	_, ok := g.adjList[vet]
 	if ok {
 		return
 	}
-	// 在邻接表中添加一个新链表
+	// Add a new linked list in the adjacency list
 	g.adjList[vet] = make([]Vertex, 0)
 }
 
-/* 删除顶点 */
+/* Remove vertex */
 func (g *graphAdjList) removeVertex(vet Vertex) {
 	_, ok := g.adjList[vet]
 	if !ok {
 		panic("error")
 	}
-	// 在邻接表中删除顶点 vet 对应的链表
+	// Remove the linked list corresponding to vertex vet in the adjacency list
 	delete(g.adjList, vet)
-	// 遍历其他顶点的链表，删除所有包含 vet 的边
+	// Traverse the linked lists of other vertices and remove all edges containing vet
 	for v, list := range g.adjList {
 		g.adjList[v] = DeleteSliceElms(list, vet)
 	}
 }
 
-/* 打印邻接表 */
+/* Print adjacency list */
 func (g *graphAdjList) print() {
 	var builder strings.Builder
-	fmt.Printf("邻接表 = \n")
+	fmt.Printf("Adjacency list = \n")
 	for k, v := range g.adjList {
 		builder.WriteString("\t\t" + strconv.Itoa(k.Val) + ": ")
 		for _, vet := range v {
