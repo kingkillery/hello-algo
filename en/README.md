@@ -40,7 +40,7 @@
 <p align="center">
   English
   ｜
-  <a href="https://github.com/krahets/hello-algo/blob/main/ja/README.md">日本語</a>
+  <a href="https://github.com/krahets/hello-algo/blob/main/ja/README.md">Japanese</a>
   ｜
   <a href="https://github.com/krahets/hello-algo/blob/main/ru/README.md">Русский</a>
 </p>

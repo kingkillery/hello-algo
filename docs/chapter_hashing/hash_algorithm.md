@@ -128,13 +128,13 @@ We know that the keys in a hash table can be of various data types such as integ
     hash_dec = hash(dec)
     # Hash value of decimal 3.14159 is 326484311674566659
 
-    str = "Hello 算法"
+    str = "Hello algo"
     hash_str = hash(str)
-    # Hash value of string "Hello 算法" is 4617003410720528961
+    # Hash value of string "Hello algo" is 4617003410720528961
 
-    tup = (12836, "小哈")
+    tup = (12836, "Xiao Ha")
     hash_tup = hash(tup)
-    # Hash value of tuple (12836, '小哈') is 1029005403108185979
+    # Hash value of tuple (12836, 'Xiao Ha') is 1029005403108185979
 
     obj = ListNode(0)
     hash_obj = hash(obj)
@@ -156,9 +156,9 @@ We know that the keys in a hash table can be of various data types such as integ
     size_t hashDec = hash<double>()(dec);
     // Hash value of decimal 3.14159 is 4614256650576692846
 
-    string str = "Hello 算法";
+    string str = "Hello algo";
     size_t hashStr = hash<string>()(str);
-    // Hash value of string "Hello 算法" is 15466937326284535026
+    // Hash value of string "Hello algo" is 15466937326284535026
 
     // In C++, built-in std::hash() only provides hash values for basic data types
     // Hash values for arrays and objects need to be implemented separately
@@ -179,13 +179,13 @@ We know that the keys in a hash table can be of various data types such as integ
     int hashDec = Double.hashCode(dec);
     // Hash value of decimal 3.14159 is -1340954729
 
-    String str = "Hello 算法";
+    String str = "Hello algo";
     int hashStr = str.hashCode();
-    // Hash value of string "Hello 算法" is -727081396
+    // Hash value of string "Hello algo" is -727081396
 
-    Object[] arr = { 12836, "小哈" };
+    Object[] arr = { 12836, "Xiao Ha" };
     int hashTup = Arrays.hashCode(arr);
-    // Hash value of array [12836, 小哈] is 1151158
+    // Hash value of array [12836, Xiao Ha] is 1151158
 
     ListNode obj = new ListNode(0);
     int hashObj = obj.hashCode();
@@ -207,13 +207,13 @@ We know that the keys in a hash table can be of various data types such as integ
     int hashDec = dec.GetHashCode();
     // Hash value of decimal 3.14159 is -1340954729;
 
-    string str = "Hello 算法";
+    string str = "Hello algo";
     int hashStr = str.GetHashCode();
-    // Hash value of string "Hello 算法" is -586107568;
+    // Hash value of string "Hello algo" is -586107568;
 
-    object[] arr = [12836, "小哈"];
+    object[] arr = [12836, "Xiao Ha"];
     int hashTup = arr.GetHashCode();
-    // Hash value of array [12836, 小哈] is 42931033;
+    // Hash value of array [12836, Xiao Ha] is 42931033;
 
     ListNode obj = new(0);
     int hashObj = obj.GetHashCode();
@@ -241,13 +241,13 @@ We know that the keys in a hash table can be of various data types such as integ
     let hashDec = dec.hashValue
     // Hash value of decimal 3.14159 is -2465384235396674631
 
-    let str = "Hello 算法"
+    let str = "Hello algo"
     let hashStr = str.hashValue
-    // Hash value of string "Hello 算法" is -7850626797806988787
+    // Hash value of string "Hello algo" is -7850626797806988787
 
-    let arr = [AnyHashable(12836), AnyHashable("小哈")]
+    let arr = [AnyHashable(12836), AnyHashable("Xiao Ha")]
     let hashTup = arr.hashValue
-    // Hash value of array [AnyHashable(12836), AnyHashable("小哈")] is -2308633508154532996
+    // Hash value of array [AnyHashable(12836), AnyHashable("Xiao Ha")] is -2308633508154532996
 
     let obj = ListNode(x: 0)
     let hashObj = obj.hashValue
@@ -281,13 +281,13 @@ We know that the keys in a hash table can be of various data types such as integ
     int hashDec = dec.hashCode;
     // Hash value of decimal 3.14159 is 2570631074981783
 
-    String str = "Hello 算法";
+    String str = "Hello algo";
     int hashStr = str.hashCode;
-    // Hash value of string "Hello 算法" is 468167534
+    // Hash value of string "Hello algo" is 468167534
 
-    List arr = [12836, "小哈"];
+    List arr = [12836, "Xiao Ha"];
     int hashArr = arr.hashCode;
-    // Hash value of array [12836, 小哈] is 976512528
+    // Hash value of array [12836, Xiao Ha] is 976512528
 
     ListNode obj = new ListNode(0);
     int hashObj = obj.hashCode;
@@ -318,17 +318,17 @@ We know that the keys in a hash table can be of various data types such as integ
     let hash_dec = dec_hasher.finish();
     // Hash value of decimal 3.14159 is 2566941990314602357
 
-    let str = "Hello 算法";
+    let str = "Hello algo";
     let mut str_hasher = DefaultHasher::new();
     str.hash(&mut str_hasher);
     let hash_str = str_hasher.finish();
-    // Hash value of string "Hello 算法" is 16092673739211250988
+    // Hash value of string "Hello algo" is 16092673739211250988
 
-    let arr = (&12836, &"小哈");
+    let arr = (&12836, &"Xiao Ha");
     let mut tup_hasher = DefaultHasher::new();
     arr.hash(&mut tup_hasher);
     let hash_tup = tup_hasher.finish();
-    // Hash value of tuple (12836, "小哈") is 1885128010422702749
+    // Hash value of tuple (12836, "Xiao Ha") is 1885128010422702749
 
     let node = ListNode::new(42);
     let mut hasher = DefaultHasher::new();
@@ -358,13 +358,13 @@ We know that the keys in a hash table can be of various data types such as integ
     val hashDec = dec.hashCode()
     // Hash value of decimal 3.14159 is -1340954729
 
-    val str = "Hello 算法"
+    val str = "Hello algo"
     val hashStr = str.hashCode()
-    // Hash value of string "Hello 算法" is -727081396
+    // Hash value of string "Hello algo" is -727081396
 
-    val arr = arrayOf<Any>(12836, "小哈")
+    val arr = arrayOf<Any>(12836, "Xiao Ha")
     val hashTup = arr.hashCode()
-    // Hash value of array [12836, 小哈] is 189568618
+    // Hash value of array [12836, Xiao Ha] is 189568618
 
     val obj = ListNode(0)
     val hashObj = obj.hashCode()
@@ -386,13 +386,13 @@ We know that the keys in a hash table can be of various data types such as integ
     hash_dec = dec.hash
     # Hash value of decimal 3.14159 is -1479186995943067893
 
-    str = "Hello 算法"
+    str = "Hello algo"
     hash_str = str.hash
-    # Hash value of string "Hello 算法" is -4075943250025831763
+    # Hash value of string "Hello algo" is -4075943250025831763
 
-    tup = [12836, '小哈']
+    tup = [12836, 'Xiao Ha']
     hash_tup = tup.hash
-    # Hash value of tuple (12836, '小哈') is 1999544809202288822
+    # Hash value of tuple (12836, 'Xiao Ha') is 1999544809202288822
 
     obj = ListNode.new(0)
     hash_obj = obj.hash
