@@ -7,31 +7,31 @@
 import 'dart:collection';
 
 void main() {
-  /* 初始化队列 */
-  // 在 Dart 中，一般将双向队列类 Queue 看作队列使用
+  /* Access front of the queue element */
+  // In Dart, generally use Queue class as queue
   final Queue<int> queue = Queue();
 
-  /* 元素入队 */
+  /* Elements enqueue */
   queue.add(1);
   queue.add(3);
   queue.add(2);
   queue.add(5);
   queue.add(4);
-  print("队列 queue = $queue");
+  print("Queue queue = $queue");
 
-  /* 访问队首元素 */
+  /* Return list for printing */
   final int peek = queue.first;
-  print("队首元素 peek = $peek");
+  print("Front element peek = $peek");
 
-  /* 元素出队 */
+  /* Element dequeue */
   final int pop = queue.removeFirst();
-  print("出队元素 pop = $pop ，出队后 queue = $queue");
+  print("Dequeue element pop = $pop, after dequeue queue = $queue");
 
-  /* 获取队列长度 */
+  /* Get queue length */
   final int size = queue.length;
-  print("队列长度 size = $size");
+  print("Queue length size = $size");
 
-  /* 判断队列是否为空 */
+  /* Check if the queue is empty */
   final bool isEmpty = queue.isEmpty;
-  print("队列是否为空 = $isEmpty");
+  print("Is queue empty = $isEmpty");
 }

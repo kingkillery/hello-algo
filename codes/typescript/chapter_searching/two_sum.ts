@@ -4,10 +4,10 @@
  * Author: gyt95 (gytkwan@gmail.com)
  */
 
-/* 方法一：暴力枚举 */
+/* Method 1: Brute force enumeration */
 function twoSumBruteForce(nums: number[], target: number): number[] {
     const n = nums.length;
-    // 两层循环，时间复杂度为 O(n^2)
+    // Two nested loops, time complexity is O(n^2)
     for (let i = 0; i < n; i++) {
         for (let j = i + 1; j < n; j++) {
             if (nums[i] + nums[j] === target) {
@@ -18,11 +18,11 @@ function twoSumBruteForce(nums: number[], target: number): number[] {
     return [];
 }
 
-/* 方法二：辅助哈希表 */
+/* Method 2: Auxiliary hash table */
 function twoSumHashTable(nums: number[], target: number): number[] {
-    // 辅助哈希表，空间复杂度为 O(n)
+    // Auxiliary hash table, space complexity is O(n)
     let m: Map<number, number> = new Map();
-    // 单层循环，时间复杂度为 O(n)
+    // Single loop, time complexity is O(n)
     for (let i = 0; i < nums.length; i++) {
         let index = m.get(target - nums[i]);
         if (index !== undefined) {
@@ -35,15 +35,15 @@ function twoSumHashTable(nums: number[], target: number): number[] {
 }
 
 /* Driver Code */
-// 方法一
+// Method 1
 const nums = [2, 7, 11, 15],
     target = 13;
 
 let res = twoSumBruteForce(nums, target);
-console.log('方法一 res = ', res);
+console.log('Method 1 res = ', res);
 
-// 方法二
+// Method 2
 res = twoSumHashTable(nums, target);
-console.log('方法二 res = ', res);
+console.log('Method 2 res = ', res);
 
 export {};

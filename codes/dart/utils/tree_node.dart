@@ -4,18 +4,18 @@
  * Author: Jefferson (JeffersonHuang77@gmail.com)
  */
 
-/* 二叉树节点类 */
+/* Binary tree node class */
 class TreeNode {
-  int val; // 节点值
-  int height; // 节点高度
-  TreeNode? left; // 左子节点引用
-  TreeNode? right; // 右子节点引用
+  int val; // Node value
+  int height; // Node height
+  TreeNode? left; // Reference to left child node
+  TreeNode? right; // Reference to right child node
 
-  /* 构造方法 */
+  /* Constructor */
   TreeNode(this.val, [this.height = 0, this.left, this.right]);
 }
 
-/* 将列表反序列化为二叉树：递归 */
+/* Deserialize a list into a binary tree: recursion */
 TreeNode? listToTreeDFS(List<int?> arr, int i) {
   if (i < 0 || i >= arr.length || arr[i] == null) {
     return null;
@@ -26,12 +26,12 @@ TreeNode? listToTreeDFS(List<int?> arr, int i) {
   return root;
 }
 
-/* 将列表反序列化为二叉树 */
+/* Deserialize a list into a binary tree */
 TreeNode? listToTree(List<int?> arr) {
   return listToTreeDFS(arr, 0);
 }
 
-/* 将二叉树序列化为列表：递归 */
+/* Serialize a binary tree into a list: recursion */
 void treeToListDFS(TreeNode? root, int i, List<int?> res) {
   if (root == null) return;
   while (i >= res.length) {
@@ -42,7 +42,7 @@ void treeToListDFS(TreeNode? root, int i, List<int?> res) {
   treeToListDFS(root.right, 2 * i + 2, res);
 }
 
-/* 将二叉树序列化为列表 */
+/* Serialize a binary tree into a list */
 List<int?> treeToList(TreeNode? root) {
   List<int?> res = [];
   treeToListDFS(root, 0, res);

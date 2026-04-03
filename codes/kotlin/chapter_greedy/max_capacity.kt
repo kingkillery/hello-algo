@@ -9,19 +9,19 @@ package chapter_greedy
 import kotlin.math.max
 import kotlin.math.min
 
-/* 最大容量：贪心 */
+/* Max capacity: Greedy algorithm */
 fun maxCapacity(ht: IntArray): Int {
-    // 初始化 i, j，使其分列数组两端
+    // Initialize i, j to be at both ends of the array
     var i = 0
     var j = ht.size - 1
-    // 初始最大容量为 0
+    // Initial max capacity is 0
     var res = 0
-    // 循环贪心选择，直至两板相遇
+    // Loop for greedy selection until the two boards meet
     while (i < j) {
-        // 更新最大容量
+        // Update max capacity
         val cap = min(ht[i], ht[j]) * (j - i)
         res = max(res, cap)
-        // 向内移动短板
+        // Move the shorter board inward
         if (ht[i] < ht[j]) {
             i++
         } else {
@@ -35,7 +35,7 @@ fun maxCapacity(ht: IntArray): Int {
 fun main() {
     val ht = intArrayOf(3, 8, 5, 2, 7, 7, 3, 4)
 
-    // 贪心算法
+    // Greedy algorithm
     val res = maxCapacity(ht)
-    println("最大容量为 $res")
+    println("Maximum capacity is $res")
 }

@@ -7,11 +7,11 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 require_relative '../utils/tree_node'
 require_relative '../utils/print_util'
 
-### 前序遍历：例题一 ###
+### Pre-order traversal: example 1 ###
 def pre_order(root)
   return unless root
 
-  # 记录解
+  # Record solution
   $res << root if root.val == 7
 
   pre_order(root.left)
@@ -21,13 +21,13 @@ end
 ### Driver Code ###
 if __FILE__ == $0
   root = arr_to_tree([1, 7, 3, 4, 5, 6, 7])
-  puts "\n初始化二叉树"
+  puts "\nInitialize binary tree"
   print_tree(root)
 
-  # 前序遍历
+  # Preorder traversal
   $res = []
   pre_order(root)
 
-  puts "\n输出所有值为 7 的节点"
+  puts "\nOutput all nodes with value 7"
   p $res.map { |node| node.val }
 end

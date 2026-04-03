@@ -8,31 +8,31 @@
 #include <stdlib.h>
 #include <string.h>
 
-// 假设 val 最大长度为 100
+// Assume max val length is 100
 #define MAX_SIZE 100
 
-/* 键值对 */
+/* Key-value pair */
 typedef struct {
     int key;
     char val[MAX_SIZE];
 } Pair;
 
-/* 链表节点 */
+/* Linked list node */
 typedef struct Node {
     Pair *pair;
     struct Node *next;
 } Node;
 
-/* 链式地址哈希表 */
+/* Hash table with separate chaining */
 typedef struct {
-    int size;         // 键值对数量
-    int capacity;     // 哈希表容量
-    double loadThres; // 触发扩容的负载因子阈值
-    int extendRatio;  // 扩容倍数
-    Node **buckets;   // 桶数组
+    int size;         // Number of key-value pairs
+    int capacity;     // Hash table capacity
+    double loadThres; // Load factor threshold for triggering expansion
+    int extendRatio;  // Expansion multiplier
+    Node **buckets;   // Bucket array
 } HashMapChaining;
 
-/* 构造函数 */
+/* Constructor */
 HashMapChaining *newHashMapChaining() {
     HashMapChaining *hashMap = (HashMapChaining *)malloc(sizeof(HashMapChaining));
     hashMap->size = 0;
@@ -46,7 +46,7 @@ HashMapChaining *newHashMapChaining() {
     return hashMap;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delHashMapChaining(HashMapChaining *hashMap) {
     for (int i = 0; i < hashMap->capacity; i++) {
         Node *cur = hashMap->buckets[i];
@@ -61,20 +61,20 @@ void delHashMapChaining(HashMapChaining *hashMap) {
     free(hashMap);
 }
 
-/* 哈希函数 */
+/* Hash function */
 int hashFunc(HashMapChaining *hashMap, int key) {
     return key % hashMap->capacity;
 }
 
-/* 负载因子 */
+/* Load factor */
 double loadFactor(HashMapChaining *hashMap) {
     return (double)hashMap->size / (double)hashMap->capacity;
 }
 
-/* 查询操作 */
+/* Query operation */
 char *get(HashMapChaining *hashMap, int key) {
     int index = hashFunc(hashMap, key);
-    // 遍历桶，若找到 key ，则返回对应 val
+    // Traverse bucket, if key is found, return corresponding val
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
@@ -82,32 +82,32 @@ char *get(HashMapChaining *hashMap, int key) {
         }
         cur = cur->next;
     }
-    return ""; // 若未找到 key ，则返回空字符串
+    return ""; // Return empty string if key not found
 }
 
-/* 添加操作 */
+/* Add operation */
 void put(HashMapChaining *hashMap, int key, const char *val);
 
-/* 扩容哈希表 */
+/* Expand hash table */
 void extend(HashMapChaining *hashMap) {
-    // 暂存原哈希表
+    // Temporarily store the original hash table
     int oldCapacity = hashMap->capacity;
     Node **oldBuckets = hashMap->buckets;
-    // 初始化扩容后的新哈希表
+    // Initialize expanded new hash table
     hashMap->capacity *= hashMap->extendRatio;
     hashMap->buckets = (Node **)malloc(hashMap->capacity * sizeof(Node *));
     for (int i = 0; i < hashMap->capacity; i++) {
         hashMap->buckets[i] = NULL;
     }
     hashMap->size = 0;
-    // 将键值对从原哈希表搬运至新哈希表
+    // Move key-value pairs from original hash table to new hash table
     for (int i = 0; i < oldCapacity; i++) {
         Node *cur = oldBuckets[i];
         while (cur) {
             put(hashMap, cur->pair->key, cur->pair->val);
             Node *temp = cur;
             cur = cur->next;
-            // 释放内存
+            // Free memory
             free(temp->pair);
             free(temp);
         }
@@ -116,23 +116,23 @@ void extend(HashMapChaining *hashMap) {
     free(oldBuckets);
 }
 
-/* 添加操作 */
+/* Add operation */
 void put(HashMapChaining *hashMap, int key, const char *val) {
-    // 当负载因子超过阈值时，执行扩容
+    // When load factor exceeds threshold, perform expansion
     if (loadFactor(hashMap) > hashMap->loadThres) {
         extend(hashMap);
     }
     int index = hashFunc(hashMap, key);
-    // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+    // Traverse bucket, if specified key is encountered, update corresponding val and return
     Node *cur = hashMap->buckets[index];
     while (cur) {
         if (cur->pair->key == key) {
-            strcpy(cur->pair->val, val); // 若遇到指定 key ，则更新对应 val 并返回
+            strcpy(cur->pair->val, val); // If specified key is found, update corresponding val and return
             return;
         }
         cur = cur->next;
     }
-    // 若无该 key ，则将键值对添加至链表头部
+    // If key not found, add key-value pair to list head
     Pair *newPair = (Pair *)malloc(sizeof(Pair));
     newPair->key = key;
     strcpy(newPair->val, val);
@@ -143,20 +143,20 @@ void put(HashMapChaining *hashMap, int key, const char *val) {
     hashMap->size++;
 }
 
-/* 删除操作 */
+/* Remove operation */
 void removeItem(HashMapChaining *hashMap, int key) {
     int index = hashFunc(hashMap, key);
     Node *cur = hashMap->buckets[index];
     Node *pre = NULL;
     while (cur) {
         if (cur->pair->key == key) {
-            // 从中删除键值对
+            // Remove key-value pair from it
             if (pre) {
                 pre->next = cur->next;
             } else {
                 hashMap->buckets[index] = cur->next;
             }
-            // 释放内存
+            // Free memory
             free(cur->pair);
             free(cur);
             hashMap->size--;
@@ -167,7 +167,7 @@ void removeItem(HashMapChaining *hashMap, int key) {
     }
 }
 
-/* 打印哈希表 */
+/* Print hash table */
 void print(HashMapChaining *hashMap) {
     for (int i = 0; i < hashMap->capacity; i++) {
         Node *cur = hashMap->buckets[i];
@@ -182,31 +182,31 @@ void print(HashMapChaining *hashMap) {
 
 /* Driver Code */
 int main() {
-    /* 初始化哈希表 */
+    /* Initialize hash table */
     HashMapChaining *hashMap = newHashMapChaining();
 
-    /* 添加操作 */
-    // 在哈希表中添加键值对 (key, value)
-    put(hashMap, 12836, "小哈");
-    put(hashMap, 15937, "小啰");
-    put(hashMap, 16750, "小算");
-    put(hashMap, 13276, "小法");
-    put(hashMap, 10583, "小鸭");
-    printf("\n添加完成后，哈希表为\nKey -> Value\n");
+    /* Add operation */
+    // Add key-value pair (key, value) to the hash table
+    put(hashMap, 12836, "Xiao Ha");
+    put(hashMap, 15937, "Xiao Luo");
+    put(hashMap, 16750, "Xiao Suan");
+    put(hashMap, 13276, "Xiao Fa");
+    put(hashMap, 10583, "Xiao Ya");
+    printf("\nAfter addition, hash table is\nKey -> Value\n");
     print(hashMap);
 
-    /* 查询操作 */
-    // 向哈希表中输入键 key ，得到值 value
+    /* Query operation */
+    // Input key into hash table to get value
     char *name = get(hashMap, 13276);
-    printf("\n输入学号 13276 ，查询到姓名 %s\n", name);
+    printf("\nInput student ID 13276, found name %s\n", name);
 
-    /* 删除操作 */
-    // 在哈希表中删除键值对 (key, value)
+    /* Remove operation */
+    // Remove key-value pair (key, value) from hash table
     removeItem(hashMap, 12836);
-    printf("\n删除学号 12836 后，哈希表为\nKey -> Value\n");
+    printf("\nAfter deleting student ID 12836, hash table is\nKey -> Value\n");
     print(hashMap);
 
-    /* 释放哈希表空间 */
+    /* Free hash table space */
     delHashMapChaining(hashMap);
 
     return 0;

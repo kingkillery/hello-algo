@@ -10,7 +10,7 @@ import java.util.*
 
 class Trunk(var prev: Trunk?, var str: String)
 
-/* 打印矩阵（Array） */
+/* Print matrix (Array) */
 fun <T> printMatrix(matrix: Array<Array<T>>) {
     println("[")
     for (row in matrix) {
@@ -19,7 +19,7 @@ fun <T> printMatrix(matrix: Array<Array<T>>) {
     println("]")
 }
 
-/* 打印矩阵（List） */
+/* Print matrix (List) */
 fun <T> printMatrix(matrix: MutableList<MutableList<T>>) {
     println("[")
     for (row in matrix) {
@@ -28,7 +28,7 @@ fun <T> printMatrix(matrix: MutableList<MutableList<T>>) {
     println("]")
 }
 
-/* 打印链表 */
+/* Print linked list */
 fun printLinkedList(h: ListNode?) {
     var head = h
     val list = mutableListOf<String>()
@@ -39,13 +39,13 @@ fun printLinkedList(h: ListNode?) {
     println(list.joinToString(separator = " -> "))
 }
 
-/* 打印二叉树 */
+/* Print binary tree */
 fun printTree(root: TreeNode?) {
     printTree(root, null, false)
 }
 
 /**
- * 打印二叉树
+ * Print binary tree
  * This tree printer is borrowed from TECHIE DELIGHT
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
@@ -88,20 +88,20 @@ fun showTrunks(p: Trunk?) {
     print(p.str)
 }
 
-/* 打印哈希表 */
+/* Print hash table */
 fun <K, V> printHashMap(map: Map<K, V>) {
     for ((key, value) in map) {
         println("${key.toString()} -> $value")
     }
 }
 
-/* 打印堆 */
+/* Print heap */
 fun printHeap(queue: Queue<Int>?) {
     val list = mutableListOf<Int?>()
     queue?.let { list.addAll(it) }
-    print("堆的数组表示：")
+    print("Heap array representation:")
     println(list)
-    println("堆的树状表示：")
+    println("Heap tree representation:")
     val root = TreeNode.listToTree(list)
     printTree(root)
 }

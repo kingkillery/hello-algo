@@ -6,7 +6,7 @@
 
 #include "../utils/common.h"
 
-// 假设路径和结果长度不超过 100
+// Assume path and result length not exceeding 100
 #define MAX_SIZE 100
 #define MAX_RES_SIZE 100
 
@@ -14,16 +14,16 @@ TreeNode *path[MAX_SIZE];
 TreeNode *res[MAX_RES_SIZE][MAX_SIZE];
 int pathSize = 0, resSize = 0;
 
-/* 前序遍历：例题三 */
+/* Preorder traversal: Example 3 */
 void preOrder(TreeNode *root) {
-    // 剪枝
+    // Pruning
     if (root == NULL || root->val == 3) {
         return;
     }
-    // 尝试
+    // Attempt
     path[pathSize++] = root;
     if (root->val == 7) {
-        // 记录解
+        // Record solution
         for (int i = 0; i < pathSize; i++) {
             res[resSize][i] = path[i];
         }
@@ -31,7 +31,7 @@ void preOrder(TreeNode *root) {
     }
     preOrder(root->left);
     preOrder(root->right);
-    // 回退
+    // Backtrack
     pathSize--;
 }
 
@@ -39,13 +39,13 @@ void preOrder(TreeNode *root) {
 int main() {
     int arr[] = {1, 7, 3, 4, 5, 6, 7};
     TreeNode *root = arrayToTree(arr, sizeof(arr) / sizeof(arr[0]));
-    printf("\n初始化二叉树\n");
+    printf("\nInitialize binary tree\n");
     printTree(root);
 
-    // 前序遍历
+    // Preorder traversal
     preOrder(root);
 
-    printf("\n输出所有根节点到节点 7 的路径，要求路径中不包含值为 3 的节点\n");
+    printf("\nOutput all paths from root to node 7, excluding nodes with value 3\n");
     for (int i = 0; i < resSize; ++i) {
         int *vals = malloc(MAX_SIZE * sizeof(int));
         int size = 0;
@@ -56,7 +56,7 @@ int main() {
         free(vals);
     }
 
-    // 释放内存
+    // Free memory
     freeMemoryTree(root);
     return 0;
 }

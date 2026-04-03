@@ -6,96 +6,96 @@
 
 package chapter_stack_and_queue
 
-/* 基于环形数组实现的双向队列 */
-/* 构造方法 */
+/* Double-ended queue based on circular array implementation */
+/* Constructor */
 class ArrayDeque(capacity: Int) {
-    private var nums: IntArray = IntArray(capacity) // 用于存储双向队列元素的数组
-    private var front: Int = 0 // 队首指针，指向队首元素
-    private var queSize: Int = 0 // 双向队列长度
+    private var nums: IntArray = IntArray(capacity) // Array for storing double-ended queue elements
+    private var front: Int = 0 // Front pointer, points to the front of the queue element
+    private var queSize: Int = 0 // Double-ended queue length
 
-    /* 获取双向队列的容量 */
+    /* Get the capacity of the double-ended queue */
     fun capacity(): Int {
         return nums.size
     }
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     fun size(): Int {
         return queSize
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     fun isEmpty(): Boolean {
         return queSize == 0
     }
 
-    /* 计算环形数组索引 */
+    /* Calculate circular array index */
     private fun index(i: Int): Int {
-        // 通过取余操作实现数组首尾相连
-        // 当 i 越过数组尾部后，回到头部
-        // 当 i 越过数组头部后，回到尾部
+        // Use modulo operation to wrap the array head and tail together
+        // When i passes the tail of the array, return to the head
+        // When i passes the head of the array, return to the tail
         return (i + capacity()) % capacity()
     }
 
-    /* 队首入队 */
+    /* Front of the queue enqueue */
     fun pushFirst(num: Int) {
         if (queSize == capacity()) {
-            println("双向队列已满")
+            println("Double-ended queue is full")
             return
         }
-        // 队首指针向左移动一位
-        // 通过取余操作实现 front 越过数组头部后回到尾部
+        // Use modulo operation to wrap front around to the tail after passing the head of the array
+        // Add num to the front of the queue
         front = index(front - 1)
-        // 将 num 添加至队首
+        // Add num to front of queue
         nums[front] = num
         queSize++
     }
 
-    /* 队尾入队 */
+    /* Rear of the queue enqueue */
     fun pushLast(num: Int) {
         if (queSize == capacity()) {
-            println("双向队列已满")
+            println("Double-ended queue is full")
             return
         }
-        // 计算队尾指针，指向队尾索引 + 1
+        // Use modulo operation to wrap rear around to the head after passing the tail of the array
         val rear = index(front + queSize)
-        // 将 num 添加至队尾
+        // Front pointer moves one position backward
         nums[rear] = num
         queSize++
     }
 
-    /* 队首出队 */
+    /* Rear of the queue dequeue */
     fun popFirst(): Int {
         val num = peekFirst()
-        // 队首指针向后移动一位
+        // Move front pointer backward by one position
         front = index(front + 1)
         queSize--
         return num
     }
 
-    /* 队尾出队 */
+    /* Access rear of the queue element */
     fun popLast(): Int {
         val num = peekLast()
         queSize--
         return num
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     fun peekFirst(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return nums[front]
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     fun peekLast(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
-        // 计算尾元素索引
+        // Initialize double-ended queue
         val last = index(front + queSize - 1)
         return nums[last]
     }
 
-    /* 返回数组用于打印 */
+    /* Return array for printing */
     fun toArray(): IntArray {
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         val res = IntArray(queSize)
         var i = 0
         var j = front
@@ -110,36 +110,36 @@ class ArrayDeque(capacity: Int) {
 
 /* Driver Code */
 fun main() {
-    /* 初始化双向队列 */
+    /* Get the length of the double-ended queue */
     val deque = ArrayDeque(10)
     deque.pushLast(3)
     deque.pushLast(2)
     deque.pushLast(5)
-    println("双向队列 deque = ${deque.toArray().contentToString()}")
+    println("Deque deque = ${deque.toArray().contentToString()}")
 
-    /* 访问元素 */
+    /* Update element */
     val peekFirst = deque.peekFirst()
-    println("队首元素 peekFirst = $peekFirst")
+    println("Front element peekFirst = $peekFirst")
     val peekLast = deque.peekLast()
-    println("队尾元素 peekLast = $peekLast")
+    println("Rear element peekLast = $peekLast")
 
-    /* 元素入队 */
+    /* Elements enqueue */
     deque.pushLast(4)
-    println("元素 4 队尾入队后 deque = ${deque.toArray().contentToString()}")
+    println("After element 4 enqueues at rear, deque = ${deque.toArray().contentToString()}")
     deque.pushFirst(1)
-    println("元素 1 队首入队后 deque = ${deque.toArray().contentToString()}")
+    println("After element 1 enqueues at front, deque = ${deque.toArray().contentToString()}")
 
-    /* 元素出队 */
+    /* Element dequeue */
     val popLast = deque.popLast()
-    println("队尾出队元素 = ${popLast}，队尾出队后 deque = ${deque.toArray().contentToString()}")
+    println("Dequeue rear element = ${popLast}, after rear dequeue deque = ${deque.toArray().contentToString()}")
     val popFirst = deque.popFirst()
-    println("队首出队元素 = ${popFirst}，队首出队后 deque = ${deque.toArray().contentToString()}")
+    println("Dequeue front element = ${popFirst}, after front dequeue deque = ${deque.toArray().contentToString()}")
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     val size = deque.size()
-    println("双向队列长度 size = $size")
+    println("Deque length size = $size")
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     val isEmpty = deque.isEmpty()
-    println("双向队列是否为空 = $isEmpty")
+    println("Is deque empty = $isEmpty")
 }

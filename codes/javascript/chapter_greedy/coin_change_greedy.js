@@ -4,45 +4,45 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 零钱兑换：贪心 */
+/* Coin change: Greedy algorithm */
 function coinChangeGreedy(coins, amt) {
-    // 假设 coins 数组有序
+    // Assume coins array is sorted
     let i = coins.length - 1;
     let count = 0;
-    // 循环进行贪心选择，直到无剩余金额
+    // Loop to make greedy choices until no remaining amount
     while (amt > 0) {
-        // 找到小于且最接近剩余金额的硬币
+        // Find the coin that is less than and closest to the remaining amount
         while (i > 0 && coins[i] > amt) {
             i--;
         }
-        // 选择 coins[i]
+        // Choose coins[i]
         amt -= coins[i];
         count++;
     }
-    // 若未找到可行方案，则返回 -1
+    // If no feasible solution is found, return -1
     return amt === 0 ? count : -1;
 }
 
 /* Driver Code */
-// 贪心：能够保证找到全局最优解
+// Greedy algorithm: Can guarantee finding the global optimal solution
 let coins = [1, 5, 10, 20, 50, 100];
 let amt = 186;
 let res = coinChangeGreedy(coins, amt);
 console.log(`\ncoins = ${coins}, amt = ${amt}`);
-console.log(`凑到 ${amt} 所需的最少硬币数量为 ${res}`);
+console.log(`Minimum coins needed to make ${amt} is ${res}`);
 
-// 贪心：无法保证找到全局最优解
+// Greedy algorithm: Cannot guarantee finding the global optimal solution
 coins = [1, 20, 50];
 amt = 60;
 res = coinChangeGreedy(coins, amt);
 console.log(`\ncoins = ${coins}, amt = ${amt}`);
-console.log(`凑到 ${amt} 所需的最少硬币数量为 ${res}`);
-console.log('实际上需要的最少数量为 3 ，即 20 + 20 + 20');
+console.log(`Minimum coins needed to make ${amt} is ${res}`);
+console.log('Actually the minimum number needed is 3, i.e., 20 + 20 + 20');
 
-// 贪心：无法保证找到全局最优解
+// Greedy algorithm: Cannot guarantee finding the global optimal solution
 coins = [1, 49, 50];
 amt = 98;
 res = coinChangeGreedy(coins, amt);
 console.log(`\ncoins = ${coins}, amt = ${amt}`);
-console.log(`凑到 ${amt} 所需的最少硬币数量为 ${res}`);
-console.log('实际上需要的最少数量为 2 ，即 49 + 49');
+console.log(`Minimum coins needed to make ${amt} is ${res}`);
+console.log('Actually the minimum number needed is 2, i.e., 49 + 49');

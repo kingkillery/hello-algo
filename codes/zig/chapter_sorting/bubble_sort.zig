@@ -5,16 +5,16 @@
 const std = @import("std");
 const inc = @import("include");
 
-// 冒泡排序
+// Bubble sort
 fn bubbleSort(nums: []i32) void {
-    // 外循环：未排序区间为 [0, i]
+    // Outer loop: unsorted interval is [0, i]
     var i: usize = nums.len - 1;
     while (i > 0) : (i -= 1) {
         var j: usize = 0;
-        // 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+        // Inner loop: swap the largest element in the unsorted interval [0, i] to the rightmost end of the interval
         while (j < i) : (j += 1) {
             if (nums[j] > nums[j + 1]) {
-                // 交换 nums[j] 与 nums[j + 1]
+                // Swap nums[j] and nums[j + 1]
                 var tmp = nums[j];
                 nums[j] = nums[j + 1];
                 nums[j + 1] = tmp;
@@ -23,24 +23,24 @@ fn bubbleSort(nums: []i32) void {
     }
 }
 
-// 冒泡排序（标志优化）
+// Bubble sort (flag optimization)
 fn bubbleSortWithFlag(nums: []i32) void {
-    // 外循环：未排序区间为 [0, i]
+    // Outer loop: unsorted interval is [0, i]
     var i: usize = nums.len - 1;
     while (i > 0) : (i -= 1) {
-        var flag = false;   // 初始化标志位
+        var flag = false;   // Initialize flag
         var j: usize = 0;
-        // 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+        // Inner loop: swap the largest element in the unsorted interval [0, i] to the rightmost end of the interval
         while (j < i) : (j += 1) {
             if (nums[j] > nums[j + 1]) {
-                // 交换 nums[j] 与 nums[j + 1]
+                // Swap nums[j] and nums[j + 1]
                 var tmp = nums[j];
                 nums[j] = nums[j + 1];
                 nums[j + 1] = tmp;
                 flag = true;
             }
         }
-        if (!flag) break;   // 此轮“冒泡”未交换任何元素，直接跳出
+        if (!flag) break;   // No swaps in this round of 'bubbling', exit directly
     }
 }
 
@@ -48,12 +48,12 @@ fn bubbleSortWithFlag(nums: []i32) void {
 pub fn main() !void {
     var nums = [_]i32{ 4, 1, 3, 1, 5, 2 };
     bubbleSort(&nums);
-    std.debug.print("冒泡排序完成后 nums = ", .{});
+    std.debug.print("Bubble sort completed, nums = ", .{});
     inc.PrintUtil.printArray(i32, &nums);
 
     var nums1 = [_]i32{ 4, 1, 3, 1, 5, 2 };
     bubbleSortWithFlag(&nums1);
-    std.debug.print("\n冒泡排序完成后 nums1 = ", .{});
+    std.debug.print("\nBubble sort completed, nums1 = ", .{});
     inc.PrintUtil.printArray(i32, &nums1);
     
     _ = try std.io.getStdIn().reader().readByte();

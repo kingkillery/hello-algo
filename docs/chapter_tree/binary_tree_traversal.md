@@ -1,41 +1,41 @@
-# 二叉树遍历
+# Binary Tree Traversal
 
-从物理结构的角度来看，树是一种基于链表的数据结构，因此其遍历方式是通过指针逐个访问节点。然而，树是一种非线性数据结构，这使得遍历树比遍历链表更加复杂，需要借助搜索算法来实现。
+From a physical structure perspective, a tree is a data structure based on linked lists. Hence, its traversal method involves accessing nodes one by one through pointers. However, a tree is a non-linear data structure, which makes traversing a tree more complex than traversing a linked list, requiring the assistance of search algorithms.
 
-二叉树常见的遍历方式包括层序遍历、前序遍历、中序遍历和后序遍历等。
+The common traversal methods for binary trees include level-order traversal, pre-order traversal, in-order traversal, and post-order traversal.
 
-## 层序遍历
+## Level-Order Traversal
 
-如下图所示，<u>层序遍历（level-order traversal）</u>从顶部到底部逐层遍历二叉树，并在每一层按照从左到右的顺序访问节点。
+As shown in the figure below, <u>level-order traversal</u> traverses the binary tree from top to bottom, layer by layer. Within each level, it visits nodes from left to right.
 
-层序遍历本质上属于<u>广度优先遍历（breadth-first traversal）</u>，也称<u>广度优先搜索（breadth-first search, BFS）</u>，它体现了一种“一圈一圈向外扩展”的逐层遍历方式。
+Level-order traversal is essentially <u>breadth-first traversal</u>, also known as <u>breadth-first search (BFS)</u>, which embodies a "expanding outward circle by circle" layer-by-layer traversal method.
 
-![二叉树的层序遍历](binary_tree_traversal.assets/binary_tree_bfs.png)
+![Level-order traversal of a binary tree](binary_tree_traversal.assets/binary_tree_bfs.png)
 
-### 代码实现
+### Code Implementation
 
-广度优先遍历通常借助“队列”来实现。队列遵循“先进先出”的规则，而广度优先遍历则遵循“逐层推进”的规则，两者背后的思想是一致的。实现代码如下：
+Breadth-first traversal is typically implemented with the help of a "queue". The queue follows the "first in, first out" rule, while breadth-first traversal follows the "layer-by-layer progression" rule; the underlying ideas of the two are consistent. The implementation code is as follows:
 
 ```src
 [file]{binary_tree_bfs}-[class]{}-[func]{level_order}
 ```
 
-### 复杂度分析
+### Complexity Analysis
 
-- **时间复杂度为 $O(n)$** ：所有节点被访问一次，使用 $O(n)$ 时间，其中 $n$ 为节点数量。
-- **空间复杂度为 $O(n)$** ：在最差情况下，即满二叉树时，遍历到最底层之前，队列中最多同时存在 $(n + 1) / 2$ 个节点，占用 $O(n)$ 空间。
+- **Time complexity is $O(n)$**: All nodes are visited once, using $O(n)$ time, where $n$ is the number of nodes.
+- **Space complexity is $O(n)$**: In the worst case, i.e., a full binary tree, before traversing to the bottom level, the queue contains at most $(n + 1) / 2$ nodes simultaneously, occupying $O(n)$ space.
 
-## 前序、中序、后序遍历
+## Preorder, Inorder, and Postorder Traversal
 
-相应地，前序、中序和后序遍历都属于<u>深度优先遍历（depth-first traversal）</u>，也称<u>深度优先搜索（depth-first search, DFS）</u>，它体现了一种“先走到尽头，再回溯继续”的遍历方式。
+Correspondingly, preorder, inorder, and postorder traversals all belong to <u>depth-first traversal</u>, also known as <u>depth-first search (DFS)</u>, which embodies a "first go to the end, then backtrack and continue" traversal method.
 
-下图展示了对二叉树进行深度优先遍历的工作原理。**深度优先遍历就像是绕着整棵二叉树的外围“走”一圈**，在每个节点都会遇到三个位置，分别对应前序遍历、中序遍历和后序遍历。
+The figure below shows how depth-first traversal works on a binary tree. **Depth-first traversal is like "walking" around the perimeter of the entire binary tree**, encountering three positions at each node, corresponding to preorder, inorder, and postorder traversal.
 
-![二叉搜索树的前序、中序、后序遍历](binary_tree_traversal.assets/binary_tree_dfs.png)
+![Preorder, inorder, and postorder traversal of a binary tree](binary_tree_traversal.assets/binary_tree_dfs.png)
 
-### 代码实现
+### Code Implementation
 
-深度优先搜索通常基于递归实现：
+Depth-first search is usually implemented based on recursion:
 
 ```src
 [file]{binary_tree_dfs}-[class]{}-[func]{post_order}
@@ -43,15 +43,15 @@
 
 !!! tip
 
-    深度优先搜索也可以基于迭代实现，有兴趣的读者可以自行研究。
+    Depth-first search can also be implemented based on iteration, interested readers can study this on their own.
 
-下图展示了前序遍历二叉树的递归过程，其可分为“递”和“归”两个逆向的部分。
+The figure below shows the recursive process of preorder traversal of a binary tree, which can be divided into two opposite parts: "recursion" and "return".
 
-1. “递”表示开启新方法，程序在此过程中访问下一个节点。
-2. “归”表示函数返回，代表当前节点已经访问完毕。
+1. "Recursion" means opening a new method, where the program accesses the next node in this process.
+2. "Return" means the function returns, indicating that the current node has been fully visited.
 
 === "<1>"
-    ![前序遍历的递归过程](binary_tree_traversal.assets/preorder_step1.png)
+    ![The recursive process of preorder traversal](binary_tree_traversal.assets/preorder_step1.png)
 
 === "<2>"
     ![preorder_step2](binary_tree_traversal.assets/preorder_step2.png)
@@ -83,7 +83,7 @@
 === "<11>"
     ![preorder_step11](binary_tree_traversal.assets/preorder_step11.png)
 
-### 复杂度分析
+### Complexity Analysis
 
-- **时间复杂度为 $O(n)$** ：所有节点被访问一次，使用 $O(n)$ 时间。
-- **空间复杂度为 $O(n)$** ：在最差情况下，即树退化为链表时，递归深度达到 $n$ ，系统占用 $O(n)$ 栈帧空间。
+- **Time complexity is $O(n)$**: All nodes are visited once, using $O(n)$ time.
+- **Space complexity is $O(n)$**: In the worst case, i.e., the tree degenerates into a linked list, the recursion depth reaches $n$, and the system occupies $O(n)$ stack frame space.

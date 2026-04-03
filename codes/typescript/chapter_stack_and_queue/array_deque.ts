@@ -4,102 +4,102 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* 基于环形数组实现的双向队列 */
+/* Double-ended queue based on circular array implementation */
 class ArrayDeque {
-    private nums: number[]; // 用于存储双向队列元素的数组
-    private front: number; // 队首指针，指向队首元素
-    private queSize: number; // 双向队列长度
+    private nums: number[]; // Array for storing double-ended queue elements
+    private front: number; // Front pointer, points to the front of the queue element
+    private queSize: number; // Double-ended queue length
 
-    /* 构造方法 */
+    /* Constructor */
     constructor(capacity: number) {
         this.nums = new Array(capacity);
         this.front = 0;
         this.queSize = 0;
     }
 
-    /* 获取双向队列的容量 */
+    /* Get the capacity of the double-ended queue */
     capacity(): number {
         return this.nums.length;
     }
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     size(): number {
         return this.queSize;
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     isEmpty(): boolean {
         return this.queSize === 0;
     }
 
-    /* 计算环形数组索引 */
+    /* Calculate circular array index */
     index(i: number): number {
-        // 通过取余操作实现数组首尾相连
-        // 当 i 越过数组尾部后，回到头部
-        // 当 i 越过数组头部后，回到尾部
+        // Use modulo operation to wrap the array head and tail together
+        // When i passes the tail of the array, return to the head
+        // When i passes the head of the array, return to the tail
         return (i + this.capacity()) % this.capacity();
     }
 
-    /* 队首入队 */
+    /* Front of the queue enqueue */
     pushFirst(num: number): void {
         if (this.queSize === this.capacity()) {
-            console.log('双向队列已满');
+            console.log('Double-ended queue is full');
             return;
         }
-        // 队首指针向左移动一位
-        // 通过取余操作实现 front 越过数组头部后回到尾部
+        // Use modulo operation to wrap front around to the tail after passing the head of the array
+        // Add num to the front of the queue
         this.front = this.index(this.front - 1);
-        // 将 num 添加至队首
+        // Add num to front of queue
         this.nums[this.front] = num;
         this.queSize++;
     }
 
-    /* 队尾入队 */
+    /* Rear of the queue enqueue */
     pushLast(num: number): void {
         if (this.queSize === this.capacity()) {
-            console.log('双向队列已满');
+            console.log('Double-ended queue is full');
             return;
         }
-        // 计算队尾指针，指向队尾索引 + 1
+        // Use modulo operation to wrap rear around to the head after passing the tail of the array
         const rear: number = this.index(this.front + this.queSize);
-        // 将 num 添加至队尾
+        // Front pointer moves one position backward
         this.nums[rear] = num;
         this.queSize++;
     }
 
-    /* 队首出队 */
+    /* Rear of the queue dequeue */
     popFirst(): number {
         const num: number = this.peekFirst();
-        // 队首指针向后移动一位
+        // Move front pointer backward by one position
         this.front = this.index(this.front + 1);
         this.queSize--;
         return num;
     }
 
-    /* 队尾出队 */
+    /* Access rear of the queue element */
     popLast(): number {
         const num: number = this.peekLast();
         this.queSize--;
         return num;
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     peekFirst(): number {
         if (this.isEmpty()) throw new Error('The Deque Is Empty.');
         return this.nums[this.front];
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     peekLast(): number {
         if (this.isEmpty()) throw new Error('The Deque Is Empty.');
-        // 计算尾元素索引
+        // Initialize double-ended queue
         const last = this.index(this.front + this.queSize - 1);
         return this.nums[last];
     }
 
-    /* 返回数组用于打印 */
+    /* Return array for printing */
     toArray(): number[] {
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         const res: number[] = [];
         for (let i = 0, j = this.front; i < this.queSize; i++, j++) {
             res[i] = this.nums[this.index(j)];
@@ -109,50 +109,50 @@ class ArrayDeque {
 }
 
 /* Driver Code */
-/* 初始化双向队列 */
+/* Get the length of the double-ended queue */
 const capacity = 5;
 const deque: ArrayDeque = new ArrayDeque(capacity);
 deque.pushLast(3);
 deque.pushLast(2);
 deque.pushLast(5);
-console.log('双向队列 deque = [' + deque.toArray() + ']');
+console.log('Deque deque = [' + deque.toArray() + ']');
 
-/* 访问元素 */
+/* Update element */
 const peekFirst = deque.peekFirst();
-console.log('队首元素 peekFirst = ' + peekFirst);
+console.log('Front element peekFirst = ' + peekFirst);
 const peekLast = deque.peekLast();
-console.log('队尾元素 peekLast = ' + peekLast);
+console.log('Rear element peekLast = ' + peekLast);
 
-/* 元素入队 */
+/* Elements enqueue */
 deque.pushLast(4);
-console.log('元素 4 队尾入队后 deque = [' + deque.toArray() + ']');
+console.log('After element 4 enqueues at rear, deque = [' + deque.toArray() + ']');
 deque.pushFirst(1);
-console.log('元素 1 队首入队后 deque = [' + deque.toArray() + ']');
+console.log('After element 1 enqueues at front, deque = [' + deque.toArray() + ']');
 
-/* 元素出队 */
+/* Element dequeue */
 const popLast = deque.popLast();
 console.log(
-    '队尾出队元素 = ' +
+    'Rear dequeue element = ' +
         popLast +
-        '，队尾出队后 deque = [' +
+        ', after rear dequeue deque = [' +
         deque.toArray() +
         ']'
 );
 const popFirst = deque.popFirst();
 console.log(
-    '队首出队元素 = ' +
+    'Front dequeue element = ' +
         popFirst +
-        '，队首出队后 deque = [' +
+        ', after front dequeue deque = [' +
         deque.toArray() +
         ']'
 );
 
-/* 获取双向队列的长度 */
+/* Get the length of the double-ended queue */
 const size = deque.size();
-console.log('双向队列长度 size = ' + size);
+console.log('Double-ended queue length size = ' + size);
 
-/* 判断双向队列是否为空 */
+/* Check if the double-ended queue is empty */
 const isEmpty = deque.isEmpty();
-console.log('双向队列是否为空 = ' + isEmpty);
+console.log('Double-ended queue is empty = ' + isEmpty);
 
 export {};

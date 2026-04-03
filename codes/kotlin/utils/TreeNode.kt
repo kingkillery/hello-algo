@@ -6,20 +6,20 @@
 
 package utils
 
-/* 二叉树节点类 */
-/* 构造方法 */
+/* Binary tree node class */
+/* Constructor */
 class TreeNode(
-    var _val: Int // 节点值
+    var _val: Int // Node value
 ) {
-    var height: Int = 0 // 节点高度
-    var left: TreeNode? = null // 左子节点引用
-    var right: TreeNode? = null // 右子节点引用
+    var height: Int = 0 // Node height
+    var left: TreeNode? = null // Reference to left child node
+    var right: TreeNode? = null // Reference to right child node
 
-    // 序列化编码规则请参考：
+    // For the serialization encoding rules, please refer to:
     // https://www.hello-algo.com/chapter_tree/array_representation_of_tree/
-    // 二叉树的数组表示：
+    // Array representation of binary tree:
     // [1, 2, 3, 4, None, 6, 7, 8, 9, None, None, 12, None, None, 15]
-    // 二叉树的链表表示：
+    // Linked list representation of binary tree:
     //             /——— 15
     //         /——— 7
     //     /——— 3
@@ -31,7 +31,7 @@ class TreeNode(
     //         \——— 4
     //             \——— 8
 
-    /* 将列表反序列化为二叉树：递归 */
+    /* Deserialize a list into a binary tree: recursion */
     companion object {
         private fun listToTreeDFS(arr: MutableList<Int?>, i: Int): TreeNode? {
             if (i < 0 || i >= arr.size || arr[i] == null) {
@@ -43,12 +43,12 @@ class TreeNode(
             return root
         }
 
-        /* 将列表反序列化为二叉树 */
+        /* Deserialize a list into a binary tree */
         fun listToTree(arr: MutableList<Int?>): TreeNode? {
             return listToTreeDFS(arr, 0)
         }
 
-        /* 将二叉树序列化为列表：递归 */
+        /* Serialize a binary tree into a list: recursion */
         private fun treeToListDFS(root: TreeNode?, i: Int, res: MutableList<Int?>) {
             if (root == null) return
             while (i >= res.size) {
@@ -59,7 +59,7 @@ class TreeNode(
             treeToListDFS(root.right, 2 * i + 2, res)
         }
 
-        /* 将二叉树序列化为列表 */
+        /* Serialize a binary tree into a list */
         fun treeToList(root: TreeNode?): MutableList<Int?> {
             val res = mutableListOf<Int?>()
             treeToListDFS(root, 0, res)

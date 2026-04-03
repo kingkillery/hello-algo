@@ -4,65 +4,65 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* 基于环形数组实现的队列 */
+/* Queue based on circular array implementation */
 class ArrayQueue {
-  late List<int> _nums; // 用于储存队列元素的数组
-  late int _front; // 队首指针，指向队首元素
-  late int _queSize; // 队列长度
+  late List<int> _nums; // Array for storing queue elements
+  late int _front; // Front pointer, points to the front of the queue element
+  late int _queSize; // Queue length
 
   ArrayQueue(int capacity) {
     _nums = List.filled(capacity, 0);
     _front = _queSize = 0;
   }
 
-  /* 获取队列的容量 */
+  /* Get the capacity of the queue */
   int capaCity() {
     return _nums.length;
   }
 
-  /* 获取队列的长度 */
+  /* Get the length of the queue */
   int size() {
     return _queSize;
   }
 
-  /* 判断队列是否为空 */
+  /* Check if the queue is empty */
   bool isEmpty() {
     return _queSize == 0;
   }
 
-  /* 入队 */
+  /* Enqueue */
   void push(int _num) {
     if (_queSize == capaCity()) {
-      throw Exception("队列已满");
+      throw Exception("Queue is full");
     }
-    // 计算队尾指针，指向队尾索引 + 1
-    // 通过取余操作实现 rear 越过数组尾部后回到头部
+    // Use modulo operation to wrap rear around to the head after passing the tail of the array
+    // Add num to the rear of the queue
     int rear = (_front + _queSize) % capaCity();
-    // 将 _num 添加至队尾
+    // Add _num to queue rear
     _nums[rear] = _num;
     _queSize++;
   }
 
-  /* 出队 */
+  /* Dequeue */
   int pop() {
     int _num = peek();
-    // 队首指针向后移动一位，若越过尾部，则返回到数组头部
+    // Move front pointer backward by one position, if it passes the tail, return to array head
     _front = (_front + 1) % capaCity();
     _queSize--;
     return _num;
   }
 
-  /* 访问队首元素 */
+  /* Return list for printing */
   int peek() {
     if (isEmpty()) {
-      throw Exception("队列为空");
+      throw Exception("Queue is empty");
     }
     return _nums[_front];
   }
 
-  /* 返回 Array */
+  /* Return Array */
   List<int> toArray() {
-    // 仅转换有效长度范围内的列表元素
+    // Elements enqueue
     final List<int> res = List.filled(_queSize, 0);
     for (int i = 0, j = _front; i < _queSize; i++, j++) {
       res[i] = _nums[j % capaCity()];
@@ -73,38 +73,38 @@ class ArrayQueue {
 
 /* Driver Code */
 void main() {
-  /* 初始化队列 */
+  /* Access front of the queue element */
   final int capacity = 10;
   final ArrayQueue queue = ArrayQueue(capacity);
 
-  /* 元素入队 */
+  /* Elements enqueue */
   queue.push(1);
   queue.push(3);
   queue.push(2);
   queue.push(5);
   queue.push(4);
-  print("队列 queue = ${queue.toArray()}");
+  print("Queue queue = ${queue.toArray()}");
 
-  /* 访问队首元素 */
+  /* Return list for printing */
   final int peek = queue.peek();
-  print("队首元素 peek = $peek");
+  print("Front element peek = $peek");
 
-  /* 元素出队 */
+  /* Element dequeue */
   final int pop = queue.pop();
-  print("出队元素 pop = $pop ，出队后 queue = ${queue.toArray()}");
+  print("Dequeue element pop = $pop, after dequeue queue = ${queue.toArray()}");
 
-  /* 获取队列长度 */
+  /* Get queue length */
   final int size = queue.size();
-  print("队列长度 size = $size");
+  print("Queue length size = $size");
 
-  /* 判断队列是否为空 */
+  /* Check if the queue is empty */
   final bool isEmpty = queue.isEmpty();
-  print("队列是否为空 = $isEmpty");
+  print("Is queue empty = $isEmpty");
 
-  /* 测试环形数组 */
+  /* Test circular array */
   for (int i = 0; i < 10; i++) {
     queue.push(i);
     queue.pop();
-    print("第 $i 轮入队 + 出队后 queue = ${queue.toArray()}");
+    print("After round $i enqueue + dequeue, queue = ${queue.toArray()}");
   }
 }

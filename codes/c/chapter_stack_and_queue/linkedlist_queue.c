@@ -6,13 +6,13 @@
 
 #include "../utils/common.h"
 
-/* 基于链表实现的队列 */
+/* Queue based on linked list implementation */
 typedef struct {
     ListNode *front, *rear;
     int queSize;
 } LinkedListQueue;
 
-/* 构造函数 */
+/* Constructor */
 LinkedListQueue *newLinkedListQueue() {
     LinkedListQueue *queue = (LinkedListQueue *)malloc(sizeof(LinkedListQueue));
     queue->front = NULL;
@@ -21,38 +21,38 @@ LinkedListQueue *newLinkedListQueue() {
     return queue;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delLinkedListQueue(LinkedListQueue *queue) {
-    // 释放所有节点
+    // Free all nodes
     while (queue->front != NULL) {
         ListNode *tmp = queue->front;
         queue->front = queue->front->next;
         free(tmp);
     }
-    // 释放 queue 结构体
+    // Free queue structure
     free(queue);
 }
 
-/* 获取队列的长度 */
+/* Get the length of the queue */
 int size(LinkedListQueue *queue) {
     return queue->queSize;
 }
 
-/* 判断队列是否为空 */
+/* Check if the queue is empty */
 bool empty(LinkedListQueue *queue) {
     return (size(queue) == 0);
 }
 
-/* 入队 */
+/* Enqueue */
 void push(LinkedListQueue *queue, int num) {
-    // 尾节点处添加 node
+    // Add node at tail
     ListNode *node = newListNode(num);
-    // 如果队列为空，则令头、尾节点都指向该节点
+    // If the queue is empty, make both front and rear point to the node
     if (queue->front == NULL) {
         queue->front = node;
         queue->rear = node;
     }
-    // 如果队列不为空，则将该节点添加到尾节点后
+    // If the queue is not empty, add the node after the tail node
     else {
         queue->rear->next = node;
         queue->rear = node;
@@ -60,13 +60,13 @@ void push(LinkedListQueue *queue, int num) {
     queue->queSize++;
 }
 
-/* 访问队首元素 */
+/* Return list for printing */
 int peek(LinkedListQueue *queue) {
     assert(size(queue) && queue->front);
     return queue->front->val;
 }
 
-/* 出队 */
+/* Dequeue */
 int pop(LinkedListQueue *queue) {
     int num = peek(queue);
     ListNode *tmp = queue->front;
@@ -76,10 +76,10 @@ int pop(LinkedListQueue *queue) {
     return num;
 }
 
-/* 打印队列 */
+/* Print queue */
 void printLinkedListQueue(LinkedListQueue *queue) {
     int *arr = malloc(sizeof(int) * queue->queSize);
-    // 拷贝链表中的数据到数组
+    // Copy data from list to array
     int i;
     ListNode *node;
     for (i = 0, node = queue->front; i < queue->queSize; i++) {
@@ -92,36 +92,36 @@ void printLinkedListQueue(LinkedListQueue *queue) {
 
 /* Driver Code */
 int main() {
-    /* 初始化队列 */
+    /* Access front of the queue element */
     LinkedListQueue *queue = newLinkedListQueue();
 
-    /* 元素入队 */
+    /* Elements enqueue */
     push(queue, 1);
     push(queue, 3);
     push(queue, 2);
     push(queue, 5);
     push(queue, 4);
-    printf("队列 queue = ");
+    printf("Queue queue = ");
     printLinkedListQueue(queue);
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     int peekNum = peek(queue);
-    printf("队首元素 peek = %d\r\n", peekNum);
+    printf("Front element peek = %d\r\n", peekNum);
 
-    /* 元素出队 */
+    /* Element dequeue */
     peekNum = pop(queue);
-    printf("出队元素 pop = %d ，出队后 queue = ", peekNum);
+    printf("Dequeue element pop = %d, queue after dequeue = ", peekNum);
     printLinkedListQueue(queue);
 
-    /* 获取队列的长度 */
+    /* Get the length of the queue */
     int queueSize = size(queue);
-    printf("队列长度 size = %d\r\n", queueSize);
+    printf("Queue size = %d\r\n", queueSize);
 
-    /* 判断队列是否为空 */
+    /* Check if the queue is empty */
     bool isEmpty = empty(queue);
-    printf("队列是否为空 = %s\r\n", isEmpty ? "true" : "false");
+    printf("Is queue empty = %s\r\n", isEmpty ? "true" : "false");
 
-    // 释放内存
+    // Free memory
     delLinkedListQueue(queue);
 
     return 0;

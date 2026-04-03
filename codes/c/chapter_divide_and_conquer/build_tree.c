@@ -6,32 +6,32 @@
 
 #include "../utils/common.h"
 
-// 假设所有元素都小于 1000
+// Assume all elements less than 1000
 #define MAX_SIZE 1000
 
-/* 构建二叉树：分治 */
+/* Build binary tree: divide and conquer */
 TreeNode *dfs(int *preorder, int *inorderMap, int i, int l, int r, int size) {
-    // 子树区间为空时终止
+    // Terminate when the subtree interval is empty
     if (r - l < 0)
         return NULL;
-    // 初始化根节点
+    // Initialize the root node
     TreeNode *root = (TreeNode *)malloc(sizeof(TreeNode));
     root->val = preorder[i];
     root->left = NULL;
     root->right = NULL;
-    // 查询 m ，从而划分左右子树
+    // Query m to divide the left and right subtrees
     int m = inorderMap[preorder[i]];
-    // 子问题：构建左子树
+    // Subproblem: build the left subtree
     root->left = dfs(preorder, inorderMap, i + 1, l, m - 1, size);
-    // 子问题：构建右子树
+    // Subproblem: build the right subtree
     root->right = dfs(preorder, inorderMap, i + 1 + m - l, m + 1, r, size);
-    // 返回根节点
+    // Return the root node
     return root;
 }
 
-/* 构建二叉树 */
+/* Build binary tree */
 TreeNode *buildTree(int *preorder, int preorderSize, int *inorder, int inorderSize) {
-    // 初始化哈希表，存储 inorder 元素到索引的映射
+    // Initialize hash map, storing the mapping from inorder elements to indices
     int *inorderMap = (int *)malloc(sizeof(int) * MAX_SIZE);
     for (int i = 0; i < inorderSize; i++) {
         inorderMap[inorder[i]] = i;
@@ -47,13 +47,13 @@ int main() {
     int inorder[] = {9, 3, 1, 2, 7};
     int preorderSize = sizeof(preorder) / sizeof(preorder[0]);
     int inorderSize = sizeof(inorder) / sizeof(inorder[0]);
-    printf("前序遍历 = ");
+    printf("Preorder traversal = ");
     printArray(preorder, preorderSize);
-    printf("中序遍历 = ");
+    printf("Inorder traversal = ");
     printArray(inorder, inorderSize);
 
     TreeNode *root = buildTree(preorder, preorderSize, inorder, inorderSize);
-    printf("构建的二叉树为：\n");
+    printf("The constructed binary tree is:\n");
     printTree(root);
 
     freeMemoryTree(root);

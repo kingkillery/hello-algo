@@ -10,31 +10,31 @@ import utils
 enum BinaryTree {
     /* Driver Code */
     static func main() {
-        /* 初始化二叉树 */
-        // 初始化节点
+        /* Initialize binary tree */
+        // Initialize nodes
         let n1 = TreeNode(x: 1)
         let n2 = TreeNode(x: 2)
         let n3 = TreeNode(x: 3)
         let n4 = TreeNode(x: 4)
         let n5 = TreeNode(x: 5)
-        // 构建节点之间的引用（指针）
+        // Build references (pointers) between nodes
         n1.left = n2
         n1.right = n3
         n2.left = n4
         n2.right = n5
-        print("\n初始化二叉树\n")
+        print("\nInitialize binary tree\n")
         PrintUtil.printTree(root: n1)
 
-        /* 插入与删除节点 */
+        /* Insert node P between n1 -> n2 */
         let P = TreeNode(x: 0)
-        // 在 n1 -> n2 中间插入节点 P
+        // Delete node
         n1.left = P
         P.left = n2
-        print("\n插入节点 P 后\n")
+        print("\nAfter inserting node P\n")
         PrintUtil.printTree(root: n1)
-        // 删除节点 P
+        // Remove node P
         n1.left = n2
-        print("\n删除节点 P 后\n")
+        print("\nAfter removing node P\n")
         PrintUtil.printTree(root: n1)
     }
 }

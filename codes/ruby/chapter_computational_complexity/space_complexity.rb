@@ -8,60 +8,60 @@ require_relative '../utils/list_node'
 require_relative '../utils/tree_node'
 require_relative '../utils/print_util'
 
-### 函数 ###
+### Function ###
 def function
-  # 执行某些操作
+  # Perform some operations
   0
 end
 
-### 常数阶 ###
+### Constant time ###
 def constant(n)
-  # 常量、变量、对象占用 O(1) 空间
+  # Constants, variables, objects occupy O(1) space
   a = 0
   nums = [0] * 10000
   node = ListNode.new
 
-  # 循环中的变量占用 O(1) 空间
+  # Variables in the loop occupy O(1) space
   (0...n).each { c = 0 }
-  # 循环中的函数占用 O(1) 空间
+  # Functions in the loop occupy O(1) space
   (0...n).each { function }
 end
 
-### 线性阶 ###
+### Linear time ###
 def linear(n)
-  # 长度为 n 的列表占用 O(n) 空间
+  # A list of length n occupies O(n) space
   nums = Array.new(n, 0)
 
-  # 长度为 n 的哈希表占用 O(n) 空间
+  # A hash table of length n occupies O(n) space
   hmap = {}
   for i in 0...n
     hmap[i] = i.to_s
   end
 end
 
-### 线性阶（递归实现）###
+### Linear space (recursive) ###
 def linear_recur(n)
-  puts "递归 n = #{n}"
+  puts "Recursion n = #{n}"
   return if n == 1
   linear_recur(n - 1)
 end
 
-### 平方阶 ###
+### Quadratic time ###
 def quadratic(n)
-  # 二维列表占用 O(n^2) 空间
+  # 2D list uses O(n^2) space
   Array.new(n) { Array.new(n, 0) }
 end
 
-### 平方阶（递归实现）###
+### Quadratic space (recursive) ###
 def quadratic_recur(n)
   return 0 unless n > 0
 
-  # 数组 nums 长度为 n, n-1, ..., 2, 1
+  # Array nums has length n, n-1, ..., 2, 1
   nums = Array.new(n, 0)
   quadratic_recur(n - 1)
 end
 
-### 指数阶（建立满二叉树）###
+### Exponential space (build full binary tree) ###
 def build_tree(n)
   return if n == 0
 
@@ -75,18 +75,18 @@ end
 if __FILE__ == $0
   n = 5
 
-  # 常数阶
+  # Constant order
   constant(n)
 
-  # 线性阶
+  # Linear order
   linear(n)
   linear_recur(n)
 
-  # 平方阶
+  # Exponential order
   quadratic(n)
   quadratic_recur(n)
 
-  # 指数阶
+  # Exponential order
   root = build_tree(n)
   print_tree(root)
 end

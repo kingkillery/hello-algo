@@ -4,63 +4,63 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* 基于环形数组实现的队列 */
+/* Queue based on circular array implementation */
 class ArrayQueue {
-    #nums; // 用于存储队列元素的数组
-    #front = 0; // 队首指针，指向队首元素
-    #queSize = 0; // 队列长度
+    #nums; // Array for storing queue elements
+    #front = 0; // Front pointer, points to the front of the queue element
+    #queSize = 0; // Queue length
 
     constructor(capacity) {
         this.#nums = new Array(capacity);
     }
 
-    /* 获取队列的容量 */
+    /* Get the capacity of the queue */
     get capacity() {
         return this.#nums.length;
     }
 
-    /* 获取队列的长度 */
+    /* Get the length of the queue */
     get size() {
         return this.#queSize;
     }
 
-    /* 判断队列是否为空 */
+    /* Check if the queue is empty */
     isEmpty() {
         return this.#queSize === 0;
     }
 
-    /* 入队 */
+    /* Enqueue */
     push(num) {
         if (this.size === this.capacity) {
-            console.log('队列已满');
+            console.log('Queue is full');
             return;
         }
-        // 计算队尾指针，指向队尾索引 + 1
-        // 通过取余操作实现 rear 越过数组尾部后回到头部
+        // Use modulo operation to wrap rear around to the head after passing the tail of the array
+        // Add num to the rear of the queue
         const rear = (this.#front + this.size) % this.capacity;
-        // 将 num 添加至队尾
+        // Front pointer moves one position backward
         this.#nums[rear] = num;
         this.#queSize++;
     }
 
-    /* 出队 */
+    /* Dequeue */
     pop() {
         const num = this.peek();
-        // 队首指针向后移动一位，若越过尾部，则返回到数组头部
+        // Move front pointer backward by one position, if it passes the tail, return to array head
         this.#front = (this.#front + 1) % this.capacity;
         this.#queSize--;
         return num;
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     peek() {
-        if (this.isEmpty()) throw new Error('队列为空');
+        if (this.isEmpty()) throw new Error('Queue is empty');
         return this.#nums[this.#front];
     }
 
-    /* 返回 Array */
+    /* Return Array */
     toArray() {
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         const arr = new Array(this.size);
         for (let i = 0, j = this.#front; i < this.size; i++, j++) {
             arr[i] = this.#nums[j % this.capacity];
@@ -70,37 +70,37 @@ class ArrayQueue {
 }
 
 /* Driver Code */
-/* 初始化队列 */
+/* Access front of the queue element */
 const capacity = 10;
 const queue = new ArrayQueue(capacity);
 
-/* 元素入队 */
+/* Elements enqueue */
 queue.push(1);
 queue.push(3);
 queue.push(2);
 queue.push(5);
 queue.push(4);
-console.log('队列 queue =', queue.toArray());
+console.log('Queue queue =', queue.toArray());
 
-/* 访问队首元素 */
+/* Return list for printing */
 const peek = queue.peek();
-console.log('队首元素 peek = ' + peek);
+console.log('Front element peek = ' + peek);
 
-/* 元素出队 */
+/* Element dequeue */
 const pop = queue.pop();
-console.log('出队元素 pop = ' + pop + '，出队后 queue =', queue.toArray());
+console.log('Dequeue element pop = ' + pop + ', after dequeue queue =', queue.toArray());
 
-/* 获取队列的长度 */
+/* Get the length of the queue */
 const size = queue.size;
-console.log('队列长度 size = ' + size);
+console.log('Queue length size = ' + size);
 
-/* 判断队列是否为空 */
+/* Check if the queue is empty */
 const isEmpty = queue.isEmpty();
-console.log('队列是否为空 = ' + isEmpty);
+console.log('Queue is empty = ' + isEmpty);
 
-/* 测试环形数组 */
+/* Test circular array */
 for (let i = 0; i < 10; i++) {
     queue.push(i);
     queue.pop();
-    console.log('第 ' + i + ' 轮入队 + 出队后 queue =', queue.toArray());
+    console.log('Round ' + i + ' rounds of enqueue + dequeue, queue =', queue.toArray());
 }

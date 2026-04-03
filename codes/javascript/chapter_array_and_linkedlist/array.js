@@ -4,61 +4,61 @@
  * Author: IsChristina (christinaxia77@foxmail.com)
  */
 
-/* 随机访问元素 */
+/* Random access to element */
 function randomAccess(nums) {
-    // 在区间 [0, nums.length) 中随机抽取一个数字
+    // Randomly select a number in the interval [0, nums.length)
     const random_index = Math.floor(Math.random() * nums.length);
-    // 获取并返回随机元素
+    // Retrieve and return the random element
     const random_num = nums[random_index];
     return random_num;
 }
 
-/* 扩展数组长度 */
-// 请注意，JavaScript 的 Array 是动态数组，可以直接扩展
-// 为了方便学习，本函数将 Array 看作长度不可变的数组
+/* Extend array length */
+// Note: JavaScript's Array is dynamic array, can be directly expanded
+// For learning purposes, this function treats Array as fixed-length array
 function extend(nums, enlarge) {
-    // 初始化一个扩展长度后的数组
+    // Initialize an array with extended length
     const res = new Array(nums.length + enlarge).fill(0);
-    // 将原数组中的所有元素复制到新数组
+    // Copy all elements from the original array to the new array
     for (let i = 0; i < nums.length; i++) {
         res[i] = nums[i];
     }
-    // 返回扩展后的新数组
+    // Return the extended new array
     return res;
 }
 
-/* 在数组的索引 index 处插入元素 num */
+/* Insert element num at index index in the array */
 function insert(nums, num, index) {
-    // 把索引 index 以及之后的所有元素向后移动一位
+    // Move all elements at and after index index backward by one position
     for (let i = nums.length - 1; i > index; i--) {
         nums[i] = nums[i - 1];
     }
-    // 将 num 赋给 index 处的元素
+    // Assign num to the element at index index
     nums[index] = num;
 }
 
-/* 删除索引 index 处的元素 */
+/* Remove the element at index index */
 function remove(nums, index) {
-    // 把索引 index 之后的所有元素向前移动一位
+    // Move all elements after index index forward by one position
     for (let i = index; i < nums.length - 1; i++) {
         nums[i] = nums[i + 1];
     }
 }
 
-/* 遍历数组 */
+/* Traverse array */
 function traverse(nums) {
     let count = 0;
-    // 通过索引遍历数组
+    // Traverse array by index
     for (let i = 0; i < nums.length; i++) {
         count += nums[i];
     }
-    // 直接遍历数组元素
+    // Direct traversal of array elements
     for (const num of nums) {
         count += num;
     }
 }
 
-/* 在数组中查找指定元素 */
+/* Find the specified element in the array */
 function find(nums, target) {
     for (let i = 0; i < nums.length; i++) {
         if (nums[i] === target) return i;
@@ -67,31 +67,31 @@ function find(nums, target) {
 }
 
 /* Driver Code */
-/* 初始化数组 */
+/* Initialize array */
 const arr = new Array(5).fill(0);
-console.log('数组 arr =', arr);
+console.log('Array arr =', arr);
 let nums = [1, 3, 2, 5, 4];
-console.log('数组 nums =', nums);
+console.log('Array nums =', nums);
 
-/* 随机访问 */
+/* Insert element */
 let random_num = randomAccess(nums);
-console.log('在 nums 中获取随机元素', random_num);
+console.log('Get random element in nums', random_num);
 
-/* 长度扩展 */
+/* Traverse array */
 nums = extend(nums, 3);
-console.log('将数组长度扩展至 8 ，得到 nums =', nums);
+console.log('Extend array length to 8, get nums =', nums);
 
-/* 插入元素 */
+/* Insert element */
 insert(nums, 6, 3);
-console.log('在索引 3 处插入数字 6 ，得到 nums =', nums);
+console.log('Insert number 6 at index 3, get nums =', nums);
 
-/* 删除元素 */
+/* Remove element */
 remove(nums, 2);
-console.log('删除索引 2 处的元素，得到 nums =', nums);
+console.log('Remove element at index 2, get nums =', nums);
 
-/* 遍历数组 */
+/* Traverse array */
 traverse(nums);
 
-/* 查找元素 */
+/* Find element */
 let index = find(nums, 3);
-console.log('在 nums 中查找元素 3 ，得到索引 =', index);
+console.log('Find element 3 in nums, get index =', index);

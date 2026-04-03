@@ -7,53 +7,53 @@
 namespace hello_algo.chapter_computational_complexity;
 
 public class recursion {
-    /* 递归 */
+    /* Recursion */
     int Recur(int n) {
-        // 终止条件
+        // Termination condition
         if (n == 1)
             return 1;
-        // 递：递归调用
+        // Recurse: recursive call
         int res = Recur(n - 1);
-        // 归：返回结果
+        // Return: return result
         return n + res;
     }
 
-    /* 使用迭代模拟递归 */
+    /* Simulate recursion using iteration */
     int ForLoopRecur(int n) {
-        // 使用一个显式的栈来模拟系统调用栈
+        // Use an explicit stack to simulate the system call stack
         Stack<int> stack = new();
         int res = 0;
-        // 递：递归调用
+        // Recurse: recursive call
         for (int i = n; i > 0; i--) {
-            // 通过“入栈操作”模拟“递”
+            // Simulate "recurse" with "push"
             stack.Push(i);
         }
-        // 归：返回结果
+        // Return: return result
         while (stack.Count > 0) {
-            // 通过“出栈操作”模拟“归”
+            // Simulate "return" with "pop"
             res += stack.Pop();
         }
         // res = 1+2+3+...+n
         return res;
     }
 
-    /* 尾递归 */
+    /* Tail recursion */
     int TailRecur(int n, int res) {
-        // 终止条件
+        // Termination condition
         if (n == 0)
             return res;
-        // 尾递归调用
+        // Tail recursive call
         return TailRecur(n - 1, res + n);
     }
 
-    /* 斐波那契数列：递归 */
+    /* Fibonacci sequence: recursion */
     int Fib(int n) {
-        // 终止条件 f(1) = 0, f(2) = 1
+        // Termination condition f(1) = 0, f(2) = 1
         if (n == 1 || n == 2)
             return n - 1;
-        // 递归调用 f(n) = f(n-1) + f(n-2)
+        // Recursive call f(n) = f(n-1) + f(n-2)
         int res = Fib(n - 1) + Fib(n - 2);
-        // 返回结果 f(n)
+        // Return result f(n)
         return res;
     }
 
@@ -64,15 +64,15 @@ public class recursion {
         int res;
 
         res = Recur(n);
-        Console.WriteLine("\n递归函数的求和结果 res = " + res);
+        Console.WriteLine("\nRecursive function sum result res = " + res);
 
         res = ForLoopRecur(n);
-        Console.WriteLine("\n使用迭代模拟递归求和结果 res = " + res);
+        Console.WriteLine("\nUsing iteration to simulate recursive sum result res = " + res);
 
         res = TailRecur(n, 0);
-        Console.WriteLine("\n尾递归函数的求和结果 res = " + res);
+        Console.WriteLine("\nTail recursive function sum result res = " + res);
 
         res = Fib(n);
-        Console.WriteLine("\n斐波那契数列的第 " + n + " 项为 " + res);
+        Console.WriteLine("\nThe " + n + "th term of the Fibonacci sequence is " + res);
     }
 }

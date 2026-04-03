@@ -6,46 +6,46 @@
 
 import utils
 
-/* 判断当前状态是否为解 */
+/* Check if the current state is a solution */
 func isSolution(state: [TreeNode]) -> Bool {
     !state.isEmpty && state.last!.val == 7
 }
 
-/* 记录解 */
+/* Record solution */
 func recordSolution(state: [TreeNode], res: inout [[TreeNode]]) {
     res.append(state)
 }
 
-/* 判断在当前状态下，该选择是否合法 */
+/* Check if the choice is valid under the current state */
 func isValid(state: [TreeNode], choice: TreeNode?) -> Bool {
     choice != nil && choice!.val != 3
 }
 
-/* 更新状态 */
+/* Update state */
 func makeChoice(state: inout [TreeNode], choice: TreeNode) {
     state.append(choice)
 }
 
-/* 恢复状态 */
+/* Restore state */
 func undoChoice(state: inout [TreeNode], choice: TreeNode) {
     state.removeLast()
 }
 
-/* 回溯算法：例题三 */
+/* Backtracking algorithm: Example 3 */
 func backtrack(state: inout [TreeNode], choices: [TreeNode], res: inout [[TreeNode]]) {
-    // 检查是否为解
+    // Check if it is a solution
     if isSolution(state: state) {
         recordSolution(state: state, res: &res)
     }
-    // 遍历所有选择
+    // Traverse all choices
     for choice in choices {
-        // 剪枝：检查选择是否合法
+        // Pruning: check if the choice is valid
         if isValid(state: state, choice: choice) {
-            // 尝试：做出选择，更新状态
+            // Attempt: make choice, update state
             makeChoice(state: &state, choice: choice)
-            // 进行下一轮选择
+            // Proceed to the next round of selection
             backtrack(state: &state, choices: [choice.left, choice.right].compactMap { $0 }, res: &res)
-            // 回退：撤销选择，恢复到之前的状态
+            // Backtrack: undo choice, restore to previous state
             undoChoice(state: &state, choice: choice)
         }
     }
@@ -56,15 +56,15 @@ enum PreorderTraversalIIITemplate {
     /* Driver Code */
     static func main() {
         let root = TreeNode.listToTree(arr: [1, 7, 3, 4, 5, 6, 7])
-        print("\n初始化二叉树")
+        print("\nInitialize binary tree")
         PrintUtil.printTree(root: root)
 
-        // 回溯算法
+        // Backtracking algorithm
         var state: [TreeNode] = []
         var res: [[TreeNode]] = []
         backtrack(state: &state, choices: [root].compactMap { $0 }, res: &res)
 
-        print("\n输出所有根节点到节点 7 的路径，路径中不包含值为 3 的节点")
+        print("\nOutput all paths from root node to node 7, paths do not include nodes with value 3")
         for path in res {
             var vals: [Int] = []
             for node in path {

@@ -6,10 +6,10 @@
 
 #include "../utils/common.hpp"
 
-/* 方法一：暴力枚举 */
+/* Method 1: Brute force enumeration */
 vector<int> twoSumBruteForce(vector<int> &nums, int target) {
     int size = nums.size();
-    // 两层循环，时间复杂度为 O(n^2)
+    // Two nested loops, time complexity is O(n^2)
     for (int i = 0; i < size - 1; i++) {
         for (int j = i + 1; j < size; j++) {
             if (nums[i] + nums[j] == target)
@@ -19,12 +19,12 @@ vector<int> twoSumBruteForce(vector<int> &nums, int target) {
     return {};
 }
 
-/* 方法二：辅助哈希表 */
+/* Method 2: Auxiliary hash table */
 vector<int> twoSumHashTable(vector<int> &nums, int target) {
     int size = nums.size();
-    // 辅助哈希表，空间复杂度为 O(n)
+    // Auxiliary hash table, space complexity is O(n)
     unordered_map<int, int> dic;
-    // 单层循环，时间复杂度为 O(n)
+    // Single loop, time complexity is O(n)
     for (int i = 0; i < size; i++) {
         if (dic.find(target - nums[i]) != dic.end()) {
             return {dic[target - nums[i]], i};
@@ -41,13 +41,13 @@ int main() {
     int target = 13;
 
     // ====== Driver Code ======
-    // 方法一
+    // Method 1
     vector<int> res = twoSumBruteForce(nums, target);
-    cout << "方法一 res = ";
+    cout << "Method 1 res = ";
     printVector(res);
-    // 方法二
+    // Method 2
     res = twoSumHashTable(nums, target);
-    cout << "方法二 res = ";
+    cout << "Method 2 res = ";
     printVector(res);
 
     return 0;

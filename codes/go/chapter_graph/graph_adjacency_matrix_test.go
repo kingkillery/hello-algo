@@ -10,34 +10,34 @@ import (
 )
 
 func TestGraphAdjMat(t *testing.T) {
-	/* 初始化无向图 */
-	// 请注意，edges 元素代表顶点索引，即对应 vertices 元素索引
+	/* Add edge */
+	// Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
 	vertices := []int{1, 3, 2, 5, 4}
 	edges := [][]int{{0, 1}, {1, 2}, {2, 3}, {0, 3}, {2, 4}, {3, 4}}
 	graph := newGraphAdjMat(vertices, edges)
-	fmt.Println("初始化后，图为:")
+	fmt.Println("After initialization, graph is:")
 	graph.print()
 
-	/* 添加边 */
-	// 顶点 1, 2 的索引分别为 0, 2
+	/* Add edge */
+	// Add vertex
 	graph.addEdge(0, 2)
-	fmt.Println("添加边 1-2 后，图为")
+	fmt.Println("After adding edge 1-2, graph is")
 	graph.print()
 
-	/* 删除边 */
-	// 顶点 1, 3 的索引分别为 0, 1
+	/* Remove edge */
+	// Vertices 1, 3 have indices 0, 1 respectively
 	graph.removeEdge(0, 1)
-	fmt.Println("删除边 1-3 后，图为")
+	fmt.Println("After removing edge 1-3, graph is")
 	graph.print()
 
-	/* 添加顶点 */
+	/* Add vertex */
 	graph.addVertex(6)
-	fmt.Println("添加顶点 6 后，图为")
+	fmt.Println("After adding vertex 6, graph is")
 	graph.print()
 
-	/* 删除顶点 */
-	// 顶点 3 的索引为 1
+	/* Remove vertex */
+	// Vertex 3 has index 1
 	graph.removeVertex(1)
-	fmt.Println("删除顶点 3 后，图为")
+	fmt.Println("After removing vertex 3, graph is")
 	graph.print()
 }

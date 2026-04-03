@@ -6,16 +6,16 @@
 
 import utils
 
-/* 开放寻址哈希表 */
+/* Hash table with open addressing */
 class HashMapOpenAddressing {
-    var size: Int // 键值对数量
-    var capacity: Int // 哈希表容量
-    var loadThres: Double // 触发扩容的负载因子阈值
-    var extendRatio: Int // 扩容倍数
-    var buckets: [Pair?] // 桶数组
-    var TOMBSTONE: Pair // 删除标记
+    var size: Int // Number of key-value pairs
+    var capacity: Int // Hash table capacity
+    var loadThres: Double // Load factor threshold for triggering expansion
+    var extendRatio: Int // Expansion multiplier
+    var buckets: [Pair?] // Bucket array
+    var TOMBSTONE: Pair // Removal marker
 
-    /* 构造方法 */
+    /* Constructor */
     init() {
         size = 0
         capacity = 4
@@ -25,93 +25,93 @@ class HashMapOpenAddressing {
         TOMBSTONE = Pair(key: -1, val: "-1")
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     func hashFunc(key: Int) -> Int {
         key % capacity
     }
 
-    /* 负载因子 */
+    /* Load factor */
     func loadFactor() -> Double {
         Double(size) / Double(capacity)
     }
 
-    /* 搜索 key 对应的桶索引 */
+    /* Search for bucket index corresponding to key */
     func findBucket(key: Int) -> Int {
         var index = hashFunc(key: key)
         var firstTombstone = -1
-        // 线性探测，当遇到空桶时跳出
+        // Linear probing, break when encountering an empty bucket
         while buckets[index] != nil {
-            // 若遇到 key ，返回对应的桶索引
+            // If key is encountered, return the corresponding bucket index
             if buckets[index]!.key == key {
-                // 若之前遇到了删除标记，则将键值对移动至该索引处
+                // If a removal marker was encountered before, move the key-value pair to that index
                 if firstTombstone != -1 {
                     buckets[firstTombstone] = buckets[index]
                     buckets[index] = TOMBSTONE
-                    return firstTombstone // 返回移动后的桶索引
+                    return firstTombstone // Return the moved bucket index
                 }
-                return index // 返回桶索引
+                return index // Return bucket index
             }
-            // 记录遇到的首个删除标记
+            // Record the first removal marker encountered
             if firstTombstone == -1 && buckets[index] == TOMBSTONE {
                 firstTombstone = index
             }
-            // 计算桶索引，越过尾部则返回头部
+            // Calculate bucket index, wrap around to the head if past the tail
             index = (index + 1) % capacity
         }
-        // 若 key 不存在，则返回添加点的索引
+        // If key does not exist, return the index for insertion
         return firstTombstone == -1 ? index : firstTombstone
     }
 
-    /* 查询操作 */
+    /* Query operation */
     func get(key: Int) -> String? {
-        // 搜索 key 对应的桶索引
+        // Search for bucket index corresponding to key
         let index = findBucket(key: key)
-        // 若找到键值对，则返回对应 val
+        // If key-value pair is found, return corresponding val
         if buckets[index] != nil, buckets[index] != TOMBSTONE {
             return buckets[index]!.val
         }
-        // 若键值对不存在，则返回 null
+        // If key-value pair does not exist, return null
         return nil
     }
 
-    /* 添加操作 */
+    /* Add operation */
     func put(key: Int, val: String) {
-        // 当负载因子超过阈值时，执行扩容
+        // When load factor exceeds threshold, perform expansion
         if loadFactor() > loadThres {
             extend()
         }
-        // 搜索 key 对应的桶索引
+        // Search for bucket index corresponding to key
         let index = findBucket(key: key)
-        // 若找到键值对，则覆盖 val 并返回
+        // If key-value pair is found, overwrite val and return
         if buckets[index] != nil, buckets[index] != TOMBSTONE {
             buckets[index]!.val = val
             return
         }
-        // 若键值对不存在，则添加该键值对
+        // If key-value pair does not exist, add the key-value pair
         buckets[index] = Pair(key: key, val: val)
         size += 1
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     func remove(key: Int) {
-        // 搜索 key 对应的桶索引
+        // Search for bucket index corresponding to key
         let index = findBucket(key: key)
-        // 若找到键值对，则用删除标记覆盖它
+        // If key-value pair is found, overwrite it with removal marker
         if buckets[index] != nil, buckets[index] != TOMBSTONE {
             buckets[index] = TOMBSTONE
             size -= 1
         }
     }
 
-    /* 扩容哈希表 */
+    /* Expand hash table */
     func extend() {
-        // 暂存原哈希表
+        // Temporarily store the original hash table
         let bucketsTmp = buckets
-        // 初始化扩容后的新哈希表
+        // Initialize expanded new hash table
         capacity *= extendRatio
         buckets = Array(repeating: nil, count: capacity)
         size = 0
-        // 将键值对从原哈希表搬运至新哈希表
+        // Move key-value pairs from original hash table to new hash table
         for pair in bucketsTmp {
             if let pair, pair != TOMBSTONE {
                 put(key: pair.key, val: pair.val)
@@ -119,7 +119,7 @@ class HashMapOpenAddressing {
         }
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     func print() {
         for pair in buckets {
             if pair == nil {
@@ -137,28 +137,28 @@ class HashMapOpenAddressing {
 enum _HashMapOpenAddressing {
     /* Driver Code */
     static func main() {
-        /* 初始化哈希表 */
+        /* Initialize hash table */
         let map = HashMapOpenAddressing()
 
-        /* 添加操作 */
-        // 在哈希表中添加键值对 (key, value)
-        map.put(key: 12836, val: "小哈")
-        map.put(key: 15937, val: "小啰")
-        map.put(key: 16750, val: "小算")
-        map.put(key: 13276, val: "小法")
-        map.put(key: 10583, val: "小鸭")
-        print("\n添加完成后，哈希表为\nKey -> Value")
+        /* Add operation */
+        // Add key-value pair (key, value) to the hash table
+        map.put(key: 12836, val: "Xiao Ha")
+        map.put(key: 15937, val: "Xiao Luo")
+        map.put(key: 16750, val: "Xiao Suan")
+        map.put(key: 13276, val: "Xiao Fa")
+        map.put(key: 10583, val: "Xiao Ya")
+        print("\nAfter adding is complete, hash table is\nKey -> Value")
         map.print()
 
-        /* 查询操作 */
-        // 向哈希表中输入键 key ，得到值 value
+        /* Query operation */
+        // Input key into hash table to get value
         let name = map.get(key: 13276)
-        print("\n输入学号 13276 ，查询到姓名 \(name!)")
+        print("\nInput student ID 13276, found name \(name!)")
 
-        /* 删除操作 */
-        // 在哈希表中删除键值对 (key, value)
+        /* Remove operation */
+        // Remove key-value pair (key, value) from hash table
         map.remove(key: 16750)
-        print("\n删除 16750 后，哈希表为\nKey -> Value")
+        print("\nAfter removing 16750, hash table is\nKey -> Value")
         map.print()
     }
 }

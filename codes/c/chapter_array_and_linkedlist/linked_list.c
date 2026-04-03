@@ -6,15 +6,15 @@
 
 #include "../utils/common.h"
 
-/* 在链表的节点 n0 之后插入节点 P */
+/* Insert node P after node n0 in the linked list */
 void insert(ListNode *n0, ListNode *P) {
     ListNode *n1 = n0->next;
     P->next = n1;
     n0->next = P;
 }
 
-/* 删除链表的节点 n0 之后的首个节点 */
-// 注意：stdio.h 占用了 remove 关键词
+/* Remove the first node after node n0 in the linked list */
+// Note: stdio.h occupies the remove keyword
 void removeItem(ListNode *n0) {
     if (!n0->next)
         return;
@@ -22,11 +22,11 @@ void removeItem(ListNode *n0) {
     ListNode *P = n0->next;
     ListNode *n1 = P->next;
     n0->next = n1;
-    // 释放内存
+    // Free memory
     free(P);
 }
 
-/* 访问链表中索引为 index 的节点 */
+/* Access the node at index index in the linked list */
 ListNode *access(ListNode *head, int index) {
     for (int i = 0; i < index; i++) {
         if (head == NULL)
@@ -36,7 +36,7 @@ ListNode *access(ListNode *head, int index) {
     return head;
 }
 
-/* 在链表中查找值为 target 的首个节点 */
+/* Find the first node with value target in the linked list */
 int find(ListNode *head, int target) {
     int index = 0;
     while (head) {
@@ -50,40 +50,40 @@ int find(ListNode *head, int target) {
 
 /* Driver Code */
 int main() {
-    /* 初始化链表 */
-    // 初始化各个节点
+    /* Initialize linked list */
+    // Initialize each node
     ListNode *n0 = newListNode(1);
     ListNode *n1 = newListNode(3);
     ListNode *n2 = newListNode(2);
     ListNode *n3 = newListNode(5);
     ListNode *n4 = newListNode(4);
-    // 构建节点之间的引用
+    // Build references between nodes
     n0->next = n1;
     n1->next = n2;
     n2->next = n3;
     n3->next = n4;
-    printf("初始化的链表为\r\n");
+    printf("Initialized linked list is\r\n");
     printLinkedList(n0);
 
-    /* 插入节点 */
+    /* Insert node */
     insert(n0, newListNode(0));
-    printf("插入节点后的链表为\r\n");
+    printf("Linked list after node insertion is\r\n");
     printLinkedList(n0);
 
-    /* 删除节点 */
+    /* Remove node */
     removeItem(n0);
-    printf("删除节点后的链表为\r\n");
+    printf("Linked list after node deletion is\r\n");
     printLinkedList(n0);
 
-    /* 访问节点 */
+    /* Access node */
     ListNode *node = access(n0, 3);
-    printf("链表中索引 3 处的节点的值 = %d\r\n", node->val);
+    printf("Value of node at index 3 in linked list = %d\r\n", node->val);
 
-    /* 查找节点 */
+    /* Search node */
     int index = find(n0, 2);
-    printf("链表中值为 2 的节点的索引 = %d\r\n", index);
+    printf("Index of node with value 2 in linked list = %d\r\n", index);
 
-    // 释放内存
+    // Free memory
     freeMemoryLinkedList(n0);
     return 0;
 }

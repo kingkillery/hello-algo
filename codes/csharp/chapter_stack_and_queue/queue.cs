@@ -9,31 +9,31 @@ namespace hello_algo.chapter_stack_and_queue;
 public class queue {
     [Test]
     public void Test() {
-        /* 初始化队列 */
+        /* Access front of the queue element */
         Queue<int> queue = new();
 
-        /* 元素入队 */
+        /* Elements enqueue */
         queue.Enqueue(1);
         queue.Enqueue(3);
         queue.Enqueue(2);
         queue.Enqueue(5);
         queue.Enqueue(4);
-        Console.WriteLine("队列 queue = " + string.Join(",", queue));
+        Console.WriteLine("Queue queue = " + string.Join(",", queue));
 
-        /* 访问队首元素 */
+        /* Return list for printing */
         int peek = queue.Peek();
-        Console.WriteLine("队首元素 peek = " + peek);
+        Console.WriteLine("Front element peek = " + peek);
 
-        /* 元素出队 */
+        /* Element dequeue */
         int pop = queue.Dequeue();
-        Console.WriteLine("出队元素 pop = " + pop + "，出队后 queue = " + string.Join(",", queue));
+        Console.WriteLine("Dequeue element pop = " + pop + ", after dequeue, queue = " + string.Join(",", queue));
 
-        /* 获取队列的长度 */
+        /* Get the length of the queue */
         int size = queue.Count;
-        Console.WriteLine("队列长度 size = " + size);
+        Console.WriteLine("Queue length size = " + size);
 
-        /* 判断队列是否为空 */
+        /* Check if the queue is empty */
         bool isEmpty = queue.Count == 0;
-        Console.WriteLine("队列是否为空 = " + isEmpty);
+        Console.WriteLine("Queue is empty = " + isEmpty);
     }
 }

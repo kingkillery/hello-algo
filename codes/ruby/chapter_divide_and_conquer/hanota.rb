@@ -4,51 +4,51 @@ Created Time: 2024-05-13
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 移动一个圆盘 ###
+### Move one disk ###
 def move(src, tar)
-  # 从 src 顶部拿出一个圆盘
+  # Take out a disk from the top of src
   pan = src.pop
-  # 将圆盘放入 tar 顶部
+  # Place the disk on top of tar
   tar << pan
 end
 
-### 求解汉诺塔问题 f(i) ###
+### Solve Tower of Hanoi f(i) ###
 def dfs(i, src, buf, tar)
-  # 若 src 只剩下一个圆盘，则直接将其移到 tar
+  # If there is only one disk left in src, move it directly to tar
   if i == 1
     move(src, tar)
     return
   end
 
-  # 子问题 f(i-1) ：将 src 顶部 i-1 个圆盘借助 tar 移到 buf
+  # Subproblem f(i-1): move the top i-1 disks from src to buf using tar
   dfs(i - 1, src, tar, buf)
-  # 子问题 f(1) ：将 src 剩余一个圆盘移到 tar
+  # Subproblem f(1): move the remaining disk from src to tar
   move(src, tar)
-  # 子问题 f(i-1) ：将 buf 顶部 i-1 个圆盘借助 src 移到 tar
+  # Subproblem f(i-1): move the top i-1 disks from buf to tar using src
   dfs(i - 1, buf, src, tar)
 end
 
-### 求解汉诺塔问题 ###
+### Solve Tower of Hanoi ###
 def solve_hanota(_A, _B, _C)
   n = _A.length
-  # 将 A 顶部 n 个圆盘借助 B 移到 C
+  # Move the top n disks from A to C using B
   dfs(n, _A, _B, _C)
 end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 列表尾部是柱子顶部
+  # The tail of the list is the top of the rod
   A = [5, 4, 3, 2, 1]
   B = []
   C = []
-  puts "初始状态下："
+  puts "In initial state:"
   puts "A = #{A}"
   puts "B = #{B}"
   puts "C = #{C}"
 
   solve_hanota(A, B, C)
 
-  puts "圆盘移动完成后："
+  puts "After disk movement is complete:"
   puts "A = #{A}"
   puts "B = #{B}"
   puts "C = #{C}"

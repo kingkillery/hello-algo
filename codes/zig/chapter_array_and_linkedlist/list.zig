@@ -7,64 +7,64 @@ const utils = @import("utils");
 
 // Driver Code
 pub fn run() !void {
-    // 初始化列表
+    // Driver Code
     var nums = std.ArrayList(i32).init(std.heap.page_allocator);
-    defer nums.deinit(); // 延迟释放内存
+    defer nums.deinit(); // Defer memory deallocation
 
     try nums.appendSlice(&[_]i32{ 1, 3, 2, 5, 4 });
-    std.debug.print("列表 nums = {}\n", .{utils.fmt.slice(nums.items)});
+    std.debug.print("List nums = {}\n", .{utils.fmt.slice(nums.items)});
 
-    // 访问元素
+    // Initialize double-ended queue
     const num = nums.items[1];
-    std.debug.print("访问索引 1 处的元素，得到 num = {}\n", .{num});
+    std.debug.print("Accessing element at index 1, num = {}\n", .{num});
 
-    // 更新元素
+    // Access element
     nums.items[1] = 0;
-    std.debug.print("将索引 1 处的元素更新为 0 ，得到 nums = {}\n", .{utils.fmt.slice(nums.items)});
+    std.debug.print("After updating element at index 1 to 0, nums = {}\n", .{utils.fmt.slice(nums.items)});
 
-    // 清空列表
+    // Update element
     nums.clearRetainingCapacity();
-    std.debug.print("清空列表后 nums = {}\n", .{utils.fmt.slice(nums.items)});
+    std.debug.print("After clearing the list, nums = {}\n", .{utils.fmt.slice(nums.items)});
 
-    // 在尾部添加元素
+    // Initialize list
     try nums.append(1);
     try nums.append(3);
     try nums.append(2);
     try nums.append(5);
     try nums.append(4);
-    std.debug.print("添加元素后 nums = {}\n", .{utils.fmt.slice(nums.items)});
+    std.debug.print("After appending elements, nums = {}\n", .{utils.fmt.slice(nums.items)});
 
-    // 在中间插入元素
+    // Add elements at the end
     try nums.insert(3, 6);
-    std.debug.print("在索引 3 处插入数字 6 ，得到 nums = {}\n", .{utils.fmt.slice(nums.items)});
+    std.debug.print("After inserting 6 at index 3, nums = {}\n", .{utils.fmt.slice(nums.items)});
 
-    // 删除元素
+    // Insert element in the middle
     _ = nums.orderedRemove(3);
-    std.debug.print("删除索引 3 处的元素，得到 nums = {}\n", .{utils.fmt.slice(nums.items)});
+    std.debug.print("After removing element at index 3, nums = {}\n", .{utils.fmt.slice(nums.items)});
 
-    // 通过索引遍历列表
+    // Remove element
     var count: i32 = 0;
     var i: usize = 0;
     while (i < nums.items.len) : (i += 1) {
         count += nums.items[i];
     }
 
-    // 直接遍历列表元素
+    // Traverse list by index
     count = 0;
     for (nums.items) |x| {
         count += x;
     }
 
-    // 拼接两个列表
+    // Direct traversal of list elements
     var nums1 = std.ArrayList(i32).init(std.heap.page_allocator);
     defer nums1.deinit();
     try nums1.appendSlice(&[_]i32{ 6, 8, 7, 10, 9 });
     try nums.insertSlice(nums.items.len, nums1.items);
-    std.debug.print("将列表 nums1 拼接到 nums 之后，得到 nums = {}\n", .{utils.fmt.slice(nums.items)});
+    std.debug.print("After concatenating nums1 to nums, nums = {}\n", .{utils.fmt.slice(nums.items)});
 
-    // 排序列表
+    // Concatenate two lists
     std.mem.sort(i32, nums.items, {}, comptime std.sort.asc(i32));
-    std.debug.print("排序列表后 nums = {}\n", .{utils.fmt.slice(nums.items)});
+    std.debug.print("After sorting, nums = {}\n", .{utils.fmt.slice(nums.items)});
 
     std.debug.print("\n", .{});
 }

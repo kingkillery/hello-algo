@@ -6,13 +6,13 @@
 
 import '../utils/print_util.dart';
 
-/* 基于堆查找数组中最大的 k 个元素 */
+/* Find the largest k elements in array based on heap */
 MinHeap topKHeap(List<int> nums, int k) {
-  // 初始化小顶堆，将数组的前 k 个元素入堆
+  // Initialize min heap, push first k elements of array to heap
   MinHeap heap = MinHeap(nums.sublist(0, k));
-  // 从第 k+1 个元素开始，保持堆的长度为 k
+  // Starting from the (k+1)th element, maintain heap length as k
   for (int i = k; i < nums.length; i++) {
-    // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆
+    // If current element is greater than top element, top element exits heap, current element enters heap
     if (nums[i] > heap.peek()) {
       heap.pop();
       heap.push(nums[i]);
@@ -27,123 +27,123 @@ void main() {
   int k = 3;
 
   MinHeap res = topKHeap(nums, k);
-  print("最大的 $k 个元素为");
+  print("The largest $k elements are");
   res.print();
 }
 
-/* 小顶堆 */
+/* Min heap */
 class MinHeap {
   late List<int> _minHeap;
 
-  /* 构造方法，根据输入列表建堆 */
+  /* Constructor, build heap based on input list */
   MinHeap(List<int> nums) {
-    // 将列表元素原封不动添加进堆
+    // Add list elements to heap as is
     _minHeap = nums;
-    // 堆化除叶节点以外的其他所有节点
+    // Heapify all nodes except leaf nodes
     for (int i = _parent(size() - 1); i >= 0; i--) {
       siftDown(i);
     }
   }
 
-  /* 返回堆中的元素 */
+  /* Return elements in heap */
   List<int> getHeap() {
     return _minHeap;
   }
 
-  /* 获取左子节点的索引 */
+  /* Get index of left child node */
   int _left(int i) {
     return 2 * i + 1;
   }
 
-  /* 获取右子节点的索引 */
+  /* Get index of right child node */
   int _right(int i) {
     return 2 * i + 2;
   }
 
-  /* 获取父节点的索引 */
+  /* Get index of parent node */
   int _parent(int i) {
-    return (i - 1) ~/ 2; // 向下整除
+    return (i - 1) ~/ 2; // Floor division
   }
 
-  /* 交换元素 */
+  /* Swap elements */
   void _swap(int i, int j) {
     int tmp = _minHeap[i];
     _minHeap[i] = _minHeap[j];
     _minHeap[j] = tmp;
   }
 
-  /* 获取堆大小 */
+  /* Get heap size */
   int size() {
     return _minHeap.length;
   }
 
-  /* 判断堆是否为空 */
+  /* Check if heap is empty */
   bool isEmpty() {
     return size() == 0;
   }
 
-  /* 访问堆顶元素 */
+  /* Access top element */
   int peek() {
     return _minHeap[0];
   }
 
-  /* 元素入堆 */
+  /* Element enters heap */
   void push(int val) {
-    // 添加节点
+    // Add node
     _minHeap.add(val);
-    // 从底至顶堆化
+    // Heapify from bottom to top
     siftUp(size() - 1);
   }
 
-  /* 从节点 i 开始，从底至顶堆化 */
+  /* Starting from node i, heapify from bottom to top */
   void siftUp(int i) {
     while (true) {
-      // 获取节点 i 的父节点
+      // Get parent node of node i
       int p = _parent(i);
-      // 当“越过根节点”或“节点无须修复”时，结束堆化
+      // When "crossing root node" or "node needs no repair", end heapify
       if (p < 0 || _minHeap[i] >= _minHeap[p]) {
         break;
       }
-      // 交换两节点
+      // Swap two nodes
       _swap(i, p);
-      // 循环向上堆化
+      // Loop upward heapify
       i = p;
     }
   }
 
-  /* 元素出堆 */
+  /* Element exits heap */
   int pop() {
-    // 判空处理
-    if (isEmpty()) throw Exception('堆为空');
-    // 交换根节点与最右叶节点（交换首元素与尾元素）
+    // Handle empty case
+    if (isEmpty()) throw Exception('Heap is empty');
+    // Delete node
     _swap(0, size() - 1);
-    // 删除节点
+    // Remove node
     int val = _minHeap.removeLast();
-    // 从顶至底堆化
+    // Return top element
     siftDown(0);
-    // 返回堆顶元素
+    // Return heap top element
     return val;
   }
 
-  /* 从节点 i 开始，从顶至底堆化 */
+  /* Starting from node i, heapify from top to bottom */
   void siftDown(int i) {
     while (true) {
-      // 判断节点 i, l, r 中值最大的节点，记为 ma
+      // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
       int l = _left(i);
       int r = _right(i);
       int mi = i;
       if (l < size() && _minHeap[l] < _minHeap[mi]) mi = l;
       if (r < size() && _minHeap[r] < _minHeap[mi]) mi = r;
-      // 若节点 i 最大或索引 l, r 越界，则无须继续堆化，跳出
+      // Swap two nodes
       if (mi == i) break;
-      // 交换两节点
+      // Swap two nodes
       _swap(i, mi);
-      // 循环向下堆化
+      // Loop downwards heapification
       i = mi;
     }
   }
 
-  /* 打印堆（二叉树） */
+  /* Driver Code */
   void print() {
     printHeap(_minHeap);
   }

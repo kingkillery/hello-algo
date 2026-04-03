@@ -7,38 +7,38 @@
 import { Vertex } from '../modules/Vertex';
 import { GraphAdjList } from './graph_adjacency_list';
 
-/* 深度优先遍历辅助函数 */
+/* Depth-first traversal helper function */
 function dfs(
     graph: GraphAdjList,
     visited: Set<Vertex>,
     res: Vertex[],
     vet: Vertex
 ): void {
-    res.push(vet); // 记录访问顶点
-    visited.add(vet); // 标记该顶点已被访问
-    // 遍历该顶点的所有邻接顶点
+    res.push(vet); // Record visited vertex
+    visited.add(vet); // Mark this vertex as visited
+    // Traverse all adjacent vertices of this vertex
     for (const adjVet of graph.adjList.get(vet)) {
         if (visited.has(adjVet)) {
-            continue; // 跳过已被访问的顶点
+            continue; // Skip vertices that have been visited
         }
-        // 递归访问邻接顶点
+        // Recursively visit adjacent vertices
         dfs(graph, visited, res, adjVet);
     }
 }
 
-/* 深度优先遍历 */
-// 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+/* Depth-first traversal */
+// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
 function graphDFS(graph: GraphAdjList, startVet: Vertex): Vertex[] {
-    // 顶点遍历序列
+    // Vertex traversal sequence
     const res: Vertex[] = [];
-    // 哈希集合，用于记录已被访问过的顶点
+    // Hash set for recording vertices that have been visited
     const visited: Set<Vertex> = new Set();
     dfs(graph, visited, res, startVet);
     return res;
 }
 
 /* Driver Code */
-/* 初始化无向图 */
+/* Add edge */
 const v = Vertex.valsToVets([0, 1, 2, 3, 4, 5, 6]);
 const edges = [
     [v[0], v[1]],
@@ -49,10 +49,10 @@ const edges = [
     [v[5], v[6]],
 ];
 const graph = new GraphAdjList(edges);
-console.log('\n初始化后，图为');
+console.log('\nAfter initialization, graph is');
 graph.print();
 
-/* 深度优先遍历 */
+/* Depth-first traversal */
 const res = graphDFS(graph, v[0]);
-console.log('\n深度优先遍历（DFS）顶点序列为');
+console.log('\nDepth-first traversal (DFS) vertex sequence is');
 console.log(Vertex.vetsToVals(res));

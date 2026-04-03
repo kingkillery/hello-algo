@@ -12,37 +12,37 @@ import (
 )
 
 func TestLinkedList(t *testing.T) {
-	/* 初始化链表 1 -> 3 -> 2 -> 5 -> 4 */
-	// 初始化各个节点
+	/* Initialize linked list 1 -> 3 -> 2 -> 5 -> 4 */
+	// Initialize each node
 	n0 := NewListNode(1)
 	n1 := NewListNode(3)
 	n2 := NewListNode(2)
 	n3 := NewListNode(5)
 	n4 := NewListNode(4)
 
-	// 构建节点之间的引用
+	// Build references between nodes
 	n0.Next = n1
 	n1.Next = n2
 	n2.Next = n3
 	n3.Next = n4
-	fmt.Println("初始化的链表为")
+	fmt.Println("Initialized linked list is")
 	PrintLinkedList(n0)
 
-	/* 插入节点 */
+	/* Insert node */
 	insertNode(n0, NewListNode(0))
-	fmt.Println("插入节点后的链表为")
+	fmt.Println("Linked list after inserting node is")
 	PrintLinkedList(n0)
 
-	/* 删除节点 */
+	/* Remove node */
 	removeItem(n0)
-	fmt.Println("删除节点后的链表为")
+	fmt.Println("Linked list after removing node is")
 	PrintLinkedList(n0)
 
-	/* 访问节点 */
+	/* Access node */
 	node := access(n0, 3)
-	fmt.Println("链表中索引 3 处的节点的值 =", node)
+	fmt.Println("Value of node at index 3 in linked list =", node)
 
-	/* 查找节点 */
+	/* Search node */
 	index := findNode(n0, 2)
-	fmt.Println("链表中值为 2 的节点的索引 =", index)
+	fmt.Println("Index of node with value 2 in linked list =", index)
 }

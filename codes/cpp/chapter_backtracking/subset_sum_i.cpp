@@ -6,36 +6,36 @@
 
 #include "../utils/common.hpp"
 
-/* 回溯算法：子集和 I */
+/* Backtracking algorithm: Subset sum I */
 void backtrack(vector<int> &state, int target, vector<int> &choices, int start, vector<vector<int>> &res) {
-    // 子集和等于 target 时，记录解
+    // When the subset sum equals target, record the solution
     if (target == 0) {
         res.push_back(state);
         return;
     }
-    // 遍历所有选择
-    // 剪枝二：从 start 开始遍历，避免生成重复子集
+    // Traverse all choices
+    // Pruning 2: start traversing from start to avoid generating duplicate subsets
     for (int i = start; i < choices.size(); i++) {
-        // 剪枝一：若子集和超过 target ，则直接结束循环
-        // 这是因为数组已排序，后边元素更大，子集和一定超过 target
+        // Pruning 1: if the subset sum exceeds target, end the loop directly
+        // This is because the array is sorted, and later elements are larger, so the subset sum will definitely exceed target
         if (target - choices[i] < 0) {
             break;
         }
-        // 尝试：做出选择，更新 target, start
+        // Attempt: make choice, update target, start
         state.push_back(choices[i]);
-        // 进行下一轮选择
+        // Proceed to the next round of selection
         backtrack(state, target - choices[i], choices, i, res);
-        // 回退：撤销选择，恢复到之前的状态
+        // Backtrack: undo choice, restore to previous state
         state.pop_back();
     }
 }
 
-/* 求解子集和 I */
+/* Solve subset sum I */
 vector<vector<int>> subsetSumI(vector<int> &nums, int target) {
-    vector<int> state;              // 状态（子集）
-    sort(nums.begin(), nums.end()); // 对 nums 进行排序
-    int start = 0;                  // 遍历起始点
-    vector<vector<int>> res;        // 结果列表（子集列表）
+    vector<int> state;              // State (subset)
+    sort(nums.begin(), nums.end()); // Sort nums
+    int start = 0;                  // Start point for traversal
+    vector<vector<int>> res;        // Result list (subset list)
     backtrack(state, target, nums, start, res);
     return res;
 }
@@ -47,10 +47,10 @@ int main() {
 
     vector<vector<int>> res = subsetSumI(nums, target);
 
-    cout << "输入数组 nums = ";
+    cout << "Input array nums = ";
     printVector(nums);
     cout << "target = " << target << endl;
-    cout << "所有和等于 " << target << " 的子集 res = " << endl;
+    cout << "All subsets with sum equal to " << target << " are res = " << endl;
     printVectorMatrix(res);
 
     return 0;

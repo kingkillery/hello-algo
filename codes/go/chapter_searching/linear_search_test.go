@@ -15,12 +15,12 @@ func TestLinearSearch(t *testing.T) {
 	target := 3
 	nums := []int{1, 5, 3, 2, 4, 7, 5, 9, 10, 8}
 
-	// 在数组中执行线性查找
+	// Perform linear search in array
 	index := linearSearchArray(nums, target)
-	fmt.Println("目标元素 3 的索引 =", index)
+	fmt.Println("Index of target element 3 =", index)
 
-	// 在链表中执行线性查找
+	// Perform linear search in linked list
 	head := ArrayToLinkedList(nums)
 	node := linearSearchLinkedList(head, target)
-	fmt.Println("目标节点值 3 的对应节点对象为", node)
+	fmt.Println("Node object with target value 3 is", node)
 }

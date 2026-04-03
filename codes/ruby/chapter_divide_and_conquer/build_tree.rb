@@ -7,27 +7,27 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 require_relative '../utils/tree_node'
 require_relative '../utils/print_util'
 
-### 构建二叉树：分治 ###
+### Build binary tree: divide and conquer ###
 def dfs(preorder, inorder_map, i, l, r)
-  # 子树区间为空时终止
+  # Terminate when the subtree interval is empty
   return if r - l < 0
 
-  # 初始化根节点
+  # Initialize the root node
   root = TreeNode.new(preorder[i])
-  # 查询 m ，从而划分左右子树
+  # Query m to divide the left and right subtrees
   m = inorder_map[preorder[i]]
-  # 子问题：构建左子树
+  # Subproblem: build the left subtree
   root.left = dfs(preorder, inorder_map, i + 1, l, m - 1)
-  # 子问题：构建右子树
+  # Subproblem: build the right subtree
   root.right = dfs(preorder, inorder_map, i + 1 + m - l, m + 1, r)
 
-  # 返回根节点
+  # Return the root node
   root
 end
 
-### 构建二叉树 ###
+### Build binary tree ###
 def build_tree(preorder, inorder)
-  # 初始化哈希表，存储 inorder 元素到索引的映射
+  # Initialize hash map, storing the mapping from inorder elements to indices
   inorder_map = {}
   inorder.each_with_index { |val, i| inorder_map[val] = i }
   dfs(preorder, inorder_map, 0, 0, inorder.length - 1)
@@ -37,10 +37,10 @@ end
 if __FILE__ == $0
   preorder = [3, 9, 2, 1, 7]
   inorder = [9, 3, 1, 2, 7]
-  puts "前序遍历 = #{preorder}"
-  puts "中序遍历 = #{inorder}"
+  puts "Pre-order traversal = #{preorder}"
+  puts "In-order traversal = #{inorder}"
 
   root = build_tree(preorder, inorder)
-  puts "构建的二叉树为："
+  puts "The constructed binary tree is:"
   print_tree(root)
 end

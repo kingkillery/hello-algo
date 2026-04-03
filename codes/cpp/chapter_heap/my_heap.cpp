@@ -6,113 +6,113 @@
 
 #include "../utils/common.hpp"
 
-/* 大顶堆 */
+/* Max heap */
 class MaxHeap {
   private:
-    // 使用动态数组，这样无须考虑扩容问题
+    // Use dynamic array to avoid expansion issues
     vector<int> maxHeap;
 
-    /* 获取左子节点的索引 */
+    /* Get index of left child node */
     int left(int i) {
         return 2 * i + 1;
     }
 
-    /* 获取右子节点的索引 */
+    /* Get index of right child node */
     int right(int i) {
         return 2 * i + 2;
     }
 
-    /* 获取父节点的索引 */
+    /* Get index of parent node */
     int parent(int i) {
-        return (i - 1) / 2; // 向下整除
+        return (i - 1) / 2; // Floor division
     }
 
-    /* 从节点 i 开始，从底至顶堆化 */
+    /* Starting from node i, heapify from bottom to top */
     void siftUp(int i) {
         while (true) {
-            // 获取节点 i 的父节点
+            // Get parent node of node i
             int p = parent(i);
-            // 当“越过根节点”或“节点无须修复”时，结束堆化
+            // When "crossing root node" or "node needs no repair", end heapify
             if (p < 0 || maxHeap[i] <= maxHeap[p])
                 break;
-            // 交换两节点
+            // Swap two nodes
             swap(maxHeap[i], maxHeap[p]);
-            // 循环向上堆化
+            // Loop upward heapify
             i = p;
         }
     }
 
-    /* 从节点 i 开始，从顶至底堆化 */
+    /* Starting from node i, heapify from top to bottom */
     void siftDown(int i) {
         while (true) {
-            // 判断节点 i, l, r 中值最大的节点，记为 ma
+            // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
             int l = left(i), r = right(i), ma = i;
             if (l < size() && maxHeap[l] > maxHeap[ma])
                 ma = l;
             if (r < size() && maxHeap[r] > maxHeap[ma])
                 ma = r;
-            // 若节点 i 最大或索引 l, r 越界，则无须继续堆化，跳出
+            // Swap two nodes
             if (ma == i)
                 break;
             swap(maxHeap[i], maxHeap[ma]);
-            // 循环向下堆化
+            // Loop downwards heapification
             i = ma;
         }
     }
 
   public:
-    /* 构造方法，根据输入列表建堆 */
+    /* Constructor, build heap based on input list */
     MaxHeap(vector<int> nums) {
-        // 将列表元素原封不动添加进堆
+        // Add list elements to heap as is
         maxHeap = nums;
-        // 堆化除叶节点以外的其他所有节点
+        // Heapify all nodes except leaf nodes
         for (int i = parent(size() - 1); i >= 0; i--) {
             siftDown(i);
         }
     }
 
-    /* 获取堆大小 */
+    /* Get heap size */
     int size() {
         return maxHeap.size();
     }
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     bool isEmpty() {
         return size() == 0;
     }
 
-    /* 访问堆顶元素 */
+    /* Access top element */
     int peek() {
         return maxHeap[0];
     }
 
-    /* 元素入堆 */
+    /* Element enters heap */
     void push(int val) {
-        // 添加节点
+        // Add node
         maxHeap.push_back(val);
-        // 从底至顶堆化
+        // Heapify from bottom to top
         siftUp(size() - 1);
     }
 
-    /* 元素出堆 */
+    /* Element exits heap */
     void pop() {
-        // 判空处理
+        // Handle empty case
         if (isEmpty()) {
-            throw out_of_range("堆为空");
+            throw out_of_range("Heap is empty");
         }
-        // 交换根节点与最右叶节点（交换首元素与尾元素）
+        // Delete node
         swap(maxHeap[0], maxHeap[size() - 1]);
-        // 删除节点
+        // Remove node
         maxHeap.pop_back();
-        // 从顶至底堆化
+        // Return top element
         siftDown(0);
     }
 
-    /* 打印堆（二叉树）*/
+    /* Driver Code*/
     void print() {
-        cout << "堆的数组表示：";
+        cout << "Heap array representation:";
         printVector(maxHeap);
-        cout << "堆的树状表示：" << endl;
+        cout << "Heap tree representation:" << endl;
         TreeNode *root = vectorToTree(maxHeap);
         printTree(root);
         freeMemoryTree(root);
@@ -121,35 +121,35 @@ class MaxHeap {
 
 /* Driver Code */
 int main() {
-    /* 初始化大顶堆 */
+    /* Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap */
     vector<int> vec{9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2};
     MaxHeap maxHeap(vec);
-    cout << "\n输入列表并建堆后" << endl;
+    cout << "\nAfter inputting list and building heap" << endl;
     maxHeap.print();
 
-    /* 获取堆顶元素 */
+    /* Check if heap is empty */
     int peek = maxHeap.peek();
-    cout << "\n堆顶元素为 " << peek << endl;
+    cout << "\nHeap top element is " << peek << endl;
 
-    /* 元素入堆 */
+    /* Element enters heap */
     int val = 7;
     maxHeap.push(val);
-    cout << "\n元素 " << val << " 入堆后" << endl;
+    cout << "\nAfter element " << val << " pushes to heap" << endl;
     maxHeap.print();
 
-    /* 堆顶元素出堆 */
+    /* Time complexity is O(n), not O(nlogn) */
     peek = maxHeap.peek();
     maxHeap.pop();
-    cout << "\n堆顶元素 " << peek << " 出堆后" << endl;
+    cout << "\nAfter heap top element " << peek << " pops from heap" << endl;
     maxHeap.print();
 
-    /* 获取堆大小 */
+    /* Get heap size */
     int size = maxHeap.size();
-    cout << "\n堆元素数量为 " << size << endl;
+    cout << "\nHeap size is " << size << endl;
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     bool isEmpty = maxHeap.isEmpty();
-    cout << "\n堆是否为空 " << isEmpty << endl;
+    cout << "\nIs heap empty " << isEmpty << endl;
 
     return 0;
 }

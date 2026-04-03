@@ -6,33 +6,33 @@
 
 #include "../utils/common.hpp"
 
-/* 回溯算法：全排列 II */
+/* Backtracking algorithm: Permutations II */
 void backtrack(vector<int> &state, const vector<int> &choices, vector<bool> &selected, vector<vector<int>> &res) {
-    // 当状态长度等于元素数量时，记录解
+    // When the state length equals the number of elements, record the solution
     if (state.size() == choices.size()) {
         res.push_back(state);
         return;
     }
-    // 遍历所有选择
+    // Traverse all choices
     unordered_set<int> duplicated;
     for (int i = 0; i < choices.size(); i++) {
         int choice = choices[i];
-        // 剪枝：不允许重复选择元素 且 不允许重复选择相等元素
+        // Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
         if (!selected[i] && duplicated.find(choice) == duplicated.end()) {
-            // 尝试：做出选择，更新状态
-            duplicated.emplace(choice); // 记录选择过的元素值
+            // Attempt: make choice, update state
+            duplicated.emplace(choice); // Record the selected element value
             selected[i] = true;
             state.push_back(choice);
-            // 进行下一轮选择
+            // Proceed to the next round of selection
             backtrack(state, choices, selected, res);
-            // 回退：撤销选择，恢复到之前的状态
+            // Backtrack: undo choice, restore to previous state
             selected[i] = false;
             state.pop_back();
         }
     }
 }
 
-/* 全排列 II */
+/* Permutations II */
 vector<vector<int>> permutationsII(vector<int> nums) {
     vector<int> state;
     vector<bool> selected(nums.size(), false);
@@ -47,9 +47,9 @@ int main() {
 
     vector<vector<int>> res = permutationsII(nums);
 
-    cout << "输入数组 nums = ";
+    cout << "Input array nums = ";
     printVector(nums);
-    cout << "所有排列 res = ";
+    cout << "All permutations res = ";
     printVectorMatrix(res);
 
     return 0;

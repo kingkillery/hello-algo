@@ -4,18 +4,18 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 计数排序 */
-// 简单实现，无法用于排序对象
+/* Counting sort */
+// Simple implementation, cannot be used for sorting objects
 function countingSortNaive(nums: number[]): void {
-    // 1. 统计数组最大元素 m
+    // 1. Count the maximum element m in the array
     let m: number = Math.max(...nums);
-    // 2. 统计各数字的出现次数
-    // counter[num] 代表 num 的出现次数
+    // 2. Count the occurrence of each number
+    // counter[num] represents the occurrence of num
     const counter: number[] = new Array<number>(m + 1).fill(0);
     for (const num of nums) {
         counter[num]++;
     }
-    // 3. 遍历 counter ，将各元素填入原数组 nums
+    // 3. Traverse counter, filling each element back into the original array nums
     let i = 0;
     for (let num = 0; num < m + 1; num++) {
         for (let j = 0; j < counter[num]; j++, i++) {
@@ -24,32 +24,32 @@ function countingSortNaive(nums: number[]): void {
     }
 }
 
-/* 计数排序 */
-// 完整实现，可排序对象，并且是稳定排序
+/* Counting sort */
+// Complete implementation, can sort objects and is a stable sort
 function countingSort(nums: number[]): void {
-    // 1. 统计数组最大元素 m
+    // 1. Count the maximum element m in the array
     let m: number = Math.max(...nums);
-    // 2. 统计各数字的出现次数
-    // counter[num] 代表 num 的出现次数
+    // 2. Count the occurrence of each number
+    // counter[num] represents the occurrence of num
     const counter: number[] = new Array<number>(m + 1).fill(0);
     for (const num of nums) {
         counter[num]++;
     }
-    // 3. 求 counter 的前缀和，将“出现次数”转换为“尾索引”
-    // 即 counter[num]-1 是 num 在 res 中最后一次出现的索引
+    // 3. Calculate the prefix sum of counter, converting "occurrence count" to "tail index"
+    // counter[num]-1 is the last index where num appears in res
     for (let i = 0; i < m; i++) {
         counter[i + 1] += counter[i];
     }
-    // 4. 倒序遍历 nums ，将各元素填入结果数组 res
-    // 初始化数组 res 用于记录结果
+    // 4. Traverse nums in reverse order, placing each element into the result array res
+    // Initialize the array res to record results
     const n = nums.length;
     const res: number[] = new Array<number>(n);
     for (let i = n - 1; i >= 0; i--) {
         const num = nums[i];
-        res[counter[num] - 1] = num; // 将 num 放置到对应索引处
-        counter[num]--; // 令前缀和自减 1 ，得到下次放置 num 的索引
+        res[counter[num] - 1] = num; // Place num at the corresponding index
+        counter[num]--; // Decrement the prefix sum by 1, getting the next index to place num
     }
-    // 使用结果数组 res 覆盖原数组 nums
+    // Use result array res to overwrite the original array nums
     for (let i = 0; i < n; i++) {
         nums[i] = res[i];
     }
@@ -58,10 +58,10 @@ function countingSort(nums: number[]): void {
 /* Driver Code */
 const nums = [1, 0, 1, 2, 0, 4, 0, 2, 2, 4];
 countingSortNaive(nums);
-console.log('计数排序（无法排序对象）完成后 nums =', nums);
+console.log('After counting sort (cannot sort objects), nums =', nums);
 
 const nums1 = [1, 0, 1, 2, 0, 4, 0, 2, 2, 4];
 countingSort(nums1);
-console.log('计数排序完成后 nums1 =', nums1);
+console.log('After counting sort, nums1 =', nums1);
 
 export {};

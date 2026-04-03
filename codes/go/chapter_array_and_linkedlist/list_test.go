@@ -12,55 +12,55 @@ import (
 
 /* Driver Code */
 func TestList(t *testing.T) {
-	/* 初始化列表 */
+	/* Initialize list */
 	nums := []int{1, 3, 2, 5, 4}
-	fmt.Println("列表 nums =", nums)
+	fmt.Println("List nums =", nums)
 
-	/* 访问元素 */
-	num := nums[1] // 访问索引 1 处的元素
-	fmt.Println("访问索引 1 处的元素，得到 num =", num)
+	/* Update element */
+	num := nums[1] // Access element at index 1
+	fmt.Println("Access element at index 1, get num =", num)
 
-	/* 更新元素 */
-	nums[1] = 0 // 将索引 1 处的元素更新为 0
-	fmt.Println("将索引 1 处的元素更新为 0 ，得到 nums =", nums)
+	/* Add elements at the end */
+	nums[1] = 0 // Update element at index 1 to 0
+	fmt.Println("Update element at index 1 to 0, get nums =", nums)
 
-	/* 清空列表 */
+	/* Remove element */
 	nums = nil
-	fmt.Println("清空列表后 nums =", nums)
+	fmt.Println("After clearing list, nums =", nums)
 
-	/* 在尾部添加元素 */
+	/* Direct traversal of list elements */
 	nums = append(nums, 1)
 	nums = append(nums, 3)
 	nums = append(nums, 2)
 	nums = append(nums, 5)
 	nums = append(nums, 4)
-	fmt.Println("添加元素后 nums =", nums)
+	fmt.Println("After adding elements, nums =", nums)
 
-	/* 在中间插入元素 */
-	nums = append(nums[:3], append([]int{6}, nums[3:]...)...) // 在索引 3 处插入数字 6
-	fmt.Println("在索引 3 处插入数字 6 ，得到 nums =", nums)
+	/* Sort list */
+	nums = append(nums[:3], append([]int{6}, nums[3:]...)...) // Insert number 6 at index 3
+	fmt.Println("Insert number 6 at index 3, get nums =", nums)
 
-	/* 删除元素 */
-	nums = append(nums[:3], nums[4:]...) // 删除索引 3 处的元素
-	fmt.Println("删除索引 3 处的元素，得到 nums =", nums)
+	/* Remove element */
+	nums = append(nums[:3], nums[4:]...) // Remove element at index 3
+	fmt.Println("Remove element at index 3, get nums =", nums)
 
-	/* 通过索引遍历列表 */
+	/* Traverse list by index */
 	count := 0
 	for i := 0; i < len(nums); i++ {
 		count += nums[i]
 	}
-	/* 直接遍历列表元素 */
+	/* Directly traverse list elements */
 	count = 0
 	for _, x := range nums {
 		count += x
 	}
 
-	/* 拼接两个列表 */
+	/* Concatenate two lists */
 	nums1 := []int{6, 8, 7, 10, 9}
-	nums = append(nums, nums1...) // 将列表 nums1 拼接到 nums 之后
-	fmt.Println("将列表 nums1 拼接到 nums 之后，得到 nums =", nums)
+	nums = append(nums, nums1...) // Concatenate list nums1 to nums
+	fmt.Println("Concatenate list nums1 to nums, get nums =", nums)
 
-	/* 排序列表 */
-	sort.Ints(nums) // 排序后，列表元素从小到大排列
-	fmt.Println("排序列表后 nums =", nums)
+	/* Sort list */
+	sort.Ints(nums) // After sorting, list elements are arranged from smallest to largest
+	fmt.Println("After sorting list, nums =", nums)
 }

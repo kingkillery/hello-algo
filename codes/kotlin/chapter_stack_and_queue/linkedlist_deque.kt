@@ -6,115 +6,115 @@
 
 package chapter_stack_and_queue
 
-/* 双向链表节点 */
+/* Doubly linked list node */
 class ListNode(var _val: Int) {
-    // 节点值
-    var next: ListNode? = null // 后继节点引用
-    var prev: ListNode? = null // 前驱节点引用
+    // Node value
+    var next: ListNode? = null // Successor node reference
+    var prev: ListNode? = null // Predecessor node reference
 }
 
-/* 基于双向链表实现的双向队列 */
+/* Double-ended queue based on doubly linked list implementation */
 class LinkedListDeque {
-    private var front: ListNode? = null // 头节点 front
-    private var rear: ListNode? = null // 尾节点 rear
-    private var queSize: Int = 0 // 双向队列的长度
+    private var front: ListNode? = null // Head node front
+    private var rear: ListNode? = null // Tail node rear
+    private var queSize: Int = 0 // Length of the double-ended queue
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     fun size(): Int {
         return queSize
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* 入队操作 */
+    /* Enqueue operation */
     fun push(num: Int, isFront: Boolean) {
         val node = ListNode(num)
-        // 若链表为空，则令 front 和 rear 都指向 node
+        // If the linked list is empty, make both front and rear point to node
         if (isEmpty()) {
             rear = node
             front = rear
-            // 队首入队操作
+            // Front of the queue enqueue operation
         } else if (isFront) {
-            // 将 node 添加至链表头部
+            // Add node to the head of the linked list
             front?.prev = node
             node.next = front
-            front = node // 更新头节点
-            // 队尾入队操作
+            front = node // Update head node
+            // Rear of the queue enqueue operation
         } else {
-            // 将 node 添加至链表尾部
+            // Add node to the tail of the linked list
             rear?.next = node
             node.prev = rear
-            rear = node // 更新尾节点
+            rear = node // Update tail node
         }
-        queSize++ // 更新队列长度
+        queSize++ // Update queue length
     }
 
-    /* 队首入队 */
+    /* Front of the queue enqueue */
     fun pushFirst(num: Int) {
         push(num, true)
     }
 
-    /* 队尾入队 */
+    /* Rear of the queue enqueue */
     fun pushLast(num: Int) {
         push(num, false)
     }
 
-    /* 出队操作 */
+    /* Dequeue operation */
     fun pop(isFront: Boolean): Int {
         if (isEmpty()) 
             throw IndexOutOfBoundsException()
         val _val: Int
-        // 队首出队操作
+        // Temporarily store head node value
         if (isFront) {
-            _val = front!!._val // 暂存头节点值
-            // 删除头节点
+            _val = front!!._val // Delete head node
+            // Delete head node
             val fNext = front!!.next
             if (fNext != null) {
                 fNext.prev = null
                 front!!.next = null
             }
-            front = fNext // 更新头节点
-            // 队尾出队操作
+            front = fNext // Update head node
+            // Temporarily store tail node value
         } else {
-            _val = rear!!._val // 暂存尾节点值
-            // 删除尾节点
+            _val = rear!!._val // Delete tail node
+            // Update tail node
             val rPrev = rear!!.prev
             if (rPrev != null) {
                 rPrev.next = null
                 rear!!.prev = null
             }
-            rear = rPrev // 更新尾节点
+            rear = rPrev // Update tail node
         }
-        queSize-- // 更新队列长度
+        queSize-- // Update queue length
         return _val
     }
 
-    /* 队首出队 */
+    /* Rear of the queue dequeue */
     fun popFirst(): Int {
         return pop(true)
     }
 
-    /* 队尾出队 */
+    /* Access rear of the queue element */
     fun popLast(): Int {
         return pop(false)
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     fun peekFirst(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return front!!._val
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     fun peekLast(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return rear!!._val
     }
 
-    /* 返回数组用于打印 */
+    /* Return array for printing */
     fun toArray(): IntArray {
         var node = front
         val res = IntArray(size())
@@ -128,36 +128,36 @@ class LinkedListDeque {
 
 /* Driver Code */
 fun main() {
-    /* 初始化双向队列 */
+    /* Get the length of the double-ended queue */
     val deque = LinkedListDeque()
     deque.pushLast(3)
     deque.pushLast(2)
     deque.pushLast(5)
-    println("双向队列 deque = ${deque.toArray().contentToString()}")
+    println("Deque deque = ${deque.toArray().contentToString()}")
 
-    /* 访问元素 */
+    /* Update element */
     val peekFirst = deque.peekFirst()
-    println("队首元素 peekFirst = $peekFirst")
+    println("Front element peekFirst = $peekFirst")
     val peekLast = deque.peekLast()
-    println("队尾元素 peekLast = $peekLast")
+    println("Rear element peekLast = $peekLast")
 
-    /* 元素入队 */
+    /* Elements enqueue */
     deque.pushLast(4)
-    println("元素 4 队尾入队后 deque = ${deque.toArray().contentToString()}")
+    println("After element 4 enqueues at rear, deque = ${deque.toArray().contentToString()}")
     deque.pushFirst(1)
-    println("元素 1 队首入队后 deque = ${deque.toArray().contentToString()}")
+    println("After element 1 enqueues at front, deque = ${deque.toArray().contentToString()}")
 
-    /* 元素出队 */
+    /* Element dequeue */
     val popLast = deque.popLast()
-    println("队尾出队元素 = ${popLast}，队尾出队后 deque = ${deque.toArray().contentToString()}")
+    println("Dequeue rear element = ${popLast}, after rear dequeue deque = ${deque.toArray().contentToString()}")
     val popFirst = deque.popFirst()
-    println("队首出队元素 = ${popFirst}，队首出队后 deque = ${deque.toArray().contentToString()}")
+    println("Dequeue front element = ${popFirst}, after front dequeue deque = ${deque.toArray().contentToString()}")
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     val size = deque.size()
-    println("双向队列长度 size = $size")
+    println("Deque length size = $size")
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     val isEmpty = deque.isEmpty()
-    println("双向队列是否为空 = $isEmpty")
+    println("Is deque empty = $isEmpty")
 }

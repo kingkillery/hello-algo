@@ -6,66 +6,66 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/print_util'
 
-### 基于邻接矩阵实现的无向图类 ###
+### Undirected graph class based on adjacency matrix ###
 class GraphAdjMat
   def initialize(vertices, edges)
-    ### 构造方法 ###
-    # 顶点列表，元素代表“顶点值”，索引代表“顶点索引”
+    ### Constructor ###
+    # Vertex list, where the element represents the "vertex value" and the index represents the "vertex index"
     @vertices = []
-    # 邻接矩阵，行列索引对应“顶点索引”
+    # Adjacency matrix, where the row and column indices correspond to the "vertex index"
     @adj_mat = []
-    # 添加顶点
+    # Add vertex
     vertices.each { |val| add_vertex(val) }
-    # 添加边
-    # 请注意，edges 元素代表顶点索引，即对应 vertices 元素索引
+    # Add edge
+    # Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
     edges.each { |e| add_edge(e[0], e[1]) }
   end
 
-  ### 获取顶点数量 ###
+  ### Get number of vertices ###
   def size
     @vertices.length
   end
 
-  ### 添加顶点 ###
+  ### Add vertex ###
   def add_vertex(val)
     n = size
-    # 向顶点列表中添加新顶点的值
+    # Add the value of the new vertex to the vertex list
     @vertices << val
-    # 在邻接矩阵中添加一行
+    # Add a row to the adjacency matrix
     new_row = Array.new(n, 0)
     @adj_mat << new_row
-    # 在邻接矩阵中添加一列
+    # Add a column to the adjacency matrix
     @adj_mat.each { |row| row << 0 }
   end
 
-  ### 删除顶点 ###
+  ### Delete vertex ###
   def remove_vertex(index)
     raise IndexError if index >= size
 
-    # 在顶点列表中移除索引 index 的顶点
+    # Remove the vertex at index from the vertex list
     @vertices.delete_at(index)
-    # 在邻接矩阵中删除索引 index 的行
+    # Remove the row at index from the adjacency matrix
     @adj_mat.delete_at(index)
-    # 在邻接矩阵中删除索引 index 的列
+    # Remove the column at index from the adjacency matrix
     @adj_mat.each { |row| row.delete_at(index) }
   end
 
-  ### 添加边 ###
+  ### Add edge ###
   def add_edge(i, j)
-    # 参数 i, j 对应 vertices 元素索引
-    # 索引越界与相等处理
+    # Parameters i, j correspond to the vertices element indices
+    # Handle index out of bounds and equality
     if i < 0 || j < 0 || i >= size || j >= size || i == j
       raise IndexError
     end
-    # 在无向图中，邻接矩阵关于主对角线对称，即满足 (i, j) == (j, i)
+    # In an undirected graph, the adjacency matrix is symmetric about the main diagonal, i.e., (i, j) == (j, i)
     @adj_mat[i][j] = 1
     @adj_mat[j][i] = 1
   end
 
-  ### 删除边 ###
+  ### Delete edge ###
   def remove_edge(i, j)
-    # 参数 i, j 对应 vertices 元素索引
-    # 索引越界与相等处理
+    # Parameters i, j correspond to the vertices element indices
+    # Handle index out of bounds and equality
     if i < 0 || j < 0 || i >= size || j >= size || i == j
       raise IndexError
     end
@@ -73,44 +73,44 @@ class GraphAdjMat
     @adj_mat[j][i] = 0
   end
 
-  ### 打印邻接矩阵 ###
+  ### Print adjacency matrix ###
   def __print__
-    puts "顶点列表 = #{@vertices}"
-    puts '邻接矩阵 ='
+    puts "Vertex list = #{@vertices}"
+    puts 'Adjacency matrix ='
     print_matrix(@adj_mat)
   end
 end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化无向图
-  # 请注意，edges 元素代表顶点索引，即对应 vertices 元素索引
+  # Add edge
+  # Note that the edges elements represent vertex indices, i.e., corresponding to the vertices element indices
   vertices = [1, 3, 2, 5, 4]
   edges = [[0, 1], [0, 3], [1, 2], [2, 3], [2, 4], [3, 4]]
   graph = GraphAdjMat.new(vertices, edges)
-  puts "\n初始化后，图为"
+  puts "\nAfter initialization, graph is"
   graph.__print__
 
-  # 添加边
-  # 顶点 1, 2 的索引分别为 0, 2
+  # Add edge
+  # Add vertex
   graph.add_edge(0, 2)
-  puts "\n添加边 1-2 后，图为"
+  puts "\nAfter adding edge 1-2, graph is"
   graph.__print__
 
-  # 删除边
-  # 定点 1, 3 的索引分别为 0, 1
+  # Remove edge
+  # Vertices 1, 3 have indices 0, 1 respectively
   graph.remove_edge(0, 1)
-  puts "\n删除边 1-3 后，图为"
+  puts "\nAfter removing edge 1-3, graph is"
   graph.__print__
 
-  # 添加顶点
+  # Add vertex
   graph.add_vertex(6)
-  puts "\n添加顶点 6 后，图为"
+  puts "\nAfter adding vertex 6, graph is"
   graph.__print__
 
-  # 删除顶点
-  # 顶点 3 的索引为 1
+  # Remove vertex
+  # Vertex 3 has index 1
   graph.remove_vertex(1)
-  puts "\n删除顶点 3 后，图为"
+  puts "\nAfter removing vertex 3, graph is"
   graph.__print__
 end

@@ -1,9 +1,9 @@
-# 哈希表
+# Hashing
 
-![哈希表](../assets/covers/chapter_hashing.jpg)
+![Hashing](../assets/covers/chapter_hashing.jpg)
 
 !!! abstract
 
-    在计算机世界中，哈希表如同一位聪慧的图书管理员。
-    
-    他知道如何计算索书号，从而可以快速找到目标图书。
+    In the world of computing, a hash table is like a clever librarian.
+
+    They know how to calculate call numbers, enabling them to quickly locate the target book.

@@ -4,12 +4,12 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 二叉树节点 */
+/* Binary tree node */
 class TreeNode {
-    val: number; // 节点值
-    height: number; // 节点高度
-    left: TreeNode | null; // 左子节点指针
-    right: TreeNode | null; // 右子节点指针
+    val: number; // Node value
+    height: number; // Node height
+    left: TreeNode | null; // Left child pointer
+    right: TreeNode | null; // Right child pointer
     constructor(
         val?: number,
         height?: number,
@@ -23,7 +23,7 @@ class TreeNode {
     }
 }
 
-/* 将数组反序列化为二叉树 */
+/* Deserialize array to binary tree */
 function arrToTree(arr: (number | null)[], i: number = 0): TreeNode | null {
     if (i < 0 || i >= arr.length || arr[i] === null) {
         return null;

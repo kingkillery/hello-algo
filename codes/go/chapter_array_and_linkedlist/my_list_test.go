@@ -11,36 +11,36 @@ import (
 
 /* Driver Code */
 func TestMyList(t *testing.T) {
-	/* 初始化列表 */
+	/* Initialize list */
 	nums := newMyList()
-	/* 在尾部添加元素 */
+	/* Direct traversal of list elements */
 	nums.add(1)
 	nums.add(3)
 	nums.add(2)
 	nums.add(5)
 	nums.add(4)
-	fmt.Printf("列表 nums = %v ，容量 = %v ，长度 = %v\n", nums.toArray(), nums.capacity(), nums.size())
+	fmt.Printf("List nums = %v, capacity = %v, length = %v\n", nums.toArray(), nums.capacity(), nums.size())
 
-	/* 在中间插入元素 */
+	/* Sort list */
 	nums.insert(6, 3)
-	fmt.Printf("在索引 3 处插入数字 6 ，得到 nums = %v\n", nums.toArray())
+	fmt.Printf("Insert number 6 at index 3, get nums = %v\n", nums.toArray())
 
-	/* 删除元素 */
+	/* Remove element */
 	nums.remove(3)
-	fmt.Printf("删除索引 3 处的元素，得到 nums = %v\n", nums.toArray())
+	fmt.Printf("Remove element at index 3, get nums = %v\n", nums.toArray())
 
-	/* 访问元素 */
+	/* Update element */
 	num := nums.get(1)
-	fmt.Printf("访问索引 1 处的元素，得到 num = %v\n", num)
+	fmt.Printf("Access element at index 1, get num = %v\n", num)
 
-	/* 更新元素 */
+	/* Add elements at the end */
 	nums.set(0, 1)
-	fmt.Printf("将索引 1 处的元素更新为 0 ，得到 nums = %v\n", nums.toArray())
+	fmt.Printf("Update element at index 1 to 0, get nums = %v\n", nums.toArray())
 
-	/* 测试扩容机制 */
+	/* Test capacity expansion mechanism */
 	for i := 0; i < 10; i++ {
-		// 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
+		// At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
 		nums.add(i)
 	}
-	fmt.Printf("扩容后的列表 nums = %v ，容量 = %v ，长度 = %v\n", nums.toArray(), nums.capacity(), nums.size())
+	fmt.Printf("After expansion, list nums = %v, capacity = %v, length = %v\n", nums.toArray(), nums.capacity(), nums.size())
 }

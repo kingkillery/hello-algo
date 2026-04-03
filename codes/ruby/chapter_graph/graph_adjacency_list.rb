@@ -6,15 +6,15 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/vertex'
 
-### 基于邻接表实现的无向图类 ###
+### Undirected graph class based on adjacency list ###
 class GraphAdjList
   attr_reader :adj_list
   
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize(edges)
-    # 邻接表，key：顶点，value：该顶点的所有邻接顶点
+    # Adjacency list, key: vertex, value: all adjacent vertices of that vertex
     @adj_list = {}
-    # 添加所有顶点和边
+    # Add all vertices and edges
     for edge in edges
       add_vertex(edge[0])
       add_vertex(edge[1])
@@ -22,12 +22,12 @@ class GraphAdjList
     end
   end
 
-  ### 获取顶点数量 ###
+  ### Get number of vertices ###
   def size
     @adj_list.length
   end
 
-  ### 添加边 ###
+  ### Add edge ###
   def add_edge(vet1, vet2)
     raise ArgumentError if !@adj_list.include?(vet1) || !@adj_list.include?(vet2)
 
@@ -35,38 +35,38 @@ class GraphAdjList
     @adj_list[vet2] << vet1
   end
 
-  ### 删除边 ###
+  ### Delete edge ###
   def remove_edge(vet1, vet2)
     raise ArgumentError if !@adj_list.include?(vet1) || !@adj_list.include?(vet2)
 
-    # 删除边 vet1 - vet2
+    # Remove edge vet1 - vet2
     @adj_list[vet1].delete(vet2)
     @adj_list[vet2].delete(vet1)
   end
 
-  ### 添加顶点 ###
+  ### Add vertex ###
   def add_vertex(vet)
     return if @adj_list.include?(vet)
 
-    # 在邻接表中添加一个新链表
+    # Add a new linked list in the adjacency list
     @adj_list[vet] = []
   end
 
-  ### 删除顶点 ###
+  ### Delete vertex ###
   def remove_vertex(vet)
     raise ArgumentError unless @adj_list.include?(vet)
 
-    # 在邻接表中删除顶点 vet 对应的链表
+    # Remove the linked list corresponding to vertex vet in the adjacency list
     @adj_list.delete(vet)
-    # 遍历其他顶点的链表，删除所有包含 vet 的边
+    # Traverse the linked lists of other vertices and remove all edges containing vet
     for vertex in @adj_list
       @adj_list[vertex.first].delete(vet) if @adj_list[vertex.first].include?(vet)
     end
   end
 
-  ### 打印邻接表 ###
+  ### Print adjacency list ###
   def __print__
-    puts '邻接表 ='
+    puts 'Adjacency list ='
     for vertex in @adj_list
       tmp = @adj_list[vertex.first].map { |v| v.val }
       puts "#{vertex.first.val}: #{tmp},"
@@ -76,7 +76,7 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化无向图
+  # Add edge
   v = vals_to_vets([1, 3, 2, 5, 4])
   edges = [
     [v[0], v[1]],
@@ -87,30 +87,30 @@ if __FILE__ == $0
     [v[3], v[4]],
   ]
   graph = GraphAdjList.new(edges)
-  puts "\n初始化后，图为"
+  puts "\nAfter initialization, graph is"
   graph.__print__
 
-  # 添加边
-  # 顶点 1，2 即 v[0]，v[2]
+  # Add edge
+  # Vertices 1, 2 are v[0], v[2]
   graph.add_edge(v[0], v[2])
-  puts "\n添加边 1-2 后，图为"
+  puts "\nAfter adding edge 1-2, graph is"
   graph.__print__
 
-  # 删除边
-  # 顶点 1，3 即 v[0]，v[1]
+  # Remove edge
+  # Vertices 1, 3 are v[0], v[1]
   graph.remove_edge(v[0], v[1])
-  puts "\n删除边 1-3 后，图为"
+  puts "\nAfter removing edge 1-3, graph is"
   graph.__print__
 
-  # 添加顶点
+  # Add vertex
   v5 = Vertex.new(6)
   graph.add_vertex(v5)
-  puts "\n添加顶点 6 后，图为"
+  puts "\nAfter adding vertex 6, graph is"
   graph.__print__
 
-  # 删除顶点
-  # 顶点 3 即 v[1]
+  # Remove vertex
+  # Vertex 3 is v[1]
   graph.remove_vertex(v[1])
-  puts "\n删除顶点 3 后，图为"
+  puts "\nAfter removing vertex 3, graph is"
   graph.__print__
 end

@@ -8,57 +8,57 @@ namespace hello_algo.chapter_heap;
 
 public class heap {
     void TestPush(PriorityQueue<int, int> heap, int val) {
-        heap.Enqueue(val, val); // 元素入堆
-        Console.WriteLine($"\n元素 {val} 入堆后\n");
+        heap.Enqueue(val, val); // Element enters heap
+        Console.WriteLine($"\nAfter element {val} pushes to heap\n");
         PrintUtil.PrintHeap(heap);
     }
 
     void TestPop(PriorityQueue<int, int> heap) {
-        int val = heap.Dequeue(); // 堆顶元素出堆
-        Console.WriteLine($"\n堆顶元素 {val} 出堆后\n");
+        int val = heap.Dequeue(); // Time complexity is O(n), not O(nlogn)
+        Console.WriteLine($"\nAfter heap top element {val} pops from heap\n");
         PrintUtil.PrintHeap(heap);
     }
 
     [Test]
     public void Test() {
-        /* 初始化堆 */
-        // 初始化小顶堆
+        /* Initialize heap */
+        // Python's heapq module implements min heap by default
         PriorityQueue<int, int> minHeap = new();
-        // 初始化大顶堆（使用 lambda 表达式修改 Comparer 即可）
+        // Initialize max heap (modify Comparer using lambda expression)
         PriorityQueue<int, int> maxHeap = new(Comparer<int>.Create((x, y) => y.CompareTo(x)));
-        Console.WriteLine("以下测试样例为大顶堆");
+        Console.WriteLine("Following test cases are for max heap");
 
-        /* 元素入堆 */
+        /* Element enters heap */
         TestPush(maxHeap, 1);
         TestPush(maxHeap, 3);
         TestPush(maxHeap, 2);
         TestPush(maxHeap, 5);
         TestPush(maxHeap, 4);
 
-        /* 获取堆顶元素 */
+        /* Check if heap is empty */
         int peek = maxHeap.Peek();
-        Console.WriteLine($"堆顶元素为 {peek}");
+        Console.WriteLine($"Heap top element is {peek}");
 
-        /* 堆顶元素出堆 */
-        // 出堆元素会形成一个从大到小的序列
+        /* Time complexity is O(n), not O(nlogn) */
+        // Dequeued elements form a descending sequence
         TestPop(maxHeap);
         TestPop(maxHeap);
         TestPop(maxHeap);
         TestPop(maxHeap);
         TestPop(maxHeap);
 
-        /* 获取堆大小 */
+        /* Get heap size */
         int size = maxHeap.Count;
-        Console.WriteLine($"堆元素数量为 {size}");
+        Console.WriteLine($"Heap size is {size}");
 
-        /* 判断堆是否为空 */
+        /* Check if heap is empty */
         bool isEmpty = maxHeap.Count == 0;
-        Console.WriteLine($"堆是否为空 {isEmpty}");
+        Console.WriteLine($"Is heap empty {isEmpty}");
 
-        /* 输入列表并建堆 */
+        /* Input list and build heap */
         var list = new int[] { 1, 3, 2, 5, 4 };
         minHeap = new PriorityQueue<int, int>(list.Select(x => (x, x)));
-        Console.WriteLine("输入列表并建立小顶堆后");
+        Console.WriteLine("After input list and building min heap");
         PrintUtil.PrintHeap(minHeap);
     }
 }

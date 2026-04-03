@@ -8,33 +8,33 @@
 
 /* Driver Code */
 int main() {
-    /* 初始化堆 */
-    // 初始化大顶堆
+    /* Initialize heap */
+    // Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap
     int nums[] = {9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2};
     MaxHeap *maxHeap = newMaxHeap(nums, sizeof(nums) / sizeof(int));
-    printf("输入数组并建堆后\n");
+    printf("After input array and building heap\n");
     printHeap(maxHeap->data, maxHeap->size);
 
-    /* 获取堆顶元素 */
-    printf("\n堆顶元素为 %d\n", peek(maxHeap));
+    /* Check if heap is empty */
+    printf("\nHeap top element is %d\n", peek(maxHeap));
 
-    /* 元素入堆 */
+    /* Element enters heap */
     push(maxHeap, 7);
-    printf("\n元素 7 入堆后\n");
+    printf("\nAfter element 7 pushes to heap\n");
     printHeap(maxHeap->data, maxHeap->size);
 
-    /* 堆顶元素出堆 */
+    /* Time complexity is O(n), not O(nlogn) */
     int top = pop(maxHeap);
-    printf("\n堆顶元素 %d 出堆后\n", top);
+    printf("\nAfter heap top element %d exits heap\n", top);
     printHeap(maxHeap->data, maxHeap->size);
 
-    /* 获取堆大小 */
-    printf("\n堆元素数量为 %d\n", size(maxHeap));
+    /* Get heap size */
+    printf("\nHeap element count is %d\n", size(maxHeap));
 
-    /* 判断堆是否为空 */
-    printf("\n堆是否为空 %d\n", isEmpty(maxHeap));
+    /* Check if heap is empty */
+    printf("\nIs heap empty %d\n", isEmpty(maxHeap));
 
-    // 释放内存
+    // Free memory
     delMaxHeap(maxHeap);
 
     return 0;

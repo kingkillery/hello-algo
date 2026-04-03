@@ -6,58 +6,58 @@
 
 import utils
 
-/* 基于数组实现的哈希表 */
+/* Hash table based on array implementation */
 class ArrayHashMap {
     private var buckets: [Pair?]
 
     init() {
-        // 初始化数组，包含 100 个桶
+        // Initialize array with 100 buckets
         buckets = Array(repeating: nil, count: 100)
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     private func hashFunc(key: Int) -> Int {
         let index = key % 100
         return index
     }
 
-    /* 查询操作 */
+    /* Query operation */
     func get(key: Int) -> String? {
         let index = hashFunc(key: key)
         let pair = buckets[index]
         return pair?.val
     }
 
-    /* 添加操作 */
+    /* Add operation */
     func put(key: Int, val: String) {
         let pair = Pair(key: key, val: val)
         let index = hashFunc(key: key)
         buckets[index] = pair
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     func remove(key: Int) {
         let index = hashFunc(key: key)
-        // 置为 nil ，代表删除
+        // Set to nil to delete
         buckets[index] = nil
     }
 
-    /* 获取所有键值对 */
+    /* Get all key-value pairs */
     func pairSet() -> [Pair] {
         buckets.compactMap { $0 }
     }
 
-    /* 获取所有键 */
+    /* Get all keys */
     func keySet() -> [Int] {
         buckets.compactMap { $0?.key }
     }
 
-    /* 获取所有值 */
+    /* Get all values */
     func valueSet() -> [String] {
         buckets.compactMap { $0?.val }
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     func print() {
         for pair in pairSet() {
             Swift.print("\(pair.key) -> \(pair.val)")
@@ -69,40 +69,40 @@ class ArrayHashMap {
 enum _ArrayHashMap {
     /* Driver Code */
     static func main() {
-        /* 初始化哈希表 */
+        /* Initialize hash table */
         let map = ArrayHashMap()
 
-        /* 添加操作 */
-        // 在哈希表中添加键值对 (key, value)
-        map.put(key: 12836, val: "小哈")
-        map.put(key: 15937, val: "小啰")
-        map.put(key: 16750, val: "小算")
-        map.put(key: 13276, val: "小法")
-        map.put(key: 10583, val: "小鸭")
-        print("\n添加完成后，哈希表为\nKey -> Value")
+        /* Add operation */
+        // Add key-value pair (key, value) to the hash table
+        map.put(key: 12836, val: "Xiao Ha")
+        map.put(key: 15937, val: "Xiao Luo")
+        map.put(key: 16750, val: "Xiao Suan")
+        map.put(key: 13276, val: "Xiao Fa")
+        map.put(key: 10583, val: "Xiao Ya")
+        print("\nAfter adding is complete, hash table is\nKey -> Value")
         map.print()
 
-        /* 查询操作 */
-        // 向哈希表中输入键 key ，得到值 value
+        /* Query operation */
+        // Input key into hash table to get value
         let name = map.get(key: 15937)!
-        print("\n输入学号 15937 ，查询到姓名 \(name)")
+        print("\nInput student ID 15937, found name \(name)")
 
-        /* 删除操作 */
-        // 在哈希表中删除键值对 (key, value)
+        /* Remove operation */
+        // Remove key-value pair (key, value) from hash table
         map.remove(key: 10583)
-        print("\n删除 10583 后，哈希表为\nKey -> Value")
+        print("\nAfter removing 10583, hash table is\nKey -> Value")
         map.print()
 
-        /* 遍历哈希表 */
-        print("\n遍历键值对 Key->Value")
+        /* Traverse hash table */
+        print("\nTraverse key-value pairs Key->Value")
         for pair in map.pairSet() {
             print("\(pair.key) -> \(pair.val)")
         }
-        print("\n单独遍历键 Key")
+        print("\nTraverse keys only Key")
         for key in map.keySet() {
             print(key)
         }
-        print("\n单独遍历值 Value")
+        print("\nTraverse values only Value")
         for val in map.valueSet() {
             print(val)
         }

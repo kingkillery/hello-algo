@@ -7,7 +7,7 @@
 import '../utils/print_util.dart';
 import '../utils/tree_node.dart';
 
-/* 构建二叉树：分治 */
+/* Build binary tree: divide and conquer */
 TreeNode? dfs(
   List<int> preorder,
   Map<int, int> inorderMap,
@@ -15,25 +15,25 @@ TreeNode? dfs(
   int l,
   int r,
 ) {
-  // 子树区间为空时终止
+  // Terminate when the subtree interval is empty
   if (r - l < 0) {
     return null;
   }
-  // 初始化根节点
+  // Initialize the root node
   TreeNode? root = TreeNode(preorder[i]);
-  // 查询 m ，从而划分左右子树
+  // Query m to divide the left and right subtrees
   int m = inorderMap[preorder[i]]!;
-  // 子问题：构建左子树
+  // Subproblem: build the left subtree
   root.left = dfs(preorder, inorderMap, i + 1, l, m - 1);
-  // 子问题：构建右子树
+  // Subproblem: build the right subtree
   root.right = dfs(preorder, inorderMap, i + 1 + m - l, m + 1, r);
-  // 返回根节点
+  // Return the root node
   return root;
 }
 
-/* 构建二叉树 */
+/* Build binary tree */
 TreeNode? buildTree(List<int> preorder, List<int> inorder) {
-  // 初始化哈希表，存储 inorder 元素到索引的映射
+  // Initialize hash map, storing the mapping from inorder elements to indices
   Map<int, int> inorderMap = {};
   for (int i = 0; i < inorder.length; i++) {
     inorderMap[inorder[i]] = i;
@@ -46,10 +46,10 @@ TreeNode? buildTree(List<int> preorder, List<int> inorder) {
 void main() {
   List<int> preorder = [3, 9, 2, 1, 7];
   List<int> inorder = [9, 3, 1, 2, 7];
-  print("前序遍历 = $preorder");
-  print("中序遍历 = $inorder");
+  print("Pre-order traversal = $preorder");
+  print("In-order traversal = $inorder");
 
   TreeNode? root = buildTree(preorder, inorder);
-  print("构建的二叉树为：");
+  print("The constructed binary tree is:");
   printTree(root!);
 }

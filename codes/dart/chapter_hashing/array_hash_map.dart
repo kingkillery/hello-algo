@@ -4,29 +4,29 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* 键值对 */
+/* Key-value pair */
 class Pair {
   int key;
   String val;
   Pair(this.key, this.val);
 }
 
-/* 基于数组实现的哈希表 */
+/* Hash table based on array implementation */
 class ArrayHashMap {
   late List<Pair?> _buckets;
 
   ArrayHashMap() {
-    // 初始化数组，包含 100 个桶
+    // Initialize array with 100 buckets
     _buckets = List.filled(100, null);
   }
 
-  /* 哈希函数 */
+  /* Hash function */
   int _hashFunc(int key) {
     final int index = key % 100;
     return index;
   }
 
-  /* 查询操作 */
+  /* Query operation */
   String? get(int key) {
     final int index = _hashFunc(key);
     final Pair? pair = _buckets[index];
@@ -36,20 +36,20 @@ class ArrayHashMap {
     return pair.val;
   }
 
-  /* 添加操作 */
+  /* Add operation */
   void put(int key, String val) {
     final Pair pair = Pair(key, val);
     final int index = _hashFunc(key);
     _buckets[index] = pair;
   }
 
-  /* 删除操作 */
+  /* Remove operation */
   void remove(int key) {
     final int index = _hashFunc(key);
     _buckets[index] = null;
   }
 
-  /* 获取所有键值对 */
+  /* Get all key-value pairs */
   List<Pair> pairSet() {
     List<Pair> pairSet = [];
     for (final Pair? pair in _buckets) {
@@ -60,7 +60,7 @@ class ArrayHashMap {
     return pairSet;
   }
 
-  /* 获取所有键 */
+  /* Get all keys */
   List<int> keySet() {
     List<int> keySet = [];
     for (final Pair? pair in _buckets) {
@@ -71,7 +71,7 @@ class ArrayHashMap {
     return keySet;
   }
 
-  /* 获取所有值 */
+  /* Get all values */
   List<String> values() {
     List<String> valueSet = [];
     for (final Pair? pair in _buckets) {
@@ -82,7 +82,7 @@ class ArrayHashMap {
     return valueSet;
   }
 
-  /* 打印哈希表 */
+  /* Print hash table */
   void printHashMap() {
     for (final Pair kv in pairSet()) {
       print("${kv.key} -> ${kv.val}");
@@ -92,35 +92,35 @@ class ArrayHashMap {
 
 /* Driver Code */
 void main() {
-  /* 初始化哈希表 */
+  /* Initialize hash table */
   final ArrayHashMap map = ArrayHashMap();
 
-  /* 添加操作 */
-  // 在哈希表中添加键值对 (key, value)
-  map.put(12836, "小哈");
-  map.put(15937, "小啰");
-  map.put(16750, "小算");
-  map.put(13276, "小法");
-  map.put(10583, "小鸭");
-  print("\n添加完成后，哈希表为\nKey -> Value");
+  /* Add operation */
+  // Add key-value pair (key, value) to the hash table
+  map.put(12836, "Xiao Ha");
+  map.put(15937, "Xiao Luo");
+  map.put(16750, "Xiao Suan");
+  map.put(13276, "Xiao Fa");
+  map.put(10583, "Xiao Ya");
+  print("\nAfter adding is complete, hash table is\nKey -> Value");
   map.printHashMap();
 
-  /* 查询操作 */
-  // 向哈希表中输入键 key ，得到值 value
+  /* Query operation */
+  // Input key into hash table to get value
   String? name = map.get(15937);
-  print("\n输入学号 15937 ，查询到姓名 $name");
+  print("\nInput student ID 15937, found name $name");
 
-  /* 删除操作 */
-  // 在哈希表中删除键值对 (key, value)
+  /* Remove operation */
+  // Remove key-value pair (key, value) from hash table
   map.remove(10583);
-  print("\n删除 10583 后，哈希表为\nKey -> Value");
+  print("\nAfter removing 10583, hash table is\nKey -> Value");
   map.printHashMap();
 
-  /* 遍历哈希表 */
-  print("\n遍历键值对 Key->Value");
+  /* Traverse hash table */
+  print("\nTraverse key-value pairs Key->Value");
   map.pairSet().forEach((kv) => print("${kv.key} -> ${kv.val}"));
-  print("\n单独遍历键 Key");
+  print("\nTraverse keys only Key");
   map.keySet().forEach((key) => print("$key"));
-  print("\n单独遍历值 Value");
+  print("\nTraverse values only Value");
   map.values().forEach((val) => print("$val"));
 }

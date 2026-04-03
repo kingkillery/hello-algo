@@ -4,122 +4,122 @@ Created Time: 2024-04-06
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 双向链表节点
+### Doubly linked list node
 class ListNode
   attr_accessor :val
-  attr_accessor :next # 后继节点引用
-  attr_accessor :prev # 前躯节点引用
+  attr_accessor :next # Successor node reference
+  attr_accessor :prev # Predecessor node reference
 
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize(val)
     @val = val
   end
 end
 
-### 基于双向链表实现的双向队列 ###
+### Deque based on doubly linked list ###
 class LinkedListDeque
-  ### 获取双向队列的长度 ###
+  ### Get deque length ###
   attr_reader :size
 
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize
-    @front = nil  # 头节点 front
-    @rear = nil   # 尾节点 rear
-    @size = 0     # 双向队列的长度
+    @front = nil  # Head node front
+    @rear = nil   # Tail node rear
+    @size = 0     # Length of the double-ended queue
   end
 
-  ### 判断双向队列是否为空 ###
+  ### Check if deque is empty ###
   def is_empty?
     size.zero?
   end
 
-  ### 入队操作 ###
+  ### Enqueue operation ###
   def push(num, is_front)
     node = ListNode.new(num)
-    # 若链表为空， 则令 front 和 rear 都指向 node
+    # If list is empty, set both front and rear to node
     if is_empty?
       @front = @rear = node
-    # 队首入队操作
+    # Front of the queue enqueue operation
     elsif is_front
-      # 将 node 添加至链表头部
+      # Add node to the head of the linked list
       @front.prev = node
       node.next = @front
-      @front = node # 更新头节点
-    # 队尾入队操作
+      @front = node # Update head node
+    # Rear of the queue enqueue operation
     else
-      # 将 node 添加至链表尾部
+      # Add node to the tail of the linked list
       @rear.next = node
       node.prev = @rear
-      @rear = node # 更新尾节点
+      @rear = node # Update tail node
     end
-    @size += 1 # 更新队列长度
+    @size += 1 # Update queue length
   end
 
-  ### 队首入队 ###
+  ### Enqueue at front ###
   def push_first(num)
     push(num, true)
   end
 
-  ### 队尾入队 ###
+  ### Enqueue at rear ###
   def push_last(num)
     push(num, false)
   end
 
-  ### 出队操作 ###
+  ### Dequeue operation ###
   def pop(is_front)
-    raise IndexError, '双向队列为空' if is_empty?
+    raise IndexError, 'Deque is empty' if is_empty?
 
-    # 队首出队操作
+    # Temporarily store head node value
     if is_front
-      val = @front.val # 暂存头节点值
-      # 删除头节点
+      val = @front.val # Delete head node
+      # Delete head node
       fnext = @front.next
       unless fnext.nil?
         fnext.prev = nil
         @front.next = nil
       end
-      @front = fnext # 更新头节点
-    # 队尾出队操作
+      @front = fnext # Update head node
+    # Temporarily store tail node value
     else
-      val = @rear.val # 暂存尾节点值
-      # 删除尾节点
+      val = @rear.val # Delete tail node
+      # Update tail node
       rprev = @rear.prev
       unless rprev.nil?
         rprev.next = nil
         @rear.prev = nil
       end
-      @rear = rprev # 更新尾节点
+      @rear = rprev # Update tail node
     end
-    @size -= 1 # 更新队列长度
+    @size -= 1 # Update queue length
 
     val
   end
 
-  ### 队首出队 ###
+  ### Dequeue from front ###
   def pop_first
     pop(true)
   end
 
-  ### 队首出队 ###
+  ### Dequeue from front ###
   def pop_last
     pop(false)
   end
 
-  ### 访问队首元素 ###
+  ### Access front element ###
   def peek_first
-    raise IndexError, '双向队列为空' if is_empty?
+    raise IndexError, 'Deque is empty' if is_empty?
 
     @front.val
   end
 
-  ### 访问队尾元素 ###
+  ### Access rear element ###
   def peek_last
-    raise IndexError, '双向队列为空' if is_empty?
+    raise IndexError, 'Deque is empty' if is_empty?
 
     @rear.val
   end
 
-  ### 返回数组用于打印 ###
+  ### Return array for printing ###
   def to_array
     node = @front
     res = Array.new(size, 0)
@@ -133,36 +133,36 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化双向队列
+  # Get the length of the double-ended queue
   deque = LinkedListDeque.new
   deque.push_last(3)
   deque.push_last(2)
   deque.push_last(5)
-  puts "双向队列 deque = #{deque.to_array}"
+  puts "Deque deque = #{deque.to_array}"
 
-  # 访问元素
+  # Update element
   peek_first = deque.peek_first
-  puts "队首元素 peek_first = #{peek_first}"
+  puts "Front element peek_first = #{peek_first}"
   peek_last = deque.peek_last
-  puts "队首元素 peek_last = #{peek_last}"
+  puts "Rear element peek_last = #{peek_last}"
 
-  # 元素入队
+  # Elements enqueue
   deque.push_last(4)
-  puts "元素 4 队尾入队后 deque = #{deque.to_array}"
+  puts "After element 4 enqueues at rear, deque = #{deque.to_array}"
   deque.push_first(1)
-  puts "元素 1 队首入队后 deque = #{deque.to_array}"
+  puts "After element 1 enqueues at front, deque = #{deque.to_array}"
 
-  # 元素出队
+  # Element dequeue
   pop_last = deque.pop_last
-  puts "队尾出队元素 = #{pop_last}, 队尾出队后 deque = #{deque.to_array}"
+  puts "Dequeue rear element = #{pop_last}, after dequeue deque = #{deque.to_array}"
   pop_first = deque.pop_first
-  puts "队首出队元素 = #{pop_first}，队首出队后 deque = #{deque.to_array}"
+  puts "Dequeue front element = #{pop_first}, after dequeue deque = #{deque.to_array}"
 
-  # 获取双向队列的长度
+  # Get the length of the double-ended queue
   size = deque.size
-  puts "双向队列长度 size = #{size}"
+  puts "Deque length size = #{size}"
 
-  # 判断双向队列是否为空
+  # Check if the double-ended queue is empty
   is_empty = deque.is_empty?
-  puts "双向队列是否为空 = #{is_empty}"
+  puts "Is deque empty = #{is_empty}"
 end

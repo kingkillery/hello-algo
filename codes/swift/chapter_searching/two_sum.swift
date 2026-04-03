@@ -4,9 +4,9 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 方法一：暴力枚举 */
+/* Method 1: Brute force enumeration */
 func twoSumBruteForce(nums: [Int], target: Int) -> [Int] {
-    // 两层循环，时间复杂度为 O(n^2)
+    // Two nested loops, time complexity is O(n^2)
     for i in nums.indices.dropLast() {
         for j in nums.indices.dropFirst(i + 1) {
             if nums[i] + nums[j] == target {
@@ -17,11 +17,11 @@ func twoSumBruteForce(nums: [Int], target: Int) -> [Int] {
     return [0]
 }
 
-/* 方法二：辅助哈希表 */
+/* Method 2: Auxiliary hash table */
 func twoSumHashTable(nums: [Int], target: Int) -> [Int] {
-    // 辅助哈希表，空间复杂度为 O(n)
+    // Auxiliary hash table, space complexity is O(n)
     var dic: [Int: Int] = [:]
-    // 单层循环，时间复杂度为 O(n)
+    // Single loop, time complexity is O(n)
     for i in nums.indices {
         if let j = dic[target - nums[i]] {
             return [j, i]
@@ -39,11 +39,11 @@ enum LeetcodeTwoSum {
         let nums = [2, 7, 11, 15]
         let target = 13
         // ====== Driver Code ======
-        // 方法一
+        // Method 1
         var res = twoSumBruteForce(nums: nums, target: target)
-        print("方法一 res = \(res)")
-        // 方法二
+        print("Method 1 res = \(res)")
+        // Method 2
         res = twoSumHashTable(nums: nums, target: target)
-        print("方法二 res = \(res)")
+        print("Method 2 res = \(res)")
     }
 }

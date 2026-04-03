@@ -6,36 +6,36 @@
 
 import utils
 
-/* 基于链表实现的队列 */
+/* Queue based on linked list implementation */
 class LinkedListQueue {
-    private var front: ListNode? // 头节点
-    private var rear: ListNode? // 尾节点
+    private var front: ListNode? // Head node
+    private var rear: ListNode? // Tail node
     private var _size: Int
 
     init() {
         _size = 0
     }
 
-    /* 获取队列的长度 */
+    /* Get the length of the queue */
     func size() -> Int {
         _size
     }
 
-    /* 判断队列是否为空 */
+    /* Check if the queue is empty */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* 入队 */
+    /* Enqueue */
     func push(num: Int) {
-        // 在尾节点后添加 num
+        // Add num after the tail node
         let node = ListNode(x: num)
-        // 如果队列为空，则令头、尾节点都指向该节点
+        // If the queue is empty, make both front and rear point to the node
         if front == nil {
             front = node
             rear = node
         }
-        // 如果队列不为空，则将该节点添加到尾节点后
+        // If the queue is not empty, add the node after the tail node
         else {
             rear?.next = node
             rear = node
@@ -43,25 +43,25 @@ class LinkedListQueue {
         _size += 1
     }
 
-    /* 出队 */
+    /* Dequeue */
     @discardableResult
     func pop() -> Int {
         let num = peek()
-        // 删除头节点
+        // Delete head node
         front = front?.next
         _size -= 1
         return num
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     func peek() -> Int {
         if isEmpty() {
-            fatalError("队列为空")
+            fatalError("Queue is empty")
         }
         return front!.val
     }
 
-    /* 将链表转化为 Array 并返回 */
+    /* Convert linked list to Array and return */
     func toArray() -> [Int] {
         var node = front
         var res = Array(repeating: 0, count: size())
@@ -77,31 +77,31 @@ class LinkedListQueue {
 enum _LinkedListQueue {
     /* Driver Code */
     static func main() {
-        /* 初始化队列 */
+        /* Access front of the queue element */
         let queue = LinkedListQueue()
 
-        /* 元素入队 */
+        /* Elements enqueue */
         queue.push(num: 1)
         queue.push(num: 3)
         queue.push(num: 2)
         queue.push(num: 5)
         queue.push(num: 4)
-        print("队列 queue = \(queue.toArray())")
+        print("Queue queue = \(queue.toArray())")
 
-        /* 访问队首元素 */
+        /* Return list for printing */
         let peek = queue.peek()
-        print("队首元素 peek = \(peek)")
+        print("Front element peek = \(peek)")
 
-        /* 元素出队 */
+        /* Element dequeue */
         let pop = queue.pop()
-        print("出队元素 pop = \(pop)，出队后 queue = \(queue.toArray())")
+        print("Dequeue element pop = \(pop), after dequeue queue = \(queue.toArray())")
 
-        /* 获取队列的长度 */
+        /* Get the length of the queue */
         let size = queue.size()
-        print("队列长度 size = \(size)")
+        print("Queue length size = \(size)")
 
-        /* 判断队列是否为空 */
+        /* Check if the queue is empty */
         let isEmpty = queue.isEmpty()
-        print("队列是否为空 = \(isEmpty)")
+        print("Is queue empty = \(isEmpty)")
     }
 }

@@ -6,22 +6,22 @@
 
 package chapter_dynamic_programming
 
-/* 记忆化搜索 */
+/* Memoization search */
 fun dfs(i: Int, mem: IntArray): Int {
-    // 已知 dp[1] 和 dp[2] ，返回之
+    // Known dp[1] and dp[2], return them
     if (i == 1 || i == 2) return i
-    // 若存在记录 dp[i] ，则直接返回之
+    // If record dp[i] exists, return it directly
     if (mem[i] != -1) return mem[i]
     // dp[i] = dp[i-1] + dp[i-2]
     val count = dfs(i - 1, mem) + dfs(i - 2, mem)
-    // 记录 dp[i]
+    // Record dp[i]
     mem[i] = count
     return count
 }
 
-/* 爬楼梯：记忆化搜索 */
+/* Climbing stairs: Memoization search */
 fun climbingStairsDFSMem(n: Int): Int {
-    // mem[i] 记录爬到第 i 阶的方案总数，-1 代表无记录
+    // mem[i] records the total number of solutions to climb to the i-th stair, -1 means no record
     val mem = IntArray(n + 1)
     mem.fill(-1)
     return dfs(n, mem)
@@ -32,5 +32,5 @@ fun main() {
     val n = 9
 
     val res = climbingStairsDFSMem(n)
-    println("爬 $n 阶楼梯共有 $res 种方案")
+    println("Climbing $n stairs has $res solutions")
 }

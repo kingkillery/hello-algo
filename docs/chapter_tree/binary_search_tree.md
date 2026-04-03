@@ -1,26 +1,26 @@
-# 二叉搜索树
+# Binary Search Tree
 
-如下图所示，<u>二叉搜索树（binary search tree）</u>满足以下条件。
+As shown in the figure below, a <u>binary search tree</u> satisfies the following conditions.
 
-1. 对于根节点，左子树中所有节点的值 $<$ 根节点的值 $<$ 右子树中所有节点的值。
-2. 任意节点的左、右子树也是二叉搜索树，即同样满足条件 `1.` 。
+1. For the root node, the value of all nodes in the left subtree $<$ the value of the root node $<$ the value of all nodes in the right subtree.
+2. The left and right subtrees of any node are also binary search trees, i.e., they satisfy condition `1.` as well.
 
-![二叉搜索树](binary_search_tree.assets/binary_search_tree.png)
+![Binary search tree](binary_search_tree.assets/binary_search_tree.png)
 
-## 二叉搜索树的操作
+## Operations on a Binary Search Tree
 
-我们将二叉搜索树封装为一个类 `BinarySearchTree` ，并声明一个成员变量 `root` ，指向树的根节点。
+We encapsulate the binary search tree as a class `BinarySearchTree` and declare a member variable `root` pointing to the tree's root node.
 
-### 查找节点
+### Searching for a Node
 
-给定目标节点值 `num` ，可以根据二叉搜索树的性质来查找。如下图所示，我们声明一个节点 `cur` ，从二叉树的根节点 `root` 出发，循环比较节点值 `cur.val` 和 `num` 之间的大小关系。
+Given a target node value `num`, we can search according to the properties of the binary search tree. As shown in the figure below, we declare a node `cur` and start from the binary tree's root node `root`, looping to compare the node value `cur.val` with `num`.
 
-- 若 `cur.val < num` ，说明目标节点在 `cur` 的右子树中，因此执行 `cur = cur.right` 。
-- 若 `cur.val > num` ，说明目标节点在 `cur` 的左子树中，因此执行 `cur = cur.left` 。
-- 若 `cur.val = num` ，说明找到目标节点，跳出循环并返回该节点。
+- If `cur.val < num`, it means the target node is in `cur`'s right subtree, thus execute `cur = cur.right`.
+- If `cur.val > num`, it means the target node is in `cur`'s left subtree, thus execute `cur = cur.left`.
+- If `cur.val = num`, it means the target node is found, exit the loop, and return the node.
 
 === "<1>"
-    ![二叉搜索树查找节点示例](binary_search_tree.assets/bst_search_step1.png)
+    ![Example of searching for a node in a binary search tree](binary_search_tree.assets/bst_search_step1.png)
 
 === "<2>"
     ![bst_search_step2](binary_search_tree.assets/bst_search_step2.png)
@@ -31,53 +31,53 @@
 === "<4>"
     ![bst_search_step4](binary_search_tree.assets/bst_search_step4.png)
 
-二叉搜索树的查找操作与二分查找算法的工作原理一致，都是每轮排除一半情况。循环次数最多为二叉树的高度，当二叉树平衡时，使用 $O(\log n)$ 时间。示例代码如下：
+The search operation in a binary search tree works on the same principle as the binary search algorithm, both eliminating half of the cases in each round. The number of loop iterations is at most the height of the binary tree. When the binary tree is balanced, it uses $O(\log n)$ time. The example code is as follows:
 
 ```src
 [file]{binary_search_tree}-[class]{binary_search_tree}-[func]{search}
 ```
 
-### 插入节点
+### Inserting a Node
 
-给定一个待插入元素 `num` ，为了保持二叉搜索树“左子树 < 根节点 < 右子树”的性质，插入操作流程如下图所示。
+Given an element `num` to be inserted, in order to maintain the property of the binary search tree "left subtree < root node < right subtree," the insertion process is as shown in the figure below.
 
-1. **查找插入位置**：与查找操作相似，从根节点出发，根据当前节点值和 `num` 的大小关系循环向下搜索，直到越过叶节点（遍历至 `None` ）时跳出循环。
-2. **在该位置插入节点**：初始化节点 `num` ，将该节点置于 `None` 的位置。
+1. **Finding the insertion position**: Similar to the search operation, start from the root node and loop downward searching according to the size relationship between the current node value and `num`, until passing the leaf node (traversing to `None`) and then exit the loop.
+2. **Insert the node at that position**: Initialize node `num` and place it at the `None` position.
 
-![在二叉搜索树中插入节点](binary_search_tree.assets/bst_insert.png)
+![Inserting a node into a binary search tree](binary_search_tree.assets/bst_insert.png)
 
-在代码实现中，需要注意以下两点。
+In the code implementation, note the following two points:
 
-- 二叉搜索树不允许存在重复节点，否则将违反其定义。因此，若待插入节点在树中已存在，则不执行插入，直接返回。
-- 为了实现插入节点，我们需要借助节点 `pre` 保存上一轮循环的节点。这样在遍历至 `None` 时，我们可以获取到其父节点，从而完成节点插入操作。
+- Binary search trees do not allow duplicate nodes; otherwise, it would violate its definition. Therefore, if the node to be inserted already exists in the tree, the insertion is not performed and it returns directly.
+- To implement the node insertion, we need to use node `pre` to save the node from the previous loop iteration. This way, when traversing to `None`, we can obtain its parent node, thereby completing the node insertion operation.
 
 ```src
 [file]{binary_search_tree}-[class]{binary_search_tree}-[func]{insert}
 ```
 
-与查找节点相同，插入节点使用 $O(\log n)$ 时间。
+Similar to searching for a node, inserting a node uses $O(\log n)$ time.
 
-### 删除节点
+### Removing a Node
 
-先在二叉树中查找到目标节点，再将其删除。与插入节点类似，我们需要保证在删除操作完成后，二叉搜索树的“左子树 < 根节点 < 右子树”的性质仍然满足。因此，我们根据目标节点的子节点数量，分 0、1 和 2 三种情况，执行对应的删除节点操作。
+First, find the target node in the binary tree, then remove it. Similar to node insertion, we need to ensure that after the removal operation is completed, the binary search tree's property of "left subtree $<$ root node $<$ right subtree" is still maintained. Therefore, depending on the number of child nodes the target node has, we divide it into 0, 1, and 2 three cases, and execute the corresponding node removal operations.
 
-如下图所示，当待删除节点的度为 $0$ 时，表示该节点是叶节点，可以直接删除。
+As shown in the figure below, when the degree of the node to be removed is $0$, it means the node is a leaf node and can be directly removed.
 
-![在二叉搜索树中删除节点（度为 0 ）](binary_search_tree.assets/bst_remove_case1.png)
+![Removing a node in a binary search tree (degree 0)](binary_search_tree.assets/bst_remove_case1.png)
 
-如下图所示，当待删除节点的度为 $1$ 时，将待删除节点替换为其子节点即可。
+As shown in the figure below, when the degree of the node to be removed is $1$, replacing the node to be removed with its child node is sufficient.
 
-![在二叉搜索树中删除节点（度为 1 ）](binary_search_tree.assets/bst_remove_case2.png)
+![Removing a node in a binary search tree (degree 1)](binary_search_tree.assets/bst_remove_case2.png)
 
-当待删除节点的度为 $2$ 时，我们无法直接删除它，而需要使用一个节点替换该节点。由于要保持二叉搜索树“左子树 $<$ 根节点 $<$ 右子树”的性质，**因此这个节点可以是右子树的最小节点或左子树的最大节点**。
+When the degree of the node to be removed is $2$, we cannot directly remove it; instead, we need to use a node to replace it. To maintain the binary search tree's property of "left subtree $<$ root node $<$ right subtree," **this node can be either the smallest node in the right subtree or the largest node in the left subtree**.
 
-假设我们选择右子树的最小节点（中序遍历的下一个节点），则删除操作流程如下图所示。
+Assuming we choose the smallest node in the right subtree (the next node in the inorder traversal), the removal process is as shown in the figure below.
 
-1. 找到待删除节点在“中序遍历序列”中的下一个节点，记为 `tmp` 。
-2. 用 `tmp` 的值覆盖待删除节点的值，并在树中递归删除节点 `tmp` 。
+1. Find the next node of the node to be removed in the "inorder traversal sequence," denoted as `tmp`.
+2. Replace the value of the node to be removed with the value of `tmp`, and recursively remove node `tmp` in the tree.
 
 === "<1>"
-    ![在二叉搜索树中删除节点（度为 2 ）](binary_search_tree.assets/bst_remove_case3_step1.png)
+    ![Removing a node in a binary search tree (degree 2)](binary_search_tree.assets/bst_remove_case3_step1.png)
 
 === "<2>"
     ![bst_remove_case3_step2](binary_search_tree.assets/bst_remove_case3_step2.png)
@@ -88,42 +88,42 @@
 === "<4>"
     ![bst_remove_case3_step4](binary_search_tree.assets/bst_remove_case3_step4.png)
 
-删除节点操作同样使用 $O(\log n)$ 时间，其中查找待删除节点需要 $O(\log n)$ 时间，获取中序遍历后继节点需要 $O(\log n)$ 时间。示例代码如下：
+The node removal operation also uses $O(\log n)$ time, where finding the node to be removed requires $O(\log n)$ time, and obtaining the inorder successor node requires $O(\log n)$ time. Example code is as follows:
 
 ```src
 [file]{binary_search_tree}-[class]{binary_search_tree}-[func]{remove}
 ```
 
-### 中序遍历有序
+### Inorder Traversal Is Ordered
 
-如下图所示，二叉树的中序遍历遵循“左 $\rightarrow$ 根 $\rightarrow$ 右”的遍历顺序，而二叉搜索树满足“左子节点 $<$ 根节点 $<$ 右子节点”的大小关系。
+As shown in the figure below, the inorder traversal of a binary tree follows the "left $\rightarrow$ root $\rightarrow$ right" traversal order, while the binary search tree satisfies the "left child node $<$ root node $<$ right child node" size relationship.
 
-这意味着在二叉搜索树中进行中序遍历时，总是会优先遍历下一个最小节点，从而得出一个重要性质：**二叉搜索树的中序遍历序列是升序的**。
+This means that when performing an inorder traversal in a binary search tree, the next smallest node is always traversed first, thus yielding an important property: **The inorder traversal sequence of a binary search tree is ascending**.
 
-利用中序遍历升序的性质，我们在二叉搜索树中获取有序数据仅需 $O(n)$ 时间，无须进行额外的排序操作，非常高效。
+Using the property of inorder traversal being ascending, we can obtain ordered data in a binary search tree in only $O(n)$ time, without the need for additional sorting operations, which is very efficient.
 
-![二叉搜索树的中序遍历序列](binary_search_tree.assets/bst_inorder_traversal.png)
+![Inorder traversal sequence of a binary search tree](binary_search_tree.assets/bst_inorder_traversal.png)
 
-## 二叉搜索树的效率
+## Efficiency of Binary Search Trees
 
-给定一组数据，我们考虑使用数组或二叉搜索树存储。观察下表，二叉搜索树的各项操作的时间复杂度都是对数阶，具有稳定且高效的性能。只有在高频添加、低频查找删除数据的场景下，数组比二叉搜索树的效率更高。
+Given a set of data, we consider using an array or a binary search tree for storage. Observing the table below, all operations in a binary search tree have logarithmic time complexity, providing stable and efficient performance. Arrays are more efficient than binary search trees only in scenarios with high-frequency additions and low-frequency searches and deletions.
 
-<p align="center"> 表 <id> &nbsp; 数组与搜索树的效率对比 </p>
+<p align="center"> Table <id> &nbsp; Efficiency comparison between arrays and search trees </p>
 
-|          | 无序数组 | 二叉搜索树  |
-| -------- | -------- | ----------- |
-| 查找元素 | $O(n)$   | $O(\log n)$ |
-| 插入元素 | $O(1)$   | $O(\log n)$ |
-| 删除元素 | $O(n)$   | $O(\log n)$ |
+|                | Unsorted array | Binary search tree |
+| -------------- | -------------- | ------------------ |
+| Search element | $O(n)$         | $O(\log n)$        |
+| Insert element | $O(1)$         | $O(\log n)$        |
+| Remove element | $O(n)$         | $O(\log n)$        |
 
-在理想情况下，二叉搜索树是“平衡”的，这样就可以在 $\log n$ 轮循环内查找任意节点。
+In the ideal case, a binary search tree is "balanced," such that any node can be found within $\log n$ loop iterations.
 
-然而，如果我们在二叉搜索树中不断地插入和删除节点，可能导致二叉树退化为下图所示的链表，这时各种操作的时间复杂度也会退化为 $O(n)$ 。
+However, if we continuously insert and remove nodes in a binary search tree, it may degenerate into a linked list as shown in the figure below, where the time complexity of various operations also degrades to $O(n)$.
 
-![二叉搜索树退化](binary_search_tree.assets/bst_degradation.png)
+![Degradation of a binary search tree](binary_search_tree.assets/bst_degradation.png)
 
-## 二叉搜索树常见应用
+## Common Applications of Binary Search Trees
 
-- 用作系统中的多级索引，实现高效的查找、插入、删除操作。
-- 作为某些搜索算法的底层数据结构。
-- 用于存储数据流，以保持其有序状态。
+- Used as multi-level indexes in systems to implement efficient search, insertion, and removal operations.
+- Serves as the underlying data structure for certain search algorithms.
+- Used to store data streams to maintain their ordered state.

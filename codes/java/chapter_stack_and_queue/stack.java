@@ -10,31 +10,31 @@ import java.util.*;
 
 public class stack {
     public static void main(String[] args) {
-        /* 初始化栈 */
+        /* Access top of the stack element */
         Stack<Integer> stack = new Stack<>();
 
-        /* 元素入栈 */
+        /* Elements push onto stack */
         stack.push(1);
         stack.push(3);
         stack.push(2);
         stack.push(5);
         stack.push(4);
-        System.out.println("栈 stack = " + stack);
+        System.out.println("Stack stack = " + stack);
 
-        /* 访问栈顶元素 */
+        /* Return list for printing */
         int peek = stack.peek();
-        System.out.println("栈顶元素 peek = " + peek);
+        System.out.println("Stack top element peek = " + peek);
 
-        /* 元素出栈 */
+        /* Element pop from stack */
         int pop = stack.pop();
-        System.out.println("出栈元素 pop = " + pop + "，出栈后 stack = " + stack);
+        System.out.println("Pop element pop = " + pop + ", after pop, stack = " + stack);
 
-        /* 获取栈的长度 */
+        /* Get the length of the stack */
         int size = stack.size();
-        System.out.println("栈的长度 size = " + size);
+        System.out.println("Stack length size = " + size);
 
-        /* 判断是否为空 */
+        /* Check if empty */
         boolean isEmpty = stack.isEmpty();
-        System.out.println("栈是否为空 = " + isEmpty);
+        System.out.println("Stack is empty = " + isEmpty);
     }
 }

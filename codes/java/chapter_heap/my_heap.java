@@ -9,116 +9,116 @@ package chapter_heap;
 import utils.*;
 import java.util.*;
 
-/* 大顶堆 */
+/* Max heap */
 class MaxHeap {
-    // 使用列表而非数组，这样无须考虑扩容问题
+    // Use list instead of array, no need to consider capacity expansion
     private List<Integer> maxHeap;
 
-    /* 构造方法，根据输入列表建堆 */
+    /* Constructor, build heap based on input list */
     public MaxHeap(List<Integer> nums) {
-        // 将列表元素原封不动添加进堆
+        // Add list elements to heap as is
         maxHeap = new ArrayList<>(nums);
-        // 堆化除叶节点以外的其他所有节点
+        // Heapify all nodes except leaf nodes
         for (int i = parent(size() - 1); i >= 0; i--) {
             siftDown(i);
         }
     }
 
-    /* 获取左子节点的索引 */
+    /* Get index of left child node */
     private int left(int i) {
         return 2 * i + 1;
     }
 
-    /* 获取右子节点的索引 */
+    /* Get index of right child node */
     private int right(int i) {
         return 2 * i + 2;
     }
 
-    /* 获取父节点的索引 */
+    /* Get index of parent node */
     private int parent(int i) {
-        return (i - 1) / 2; // 向下整除
+        return (i - 1) / 2; // Floor division
     }
 
-    /* 交换元素 */
+    /* Swap elements */
     private void swap(int i, int j) {
         int tmp = maxHeap.get(i);
         maxHeap.set(i, maxHeap.get(j));
         maxHeap.set(j, tmp);
     }
 
-    /* 获取堆大小 */
+    /* Get heap size */
     public int size() {
         return maxHeap.size();
     }
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     public boolean isEmpty() {
         return size() == 0;
     }
 
-    /* 访问堆顶元素 */
+    /* Access top element */
     public int peek() {
         return maxHeap.get(0);
     }
 
-    /* 元素入堆 */
+    /* Element enters heap */
     public void push(int val) {
-        // 添加节点
+        // Add node
         maxHeap.add(val);
-        // 从底至顶堆化
+        // Heapify from bottom to top
         siftUp(size() - 1);
     }
 
-    /* 从节点 i 开始，从底至顶堆化 */
+    /* Starting from node i, heapify from bottom to top */
     private void siftUp(int i) {
         while (true) {
-            // 获取节点 i 的父节点
+            // Get parent node of node i
             int p = parent(i);
-            // 当“越过根节点”或“节点无须修复”时，结束堆化
+            // When "crossing root node" or "node needs no repair", end heapify
             if (p < 0 || maxHeap.get(i) <= maxHeap.get(p))
                 break;
-            // 交换两节点
+            // Swap two nodes
             swap(i, p);
-            // 循环向上堆化
+            // Loop upward heapify
             i = p;
         }
     }
 
-    /* 元素出堆 */
+    /* Element exits heap */
     public int pop() {
-        // 判空处理
+        // Handle empty case
         if (isEmpty())
             throw new IndexOutOfBoundsException();
-        // 交换根节点与最右叶节点（交换首元素与尾元素）
+        // Delete node
         swap(0, size() - 1);
-        // 删除节点
+        // Remove node
         int val = maxHeap.remove(size() - 1);
-        // 从顶至底堆化
+        // Return top element
         siftDown(0);
-        // 返回堆顶元素
+        // Return heap top element
         return val;
     }
 
-    /* 从节点 i 开始，从顶至底堆化 */
+    /* Starting from node i, heapify from top to bottom */
     private void siftDown(int i) {
         while (true) {
-            // 判断节点 i, l, r 中值最大的节点，记为 ma
+            // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
             int l = left(i), r = right(i), ma = i;
             if (l < size() && maxHeap.get(l) > maxHeap.get(ma))
                 ma = l;
             if (r < size() && maxHeap.get(r) > maxHeap.get(ma))
                 ma = r;
-            // 若节点 i 最大或索引 l, r 越界，则无须继续堆化，跳出
+            // Swap two nodes
             if (ma == i)
                 break;
-            // 交换两节点
+            // Swap two nodes
             swap(i, ma);
-            // 循环向下堆化
+            // Loop downwards heapification
             i = ma;
         }
     }
 
-    /* 打印堆（二叉树） */
+    /* Driver Code */
     public void print() {
         Queue<Integer> queue = new PriorityQueue<>((a, b) -> { return b - a; });
         queue.addAll(maxHeap);
@@ -128,32 +128,32 @@ class MaxHeap {
 
 public class my_heap {
     public static void main(String[] args) {
-        /* 初始化大顶堆 */
+        /* Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap */
         MaxHeap maxHeap = new MaxHeap(Arrays.asList(9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2));
-        System.out.println("\n输入列表并建堆后");
+        System.out.println("\nAfter inputting list and building heap");
         maxHeap.print();
 
-        /* 获取堆顶元素 */
+        /* Check if heap is empty */
         int peek = maxHeap.peek();
-        System.out.format("\n堆顶元素为 %d\n", peek);
+        System.out.format("\nHeap top element is %d\n", peek);
 
-        /* 元素入堆 */
+        /* Element enters heap */
         int val = 7;
         maxHeap.push(val);
-        System.out.format("\n元素 %d 入堆后\n", val);
+        System.out.format("\nAfter element %d enters heap\n", val);
         maxHeap.print();
 
-        /* 堆顶元素出堆 */
+        /* Time complexity is O(n), not O(nlogn) */
         peek = maxHeap.pop();
-        System.out.format("\n堆顶元素 %d 出堆后\n", peek);
+        System.out.format("\nAfter heap top element %d exits heap\n", peek);
         maxHeap.print();
 
-        /* 获取堆大小 */
+        /* Get heap size */
         int size = maxHeap.size();
-        System.out.format("\n堆元素数量为 %d\n", size);
+        System.out.format("\nHeap element count is %d\n", size);
 
-        /* 判断堆是否为空 */
+        /* Check if heap is empty */
         boolean isEmpty = maxHeap.isEmpty();
-        System.out.format("\n堆是否为空 %b\n", isEmpty);
+        System.out.format("\nHeap is empty %b\n", isEmpty);
     }
 }

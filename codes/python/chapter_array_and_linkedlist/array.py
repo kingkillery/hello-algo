@@ -8,60 +8,60 @@ import random
 
 
 def random_access(nums: list[int]) -> int:
-    """随机访问元素"""
-    # 在区间 [0, len(nums)-1] 中随机抽取一个数字
+    """Random access to element"""
+    # Randomly select a number from the interval [0, len(nums)-1]
     random_index = random.randint(0, len(nums) - 1)
-    # 获取并返回随机元素
+    # Retrieve and return the random element
     random_num = nums[random_index]
     return random_num
 
 
-# 请注意，Python 的 list 是动态数组，可以直接扩展
-# 为了方便学习，本函数将 list 看作长度不可变的数组
+# Please note that Python's list is a dynamic array and can be extended directly
+# For learning purposes, this function treats the list as an array with immutable length
 def extend(nums: list[int], enlarge: int) -> list[int]:
-    """扩展数组长度"""
-    # 初始化一个扩展长度后的数组
+    """Extend array length"""
+    # Initialize an array with extended length
     res = [0] * (len(nums) + enlarge)
-    # 将原数组中的所有元素复制到新数组
+    # Copy all elements from the original array to the new array
     for i in range(len(nums)):
         res[i] = nums[i]
-    # 返回扩展后的新数组
+    # Return the extended new array
     return res
 
 
 def insert(nums: list[int], num: int, index: int):
-    """在数组的索引 index 处插入元素 num"""
-    # 把索引 index 以及之后的所有元素向后移动一位
+    """Insert element num at index index in the array"""
+    # Move all elements at and after index index backward by one position
     for i in range(len(nums) - 1, index, -1):
         nums[i] = nums[i - 1]
-    # 将 num 赋给 index 处的元素
+    # Assign num to the element at index index
     nums[index] = num
 
 
 def remove(nums: list[int], index: int):
-    """删除索引 index 处的元素"""
-    # 把索引 index 之后的所有元素向前移动一位
+    """Remove the element at index index"""
+    # Move all elements after index index forward by one position
     for i in range(index, len(nums) - 1):
         nums[i] = nums[i + 1]
 
 
 def traverse(nums: list[int]):
-    """遍历数组"""
+    """Traverse array"""
     count = 0
-    # 通过索引遍历数组
+    # Traverse array by index
     for i in range(len(nums)):
         count += nums[i]
-    # 直接遍历数组元素
+    # Direct traversal of array elements
     for num in nums:
         count += num
-    # 同时遍历数据索引和元素
+    # Traverse simultaneously data index and elements
     for i, num in enumerate(nums):
         count += nums[i]
         count += num
 
 
 def find(nums: list[int], target: int) -> int:
-    """在数组中查找指定元素"""
+    """Find the specified element in the array"""
     for i in range(len(nums)):
         if nums[i] == target:
             return i
@@ -70,31 +70,31 @@ def find(nums: list[int], target: int) -> int:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化数组
+    # Initialize array
     arr = [0] * 5
-    print("数组 arr =", arr)
+    print("Array arr =", arr)
     nums = [1, 3, 2, 5, 4]
-    print("数组 nums =", nums)
+    print("Array nums =", nums)
 
-    # 随机访问
+    # Random access
     random_num: int = random_access(nums)
-    print("在 nums 中获取随机元素", random_num)
+    print("Get random element from nums", random_num)
 
-    # 长度扩展
+    # Length extension
     nums: list[int] = extend(nums, 3)
-    print("将数组长度扩展至 8 ，得到 nums =", nums)
+    print("Extend the array length to 8, get nums =", nums)
 
-    # 插入元素
+    # Insert element
     insert(nums, 6, 3)
-    print("在索引 3 处插入数字 6 ，得到 nums =", nums)
+    print("Insert number 6 at index 3, get nums =", nums)
 
-    # 删除元素
+    # Remove element
     remove(nums, 2)
-    print("删除索引 2 处的元素，得到 nums =", nums)
+    print("Remove the element at index 2, get nums =", nums)
 
-    # 遍历数组
+    # Traverse array
     traverse(nums)
 
-    # 查找元素
+    # Find element
     index: int = find(nums, 3)
-    print("在 nums 中查找元素 3 ，得到索引 =", index)
+    print("Search for element 3 in nums, get index =", index)

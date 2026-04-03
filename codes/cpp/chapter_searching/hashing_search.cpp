@@ -6,19 +6,19 @@
 
 #include "../utils/common.hpp"
 
-/* 哈希查找（数组） */
+/* Hash search (array) */
 int hashingSearchArray(unordered_map<int, int> map, int target) {
-    // 哈希表的 key: 目标元素，value: 索引
-    // 若哈希表中无此 key ，返回 -1
+    // Hash table's key: target element, value: index
+    // If this key does not exist in the hash table, return -1
     if (map.find(target) == map.end())
         return -1;
     return map[target];
 }
 
-/* 哈希查找（链表） */
+/* Hash search (linked list) */
 ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target) {
-    // 哈希表的 key: 目标节点值，value: 节点对象
-    // 若哈希表中无此 key ，返回 nullptr
+    // Hash table key: target node value, value: node object
+    // Return nullptr if key does not exist in hash table
     if (map.find(target) == map.end())
         return nullptr;
     return map[target];
@@ -28,26 +28,26 @@ ListNode *hashingSearchLinkedList(unordered_map<int, ListNode *> map, int target
 int main() {
     int target = 3;
 
-    /* 哈希查找（数组） */
+    /* Hash search (array) */
     vector<int> nums = {1, 5, 3, 2, 4, 7, 5, 9, 10, 8};
-    // 初始化哈希表
+    // Initialize hash table
     unordered_map<int, int> map;
     for (int i = 0; i < nums.size(); i++) {
-        map[nums[i]] = i; // key: 元素，value: 索引
+        map[nums[i]] = i; // key: element, value: index
     }
     int index = hashingSearchArray(map, target);
-    cout << "目标元素 3 的索引 = " << index << endl;
+    cout << "Index of target element 3 = " << index << endl;
 
-    /* 哈希查找（链表） */
+    /* Hash search (linked list) */
     ListNode *head = vecToLinkedList(nums);
-    // 初始化哈希表
+    // Initialize hash table
     unordered_map<int, ListNode *> map1;
     while (head != nullptr) {
-        map1[head->val] = head; // key: 节点值，value: 节点
+        map1[head->val] = head; // key: node value, value: node
         head = head->next;
     }
     ListNode *node = hashingSearchLinkedList(map1, target);
-    cout << "目标节点值 3 的对应节点对象为 " << node << endl;
+    cout << "Node object corresponding to target node value 3 is " << node << endl;
 
     return 0;
 }

@@ -6,26 +6,26 @@
 
 import '../utils/list_node.dart';
 
-/* 基于链表类实现的栈 */
+/* Stack implemented based on linked list class */
 class LinkedListStack {
-  ListNode? _stackPeek; // 将头节点作为栈顶
-  int _stkSize = 0; // 栈的长度
+  ListNode? _stackPeek; // Use head node as stack top
+  int _stkSize = 0; // Stack length
 
   LinkedListStack() {
     _stackPeek = null;
   }
 
-  /* 获取栈的长度 */
+  /* Get the length of the stack */
   int size() {
     return _stkSize;
   }
 
-  /* 判断栈是否为空 */
+  /* Check if the stack is empty */
   bool isEmpty() {
     return _stkSize == 0;
   }
 
-  /* 入栈 */
+  /* Push */
   void push(int _num) {
     final ListNode node = ListNode(_num);
     node.next = _stackPeek;
@@ -33,7 +33,7 @@ class LinkedListStack {
     _stkSize++;
   }
 
-  /* 出栈 */
+  /* Pop */
   int pop() {
     final int _num = peek();
     _stackPeek = _stackPeek!.next;
@@ -41,15 +41,15 @@ class LinkedListStack {
     return _num;
   }
 
-  /* 访问栈顶元素 */
+  /* Return list for printing */
   int peek() {
     if (_stackPeek == null) {
-      throw Exception("栈为空");
+      throw Exception("Stack is empty");
     }
     return _stackPeek!.val;
   }
 
-  /* 将链表转化为 List 并返回 */
+  /* Convert linked list to List and return */
   List<int> toList() {
     ListNode? node = _stackPeek;
     List<int> list = [];
@@ -64,30 +64,30 @@ class LinkedListStack {
 
 /* Driver Code */
 void main() {
-  /* 初始化栈 */
+  /* Access top of the stack element */
   final LinkedListStack stack = LinkedListStack();
 
-  /* 元素入栈 */
+  /* Elements push onto stack */
   stack.push(1);
   stack.push(3);
   stack.push(2);
   stack.push(5);
   stack.push(4);
-  print("栈 stack = ${stack.toList()}");
+  print("Stack stack = ${stack.toList()}");
 
-  /* 访问栈顶元素 */
+  /* Return list for printing */
   final int peek = stack.peek();
-  print("栈顶元素 peek = $peek");
+  print("Top element peek = $peek");
 
-  /* 元素出栈 */
+  /* Element pop from stack */
   final int pop = stack.pop();
-  print("出栈元素 pop = $pop ，出栈后 stack = ${stack.toList()}");
+  print("Pop element pop = $pop, after pop stack = ${stack.toList()}");
 
-  /* 获取栈的长度 */
+  /* Get the length of the stack */
   final int size = stack.size();
-  print("栈的长度 size = $size");
+  print("Stack length size = $size");
 
-  /* 判断是否为空 */
+  /* Check if empty */
   final bool isEmpty = stack.isEmpty();
-  print("栈是否为空 = $isEmpty");
+  print("Is stack empty = $isEmpty");
 }

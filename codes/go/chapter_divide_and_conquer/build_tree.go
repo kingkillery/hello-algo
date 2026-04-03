@@ -6,27 +6,27 @@ package chapter_divide_and_conquer
 
 import . "github.com/krahets/hello-algo/pkg"
 
-/* 构建二叉树：分治 */
+/* Build binary tree: divide and conquer */
 func dfsBuildTree(preorder []int, inorderMap map[int]int, i, l, r int) *TreeNode {
-	// 子树区间为空时终止
+	// Terminate when the subtree interval is empty
 	if r-l < 0 {
 		return nil
 	}
-	// 初始化根节点
+	// Initialize the root node
 	root := NewTreeNode(preorder[i])
-	// 查询 m ，从而划分左右子树
+	// Query m to divide the left and right subtrees
 	m := inorderMap[preorder[i]]
-	// 子问题：构建左子树
+	// Subproblem: build the left subtree
 	root.Left = dfsBuildTree(preorder, inorderMap, i+1, l, m-1)
-	// 子问题：构建右子树
+	// Subproblem: build the right subtree
 	root.Right = dfsBuildTree(preorder, inorderMap, i+1+m-l, m+1, r)
-	// 返回根节点
+	// Return the root node
 	return root
 }
 
-/* 构建二叉树 */
+/* Build binary tree */
 func buildTree(preorder, inorder []int) *TreeNode {
-	// 初始化哈希表，存储 inorder 元素到索引的映射
+	// Initialize hash map, storing the mapping from inorder elements to indices
 	inorderMap := make(map[int]int, len(inorder))
 	for i := 0; i < len(inorder); i++ {
 		inorderMap[inorder[i]] = i

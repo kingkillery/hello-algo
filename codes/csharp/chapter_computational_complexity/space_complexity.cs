@@ -7,57 +7,57 @@
 namespace hello_algo.chapter_computational_complexity;
 
 public class space_complexity {
-    /* 函数 */
+    /* Function */
     int Function() {
-        // 执行某些操作
+        // Perform some operations
         return 0;
     }
 
-    /* 常数阶 */
+    /* Constant order */
     void Constant(int n) {
-        // 常量、变量、对象占用 O(1) 空间
+        // Constants, variables, objects occupy O(1) space
         int a = 0;
         int b = 0;
         int[] nums = new int[10000];
         ListNode node = new(0);
-        // 循环中的变量占用 O(1) 空间
+        // Variables in the loop occupy O(1) space
         for (int i = 0; i < n; i++) {
             int c = 0;
         }
-        // 循环中的函数占用 O(1) 空间
+        // Functions in the loop occupy O(1) space
         for (int i = 0; i < n; i++) {
             Function();
         }
     }
 
-    /* 线性阶 */
+    /* Linear order */
     void Linear(int n) {
-        // 长度为 n 的数组占用 O(n) 空间
+        // Array of length n uses O(n) space
         int[] nums = new int[n];
-        // 长度为 n 的列表占用 O(n) 空间
+        // A list of length n occupies O(n) space
         List<ListNode> nodes = [];
         for (int i = 0; i < n; i++) {
             nodes.Add(new ListNode(i));
         }
-        // 长度为 n 的哈希表占用 O(n) 空间
+        // A hash table of length n occupies O(n) space
         Dictionary<int, string> map = [];
         for (int i = 0; i < n; i++) {
             map.Add(i, i.ToString());
         }
     }
 
-    /* 线性阶（递归实现） */
+    /* Linear order (recursive implementation) */
     void LinearRecur(int n) {
-        Console.WriteLine("递归 n = " + n);
+        Console.WriteLine("Recursion n = " + n);
         if (n == 1) return;
         LinearRecur(n - 1);
     }
 
-    /* 平方阶 */
+    /* Exponential order */
     void Quadratic(int n) {
-        // 矩阵占用 O(n^2) 空间
+        // Matrix uses O(n^2) space
         int[,] numMatrix = new int[n, n];
-        // 二维列表占用 O(n^2) 空间
+        // 2D list uses O(n^2) space
         List<List<int>> numList = [];
         for (int i = 0; i < n; i++) {
             List<int> tmp = [];
@@ -68,15 +68,15 @@ public class space_complexity {
         }
     }
 
-    /* 平方阶（递归实现） */
+    /* Quadratic order (recursive implementation) */
     int QuadraticRecur(int n) {
         if (n <= 0) return 0;
         int[] nums = new int[n];
-        Console.WriteLine("递归 n = " + n + " 中的 nums 长度 = " + nums.Length);
+        Console.WriteLine("Recursion n = " + n + ", nums length = " + nums.Length);
         return QuadraticRecur(n - 1);
     }
 
-    /* 指数阶（建立满二叉树） */
+    /* Driver Code */
     TreeNode? BuildTree(int n) {
         if (n == 0) return null;
         TreeNode root = new(0) {
@@ -89,15 +89,15 @@ public class space_complexity {
     [Test]
     public void Test() {
         int n = 5;
-        // 常数阶
+        // Constant order
         Constant(n);
-        // 线性阶
+        // Linear order
         Linear(n);
         LinearRecur(n);
-        // 平方阶
+        // Exponential order
         Quadratic(n);
         QuadraticRecur(n);
-        // 指数阶
+        // Exponential order
         TreeNode? root = BuildTree(n);
         PrintUtil.PrintTree(root);
     }

@@ -4,42 +4,42 @@
 
 package chapter_heap
 
-// Go 语言中可以通过实现 heap.Interface 来构建整数大顶堆
-// 实现 heap.Interface 需要同时实现 sort.Interface
+// In Go, integer max heap can be built by implementing heap.Interface
+// Implementing heap.Interface requires also implementing sort.Interface
 type intHeap []any
 
-// Push heap.Interface 的函数，实现推入元素到堆
+// Push function of heap.Interface, implements pushing element to heap
 func (h *intHeap) Push(x any) {
-	// Push 和 Pop 使用 pointer receiver 作为参数
-	// 因为它们不仅会对切片的内容进行调整，还会修改切片的长度。
+	// Push and Pop use pointer receiver as parameter
+	// Because they not only adjust the slice content, but also modify the slice length.
 	*h = append(*h, x.(int))
 }
 
-// Pop heap.Interface 的函数，实现弹出堆顶元素
+// Pop function of heap.Interface, implements popping heap top element
 func (h *intHeap) Pop() any {
-	// 待出堆元素存放在最后
+	// Element to be popped is stored at the end
 	last := (*h)[len(*h)-1]
 	*h = (*h)[:len(*h)-1]
 	return last
 }
 
-// Len sort.Interface 的函数
+// Len function of sort.Interface
 func (h *intHeap) Len() int {
 	return len(*h)
 }
 
-// Less sort.Interface 的函数
+// Less function of sort.Interface
 func (h *intHeap) Less(i, j int) bool {
-	// 如果实现小顶堆，则需要调整为小于号
+	// If implementing min heap, need to change to less than sign
 	return (*h)[i].(int) > (*h)[j].(int)
 }
 
-// Swap sort.Interface 的函数
+// Swap function of sort.Interface
 func (h *intHeap) Swap(i, j int) {
 	(*h)[i], (*h)[j] = (*h)[j], (*h)[i]
 }
 
-// Top 获取堆顶元素
+// Top gets heap top element
 func (h *intHeap) Top() any {
 	return (*h)[0]
 }

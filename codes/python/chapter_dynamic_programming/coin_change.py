@@ -6,42 +6,42 @@ Author: krahets (krahets@163.com)
 
 
 def coin_change_dp(coins: list[int], amt: int) -> int:
-    """零钱兑换：动态规划"""
+    """Coin change: Dynamic programming"""
     n = len(coins)
     MAX = amt + 1
-    # 初始化 dp 表
+    # Initialize dp table
     dp = [[0] * (amt + 1) for _ in range(n + 1)]
-    # 状态转移：首行首列
+    # State transition: first row and first column
     for a in range(1, amt + 1):
         dp[0][a] = MAX
-    # 状态转移：其余行和列
+    # State transition: rest of the rows and columns
     for i in range(1, n + 1):
         for a in range(1, amt + 1):
             if coins[i - 1] > a:
-                # 若超过目标金额，则不选硬币 i
+                # If exceeds target amount, don't select coin i
                 dp[i][a] = dp[i - 1][a]
             else:
-                # 不选和选硬币 i 这两种方案的较小值
+                # The smaller value between not selecting and selecting coin i
                 dp[i][a] = min(dp[i - 1][a], dp[i][a - coins[i - 1]] + 1)
     return dp[n][amt] if dp[n][amt] != MAX else -1
 
 
 def coin_change_dp_comp(coins: list[int], amt: int) -> int:
-    """零钱兑换：空间优化后的动态规划"""
+    """Coin change: Space-optimized dynamic programming"""
     n = len(coins)
     MAX = amt + 1
-    # 初始化 dp 表
+    # Initialize dp table
     dp = [MAX] * (amt + 1)
     dp[0] = 0
-    # 状态转移
+    # State transition
     for i in range(1, n + 1):
-        # 正序遍历
+        # Traverse in forward order
         for a in range(1, amt + 1):
             if coins[i - 1] > a:
-                # 若超过目标金额，则不选硬币 i
+                # If exceeds target amount, don't select coin i
                 dp[a] = dp[a]
             else:
-                # 不选和选硬币 i 这两种方案的较小值
+                # The smaller value between not selecting and selecting coin i
                 dp[a] = min(dp[a], dp[a - coins[i - 1]] + 1)
     return dp[amt] if dp[amt] != MAX else -1
 
@@ -51,10 +51,10 @@ if __name__ == "__main__":
     coins = [1, 2, 5]
     amt = 4
 
-    # 动态规划
+    # Dynamic programming
     res = coin_change_dp(coins, amt)
-    print(f"凑到目标金额所需的最少硬币数量为 {res}")
+    print(f"The minimum number of coins needed to make up the target amount is {res}")
 
-    # 空间优化后的动态规划
+    # Space-optimized dynamic programming
     res = coin_change_dp_comp(coins, amt)
-    print(f"凑到目标金额所需的最少硬币数量为 {res}")
+    print(f"The minimum number of coins needed to make up the target amount is {res}")

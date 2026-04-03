@@ -4,7 +4,7 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 键值对 */
+/* Key-value pair */
 public class Pair: Equatable {
     public var key: Int
     public var val: String

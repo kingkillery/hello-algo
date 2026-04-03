@@ -13,24 +13,24 @@ import (
 
 func TestHashingSearch(t *testing.T) {
 	target := 3
-	/* 哈希查找（数组） */
+	/* Hash search (array) */
 	nums := []int{1, 5, 3, 2, 4, 7, 5, 9, 10, 8}
-	// 初始化哈希表
+	// Initialize hash table
 	m := make(map[int]int)
 	for i := 0; i < len(nums); i++ {
 		m[nums[i]] = i
 	}
 	index := hashingSearchArray(m, target)
-	fmt.Println("目标元素 3 的索引 = ", index)
+	fmt.Println("Index of target element 3 = ", index)
 
-	/* 哈希查找（链表） */
+	/* Hash search (linked list) */
 	head := ArrayToLinkedList(nums)
-	// 初始化哈希表
+	// Initialize hash table
 	m1 := make(map[int]*ListNode)
 	for head != nil {
 		m1[head.Val] = head
 		head = head.Next
 	}
 	node := hashingSearchLinkedList(m1, target)
-	fmt.Println("目标节点值 3 的对应节点对象为 ", node)
+	fmt.Println("Node object corresponding to target node value 3 is ", node)
 }

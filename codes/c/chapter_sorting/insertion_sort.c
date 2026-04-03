@@ -6,18 +6,18 @@
 
 #include "../utils/common.h"
 
-/* 插入排序 */
+/* Insertion sort */
 void insertionSort(int nums[], int size) {
-    // 外循环：已排序区间为 [0, i-1]
+    // Outer loop: sorted interval is [0, i-1]
     for (int i = 1; i < size; i++) {
         int base = nums[i], j = i - 1;
-        // 内循环：将 base 插入到已排序区间 [0, i-1] 中的正确位置
+        // Inner loop: insert base into the correct position within the sorted interval [0, i-1]
         while (j >= 0 && nums[j] > base) {
-            // 将 nums[j] 向右移动一位
+            // Move nums[j] to the right by one position
             nums[j + 1] = nums[j];
             j--;
         }
-        // 将 base 赋值到正确位置
+        // Assign base to the correct position
         nums[j + 1] = base;
     }
 }
@@ -26,7 +26,7 @@ void insertionSort(int nums[], int size) {
 int main() {
     int nums[] = {4, 1, 3, 1, 5, 2};
     insertionSort(nums, 6);
-    printf("插入排序完成后 nums = ");
+    printf("After insertion sort completes, nums = ");
     for (int i = 0; i < 6; i++) {
         printf("%d ", nums[i]);
     }

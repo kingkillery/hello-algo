@@ -6,15 +6,15 @@
 
 import utils
 
-/* 链式地址哈希表 */
+/* Hash table with separate chaining */
 class HashMapChaining {
-    var size: Int // 键值对数量
-    var capacity: Int // 哈希表容量
-    var loadThres: Double // 触发扩容的负载因子阈值
-    var extendRatio: Int // 扩容倍数
-    var buckets: [[Pair]] // 桶数组
+    var size: Int // Number of key-value pairs
+    var capacity: Int // Hash table capacity
+    var loadThres: Double // Load factor threshold for triggering expansion
+    var extendRatio: Int // Expansion multiplier
+    var buckets: [[Pair]] // Bucket array
 
-    /* 构造方法 */
+    /* Constructor */
     init() {
         size = 0
         capacity = 4
@@ -23,56 +23,56 @@ class HashMapChaining {
         buckets = Array(repeating: [], count: capacity)
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     func hashFunc(key: Int) -> Int {
         key % capacity
     }
 
-    /* 负载因子 */
+    /* Load factor */
     func loadFactor() -> Double {
         Double(size) / Double(capacity)
     }
 
-    /* 查询操作 */
+    /* Query operation */
     func get(key: Int) -> String? {
         let index = hashFunc(key: key)
         let bucket = buckets[index]
-        // 遍历桶，若找到 key ，则返回对应 val
+        // Traverse bucket, if key is found, return corresponding val
         for pair in bucket {
             if pair.key == key {
                 return pair.val
             }
         }
-        // 若未找到 key ，则返回 nil
+        // Return nil if key not found
         return nil
     }
 
-    /* 添加操作 */
+    /* Add operation */
     func put(key: Int, val: String) {
-        // 当负载因子超过阈值时，执行扩容
+        // When load factor exceeds threshold, perform expansion
         if loadFactor() > loadThres {
             extend()
         }
         let index = hashFunc(key: key)
         let bucket = buckets[index]
-        // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+        // Traverse bucket, if specified key is encountered, update corresponding val and return
         for pair in bucket {
             if pair.key == key {
                 pair.val = val
                 return
             }
         }
-        // 若无该 key ，则将键值对添加至尾部
+        // If key does not exist, append key-value pair to the end
         let pair = Pair(key: key, val: val)
         buckets[index].append(pair)
         size += 1
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     func remove(key: Int) {
         let index = hashFunc(key: key)
         let bucket = buckets[index]
-        // 遍历桶，从中删除键值对
+        // Traverse bucket and remove key-value pair from it
         for (pairIndex, pair) in bucket.enumerated() {
             if pair.key == key {
                 buckets[index].remove(at: pairIndex)
@@ -82,15 +82,15 @@ class HashMapChaining {
         }
     }
 
-    /* 扩容哈希表 */
+    /* Expand hash table */
     func extend() {
-        // 暂存原哈希表
+        // Temporarily store the original hash table
         let bucketsTmp = buckets
-        // 初始化扩容后的新哈希表
+        // Initialize expanded new hash table
         capacity *= extendRatio
         buckets = Array(repeating: [], count: capacity)
         size = 0
-        // 将键值对从原哈希表搬运至新哈希表
+        // Move key-value pairs from original hash table to new hash table
         for bucket in bucketsTmp {
             for pair in bucket {
                 put(key: pair.key, val: pair.val)
@@ -98,7 +98,7 @@ class HashMapChaining {
         }
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     func print() {
         for bucket in buckets {
             let res = bucket.map { "\($0.key) -> \($0.val)" }
@@ -111,28 +111,28 @@ class HashMapChaining {
 enum _HashMapChaining {
     /* Driver Code */
     static func main() {
-        /* 初始化哈希表 */
+        /* Initialize hash table */
         let map = HashMapChaining()
 
-        /* 添加操作 */
-        // 在哈希表中添加键值对 (key, value)
-        map.put(key: 12836, val: "小哈")
-        map.put(key: 15937, val: "小啰")
-        map.put(key: 16750, val: "小算")
-        map.put(key: 13276, val: "小法")
-        map.put(key: 10583, val: "小鸭")
-        print("\n添加完成后，哈希表为\nKey -> Value")
+        /* Add operation */
+        // Add key-value pair (key, value) to the hash table
+        map.put(key: 12836, val: "Xiao Ha")
+        map.put(key: 15937, val: "Xiao Luo")
+        map.put(key: 16750, val: "Xiao Suan")
+        map.put(key: 13276, val: "Xiao Fa")
+        map.put(key: 10583, val: "Xiao Ya")
+        print("\nAfter adding is complete, hash table is\nKey -> Value")
         map.print()
 
-        /* 查询操作 */
-        // 向哈希表中输入键 key ，得到值 value
+        /* Query operation */
+        // Input key into hash table to get value
         let name = map.get(key: 13276)
-        print("\n输入学号 13276 ，查询到姓名 \(name!)")
+        print("\nInput student ID 13276, found name \(name!)")
 
-        /* 删除操作 */
-        // 在哈希表中删除键值对 (key, value)
+        /* Remove operation */
+        // Remove key-value pair (key, value) from hash table
         map.remove(key: 12836)
-        print("\n删除 12836 后，哈希表为\nKey -> Value")
+        print("\nAfter removing 12836, hash table is\nKey -> Value")
         map.print()
     }
 }

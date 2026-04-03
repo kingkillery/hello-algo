@@ -8,34 +8,34 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* 广度优先遍历 */
-// 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+/* Breadth-first traversal */
+// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
 func graphBFS(g *graphAdjList, startVet Vertex) []Vertex {
-	// 顶点遍历序列
+	// Vertex traversal sequence
 	res := make([]Vertex, 0)
-	// 哈希集合，用于记录已被访问过的顶点
+	// Hash set for recording vertices that have been visited
 	visited := make(map[Vertex]struct{})
 	visited[startVet] = struct{}{}
-	// 队列用于实现 BFS, 使用切片模拟队列
+	// Queue used to implement BFS, using slice to simulate queue
 	queue := make([]Vertex, 0)
 	queue = append(queue, startVet)
-	// 以顶点 vet 为起点，循环直至访问完所有顶点
+	// Starting from vertex vet, loop until all vertices are visited
 	for len(queue) > 0 {
-		// 队首顶点出队
+		// Dequeue the front vertex
 		vet := queue[0]
 		queue = queue[1:]
-		// 记录访问顶点
+		// Record visited vertex
 		res = append(res, vet)
-		// 遍历该顶点的所有邻接顶点
+		// Traverse all adjacent vertices of this vertex
 		for _, adjVet := range g.adjList[vet] {
 			_, isExist := visited[adjVet]
-			// 只入队未访问的顶点
+			// Only enqueue unvisited vertices
 			if !isExist {
 				queue = append(queue, adjVet)
 				visited[adjVet] = struct{}{}
 			}
 		}
 	}
-	// 返回顶点遍历序列
+	// Return vertex traversal sequence
 	return res
 }

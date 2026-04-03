@@ -8,33 +8,33 @@ namespace hello_algo.chapter_tree;
 
 public class binary_tree_bfs {
 
-    /* 层序遍历 */
+    /* Level-order traversal */
     List<int> LevelOrder(TreeNode root) {
-        // 初始化队列，加入根节点
+        // Initialize queue, add root node
         Queue<TreeNode> queue = new();
         queue.Enqueue(root);
-        // 初始化一个列表，用于保存遍历序列
+        // Initialize a list to save the traversal sequence
         List<int> list = [];
         while (queue.Count != 0) {
-            TreeNode node = queue.Dequeue(); // 队列出队
-            list.Add(node.val!.Value);       // 保存节点值
+            TreeNode node = queue.Dequeue(); // Dequeue
+            list.Add(node.val!.Value);       // Save node value
             if (node.left != null)
-                queue.Enqueue(node.left);    // 左子节点入队
+                queue.Enqueue(node.left);    // Left child node enqueue
             if (node.right != null)
-                queue.Enqueue(node.right);   // 右子节点入队
+                queue.Enqueue(node.right);   // Right child node enqueue
         }
         return list;
     }
 
     [Test]
     public void Test() {
-        /* 初始化二叉树 */
-        // 这里借助了一个从数组直接生成二叉树的函数
+        /* Initialize binary tree */
+        // Here we use a function to generate a binary tree directly from an array
         TreeNode? root = TreeNode.ListToTree([1, 2, 3, 4, 5, 6, 7]);
-        Console.WriteLine("\n初始化二叉树\n");
+        Console.WriteLine("\nInitialize binary tree\n");
         PrintUtil.PrintTree(root);
 
         List<int> list = LevelOrder(root!);
-        Console.WriteLine("\n层序遍历的节点打印序列 = " + string.Join(",", list));
+        Console.WriteLine("\nLevel-order traversal node print sequence = " + string.Join(",", list));
     }
 }

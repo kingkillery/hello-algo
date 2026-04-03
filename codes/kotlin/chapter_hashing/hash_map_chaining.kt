@@ -6,15 +6,15 @@
 
 package chapter_hashing
 
-/* 链式地址哈希表 */
+/* Hash table with separate chaining */
 class HashMapChaining {
-    var size: Int // 键值对数量
-    var capacity: Int // 哈希表容量
-    val loadThres: Double // 触发扩容的负载因子阈值
-    val extendRatio: Int // 扩容倍数
-    var buckets: MutableList<MutableList<Pair>> // 桶数组
+    var size: Int // Number of key-value pairs
+    var capacity: Int // Hash table capacity
+    val loadThres: Double // Load factor threshold for triggering expansion
+    val extendRatio: Int // Expansion multiplier
+    var buckets: MutableList<MutableList<Pair>> // Bucket array
 
-    /* 构造方法 */
+    /* Constructor */
     init {
         size = 0
         capacity = 4
@@ -26,54 +26,54 @@ class HashMapChaining {
         }
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     fun hashFunc(key: Int): Int {
         return key % capacity
     }
 
-    /* 负载因子 */
+    /* Load factor */
     fun loadFactor(): Double {
         return (size / capacity).toDouble()
     }
 
-    /* 查询操作 */
+    /* Query operation */
     fun get(key: Int): String? {
         val index = hashFunc(key)
         val bucket = buckets[index]
-        // 遍历桶，若找到 key ，则返回对应 val
+        // Traverse bucket, if key is found, return corresponding val
         for (pair in bucket) {
             if (pair.key == key) return pair._val
         }
-        // 若未找到 key ，则返回 null
+        // If key is not found, return null
         return null
     }
 
-    /* 添加操作 */
+    /* Add operation */
     fun put(key: Int, _val: String) {
-        // 当负载因子超过阈值时，执行扩容
+        // When load factor exceeds threshold, perform expansion
         if (loadFactor() > loadThres) {
             extend()
         }
         val index = hashFunc(key)
         val bucket = buckets[index]
-        // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+        // Traverse bucket, if specified key is encountered, update corresponding val and return
         for (pair in bucket) {
             if (pair.key == key) {
                 pair._val = _val
                 return
             }
         }
-        // 若无该 key ，则将键值对添加至尾部
+        // If key does not exist, append key-value pair to the end
         val pair = Pair(key, _val)
         bucket.add(pair)
         size++
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     fun remove(key: Int) {
         val index = hashFunc(key)
         val bucket = buckets[index]
-        // 遍历桶，从中删除键值对
+        // Traverse bucket and remove key-value pair from it
         for (pair in bucket) {
             if (pair.key == key) {
                 bucket.remove(pair)
@@ -83,19 +83,19 @@ class HashMapChaining {
         }
     }
 
-    /* 扩容哈希表 */
+    /* Expand hash table */
     fun extend() {
-        // 暂存原哈希表
+        // Temporarily store the original hash table
         val bucketsTmp = buckets
-        // 初始化扩容后的新哈希表
+        // Initialize expanded new hash table
         capacity *= extendRatio
-        // mutablelist 无固定大小
+        // mutablelist has no fixed size
         buckets = mutableListOf()
         for (i in 0..<capacity) {
             buckets.add(mutableListOf())
         }
         size = 0
-        // 将键值对从原哈希表搬运至新哈希表
+        // Move key-value pairs from original hash table to new hash table
         for (bucket in bucketsTmp) {
             for (pair in bucket) {
                 put(pair.key, pair._val)
@@ -103,7 +103,7 @@ class HashMapChaining {
         }
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     fun print() {
         for (bucket in buckets) {
             val res = mutableListOf<String>()
@@ -119,27 +119,27 @@ class HashMapChaining {
 
 /* Driver Code */
 fun main() {
-    /* 初始化哈希表 */
+    /* Initialize hash table */
     val map = HashMapChaining()
 
-    /* 添加操作 */
-    // 在哈希表中添加键值对 (key, value)
-    map.put(12836, "小哈")
-    map.put(15937, "小啰")
-    map.put(16750, "小算")
-    map.put(13276, "小法")
-    map.put(10583, "小鸭")
-    println("\n添加完成后，哈希表为\nKey -> Value")
+    /* Add operation */
+    // Add key-value pair (key, value) to the hash table
+    map.put(12836, "Xiao Ha")
+    map.put(15937, "Xiao Luo")
+    map.put(16750, "Xiao Suan")
+    map.put(13276, "Xiao Fa")
+    map.put(10583, "Xiao Ya")
+    println("\nAfter adding is complete, hash table is\nKey -> Value")
     map.print()
 
-    /* 查询操作 */
-    // 向哈希表中输入键 key ，得到值 value
+    /* Query operation */
+    // Input key into hash table to get value
     val name = map.get(13276)
-    println("\n输入学号 13276 ，查询到姓名 $name")
+    println("\nInput student ID 13276, found name $name")
 
-    /* 删除操作 */
-    // 在哈希表中删除键值对 (key, value)
+    /* Remove operation */
+    // Remove key-value pair (key, value) from hash table
     map.remove(12836)
-    println("\n删除 12836 后，哈希表为\nKey -> Value")
+    println("\nAfter removing 12836, hash table is\nKey -> Value")
     map.print()
 }

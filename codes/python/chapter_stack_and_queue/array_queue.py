@@ -6,53 +6,53 @@ Author: Peng Chen (pengchzn@gmail.com)
 
 
 class ArrayQueue:
-    """基于环形数组实现的队列"""
+    """Queue based on circular array implementation"""
 
     def __init__(self, size: int):
-        """构造方法"""
-        self._nums: list[int] = [0] * size  # 用于存储队列元素的数组
-        self._front: int = 0  # 队首指针，指向队首元素
-        self._size: int = 0  # 队列长度
+        """Constructor"""
+        self._nums: list[int] = [0] * size  # Array for storing queue elements
+        self._front: int = 0  # Front pointer, points to the front of the queue element
+        self._size: int = 0  # Queue length
 
     def capacity(self) -> int:
-        """获取队列的容量"""
+        """Get the capacity of the queue"""
         return len(self._nums)
 
     def size(self) -> int:
-        """获取队列的长度"""
+        """Get the length of the queue"""
         return self._size
 
     def is_empty(self) -> bool:
-        """判断队列是否为空"""
+        """Check if the queue is empty"""
         return self._size == 0
 
     def push(self, num: int):
-        """入队"""
+        """Enqueue"""
         if self._size == self.capacity():
-            raise IndexError("队列已满")
-        # 计算队尾指针，指向队尾索引 + 1
-        # 通过取余操作实现 rear 越过数组尾部后回到头部
+            raise IndexError("Queue is full")
+        # Calculate rear pointer, points to rear index + 1
+        # Use modulo operation to wrap rear around to the head after passing the tail of the array
         rear: int = (self._front + self._size) % self.capacity()
-        # 将 num 添加至队尾
+        # Add num to the rear of the queue
         self._nums[rear] = num
         self._size += 1
 
     def pop(self) -> int:
-        """出队"""
+        """Dequeue"""
         num: int = self.peek()
-        # 队首指针向后移动一位，若越过尾部，则返回到数组头部
+        # Front pointer moves one position backward, if it passes the tail, return to the head of the array
         self._front = (self._front + 1) % self.capacity()
         self._size -= 1
         return num
 
     def peek(self) -> int:
-        """访问队首元素"""
+        """Access front of the queue element"""
         if self.is_empty():
-            raise IndexError("队列为空")
+            raise IndexError("Queue is empty")
         return self._nums[self._front]
 
     def to_list(self) -> list[int]:
-        """返回列表用于打印"""
+        """Return list for printing"""
         res = [0] * self.size()
         j: int = self._front
         for i in range(self.size()):
@@ -63,36 +63,36 @@ class ArrayQueue:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化队列
+    # Initialize queue
     queue = ArrayQueue(10)
 
-    # 元素入队
+    # Elements enqueue
     queue.push(1)
     queue.push(3)
     queue.push(2)
     queue.push(5)
     queue.push(4)
-    print("队列 queue =", queue.to_list())
+    print("queue =", queue.to_list())
 
-    # 访问队首元素
+    # Access front of the queue element
     peek: int = queue.peek()
-    print("队首元素 peek =", peek)
+    print("Front of the queue element peek =", peek)
 
-    # 元素出队
+    # Element dequeue
     pop: int = queue.pop()
-    print("出队元素 pop =", pop)
-    print("出队后 queue =", queue.to_list())
+    print("Dequeued element pop =", pop)
+    print("After dequeue queue =", queue.to_list())
 
-    # 获取队列的长度
+    # Get the length of the queue
     size: int = queue.size()
-    print("队列长度 size =", size)
+    print("Length of the queue size =", size)
 
-    # 判断队列是否为空
+    # Check if the queue is empty
     is_empty: bool = queue.is_empty()
-    print("队列是否为空 =", is_empty)
+    print("Is the queue empty =", is_empty)
 
-    # 测试环形数组
+    # Test circular array
     for i in range(10):
         queue.push(i)
         queue.pop()
-        print("第", i, "轮入队 + 出队后 queue = ", queue.to_list())
+        print("Round", i, "enqueue + dequeue after queue = ", queue.to_list())

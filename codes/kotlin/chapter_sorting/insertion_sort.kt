@@ -6,18 +6,18 @@
 
 package chapter_sorting
 
-/* 插入排序 */
+/* Insertion sort */
 fun insertionSort(nums: IntArray) {
-    //外循环: 已排序元素为 1, 2, ..., n
+    // Outer loop: sorted elements are 1, 2, ..., n
     for (i in nums.indices) {
         val base = nums[i]
         var j = i - 1
-        // 内循环：将 base 插入到已排序区间 [0, i-1] 中的正确位置
+        // Inner loop: insert base into the correct position within the sorted interval [0, i-1]
         while (j >= 0 && nums[j] > base) {
-            nums[j + 1] = nums[j] // 将 nums[j] 向右移动一位
+            nums[j + 1] = nums[j] // Move nums[j] to the right by one position
             j--
         }
-        nums[j + 1] = base        // 将 base 赋值到正确位置
+        nums[j + 1] = base        // Assign base to the correct position
     }
 }
 
@@ -25,5 +25,5 @@ fun insertionSort(nums: IntArray) {
 fun main() {
     val nums = intArrayOf(4, 1, 3, 1, 5, 2)
     insertionSort(nums)
-    println("插入排序完成后 nums = ${nums.contentToString()}")
+    println("After insertion sort, nums = ${nums.contentToString()}")
 }

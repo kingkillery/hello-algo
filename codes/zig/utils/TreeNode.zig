@@ -4,15 +4,15 @@
 
 const std = @import("std");
 
-// 二叉树节点
+// Binary tree node
 pub fn TreeNode(comptime T: type) type {
     return struct {
         const Self = @This();
 
-        val: T = undefined, // 节点值
-        height: i32 = undefined, // 节点高度
-        left: ?*Self = null, // 左子节点指针
-        right: ?*Self = null, // 右子节点指针
+        val: T = undefined, // Node value
+        height: i32 = undefined, // Node height
+        left: ?*Self = null, // Left child node pointer
+        right: ?*Self = null, // Right child node pointer
 
         // Initialize a tree node with specific value
         pub fn init(self: *Self, x: i32) void {
@@ -24,7 +24,7 @@ pub fn TreeNode(comptime T: type) type {
     };
 }
 
-// 将数组反序列化为二叉树
+// Deserialize array to binary tree
 pub fn arrToTree(comptime T: type, allocator: std.mem.Allocator, arr: []T) !?*TreeNode(T) {
     if (arr.len == 0) return null;
     var root = try allocator.create(TreeNode(T));

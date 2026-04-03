@@ -6,10 +6,10 @@
 
 package chapter_searching
 
-/* 方法一：暴力枚举 */
+/* Method 1: Brute force enumeration */
 fun twoSumBruteForce(nums: IntArray, target: Int): IntArray {
     val size = nums.size
-    // 两层循环，时间复杂度为 O(n^2)
+    // Two nested loops, time complexity is O(n^2)
     for (i in 0..<size - 1) {
         for (j in i + 1..<size) {
             if (nums[i] + nums[j] == target) return intArrayOf(i, j)
@@ -18,12 +18,12 @@ fun twoSumBruteForce(nums: IntArray, target: Int): IntArray {
     return IntArray(0)
 }
 
-/* 方法二：辅助哈希表 */
+/* Method 2: Auxiliary hash table */
 fun twoSumHashTable(nums: IntArray, target: Int): IntArray {
     val size = nums.size
-    // 辅助哈希表，空间复杂度为 O(n)
+    // Auxiliary hash table, space complexity is O(n)
     val dic = HashMap<Int, Int>()
-    // 单层循环，时间复杂度为 O(n)
+    // Single loop, time complexity is O(n)
     for (i in 0..<size) {
         if (dic.containsKey(target - nums[i])) {
             return intArrayOf(dic[target - nums[i]]!!, i)
@@ -40,10 +40,10 @@ fun main() {
     val target = 13
 
     // ====== Driver Code ======
-    // 方法一
+    // Method 1
     var res = twoSumBruteForce(nums, target)
-    println("方法一 res = ${res.contentToString()}")
-    // 方法二
+    println("Method 1 res = ${res.contentToString()}")
+    // Method 2
     res = twoSumHashTable(nums, target)
-    println("方法二 res = ${res.contentToString()}")
+    println("Method 2 res = ${res.contentToString()}")
 }

@@ -4,15 +4,15 @@
 
 package pkg
 
-// TreeNode 二叉树节点
+// TreeNode binary tree node
 type TreeNode struct {
-	Val    any       // 节点值
-	Height int       // 节点高度
-	Left   *TreeNode // 左子节点引用
-	Right  *TreeNode // 右子节点引用
+	Val    any       // Node value
+	Height int       // Node height
+	Left   *TreeNode // Reference to left child node
+	Right  *TreeNode // Reference to right child node
 }
 
-// NewTreeNode 二叉树节点构造函数
+// NewTreeNode binary tree node constructor
 func NewTreeNode(v any) *TreeNode {
 	return &TreeNode{
 		Val:    v,
@@ -22,11 +22,11 @@ func NewTreeNode(v any) *TreeNode {
 	}
 }
 
-// 序列化编码规则请参考：
+// For the serialization encoding rules, please refer to:
 // https://www.hello-algo.com/chapter_tree/array_representation_of_tree/
-// 二叉树的数组表示：
+// Array representation of binary tree:
 // [1, 2, 3, 4, nil, 6, 7, 8, 9, nil, nil, 12, nil, nil, 15]
-// 二叉树的链表表示：
+// Linked list representation of binary tree:
 //
 //	         /——— 15
 //	     /——— 7
@@ -41,7 +41,7 @@ func NewTreeNode(v any) *TreeNode {
 //	    \——— 4
 //	        \——— 8
 
-// SliceToTreeDFS 将列表反序列化为二叉树：递归
+// SliceToTreeDFS deserialize list to binary tree: recursion
 func SliceToTreeDFS(arr []any, i int) *TreeNode {
 	if i < 0 || i >= len(arr) || arr[i] == nil {
 		return nil
@@ -52,12 +52,12 @@ func SliceToTreeDFS(arr []any, i int) *TreeNode {
 	return root
 }
 
-// SliceToTree 将切片反序列化为二叉树
+// SliceToTree deserialize slice to binary tree
 func SliceToTree(arr []any) *TreeNode {
 	return SliceToTreeDFS(arr, 0)
 }
 
-// TreeToSliceDFS 将二叉树序列化为切片：递归
+// TreeToSliceDFS serialize binary tree to slice: recursion
 func TreeToSliceDFS(root *TreeNode, i int, res *[]any) {
 	if root == nil {
 		return
@@ -70,7 +70,7 @@ func TreeToSliceDFS(root *TreeNode, i int, res *[]any) {
 	TreeToSliceDFS(root.Right, 2*i+2, res)
 }
 
-// TreeToSlice 将二叉树序列化为切片
+// TreeToSlice serialize binary tree to slice
 func TreeToSlice(root *TreeNode) []any {
 	var res []any
 	TreeToSliceDFS(root, 0, &res)

@@ -4,46 +4,46 @@
 
 package chapter_searching
 
-/* 二分查找插入点（无重复元素） */
+/* Binary search for insertion point (no duplicate elements) */
 func binarySearchInsertionSimple(nums []int, target int) int {
-	// 初始化双闭区间 [0, n-1]
+	// Initialize closed interval [0, n-1]
 	i, j := 0, len(nums)-1
 	for i <= j {
-		// 计算中点索引 m
+		// Calculate the midpoint index m
 		m := i + (j-i)/2
 		if nums[m] < target {
-			// target 在区间 [m+1, j] 中
+			// target is in the interval [m+1, j]
 			i = m + 1
 		} else if nums[m] > target {
-			// target 在区间 [i, m-1] 中
+			// target is in the interval [i, m-1]
 			j = m - 1
 		} else {
-			// 找到 target ，返回插入点 m
+			// Found target, return insertion point m
 			return m
 		}
 	}
-	// 未找到 target ，返回插入点 i
+	// Target not found, return insertion point i
 	return i
 }
 
-/* 二分查找插入点（存在重复元素） */
+/* Binary search for insertion point (with duplicate elements) */
 func binarySearchInsertion(nums []int, target int) int {
-	// 初始化双闭区间 [0, n-1]
+	// Initialize closed interval [0, n-1]
 	i, j := 0, len(nums)-1
 	for i <= j {
-		// 计算中点索引 m
+		// Calculate the midpoint index m
 		m := i + (j-i)/2
 		if nums[m] < target {
-			// target 在区间 [m+1, j] 中
+			// target is in the interval [m+1, j]
 			i = m + 1
 		} else if nums[m] > target {
-			// target 在区间 [i, m-1] 中
+			// target is in the interval [i, m-1]
 			j = m - 1
 		} else {
-			// 首个小于 target 的元素在区间 [i, m-1] 中
+			// The first element less than target is in the interval [i, m-1]
 			j = m - 1
 		}
 	}
-	// 返回插入点 i
+	// Return insertion point i
 	return i
 }

@@ -5,24 +5,24 @@
 const std = @import("std");
 const utils = @import("utils");
 
-// 生成一个数组，元素为 { 1, 2, ..., n }，顺序被打乱
+// Generate an array with elements { 1, 2, ..., n } in random order
 pub fn randomNumbers(comptime n: usize) [n]i32 {
     var nums: [n]i32 = undefined;
-    // 生成数组 nums = { 1, 2, 3, ..., n }
+    // File: worst_best_time_complexity.go
     for (&nums, 0..) |*num, i| {
         num.* = @as(i32, @intCast(i)) + 1;
     }
-    // 随机打乱数组元素
+    // Randomly shuffle array elements
     const rand = std.crypto.random;
     rand.shuffle(i32, &nums);
     return nums;
 }
 
-// 查找数组 nums 中数字 1 所在索引
+// Find the index of number 1 in array nums
 pub fn findOne(nums: []i32) i32 {
     for (nums, 0..) |num, i| {
-        // 当元素 1 在数组头部时，达到最佳时间复杂度 O(1)
-        // 当元素 1 在数组尾部时，达到最差时间复杂度 O(n)
+        // When element 1 is at the head of the array, best time complexity O(1) is achieved
+        // When element 1 is at the tail of the array, worst time complexity O(n) is achieved
         if (num == 1) return @intCast(i);
     }
     return -1;
@@ -35,10 +35,10 @@ pub fn run() void {
         const n: usize = 100;
         var nums = randomNumbers(n);
         const index = findOne(&nums);
-        std.debug.print("数组 [ 1, 2, ..., n ] 被打乱后 = ", .{});
+        std.debug.print("Array [ 1, 2, ..., n ] shuffled = ", .{});
         std.debug.print("{}\n", .{utils.fmt.slice(nums)});
 
-        std.debug.print("数字 1 的索引为 {}\n", .{index});
+        std.debug.print("Index of number 1 = {}\n", .{index});
     }
 
     std.debug.print("\n", .{});

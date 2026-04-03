@@ -1,194 +1,194 @@
-# 迭代与递归
+# Iteration and Recursion
 
-在算法中，重复执行某个任务是很常见的，它与复杂度分析息息相关。因此，在介绍时间复杂度和空间复杂度之前，我们先来了解如何在程序中实现重复执行任务，即两种基本的程序控制结构：迭代、递归。
+In algorithms, repeatedly executing a task is very common and closely related to complexity analysis. Therefore, before introducing time complexity and space complexity, let's first understand how to implement repeated task execution in programs, namely the two basic program control structures: iteration and recursion.
 
-## 迭代
+## Iteration
 
-<u>迭代（iteration）</u>是一种重复执行某个任务的控制结构。在迭代中，程序会在满足一定的条件下重复执行某段代码，直到这个条件不再满足。
+<u>Iteration</u> is a control structure for repeatedly executing a task. In iteration, a program repeatedly executes a segment of code under certain conditions until those conditions are no longer satisfied.
 
-### for 循环
+### For Loop
 
-`for` 循环是最常见的迭代形式之一，**适合在预先知道迭代次数时使用**。
+The `for` loop is one of the most common forms of iteration, **suitable for use when the number of iterations is known in advance**.
 
-以下函数基于 `for` 循环实现了求和 $1 + 2 + \dots + n$ ，求和结果使用变量 `res` 记录。需要注意的是，Python 中 `range(a, b)` 对应的区间是“左闭右开”的，对应的遍历范围为 $a, a + 1, \dots, b-1$ ：
+The following function implements the summation $1 + 2 + \dots + n$ based on a `for` loop, with the sum result recorded using the variable `res`. Note that in Python, `range(a, b)` corresponds to a "left-closed, right-open" interval, with the traversal range being $a, a + 1, \dots, b-1$:
 
 ```src
 [file]{iteration}-[class]{}-[func]{for_loop}
 ```
 
-下图是该求和函数的流程框图。
+The figure below shows the flowchart of this summation function.
 
-![求和函数的流程框图](iteration_and_recursion.assets/iteration.png)
+![Flowchart of the summation function](iteration_and_recursion.assets/iteration.png)
 
-此求和函数的操作数量与输入数据大小 $n$ 成正比，或者说成“线性关系”。实际上，**时间复杂度描述的就是这个“线性关系”**。相关内容将会在下一节中详细介绍。
+The number of operations in this summation function is proportional to the input data size $n$, or has a "linear relationship". In fact, **time complexity describes precisely this "linear relationship"**. Related content will be introduced in detail in the next section.
 
-### while 循环
+### While Loop
 
-与 `for` 循环类似，`while` 循环也是一种实现迭代的方法。在 `while` 循环中，程序每轮都会先检查条件，如果条件为真，则继续执行，否则就结束循环。
+Similar to the `for` loop, the `while` loop is also a method for implementing iteration. In a `while` loop, the program first checks the condition in each round; if the condition is true, it continues execution, otherwise it ends the loop.
 
-下面我们用 `while` 循环来实现求和 $1 + 2 + \dots + n$ ：
+Below we use a `while` loop to implement the summation $1 + 2 + \dots + n$:
 
 ```src
 [file]{iteration}-[class]{}-[func]{while_loop}
 ```
 
-**`while` 循环比 `for` 循环的自由度更高**。在 `while` 循环中，我们可以自由地设计条件变量的初始化和更新步骤。
+**The `while` loop has greater flexibility than the `for` loop**. In a `while` loop, we can freely design the initialization and update steps of the condition variable.
 
-例如在以下代码中，条件变量 $i$ 每轮进行两次更新，这种情况就不太方便用 `for` 循环实现：
+For example, in the following code, the condition variable $i$ is updated twice per round, which is not convenient to implement using a `for` loop:
 
 ```src
 [file]{iteration}-[class]{}-[func]{while_loop_ii}
 ```
 
-总的来说，**`for` 循环的代码更加紧凑，`while` 循环更加灵活**，两者都可以实现迭代结构。选择使用哪一个应该根据特定问题的需求来决定。
+Overall, **`for` loops have more compact code, while `while` loops are more flexible**; both can implement iterative structures. The choice of which to use should be determined based on the requirements of the specific problem.
 
-### 嵌套循环
+### Nested Loops
 
-我们可以在一个循环结构内嵌套另一个循环结构，下面以 `for` 循环为例：
+We can nest one loop structure inside another. Below is an example using `for` loops:
 
 ```src
 [file]{iteration}-[class]{}-[func]{nested_for_loop}
 ```
 
-下图是该嵌套循环的流程框图。
+The figure below shows the flowchart of this nested loop.
 
-![嵌套循环的流程框图](iteration_and_recursion.assets/nested_iteration.png)
+![Flowchart of nested loops](iteration_and_recursion.assets/nested_iteration.png)
 
-在这种情况下，函数的操作数量与 $n^2$ 成正比，或者说算法运行时间和输入数据大小 $n$ 成“平方关系”。
+In this case, the number of operations of the function is proportional to $n^2$, or the algorithm's running time has a "quadratic relationship" with the input data size $n$.
 
-我们可以继续添加嵌套循环，每一次嵌套都是一次“升维”，将会使时间复杂度提高至“立方关系”“四次方关系”，以此类推。
+We can continue adding nested loops, where each nesting is a "dimension increase", raising the time complexity to "cubic relationship", "quartic relationship", and so on.
 
-## 递归
+## Recursion
 
- <u>递归（recursion）</u>是一种算法策略，通过函数调用自身来解决问题。它主要包含两个阶段。
+<u>Recursion</u> is an algorithmic strategy that solves problems by having a function call itself. It mainly consists of two phases.
 
-1. **递**：程序不断深入地调用自身，通常传入更小或更简化的参数，直到达到“终止条件”。
-2. **归**：触发“终止条件”后，程序从最深层的递归函数开始逐层返回，汇聚每一层的结果。
+1. **Descend**: The program continuously calls itself deeper, usually passing in smaller or more simplified parameters, until reaching a "termination condition".
+2. **Ascend**: After triggering the "termination condition", the program returns layer by layer from the deepest recursive function, aggregating the result of each layer.
 
-而从实现的角度看，递归代码主要包含三个要素。
+From an implementation perspective, recursive code mainly consists of three elements.
 
-1. **终止条件**：用于决定什么时候由“递”转“归”。
-2. **递归调用**：对应“递”，函数调用自身，通常输入更小或更简化的参数。
-3. **返回结果**：对应“归”，将当前递归层级的结果返回至上一层。
+1. **Termination condition**: Used to determine when to switch from "descending" to "ascending".
+2. **Recursive call**: Corresponds to "descending", where the function calls itself, usually with smaller or more simplified parameters.
+3. **Return result**: Corresponds to "ascending", returning the result of the current recursion level to the previous layer.
 
-观察以下代码，我们只需调用函数 `recur(n)`  ，就可以完成 $1 + 2 + \dots + n$ 的计算：
+Observe the following code. We only need to call the function `recur(n)` to complete the calculation of $1 + 2 + \dots + n$:
 
 ```src
 [file]{recursion}-[class]{}-[func]{recur}
 ```
 
-下图展示了该函数的递归过程。
+The figure below shows the recursive process of this function.
 
-![求和函数的递归过程](iteration_and_recursion.assets/recursion_sum.png)
+![Recursive process of the summation function](iteration_and_recursion.assets/recursion_sum.png)
 
-虽然从计算角度看，迭代与递归可以得到相同的结果，**但它们代表了两种完全不同的思考和解决问题的范式**。
+Although from a computational perspective, iteration and recursion can achieve the same results, **they represent two completely different paradigms for thinking about and solving problems**.
 
-- **迭代**：“自下而上”地解决问题。从最基础的步骤开始，然后不断重复或累加这些步骤，直到任务完成。
-- **递归**：“自上而下”地解决问题。将原问题分解为更小的子问题，这些子问题和原问题具有相同的形式。接下来将子问题继续分解为更小的子问题，直到基本情况时停止（基本情况的解是已知的）。
+- **Iteration**: Solves problems "bottom-up". Starting from the most basic steps, these steps are then repeatedly executed or accumulated until the task is complete.
+- **Recursion**: Solves problems "top-down". The original problem is decomposed into smaller subproblems that have the same form as the original problem. These subproblems continue to be decomposed into even smaller subproblems until reaching the base case (where the solution is known).
 
-以上述求和函数为例，设问题 $f(n) = 1 + 2 + \dots + n$ 。
+Taking the above summation function as an example, let the problem be $f(n) = 1 + 2 + \dots + n$.
 
-- **迭代**：在循环中模拟求和过程，从 $1$ 遍历到 $n$ ，每轮执行求和操作，即可求得 $f(n)$ 。
-- **递归**：将问题分解为子问题 $f(n) = n + f(n-1)$ ，不断（递归地）分解下去，直至基本情况 $f(1) = 1$ 时终止。
+- **Iteration**: Simulates the summation process in a loop, traversing from $1$ to $n$, performing the summation operation in each round to obtain $f(n)$.
+- **Recursion**: Decomposes the problem into the subproblem $f(n) = n + f(n-1)$, continuously decomposing (recursively) until terminating at the base case $f(1) = 1$.
 
-### 调用栈
+### Call Stack
 
-递归函数每次调用自身时，系统都会为新开启的函数分配内存，以存储局部变量、调用地址和其他信息等。这将导致两方面的结果。
+Each time a recursive function calls itself, the system allocates memory for the newly opened function to store local variables, call addresses, and other information. This leads to two consequences.
 
-- 函数的上下文数据都存储在称为“栈帧空间”的内存区域中，直至函数返回后才会被释放。因此，**递归通常比迭代更加耗费内存空间**。
-- 递归调用函数会产生额外的开销。**因此递归通常比循环的时间效率更低**。
+- The function's context data is stored in a memory area called "stack frame space", which is not released until the function returns. Therefore, **recursion usually consumes more memory space than iteration**.
+- Recursive function calls incur additional overhead. **Therefore, recursion is usually less time-efficient than loops**.
 
-如下图所示，在触发终止条件前，同时存在 $n$ 个未返回的递归函数，**递归深度为 $n$** 。
+As shown in the figure below, before the termination condition is triggered, there are $n$ unreturned recursive functions existing simultaneously, with a **recursion depth of $n$**.
 
-![递归调用深度](iteration_and_recursion.assets/recursion_sum_depth.png)
+![Recursion call depth](iteration_and_recursion.assets/recursion_sum_depth.png)
 
-在实际中，编程语言允许的递归深度通常是有限的，过深的递归可能导致栈溢出错误。
+In practice, the recursion depth allowed by programming languages is usually limited, and excessively deep recursion may lead to stack overflow errors.
 
-### 尾递归
+### Tail Recursion
 
-有趣的是，**如果函数在返回前的最后一步才进行递归调用**，则该函数可以被编译器或解释器优化，使其在空间效率上与迭代相当。这种情况被称为<u>尾递归（tail recursion）</u>。
+Interestingly, **if a function makes the recursive call as the very last step before returning**, the function can be optimized by the compiler or interpreter to have space efficiency comparable to iteration. This case is called <u>tail recursion</u>.
 
-- **普通递归**：当函数返回到上一层级的函数后，需要继续执行代码，因此系统需要保存上一层调用的上下文。
-- **尾递归**：递归调用是函数返回前的最后一个操作，这意味着函数返回到上一层级后，无须继续执行其他操作，因此系统无须保存上一层函数的上下文。
+- **Regular recursion**: When a function returns to the previous level, it needs to continue executing code, so the system needs to save the context of the previous layer's call.
+- **Tail recursion**: The recursive call is the last operation before the function returns, meaning that after returning to the previous level, there is no need to continue executing other operations, so the system does not need to save the context of the previous layer's function.
 
-以计算 $1 + 2 + \dots + n$ 为例，我们可以将结果变量 `res` 设为函数参数，从而实现尾递归：
+Taking the calculation of $1 + 2 + \dots + n$ as an example, we can set the result variable `res` as a function parameter to implement tail recursion:
 
 ```src
 [file]{recursion}-[class]{}-[func]{tail_recur}
 ```
 
-尾递归的执行过程如下图所示。对比普通递归和尾递归，两者的求和操作的执行点是不同的。
+The execution process of tail recursion is shown in the figure below. Comparing regular recursion and tail recursion, the execution point of the summation operation is different.
 
-- **普通递归**：求和操作是在“归”的过程中执行的，每层返回后都要再执行一次求和操作。
-- **尾递归**：求和操作是在“递”的过程中执行的，“归”的过程只需层层返回。
+- **Regular recursion**: The summation operation is performed during the "ascending" process, requiring an additional summation operation after each layer returns.
+- **Tail recursion**: The summation operation is performed during the "descending" process; the "ascending" process only needs to return layer by layer.
 
-![尾递归过程](iteration_and_recursion.assets/tail_recursion_sum.png)
+![Tail recursion process](iteration_and_recursion.assets/tail_recursion_sum.png)
 
 !!! tip
 
-    请注意，许多编译器或解释器并不支持尾递归优化。例如，Python 默认不支持尾递归优化，因此即使函数是尾递归形式，仍然可能会遇到栈溢出问题。
+    Please note that many compilers or interpreters do not support tail recursion optimization. For example, Python does not support tail recursion optimization by default, so even if a function is in tail recursive form, it may still encounter stack overflow issues.
 
-### 递归树
+### Recursion Tree
 
-当处理与“分治”相关的算法问题时，递归往往比迭代的思路更加直观、代码更加易读。以“斐波那契数列”为例。
+When dealing with algorithmic problems related to "divide and conquer", recursion often provides a more intuitive approach and more readable code than iteration. Taking the "Fibonacci sequence" as an example.
 
 !!! question
 
-    给定一个斐波那契数列 $0, 1, 1, 2, 3, 5, 8, 13, \dots$ ，求该数列的第 $n$ 个数字。
+    Given a Fibonacci sequence $0, 1, 1, 2, 3, 5, 8, 13, \dots$, find the $n$-th number in the sequence.
 
-设斐波那契数列的第 $n$ 个数字为 $f(n)$ ，易得两个结论。
+Let the $n$-th number of the Fibonacci sequence be $f(n)$. Two conclusions can be easily obtained.
 
-- 数列的前两个数字为 $f(1) = 0$ 和 $f(2) = 1$ 。
-- 数列中的每个数字是前两个数字的和，即 $f(n) = f(n - 1) + f(n - 2)$ 。
+- The first two numbers of the sequence are $f(1) = 0$ and $f(2) = 1$.
+- Each number in the sequence is the sum of the previous two numbers, i.e., $f(n) = f(n - 1) + f(n - 2)$.
 
-按照递推关系进行递归调用，将前两个数字作为终止条件，便可写出递归代码。调用 `fib(n)` 即可得到斐波那契数列的第 $n$ 个数字：
+Following the recurrence relation to make recursive calls, with the first two numbers as termination conditions, we can write the recursive code. Calling `fib(n)` will give us the $n$-th number of the Fibonacci sequence:
 
 ```src
 [file]{recursion}-[class]{}-[func]{fib}
 ```
 
-观察以上代码，我们在函数内递归调用了两个函数，**这意味着从一个调用产生了两个调用分支**。如下图所示，这样不断递归调用下去，最终将产生一棵层数为 $n$ 的<u>递归树（recursion tree）</u>。
+Observing the above code, we recursively call two functions within the function, **meaning that one call produces two call branches**. As shown in the figure below, such continuous recursive calling will eventually produce a <u>recursion tree</u> with $n$ levels.
 
-![斐波那契数列的递归树](iteration_and_recursion.assets/recursion_tree.png)
+![Recursion tree of the Fibonacci sequence](iteration_and_recursion.assets/recursion_tree.png)
 
-从本质上看，递归体现了“将问题分解为更小子问题”的思维范式，这种分治策略至关重要。
+Fundamentally, recursion embodies the paradigm of "decomposing a problem into smaller subproblems", and this divide-and-conquer strategy is crucial.
 
-- 从算法角度看，搜索、排序、回溯、分治、动态规划等许多重要算法策略直接或间接地应用了这种思维方式。
-- 从数据结构角度看，递归天然适合处理链表、树和图的相关问题，因为它们非常适合用分治思想进行分析。
+- From an algorithmic perspective, many important algorithmic strategies such as searching, sorting, backtracking, divide and conquer, and dynamic programming directly or indirectly apply this way of thinking.
+- From a data structure perspective, recursion is naturally suited for handling problems related to linked lists, trees, and graphs, because they are well-suited for analysis using divide-and-conquer thinking.
 
-## 两者对比
+## Comparison of the Two
 
-总结以上内容，如下表所示，迭代和递归在实现、性能和适用性上有所不同。
+Summarizing the above content, as shown in the table below, iteration and recursion differ in implementation, performance, and applicability.
 
-<p align="center"> 表 <id> &nbsp; 迭代与递归特点对比 </p>
+<p align="center"> Table <id> &nbsp; Comparison of iteration and recursion characteristics </p>
 
-|          | 迭代                                   | 递归                                                         |
-| -------- | -------------------------------------- | ------------------------------------------------------------ |
-| 实现方式 | 循环结构                               | 函数调用自身                                                 |
-| 时间效率 | 效率通常较高，无函数调用开销           | 每次函数调用都会产生开销                                     |
-| 内存使用 | 通常使用固定大小的内存空间             | 累积函数调用可能使用大量的栈帧空间                           |
-| 适用问题 | 适用于简单循环任务，代码直观、可读性好 | 适用于子问题分解，如树、图、分治、回溯等，代码结构简洁、清晰 |
+|                | Iteration                                                | Recursion                                                                              |
+| -------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| Implementation | Loop structure                                           | Function calls itself                                                                  |
+| Time efficiency | Generally more efficient, no function call overhead      | Each function call incurs overhead                                                     |
+| Memory usage   | Usually uses a fixed amount of memory space              | Accumulated function calls may use a large amount of stack frame space                 |
+| Suitable problems | Suitable for simple loop tasks, with intuitive and readable code | Suitable for subproblem decomposition, such as trees, graphs, divide and conquer, backtracking, etc., with concise and clear code structure |
 
 !!! tip
 
-    如果感觉以下内容理解困难，可以在读完“栈”章节后再来复习。
+    If you find the following content difficult to understand, you can review it after reading the "Stack" chapter.
 
-那么，迭代和递归具有什么内在联系呢？以上述递归函数为例，求和操作在递归的“归”阶段进行。这意味着最初被调用的函数实际上是最后完成其求和操作的，**这种工作机制与栈的“先入后出”原则异曲同工**。
+What is the intrinsic relationship between iteration and recursion? Taking the above recursive function as an example, the summation operation is performed during the "ascending" phase of recursion. This means that the function called first actually completes its summation operation last, **and this working mechanism is similar to the "last-in, first-out" principle of stacks**.
 
-事实上，“调用栈”和“栈帧空间”这类递归术语已经暗示了递归与栈之间的密切关系。
+In fact, recursive terminology such as "call stack" and "stack frame space" already hints at the close relationship between recursion and stacks.
 
-1. **递**：当函数被调用时，系统会在“调用栈”上为该函数分配新的栈帧，用于存储函数的局部变量、参数、返回地址等数据。
-2. **归**：当函数完成执行并返回时，对应的栈帧会被从“调用栈”上移除，恢复之前函数的执行环境。
+1. **Descend**: When a function is called, the system allocates a new stack frame on the "call stack" for that function to store the function's local variables, parameters, return address, and other data.
+2. **Ascend**: When the function completes execution and returns, the corresponding stack frame is removed from the "call stack", restoring the execution environment of the previous function.
 
-因此，**我们可以使用一个显式的栈来模拟调用栈的行为**，从而将递归转化为迭代形式：
+Therefore, **we can use an explicit stack to simulate the behavior of the call stack**, thus transforming recursion into iterative form:
 
 ```src
 [file]{recursion}-[class]{}-[func]{for_loop_recur}
 ```
 
-观察以上代码，当递归转化为迭代后，代码变得更加复杂了。尽管迭代和递归在很多情况下可以互相转化，但不一定值得这样做，有以下两点原因。
+Observing the above code, when recursion is transformed into iteration, the code becomes more complex. Although iteration and recursion can be converted into each other in many cases, it may not be worthwhile to do so for the following two reasons.
 
-- 转化后的代码可能更加难以理解，可读性更差。
-- 对于某些复杂问题，模拟系统调用栈的行为可能非常困难。
+- The transformed code may be more difficult to understand and less readable.
+- For some complex problems, simulating the behavior of the system call stack can be very difficult.
 
-总之，**选择迭代还是递归取决于特定问题的性质**。在编程实践中，权衡两者的优劣并根据情境选择合适的方法至关重要。
+In summary, **choosing between iteration and recursion depends on the nature of the specific problem**. In programming practice, it is crucial to weigh the pros and cons of both and choose the appropriate method based on the context.

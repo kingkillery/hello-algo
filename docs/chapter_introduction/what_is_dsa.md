@@ -1,53 +1,53 @@
-# 算法是什么
+# What Is an Algorithm
 
-## 算法定义
+## Algorithm Definition
 
-<u>算法（algorithm）</u>是在有限时间内解决特定问题的一组指令或操作步骤，它具有以下特性。
+An <u>algorithm</u> is a set of instructions or operational steps that solves a specific problem within a finite amount of time. It has the following characteristics.
 
-- 问题是明确的，包含清晰的输入和输出定义。
-- 具有可行性，能够在有限步骤、时间和内存空间下完成。
-- 各步骤都有确定的含义，在相同的输入和运行条件下，输出始终相同。
+- The problem is well-defined, with clear input and output definitions.
+- It is feasible and can be completed within a finite number of steps, time, and memory space.
+- Each step has a definite meaning, and under the same input and operating conditions, the output is always the same.
 
-## 数据结构定义
+## Data Structure Definition
 
-<u>数据结构（data structure）</u>是组织和存储数据的方式，涵盖数据内容、数据之间关系和数据操作方法，它具有以下设计目标。
+A <u>data structure</u> is a way of organizing and storing data, covering the data content, relationships between data, and methods for data operations. It has the following design objectives.
 
-- 空间占用尽量少，以节省计算机内存。
-- 数据操作尽可能快速，涵盖数据访问、添加、删除、更新等。
-- 提供简洁的数据表示和逻辑信息，以便算法高效运行。
+- Occupy as little space as possible to save computer memory.
+- Data operations should be as fast as possible, covering data access, addition, deletion, update, etc.
+- Provide a concise data representation and logical information so that algorithms can run efficiently.
 
-**数据结构设计是一个充满权衡的过程**。如果想在某方面取得提升，往往需要在另一方面作出妥协。下面举两个例子。
+**Data structure design is a process full of trade-offs**. If we want to achieve improvements in one aspect, we often need to make compromises in another aspect. Here are two examples.
 
-- 链表相较于数组，在数据添加和删除操作上更加便捷，但牺牲了数据访问速度。
-- 图相较于链表，提供了更丰富的逻辑信息，但需要占用更大的内存空间。
+- Compared to arrays, linked lists are more convenient for data addition and deletion operations but sacrifice data access speed.
+- Compared to linked lists, graphs provide richer logical information but require larger memory space.
 
-## 数据结构与算法的关系
+## The Relationship Between Data Structures and Algorithms
 
-如下图所示，数据结构与算法高度相关、紧密结合，具体表现在以下三个方面。
+As shown in the figure below, data structures and algorithms are highly related and tightly coupled, specifically manifested in the following three aspects.
 
-- 数据结构是算法的基石。数据结构为算法提供了结构化存储的数据，以及操作数据的方法。
-- 算法为数据结构注入生命力。数据结构本身仅存储数据信息，结合算法才能解决特定问题。
-- 算法通常可以基于不同的数据结构实现，但执行效率可能相差很大，选择合适的数据结构是关键。
+- Data structures are the foundation of algorithms. Data structures provide algorithms with structured storage of data and methods for operating on data.
+- Algorithms breathe life into data structures. Data structures themselves only store data information; combined with algorithms, they can solve specific problems.
+- Algorithms can usually be implemented based on different data structures, but execution efficiency may vary greatly. Choosing the appropriate data structure is key.
 
-![数据结构与算法的关系](what_is_dsa.assets/relationship_between_data_structure_and_algorithm.png)
+![The relationship between data structures and algorithms](what_is_dsa.assets/relationship_between_data_structure_and_algorithm.png)
 
-数据结构与算法犹如下图所示的拼装积木。一套积木，除了包含许多零件之外，还附有详细的组装说明书。我们按照说明书一步步操作，就能组装出精美的积木模型。
+Data structures and algorithms are like assembling building blocks as shown in the figure below. A set of building blocks, in addition to containing many parts, also comes with detailed assembly instructions. By following the instructions step by step, we can assemble an exquisite building block model.
 
-![拼装积木](what_is_dsa.assets/assembling_blocks.png)
+![Assembling blocks](what_is_dsa.assets/assembling_blocks.png)
 
-两者的详细对应关系如下表所示。
+The detailed correspondence between the two is shown in the table below.
 
-<p align="center"> 表 <id> &nbsp; 将数据结构与算法类比为拼装积木 </p>
+<p align="center"> Table <id> &nbsp; Comparing data structures and algorithms to assembling building blocks </p>
 
-| 数据结构与算法 | 拼装积木                                 |
-| -------------- | ---------------------------------------- |
-| 输入数据       | 未拼装的积木                             |
-| 数据结构       | 积木组织形式，包括形状、大小、连接方式等 |
-| 算法           | 把积木拼成目标形态的一系列操作步骤       |
-| 输出数据       | 积木模型                                 |
+| Data structures and algorithms | Assembling building blocks                                        |
+| ------------------------------ | ------------------------------------------------------------------ |
+| Input data                     | Unassembled building blocks                                        |
+| Data structure                 | Organization form of building blocks, including shape, size, connection method, etc. |
+| Algorithm                      | A series of operational steps to assemble the blocks into the target form |
+| Output data                    | Building block model                                               |
 
-值得说明的是，数据结构与算法是独立于编程语言的。正因如此，本书得以提供基于多种编程语言的实现。
+It is worth noting that data structures and algorithms are independent of programming languages. For this reason, this book is able to provide implementations based on multiple programming languages.
 
-!!! tip "约定俗成的简称"
+!!! tip "Conventional abbreviation"
 
-    在实际讨论时，我们通常会将“数据结构与算法”简称为“算法”。比如众所周知的 LeetCode 算法题目，实际上同时考查数据结构和算法两方面的知识。
+    In actual discussions, we usually abbreviate "data structures and algorithms" as "algorithms". For example, the well-known LeetCode algorithm problems actually examine knowledge of both data structures and algorithms.

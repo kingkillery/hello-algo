@@ -8,34 +8,34 @@
 
 /* Driver Code */
 int main() {
-    /* 初始化栈 */
+    /* Access top of the stack element */
     stack<int> stack;
 
-    /* 元素入栈 */
+    /* Elements push onto stack */
     stack.push(1);
     stack.push(3);
     stack.push(2);
     stack.push(5);
     stack.push(4);
-    cout << "栈 stack = ";
+    cout << "Stack stack = ";
     printStack(stack);
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     int top = stack.top();
-    cout << "栈顶元素 top = " << top << endl;
+    cout << "Stack top element top = " << top << endl;
 
-    /* 元素出栈 */
-    stack.pop(); // 无返回值
-    cout << "出栈元素 pop = " << top << "，出栈后 stack = ";
+    /* Element pop from stack */
+    stack.pop(); // No return value
+    cout << "Pop element pop = " << top << ", after pop, stack = ";
     printStack(stack);
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     int size = stack.size();
-    cout << "栈的长度 size = " << size << endl;
+    cout << "Stack length size = " << size << endl;
 
-    /* 判断是否为空 */
+    /* Check if empty */
     bool empty = stack.empty();
-    cout << "栈是否为空 = " << empty << endl;
+    cout << "Stack is empty = " << empty << endl;
 
     return 0;
 }

@@ -6,15 +6,15 @@
 
 import { Vertex } from '../modules/Vertex';
 
-/* 基于邻接表实现的无向图类 */
+/* Undirected graph class based on adjacency list */
 class GraphAdjList {
-    // 邻接表，key：顶点，value：该顶点的所有邻接顶点
+    // Adjacency list, key: vertex, value: all adjacent vertices of that vertex
     adjList: Map<Vertex, Vertex[]>;
 
-    /* 构造方法 */
+    /* Constructor */
     constructor(edges: Vertex[][]) {
         this.adjList = new Map();
-        // 添加所有顶点和边
+        // Add all vertices and edges
         for (const edge of edges) {
             this.addVertex(edge[0]);
             this.addVertex(edge[1]);
@@ -22,12 +22,12 @@ class GraphAdjList {
         }
     }
 
-    /* 获取顶点数量 */
+    /* Get the number of vertices */
     size(): number {
         return this.adjList.size;
     }
 
-    /* 添加边 */
+    /* Add edge */
     addEdge(vet1: Vertex, vet2: Vertex): void {
         if (
             !this.adjList.has(vet1) ||
@@ -36,12 +36,12 @@ class GraphAdjList {
         ) {
             throw new Error('Illegal Argument Exception');
         }
-        // 添加边 vet1 - vet2
+        // Add edge vet1 - vet2
         this.adjList.get(vet1).push(vet2);
         this.adjList.get(vet2).push(vet1);
     }
 
-    /* 删除边 */
+    /* Remove edge */
     removeEdge(vet1: Vertex, vet2: Vertex): void {
         if (
             !this.adjList.has(vet1) ||
@@ -51,26 +51,26 @@ class GraphAdjList {
         ) {
             throw new Error('Illegal Argument Exception');
         }
-        // 删除边 vet1 - vet2
+        // Remove edge vet1 - vet2
         this.adjList.get(vet1).splice(this.adjList.get(vet1).indexOf(vet2), 1);
         this.adjList.get(vet2).splice(this.adjList.get(vet2).indexOf(vet1), 1);
     }
 
-    /* 添加顶点 */
+    /* Add vertex */
     addVertex(vet: Vertex): void {
         if (this.adjList.has(vet)) return;
-        // 在邻接表中添加一个新链表
+        // Add a new linked list in the adjacency list
         this.adjList.set(vet, []);
     }
 
-    /* 删除顶点 */
+    /* Remove vertex */
     removeVertex(vet: Vertex): void {
         if (!this.adjList.has(vet)) {
             throw new Error('Illegal Argument Exception');
         }
-        // 在邻接表中删除顶点 vet 对应的链表
+        // Remove the linked list corresponding to vertex vet in the adjacency list
         this.adjList.delete(vet);
-        // 遍历其他顶点的链表，删除所有包含 vet 的边
+        // Traverse the linked lists of other vertices and remove all edges containing vet
         for (const set of this.adjList.values()) {
             const index: number = set.indexOf(vet);
             if (index > -1) {
@@ -79,9 +79,9 @@ class GraphAdjList {
         }
     }
 
-    /* 打印邻接表 */
+    /* Print adjacency list */
     print(): void {
-        console.log('邻接表 =');
+        console.log('Adjacency list =');
         for (const [key, value] of this.adjList.entries()) {
             const tmp = [];
             for (const vertex of value) {
@@ -94,7 +94,7 @@ class GraphAdjList {
 
 /* Driver Code */
 if (import.meta.url.endsWith(process.argv[1])) {
-    /* 初始化无向图 */
+    /* Add edge */
     const v0 = new Vertex(1),
         v1 = new Vertex(3),
         v2 = new Vertex(2),
@@ -109,31 +109,31 @@ if (import.meta.url.endsWith(process.argv[1])) {
         [v3, v4],
     ];
     const graph = new GraphAdjList(edges);
-    console.log('\n初始化后，图为');
+    console.log('\nAfter initialization, graph is');
     graph.print();
 
-    /* 添加边 */
-    // 顶点 1, 2 即 v0, v2
+    /* Add edge */
+    // Vertices 1, 2 are v0, v2
     graph.addEdge(v0, v2);
-    console.log('\n添加边 1-2 后，图为');
+    console.log('\nAfter adding edge 1-2, graph is');
     graph.print();
 
-    /* 删除边 */
-    // 顶点 1, 3 即 v0, v1
+    /* Remove edge */
+    // Vertices 1, 3 are v0, v1
     graph.removeEdge(v0, v1);
-    console.log('\n删除边 1-3 后，图为');
+    console.log('\nAfter removing edge 1-3, graph is');
     graph.print();
 
-    /* 添加顶点 */
+    /* Add vertex */
     const v5 = new Vertex(6);
     graph.addVertex(v5);
-    console.log('\n添加顶点 6 后，图为');
+    console.log('\nAfter adding vertex 6, graph is');
     graph.print();
 
-    /* 删除顶点 */
-    // 顶点 3 即 v1
+    /* Remove vertex */
+    // Vertex 3 is v1
     graph.removeVertex(v1);
-    console.log('\n删除顶点 3 后，图为');
+    console.log('\nAfter removing vertex 3, graph is');
     graph.print();
 }
 

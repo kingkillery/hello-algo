@@ -12,117 +12,117 @@ from modules import TreeNode, print_tree
 
 
 class AVLTree:
-    """AVL 树"""
+    """AVL tree"""
 
     def __init__(self):
-        """构造方法"""
+        """Constructor"""
         self._root = None
 
     def get_root(self) -> TreeNode | None:
-        """获取二叉树根节点"""
+        """Get binary tree root node"""
         return self._root
 
     def height(self, node: TreeNode | None) -> int:
-        """获取节点高度"""
-        # 空节点高度为 -1 ，叶节点高度为 0
+        """Get node height"""
+        # Empty node height is -1, leaf node height is 0
         if node is not None:
             return node.height
         return -1
 
     def update_height(self, node: TreeNode | None):
-        """更新节点高度"""
-        # 节点高度等于最高子树高度 + 1
+        """Update node height"""
+        # Node height equals the height of the tallest subtree + 1
         node.height = max([self.height(node.left), self.height(node.right)]) + 1
 
     def balance_factor(self, node: TreeNode | None) -> int:
-        """获取平衡因子"""
-        # 空节点平衡因子为 0
+        """Get balance factor"""
+        # Empty node balance factor is 0
         if node is None:
             return 0
-        # 节点平衡因子 = 左子树高度 - 右子树高度
+        # Node balance factor = left subtree height - right subtree height
         return self.height(node.left) - self.height(node.right)
 
     def right_rotate(self, node: TreeNode | None) -> TreeNode | None:
-        """右旋操作"""
+        """Right rotation operation"""
         child = node.left
         grand_child = child.right
-        # 以 child 为原点，将 node 向右旋转
+        # Using child as pivot, rotate node to the right
         child.right = node
         node.left = grand_child
-        # 更新节点高度
+        # Update node height
         self.update_height(node)
         self.update_height(child)
-        # 返回旋转后子树的根节点
+        # Return root node of subtree after rotation
         return child
 
     def left_rotate(self, node: TreeNode | None) -> TreeNode | None:
-        """左旋操作"""
+        """Left rotation operation"""
         child = node.right
         grand_child = child.left
-        # 以 child 为原点，将 node 向左旋转
+        # Using child as pivot, rotate node to the left
         child.left = node
         node.right = grand_child
-        # 更新节点高度
+        # Update node height
         self.update_height(node)
         self.update_height(child)
-        # 返回旋转后子树的根节点
+        # Return root node of subtree after rotation
         return child
 
     def rotate(self, node: TreeNode | None) -> TreeNode | None:
-        """执行旋转操作，使该子树重新恢复平衡"""
-        # 获取节点 node 的平衡因子
+        """Perform rotation operation to restore balance to this subtree"""
+        # Get balance factor of node
         balance_factor = self.balance_factor(node)
-        # 左偏树
+        # Left-leaning tree
         if balance_factor > 1:
             if self.balance_factor(node.left) >= 0:
-                # 右旋
+                # Right rotation
                 return self.right_rotate(node)
             else:
-                # 先左旋后右旋
+                # First left rotation then right rotation
                 node.left = self.left_rotate(node.left)
                 return self.right_rotate(node)
-        # 右偏树
+        # Right-leaning tree
         elif balance_factor < -1:
             if self.balance_factor(node.right) <= 0:
-                # 左旋
+                # Left rotation
                 return self.left_rotate(node)
             else:
-                # 先右旋后左旋
+                # First right rotation then left rotation
                 node.right = self.right_rotate(node.right)
                 return self.left_rotate(node)
-        # 平衡树，无须旋转，直接返回
+        # Balanced tree, no rotation needed, return directly
         return node
 
     def insert(self, val):
-        """插入节点"""
+        """Insert node"""
         self._root = self.insert_helper(self._root, val)
 
     def insert_helper(self, node: TreeNode | None, val: int) -> TreeNode:
-        """递归插入节点（辅助方法）"""
+        """Recursively insert node (helper method)"""
         if node is None:
             return TreeNode(val)
-        # 1. 查找插入位置并插入节点
+        # 1. Find insertion position and insert node
         if val < node.val:
             node.left = self.insert_helper(node.left, val)
         elif val > node.val:
             node.right = self.insert_helper(node.right, val)
         else:
-            # 重复节点不插入，直接返回
+            # Duplicate node not inserted, return directly
             return node
-        # 更新节点高度
+        # Update node height
         self.update_height(node)
-        # 2. 执行旋转操作，使该子树重新恢复平衡
+        # 2. Perform rotation operation to restore balance to this subtree
         return self.rotate(node)
 
     def remove(self, val: int):
-        """删除节点"""
+        """Delete node"""
         self._root = self.remove_helper(self._root, val)
 
     def remove_helper(self, node: TreeNode | None, val: int) -> TreeNode | None:
-        """递归删除节点（辅助方法）"""
+        """Recursively delete node (helper method)"""
         if node is None:
             return None
-        # 1. 查找节点并删除
+        # 1. Find node and delete
         if val < node.val:
             node.left = self.remove_helper(node.left, val)
         elif val > node.val:
@@ -130,39 +130,39 @@ class AVLTree:
         else:
             if node.left is None or node.right is None:
                 child = node.left or node.right
-                # 子节点数量 = 0 ，直接删除 node 并返回
+                # Number of child nodes = 0, delete node directly and return
                 if child is None:
                     return None
-                # 子节点数量 = 1 ，直接删除 node
+                # Number of child nodes = 1, delete node directly
                 else:
                     node = child
             else:
-                # 子节点数量 = 2 ，则将中序遍历的下个节点删除，并用该节点替换当前节点
+                # Number of child nodes = 2, delete the next node in inorder traversal and replace current node with it
                 temp = node.right
                 while temp.left is not None:
                     temp = temp.left
                 node.right = self.remove_helper(node.right, temp.val)
                 node.val = temp.val
-        # 更新节点高度
+        # Update node height
         self.update_height(node)
-        # 2. 执行旋转操作，使该子树重新恢复平衡
+        # 2. Perform rotation operation to restore balance to this subtree
         return self.rotate(node)
 
     def search(self, val: int) -> TreeNode | None:
-        """查找节点"""
+        """Search node"""
         cur = self._root
-        # 循环查找，越过叶节点后跳出
+        # Loop search, exit after passing leaf node
         while cur is not None:
-            # 目标节点在 cur 的右子树中
+            # Target node is in cur's right subtree
             if cur.val < val:
                 cur = cur.right
-            # 目标节点在 cur 的左子树中
+            # Target node is in cur's left subtree
             elif cur.val > val:
                 cur = cur.left
-            # 找到目标节点，跳出循环
+            # Found target node, exit loop
             else:
                 break
-        # 返回目标节点
+        # Return target node
         return cur
 
 
@@ -171,30 +171,30 @@ if __name__ == "__main__":
 
     def test_insert(tree: AVLTree, val: int):
         tree.insert(val)
-        print("\n插入节点 {} 后，AVL 树为".format(val))
+        print("\nAfter inserting node {}, AVL tree is".format(val))
         print_tree(tree.get_root())
 
     def test_remove(tree: AVLTree, val: int):
         tree.remove(val)
-        print("\n删除节点 {} 后，AVL 树为".format(val))
+        print("\nAfter deleting node {}, AVL tree is".format(val))
         print_tree(tree.get_root())
 
-    # 初始化空 AVL 树
+    # Initialize empty AVL tree
     avl_tree = AVLTree()
 
-    # 插入节点
-    # 请关注插入节点后，AVL 树是如何保持平衡的
+    # Insert nodes
+    # Please pay attention to how the AVL tree maintains balance after inserting nodes
     for val in [1, 2, 3, 4, 5, 8, 7, 9, 10, 6]:
         test_insert(avl_tree, val)
 
-    # 插入重复节点
+    # Insert duplicate node
     test_insert(avl_tree, 7)
 
-    # 删除节点
-    # 请关注删除节点后，AVL 树是如何保持平衡的
-    test_remove(avl_tree, 8)  # 删除度为 0 的节点
-    test_remove(avl_tree, 5)  # 删除度为 1 的节点
-    test_remove(avl_tree, 4)  # 删除度为 2 的节点
+    # Delete nodes
+    # Please pay attention to how the AVL tree maintains balance after deleting nodes
+    test_remove(avl_tree, 8)  # Delete node with degree 0
+    test_remove(avl_tree, 5)  # Delete node with degree 1
+    test_remove(avl_tree, 4)  # Delete node with degree 2
 
     result_node = avl_tree.search(7)
-    print("\n查找到的节点对象为 {}，节点值 = {}".format(result_node, result_node.val))
+    print("\nFound node object is {}, node value = {}".format(result_node, result_node.val))

@@ -10,40 +10,40 @@ import utils
 enum HashMap {
     /* Driver Code */
     static func main() {
-        /* 初始化哈希表 */
+        /* Initialize hash table */
         var map: [Int: String] = [:]
 
-        /* 添加操作 */
-        // 在哈希表中添加键值对 (key, value)
-        map[12836] = "小哈"
-        map[15937] = "小啰"
-        map[16750] = "小算"
-        map[13276] = "小法"
-        map[10583] = "小鸭"
-        print("\n添加完成后，哈希表为\nKey -> Value")
+        /* Add operation */
+        // Add key-value pair (key, value) to the hash table
+        map[12836] = "Xiao Ha"
+        map[15937] = "Xiao Luo"
+        map[16750] = "Xiao Suan"
+        map[13276] = "Xiao Fa"
+        map[10583] = "Xiao Ya"
+        print("\nAfter adding is complete, hash table is\nKey -> Value")
         PrintUtil.printHashMap(map: map)
 
-        /* 查询操作 */
-        // 向哈希表中输入键 key ，得到值 value
+        /* Query operation */
+        // Input key into hash table to get value
         let name = map[15937]!
-        print("\n输入学号 15937 ，查询到姓名 \(name)")
+        print("\nInput student ID 15937, found name \(name)")
 
-        /* 删除操作 */
-        // 在哈希表中删除键值对 (key, value)
+        /* Remove operation */
+        // Remove key-value pair (key, value) from hash table
         map.removeValue(forKey: 10583)
-        print("\n删除 10583 后，哈希表为\nKey -> Value")
+        print("\nAfter removing 10583, hash table is\nKey -> Value")
         PrintUtil.printHashMap(map: map)
 
-        /* 遍历哈希表 */
-        print("\n遍历键值对 Key->Value")
+        /* Traverse hash table */
+        print("\nTraverse key-value pairs Key->Value")
         for (key, value) in map {
             print("\(key) -> \(value)")
         }
-        print("\n单独遍历键 Key")
+        print("\nTraverse keys only Key")
         for key in map.keys {
             print(key)
         }
-        print("\n单独遍历值 Value")
+        print("\nTraverse values only Value")
         for value in map.values {
             print(value)
         }

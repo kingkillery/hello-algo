@@ -6,34 +6,34 @@ package chapter_divide_and_conquer
 
 import "container/list"
 
-/* 移动一个圆盘 */
+/* Move a disk */
 func move(src, tar *list.List) {
-	// 从 src 顶部拿出一个圆盘
+	// Take out a disk from the top of src
 	pan := src.Back()
-	// 将圆盘放入 tar 顶部
+	// Place the disk on top of tar
 	tar.PushBack(pan.Value)
-	// 移除 src 顶部圆盘
+	// Remove top disk from src
 	src.Remove(pan)
 }
 
-/* 求解汉诺塔问题 f(i) */
+/* Solve the Tower of Hanoi problem f(i) */
 func dfsHanota(i int, src, buf, tar *list.List) {
-	// 若 src 只剩下一个圆盘，则直接将其移到 tar
+	// If there is only one disk left in src, move it directly to tar
 	if i == 1 {
 		move(src, tar)
 		return
 	}
-	// 子问题 f(i-1) ：将 src 顶部 i-1 个圆盘借助 tar 移到 buf
+	// Subproblem f(i-1): move the top i-1 disks from src to buf using tar
 	dfsHanota(i-1, src, tar, buf)
-	// 子问题 f(1) ：将 src 剩余一个圆盘移到 tar
+	// Subproblem f(1): move the remaining disk from src to tar
 	move(src, tar)
-	// 子问题 f(i-1) ：将 buf 顶部 i-1 个圆盘借助 src 移到 tar
+	// Subproblem f(i-1): move the top i-1 disks from buf to tar using src
 	dfsHanota(i-1, buf, src, tar)
 }
 
-/* 求解汉诺塔问题 */
+/* Solve the Tower of Hanoi problem */
 func solveHanota(A, B, C *list.List) {
 	n := A.Len()
-	// 将 A 顶部 n 个圆盘借助 B 移到 C
+	// Move the top n disks from A to C using B
 	dfsHanota(n, A, B, C)
 }

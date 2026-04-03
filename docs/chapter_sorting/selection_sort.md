@@ -1,17 +1,17 @@
-# 选择排序
+# Selection Sort
 
-<u>选择排序（selection sort）</u>的工作原理非常简单：开启一个循环，每轮从未排序区间选择最小的元素，将其放到已排序区间的末尾。
+<u>Selection sort (selection sort)</u> works very simply: it opens a loop, and in each round, selects the smallest element from the unsorted interval and places it at the end of the sorted interval.
 
-设数组的长度为 $n$ ，选择排序的算法流程如下图所示。
+Assume the array has length $n$. The algorithm flow of selection sort is shown in the figure below.
 
-1. 初始状态下，所有元素未排序，即未排序（索引）区间为 $[0, n-1]$ 。
-2. 选取区间 $[0, n-1]$ 中的最小元素，将其与索引 $0$ 处的元素交换。完成后，数组前 1 个元素已排序。
-3. 选取区间 $[1, n-1]$ 中的最小元素，将其与索引 $1$ 处的元素交换。完成后，数组前 2 个元素已排序。
-4. 以此类推。经过 $n - 1$ 轮选择与交换后，数组前 $n - 1$ 个元素已排序。
-5. 仅剩的一个元素必定是最大元素，无须排序，因此数组排序完成。
+1. Initially, all elements are unsorted, i.e., the unsorted (index) interval is $[0, n-1]$.
+2. Select the smallest element in the interval $[0, n-1]$ and swap it with the element at index $0$. After completion, the first element of the array is sorted.
+3. Select the smallest element in the interval $[1, n-1]$ and swap it with the element at index $1$. After completion, the first 2 elements of the array are sorted.
+4. And so on. After $n - 1$ rounds of selection and swapping, the first $n - 1$ elements of the array are sorted.
+5. The only remaining element must be the largest element, requiring no sorting, so the array sorting is complete.
 
 === "<1>"
-    ![选择排序步骤](selection_sort.assets/selection_sort_step1.png)
+    ![Selection sort steps](selection_sort.assets/selection_sort_step1.png)
 
 === "<2>"
     ![selection_sort_step2](selection_sort.assets/selection_sort_step2.png)
@@ -43,16 +43,16 @@
 === "<11>"
     ![selection_sort_step11](selection_sort.assets/selection_sort_step11.png)
 
-在代码中，我们用 $k$ 来记录未排序区间内的最小元素：
+In the code, we use $k$ to record the smallest element within the unsorted interval:
 
 ```src
 [file]{selection_sort}-[class]{}-[func]{selection_sort}
 ```
 
-## 算法特性
+## Algorithm Characteristics
 
-- **时间复杂度为 $O(n^2)$、非自适应排序**：外循环共 $n - 1$ 轮，第一轮的未排序区间长度为 $n$ ，最后一轮的未排序区间长度为 $2$ ，即各轮外循环分别包含 $n$、$n - 1$、$\dots$、$3$、$2$ 轮内循环，求和为 $\frac{(n - 1)(n + 2)}{2}$ 。
-- **空间复杂度为 $O(1)$、原地排序**：指针 $i$ 和 $j$ 使用常数大小的额外空间。
-- **非稳定排序**：如下图所示，元素 `nums[i]` 有可能被交换至与其相等的元素的右边，导致两者的相对顺序发生改变。
+- **Time complexity of $O(n^2)$, non-adaptive sorting**: The outer loop has $n - 1$ rounds in total. The length of the unsorted interval in the first round is $n$, and the length of the unsorted interval in the last round is $2$. That is, each round of the outer loop contains $n$, $n - 1$, $\dots$, $3$, $2$ inner loop iterations, summing to $\frac{(n - 1)(n + 2)}{2}$.
+- **Space complexity of $O(1)$, in-place sorting**: Pointers $i$ and $j$ use a constant amount of extra space.
+- **Non-stable sorting**: As shown in the figure below, element `nums[i]` may be swapped to the right of an element equal to it, causing a change in their relative order.
 
-![选择排序非稳定示例](selection_sort.assets/selection_sort_instability.png)
+![Selection sort non-stability example](selection_sort.assets/selection_sort_instability.png)

@@ -4,7 +4,7 @@
  * Author: yuan0221 (yl1452491917@gmail.com)
  */
 
-/* 键值对 Number -> String */
+/* Key-value pair Number -> String */
 class Pair {
     constructor(key, val) {
         this.key = key;
@@ -12,15 +12,15 @@ class Pair {
     }
 }
 
-/* 链式地址哈希表 */
+/* Hash table with separate chaining */
 class HashMapChaining {
-    #size; // 键值对数量
-    #capacity; // 哈希表容量
-    #loadThres; // 触发扩容的负载因子阈值
-    #extendRatio; // 扩容倍数
-    #buckets; // 桶数组
+    #size; // Number of key-value pairs
+    #capacity; // Hash table capacity
+    #loadThres; // Load factor threshold for triggering expansion
+    #extendRatio; // Expansion multiplier
+    #buckets; // Bucket array
 
-    /* 构造方法 */
+    /* Constructor */
     constructor() {
         this.#size = 0;
         this.#capacity = 4;
@@ -29,56 +29,56 @@ class HashMapChaining {
         this.#buckets = new Array(this.#capacity).fill(null).map((x) => []);
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     #hashFunc(key) {
         return key % this.#capacity;
     }
 
-    /* 负载因子 */
+    /* Load factor */
     #loadFactor() {
         return this.#size / this.#capacity;
     }
 
-    /* 查询操作 */
+    /* Query operation */
     get(key) {
         const index = this.#hashFunc(key);
         const bucket = this.#buckets[index];
-        // 遍历桶，若找到 key ，则返回对应 val
+        // Traverse bucket, if key is found, return corresponding val
         for (const pair of bucket) {
             if (pair.key === key) {
                 return pair.val;
             }
         }
-        // 若未找到 key ，则返回 null
+        // If key is not found, return null
         return null;
     }
 
-    /* 添加操作 */
+    /* Add operation */
     put(key, val) {
-        // 当负载因子超过阈值时，执行扩容
+        // When load factor exceeds threshold, perform expansion
         if (this.#loadFactor() > this.#loadThres) {
             this.#extend();
         }
         const index = this.#hashFunc(key);
         const bucket = this.#buckets[index];
-        // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+        // Traverse bucket, if specified key is encountered, update corresponding val and return
         for (const pair of bucket) {
             if (pair.key === key) {
                 pair.val = val;
                 return;
             }
         }
-        // 若无该 key ，则将键值对添加至尾部
+        // If key does not exist, append key-value pair to the end
         const pair = new Pair(key, val);
         bucket.push(pair);
         this.#size++;
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     remove(key) {
         const index = this.#hashFunc(key);
         let bucket = this.#buckets[index];
-        // 遍历桶，从中删除键值对
+        // Traverse bucket and remove key-value pair from it
         for (let i = 0; i < bucket.length; i++) {
             if (bucket[i].key === key) {
                 bucket.splice(i, 1);
@@ -88,15 +88,15 @@ class HashMapChaining {
         }
     }
 
-    /* 扩容哈希表 */
+    /* Expand hash table */
     #extend() {
-        // 暂存原哈希表
+        // Temporarily store the original hash table
         const bucketsTmp = this.#buckets;
-        // 初始化扩容后的新哈希表
+        // Initialize expanded new hash table
         this.#capacity *= this.#extendRatio;
         this.#buckets = new Array(this.#capacity).fill(null).map((x) => []);
         this.#size = 0;
-        // 将键值对从原哈希表搬运至新哈希表
+        // Move key-value pairs from original hash table to new hash table
         for (const bucket of bucketsTmp) {
             for (const pair of bucket) {
                 this.put(pair.key, pair.val);
@@ -104,7 +104,7 @@ class HashMapChaining {
         }
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     print() {
         for (const bucket of this.#buckets) {
             let res = [];
@@ -117,26 +117,26 @@ class HashMapChaining {
 }
 
 /* Driver Code */
-/* 初始化哈希表 */
+/* Initialize hash table */
 const map = new HashMapChaining();
 
-/* 添加操作 */
-// 在哈希表中添加键值对 (key, value)
-map.put(12836, '小哈');
-map.put(15937, '小啰');
-map.put(16750, '小算');
-map.put(13276, '小法');
-map.put(10583, '小鸭');
-console.log('\n添加完成后，哈希表为\nKey -> Value');
+/* Add operation */
+// Add key-value pair (key, value) to the hash table
+map.put(12836, 'Xiao Ha');
+map.put(15937, 'Xiao Luo');
+map.put(16750, 'Xiao Suan');
+map.put(13276, 'Xiao Fa');
+map.put(10583, 'Xiao Ya');
+console.log('\nAfter adding is complete, hash table is\nKey -> Value');
 map.print();
 
-/* 查询操作 */
-// 向哈希表中输入键 key ，得到值 value
+/* Query operation */
+// Input key into hash table to get value
 const name = map.get(13276);
-console.log('\n输入学号 13276 ，查询到姓名 ' + name);
+console.log('\nInput student ID 13276, query name ' + name);
 
-/* 删除操作 */
-// 在哈希表中删除键值对 (key, value)
+/* Remove operation */
+// Remove key-value pair (key, value) from hash table
 map.remove(12836);
-console.log('\n删除 12836 后，哈希表为\nKey -> Value');
+console.log('\nAfter removing 12836, hash table is\nKey -> Value');
 map.print();

@@ -9,33 +9,33 @@ package chapter_backtracking;
 import java.util.*;
 
 public class permutations_ii {
-    /* 回溯算法：全排列 II */
+    /* Backtracking algorithm: Permutations II */
     static void backtrack(List<Integer> state, int[] choices, boolean[] selected, List<List<Integer>> res) {
-        // 当状态长度等于元素数量时，记录解
+        // When the state length equals the number of elements, record the solution
         if (state.size() == choices.length) {
             res.add(new ArrayList<Integer>(state));
             return;
         }
-        // 遍历所有选择
+        // Traverse all choices
         Set<Integer> duplicated = new HashSet<Integer>();
         for (int i = 0; i < choices.length; i++) {
             int choice = choices[i];
-            // 剪枝：不允许重复选择元素 且 不允许重复选择相等元素
+            // Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
             if (!selected[i] && !duplicated.contains(choice)) {
-                // 尝试：做出选择，更新状态
-                duplicated.add(choice); // 记录选择过的元素值
+                // Attempt: make choice, update state
+                duplicated.add(choice); // Record the selected element value
                 selected[i] = true;
                 state.add(choice);
-                // 进行下一轮选择
+                // Proceed to the next round of selection
                 backtrack(state, choices, selected, res);
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo choice, restore to previous state
                 selected[i] = false;
                 state.remove(state.size() - 1);
             }
         }
     }
 
-    /* 全排列 II */
+    /* Permutations II */
     static List<List<Integer>> permutationsII(int[] nums) {
         List<List<Integer>> res = new ArrayList<List<Integer>>();
         backtrack(new ArrayList<Integer>(), nums, new boolean[nums.length], res);
@@ -47,7 +47,7 @@ public class permutations_ii {
 
         List<List<Integer>> res = permutationsII(nums);
 
-        System.out.println("输入数组 nums = " + Arrays.toString(nums));
-        System.out.println("所有排列 res = " + res);
+        System.out.println("Input array nums = " + Arrays.toString(nums));
+        System.out.println("All permutations res = " + res);
     }
 }

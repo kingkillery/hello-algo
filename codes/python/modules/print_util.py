@@ -9,7 +9,7 @@ from .list_node import ListNode, linked_list_to_list
 
 
 def print_matrix(mat: list[list[int]]):
-    """打印矩阵"""
+    """Print matrix"""
     s = []
     for arr in mat:
         s.append("  " + str(arr))
@@ -17,7 +17,7 @@ def print_matrix(mat: list[list[int]]):
 
 
 def print_linked_list(head: ListNode | None):
-    """打印链表"""
+    """Print linked list"""
     arr: list[int] = linked_list_to_list(head)
     print(" -> ".join([str(a) for a in arr]))
 
@@ -39,7 +39,7 @@ def print_tree(
     root: TreeNode | None, prev: Trunk | None = None, is_right: bool = False
 ):
     """
-    打印二叉树
+    Print binary tree
     This tree printer is borrowed from TECHIE DELIGHT
     https://www.techiedelight.com/c-program-print-binary-tree/
     """
@@ -68,14 +68,14 @@ def print_tree(
 
 
 def print_dict(hmap: dict):
-    """打印字典"""
+    """Print dictionary"""
     for key, value in hmap.items():
         print(key, "->", value)
 
 
 def print_heap(heap: list[int]):
-    """打印堆"""
-    print("堆的数组表示：", heap)
-    print("堆的树状表示：")
+    """Print heap"""
+    print("Array representation of the heap:", heap)
+    print("Tree representation of the heap:")
     root: TreeNode | None = list_to_tree(heap)
     print_tree(root)

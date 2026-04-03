@@ -6,13 +6,13 @@
 
 #include "../utils/common.h"
 
-/* 基于链表实现的栈 */
+/* Stack based on linked list implementation */
 typedef struct {
-    ListNode *top; // 将头节点作为栈顶
-    int size;      // 栈的长度
+    ListNode *top; // Use head node as stack top
+    int size;      // Stack length
 } LinkedListStack;
 
-/* 构造函数 */
+/* Constructor */
 LinkedListStack *newLinkedListStack() {
     LinkedListStack *s = malloc(sizeof(LinkedListStack));
     s->top = NULL;
@@ -20,7 +20,7 @@ LinkedListStack *newLinkedListStack() {
     return s;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delLinkedListStack(LinkedListStack *s) {
     while (s->top) {
         ListNode *n = s->top->next;
@@ -30,40 +30,40 @@ void delLinkedListStack(LinkedListStack *s) {
     free(s);
 }
 
-/* 获取栈的长度 */
+/* Get the length of the stack */
 int size(LinkedListStack *s) {
     return s->size;
 }
 
-/* 判断栈是否为空 */
+/* Check if the stack is empty */
 bool isEmpty(LinkedListStack *s) {
     return size(s) == 0;
 }
 
-/* 入栈 */
+/* Push */
 void push(LinkedListStack *s, int num) {
     ListNode *node = (ListNode *)malloc(sizeof(ListNode));
-    node->next = s->top; // 更新新加节点指针域
-    node->val = num;     // 更新新加节点数据域
-    s->top = node;       // 更新栈顶
-    s->size++;           // 更新栈大小
+    node->next = s->top; // Update new node's pointer field
+    node->val = num;     // Update new node's data field
+    s->top = node;       // Update stack top
+    s->size++;           // Update stack size
 }
 
-/* 访问栈顶元素 */
+/* Return list for printing */
 int peek(LinkedListStack *s) {
     if (s->size == 0) {
-        printf("栈为空\n");
+        printf("Stack is empty\n");
         return INT_MAX;
     }
     return s->top->val;
 }
 
-/* 出栈 */
+/* Pop */
 int pop(LinkedListStack *s) {
     int val = peek(s);
     ListNode *tmp = s->top;
     s->top = s->top->next;
-    // 释放内存
+    // Free memory
     free(tmp);
     s->size--;
     return val;
@@ -71,36 +71,36 @@ int pop(LinkedListStack *s) {
 
 /* Driver Code */
 int main() {
-    /* 初始化栈 */
+    /* Access top of the stack element */
     LinkedListStack *stack = newLinkedListStack();
 
-    /* 元素入栈 */
+    /* Elements push onto stack */
     push(stack, 1);
     push(stack, 3);
     push(stack, 2);
     push(stack, 5);
     push(stack, 4);
 
-    printf("栈 stack = ");
+    printf("Stack stack = ");
     printLinkedList(stack->top);
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     int val = peek(stack);
-    printf("栈顶元素 top = %d\r\n", val);
+    printf("Top element top = %d\r\n", val);
 
-    /* 元素出栈 */
+    /* Element pop from stack */
     val = pop(stack);
-    printf("出栈元素 pop = %d, 出栈后 stack =  ", val);
+    printf("Pop element pop = %d, stack after pop = ", val);
     printLinkedList(stack->top);
 
-    /* 获取栈的长度 */
-    printf("栈的长度 size = %d\n", size(stack));
+    /* Get the length of the stack */
+    printf("Stack size = %d\n", size(stack));
 
-    /* 判断是否为空 */
+    /* Check if empty */
     bool empty = isEmpty(stack);
-    printf("栈是否为空 = %s\n", empty ? "true" : "false");
+    printf("Is stack empty = %s\n", empty ? "true" : "false");
 
-    // 释放内存
+    // Free memory
     delLinkedListStack(stack);
 
     return 0;

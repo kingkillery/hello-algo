@@ -1,10 +1,10 @@
-# 小结
+# Summary
 
-### 重点回顾
+### Key Review
 
-- 本书的主要受众是算法初学者。如果你已有一定基础，本书能帮助你系统回顾算法知识，书中源代码也可作为“刷题工具库”使用。
-- 书中内容主要包括复杂度分析、数据结构和算法三部分，涵盖了该领域的大部分主题。
-- 对于算法新手，在初学阶段阅读一本入门书至关重要，可以少走许多弯路。
-- 书中的动画图解通常用于介绍重点和难点知识。阅读本书时，应给予这些内容更多关注。
-- 实践乃学习编程之最佳途径。强烈建议运行源代码并亲自敲代码。
-- 本书网页版的每个章节都设有评论区，欢迎随时分享你的疑惑与见解。
+- The main audience of this book is algorithm beginners. If you already have a certain foundation, this book can help you systematically review algorithm knowledge, and the source code in the book can also be used as a "problem-solving toolkit."
+- The content of the book mainly includes three parts: complexity analysis, data structures, and algorithms, covering most topics in this field.
+- For algorithm novices, reading an introductory book during the initial learning stage is crucial, as it can help you avoid many detours.
+- The animated illustrations in the book are usually used to introduce key and difficult knowledge. When reading this book, you should pay more attention to these contents.
+- Practice is the best way to learn programming. It is strongly recommended to run the source code and type the code yourself.
+- The web version of this book has a comments section for each chapter, where you are welcome to share your questions and insights at any time.

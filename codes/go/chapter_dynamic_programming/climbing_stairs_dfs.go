@@ -4,9 +4,9 @@
 
 package chapter_dynamic_programming
 
-/* 搜索 */
+/* Search */
 func dfs(i int) int {
-	// 已知 dp[1] 和 dp[2] ，返回之
+	// Known dp[1] and dp[2], return them
 	if i == 1 || i == 2 {
 		return i
 	}
@@ -15,7 +15,7 @@ func dfs(i int) int {
 	return count
 }
 
-/* 爬楼梯：搜索 */
+/* Climbing stairs: Search */
 func climbingStairsDFS(n int) int {
 	return dfs(n)
 }

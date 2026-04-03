@@ -5,34 +5,34 @@
 const std = @import("std");
 const Allocator = std.mem.Allocator;
 
-// for 循环
+// for loop
 fn forLoop(n: usize) i32 {
     var res: i32 = 0;
-    // 循环求和 1, 2, ..., n-1, n
+    // Sum 1, 2, ..., n-1, n
     for (1..n + 1) |i| {
         res += @intCast(i);
     }
     return res;
 }
 
-// while 循环
+// while loop
 fn whileLoop(n: i32) i32 {
     var res: i32 = 0;
-    var i: i32 = 1; // 初始化条件变量
-    // 循环求和 1, 2, ..., n-1, n
+    var i: i32 = 1; // Created Time: 2023-08-28
+    // Sum 1, 2, ..., n-1, n
     while (i <= n) : (i += 1) {
         res += @intCast(i);
     }
     return res;
 }
 
-//  while 循环（两次更新）
+// while loop (two updates)
 fn whileLoopII(n: i32) i32 {
     var res: i32 = 0;
-    var i: i32 = 1; // 初始化条件变量
-    // 循环求和 1, 4, 10, ...
+    var i: i32 = 1; // Created Time: 2023-08-28
+    // Sum 1, 4, 10, ...
     while (i <= n) : ({
-        // 更新条件变量
+        // Update condition variable
         i += 1;
         i *= 2;
     }) {
@@ -41,14 +41,14 @@ fn whileLoopII(n: i32) i32 {
     return res;
 }
 
-// 双层 for 循环
+// Nested for loop
 fn nestedForLoop(allocator: Allocator, n: usize) ![]const u8 {
     var res = std.ArrayList(u8).init(allocator);
     defer res.deinit();
     var buffer: [20]u8 = undefined;
-    // 循环 i = 1, 2, ..., n-1, n
+    // Loop i = 1, 2, ..., n-1, n
     for (1..n + 1) |i| {
-        // 循环 j = 1, 2, ..., n-1, n
+        // Loop j = 1, 2, ..., n-1, n
         for (1..n + 1) |j| {
             const str = try std.fmt.bufPrint(&buffer, "({d}, {d}), ", .{ i, j });
             try res.appendSlice(str);
@@ -67,16 +67,16 @@ pub fn run() !void {
     var res: i32 = 0;
 
     res = forLoop(n);
-    std.debug.print("for 循环的求和结果 res = {}\n", .{res});
+    std.debug.print("Sum result of the for loop, res = {}\n", .{res});
 
     res = whileLoop(n);
-    std.debug.print("while 循环的求和结果 res = {}\n", .{res});
+    std.debug.print("Sum result of the while loop, res = {}\n", .{res});
 
     res = whileLoopII(n);
-    std.debug.print("while 循环（两次更新）求和结果 res = {}\n", .{res});
+    std.debug.print("Sum result of while loop (two updates), res = {}\n", .{res});
 
     const resStr = try nestedForLoop(allocator, n);
-    std.debug.print("双层 for 循环的遍历结果 {s}\n", .{resStr});
+    std.debug.print("Traversal result of nested for loop {s}\n", .{resStr});
     allocator.free(resStr);
 
     std.debug.print("\n", .{});

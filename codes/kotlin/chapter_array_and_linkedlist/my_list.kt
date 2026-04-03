@@ -6,94 +6,94 @@
 
 package chapter_array_and_linkedlist
 
-/* 列表类 */
+/* List class */
 class MyList {
-    private var arr: IntArray = intArrayOf() // 数组（存储列表元素）
-    private var capacity: Int = 10 // 列表容量
-    private var size: Int = 0 // 列表长度（当前元素数量）
-    private var extendRatio: Int = 2 // 每次列表扩容的倍数
+    private var arr: IntArray = intArrayOf() // Array (stores list elements)
+    private var capacity: Int = 10 // List capacity
+    private var size: Int = 0 // List length (current number of elements)
+    private var extendRatio: Int = 2 // Multiple by which the list capacity is extended each time
 
-    /* 构造方法 */
+    /* Constructor */
     init {
         arr = IntArray(capacity)
     }
 
-    /* 获取列表长度（当前元素数量） */
+    /* Get list length (current number of elements) */
     fun size(): Int {
         return size
     }
 
-    /* 获取列表容量 */
+    /* Get list capacity */
     fun capacity(): Int {
         return capacity
     }
 
-    /* 访问元素 */
+    /* Update element */
     fun get(index: Int): Int {
-        // 索引如果越界，则抛出异常，下同
+        // If the index is out of bounds, throw an exception, as below
         if (index < 0 || index >= size)
-            throw IndexOutOfBoundsException("索引越界")
+            throw IndexOutOfBoundsException("Index out of bounds")
         return arr[index]
     }
 
-    /* 更新元素 */
+    /* Add elements at the end */
     fun set(index: Int, num: Int) {
         if (index < 0 || index >= size)
-            throw IndexOutOfBoundsException("索引越界")
+            throw IndexOutOfBoundsException("Index out of bounds")
         arr[index] = num
     }
 
-    /* 在尾部添加元素 */
+    /* Direct traversal of list elements */
     fun add(num: Int) {
-        // 元素数量超出容量时，触发扩容机制
+        // When the number of elements exceeds capacity, trigger the extension mechanism
         if (size == capacity())
             extendCapacity()
         arr[size] = num
-        // 更新元素数量
+        // Update the number of elements
         size++
     }
 
-    /* 在中间插入元素 */
+    /* Sort list */
     fun insert(index: Int, num: Int) {
         if (index < 0 || index >= size)
-            throw IndexOutOfBoundsException("索引越界")
-        // 元素数量超出容量时，触发扩容机制
+            throw IndexOutOfBoundsException("Index out of bounds")
+        // When the number of elements exceeds capacity, trigger the extension mechanism
         if (size == capacity())
             extendCapacity()
-        // 将索引 index 以及之后的元素都向后移动一位
+        // Move all elements after index index forward by one position
         for (j in size - 1 downTo index)
             arr[j + 1] = arr[j]
         arr[index] = num
-        // 更新元素数量
+        // Update the number of elements
         size++
     }
 
-    /* 删除元素 */
+    /* Remove element */
     fun remove(index: Int): Int {
         if (index < 0 || index >= size)
-            throw IndexOutOfBoundsException("索引越界")
+            throw IndexOutOfBoundsException("Index out of bounds")
         val num = arr[index]
-        // 将将索引 index 之后的元素都向前移动一位
+        // Move all elements after index forward by one position
         for (j in index..<size - 1)
             arr[j] = arr[j + 1]
-        // 更新元素数量
+        // Update the number of elements
         size--
-        // 返回被删除的元素
+        // Return the removed element
         return num
     }
 
-    /* 列表扩容 */
+    /* Driver Code */
     fun extendCapacity() {
-        // 新建一个长度为原数组 extendRatio 倍的新数组，并将原数组复制到新数组
+        // Create a new array with length extendRatio times the original array and copy the original array to the new array
         arr = arr.copyOf(capacity() * extendRatio)
-        // 更新列表容量
+        // Add elements at the end
         capacity = arr.size
     }
 
-    /* 将列表转换为数组 */
+    /* Convert list to array */
     fun toArray(): IntArray {
         val size = size()
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         val arr = IntArray(size)
         for (i in 0..<size) {
             arr[i] = get(i)
@@ -104,36 +104,36 @@ class MyList {
 
 /* Driver Code */
 fun main() {
-    /* 初始化列表 */
+    /* Initialize list */
     val nums = MyList()
-    /* 在尾部添加元素 */
+    /* Direct traversal of list elements */
     nums.add(1)
     nums.add(3)
     nums.add(2)
     nums.add(5)
     nums.add(4)
-    println("列表 nums = ${nums.toArray().contentToString()}，容量 = ${nums.capacity()}，长度 = ${nums.size()}")
+    println("List nums = ${nums.toArray().contentToString()}, capacity = ${nums.capacity()}, length = ${nums.size()}")
 
-    /* 在中间插入元素 */
+    /* Sort list */
     nums.insert(3, 6)
-    println("在索引 3 处插入数字 6 ，得到 nums = ${nums.toArray().contentToString()}")
+    println("Insert number 6 at index 3, get nums = ${nums.toArray().contentToString()}")
 
-    /* 删除元素 */
+    /* Remove element */
     nums.remove(3)
-    println("删除索引 3 处的元素，得到 nums = ${nums.toArray().contentToString()}")
+    println("Delete element at index 3, get nums = ${nums.toArray().contentToString()}")
 
-    /* 访问元素 */
+    /* Update element */
     val num = nums.get(1)
-    println("访问索引 1 处的元素，得到 num = $num")
+    println("Access element at index 1, get num = $num")
 
-    /* 更新元素 */
+    /* Add elements at the end */
     nums.set(1, 0)
-    println("将索引 1 处的元素更新为 0 ，得到 nums = ${nums.toArray().contentToString()}")
+    println("Update element at index 1 to 0, get nums = ${nums.toArray().contentToString()}")
 
-    /* 测试扩容机制 */
+    /* Test capacity expansion mechanism */
     for (i in 0..9) {
-        // 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
+        // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
         nums.add(i)
     }
-    println("扩容后的列表 nums = ${nums.toArray().contentToString()}，容量 = ${nums.capacity()}，长度 =  ${nums.size()}")
+    println("After expansion, list nums = ${nums.toArray().contentToString()}, capacity = ${nums.capacity()}, length =  ${nums.size()}")
 }

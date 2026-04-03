@@ -5,33 +5,33 @@
  */
 
 /* Driver Code */
-/* 初始化队列 */
-// TypeScript 没有内置的队列，可以把 Array 当作队列来使用
+/* Access front of the queue element */
+// TypeScript has no built-in queue, can use Array as queue
 const queue: number[] = [];
 
-/* 元素入队 */
+/* Elements enqueue */
 queue.push(1);
 queue.push(3);
 queue.push(2);
 queue.push(5);
 queue.push(4);
-console.log('队列 queue =', queue);
+console.log('Queue queue =', queue);
 
-/* 访问队首元素 */
+/* Return list for printing */
 const peek = queue[0];
-console.log('队首元素 peek =', peek);
+console.log('Front element peek =', peek);
 
-/* 元素出队 */
-// 底层是数组，因此 shift() 方法的时间复杂度为 O(n)
+/* Element dequeue */
+// Underlying is array, so shift() method has O(n) time complexity
 const pop = queue.shift();
-console.log('出队元素 pop =', pop, '，出队后 queue = ', queue);
+console.log('Dequeue element pop =', pop, ', after dequeue, queue = ', queue);
 
-/* 获取队列的长度 */
+/* Get the length of the queue */
 const size = queue.length;
-console.log('队列长度 size =', size);
+console.log('Queue length size =', size);
 
-/* 判断队列是否为空 */
+/* Check if the queue is empty */
 const isEmpty = queue.length === 0;
-console.log('队列是否为空 = ', isEmpty);
+console.log('Queue is empty = ', isEmpty);
 
 export {};

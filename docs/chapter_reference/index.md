@@ -2,7 +2,7 @@
 icon: material/bookshelf
 ---
 
-# 参考文献
+# References
 
 [1] Thomas H. Cormen, et al. Introduction to Algorithms (3rd Edition).
 
@@ -10,15 +10,15 @@ icon: material/bookshelf
 
 [3] Robert Sedgewick, et al. Algorithms (4th Edition).
 
-[4] 严蔚敏. 数据结构（C 语言版）.
+[4] Yan Weimin. Data Structures (C Language Version).
 
-[5] 邓俊辉. 数据结构（C++ 语言版，第三版）.
+[5] Deng Junhui. Data Structures (C++ Language Version, Third Edition).
 
-[6] 马克 艾伦 维斯著，陈越译. 数据结构与算法分析：Java语言描述（第三版）.
+[6] Mark Allen Weiss, translated by Chen Yue. Data Structures and Algorithm Analysis in Java (Third Edition).
 
-[7] 程杰. 大话数据结构.
+[7] Cheng Jie. Conversational Data Structures.
 
-[8] 王争. 数据结构与算法之美.
+[8] Wang Zheng. The Beauty of Data Structures and Algorithms.
 
 [9] Gayle Laakmann McDowell. Cracking the Coding Interview: 189 Programming Questions and Solutions (6th Edition).
 

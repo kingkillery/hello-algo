@@ -6,103 +6,103 @@
 
 #include "../utils/common.h"
 
-// 假设矩阵最大行列数为 100
+// Assume max matrix rows and columns is 100
 #define MAX_SIZE 100
 
-/* 求最小值 */
+/* Find minimum value */
 int myMin(int a, int b) {
     return a < b ? a : b;
 }
 
-/* 最小路径和：暴力搜索 */
+/* Minimum path sum: Brute-force search */
 int minPathSumDFS(int grid[MAX_SIZE][MAX_SIZE], int i, int j) {
-    // 若为左上角单元格，则终止搜索
+    // If it's the top-left cell, terminate the search
     if (i == 0 && j == 0) {
         return grid[0][0];
     }
-    // 若行列索引越界，则返回 +∞ 代价
+    // If row or column index is out of bounds, return +∞ cost
     if (i < 0 || j < 0) {
         return INT_MAX;
     }
-    // 计算从左上角到 (i-1, j) 和 (i, j-1) 的最小路径代价
+    // Calculate the minimum path cost from top-left to (i-1, j) and (i, j-1)
     int up = minPathSumDFS(grid, i - 1, j);
     int left = minPathSumDFS(grid, i, j - 1);
-    // 返回从左上角到 (i, j) 的最小路径代价
+    // Return the minimum path cost from top-left to (i, j)
     return myMin(left, up) != INT_MAX ? myMin(left, up) + grid[i][j] : INT_MAX;
 }
 
-/* 最小路径和：记忆化搜索 */
+/* Minimum path sum: Memoization search */
 int minPathSumDFSMem(int grid[MAX_SIZE][MAX_SIZE], int mem[MAX_SIZE][MAX_SIZE], int i, int j) {
-    // 若为左上角单元格，则终止搜索
+    // If it's the top-left cell, terminate the search
     if (i == 0 && j == 0) {
         return grid[0][0];
     }
-    // 若行列索引越界，则返回 +∞ 代价
+    // If row or column index is out of bounds, return +∞ cost
     if (i < 0 || j < 0) {
         return INT_MAX;
     }
-    // 若已有记录，则直接返回
+    // If there's a record, return it directly
     if (mem[i][j] != -1) {
         return mem[i][j];
     }
-    // 左边和上边单元格的最小路径代价
+    // Minimum path cost for left and upper cells
     int up = minPathSumDFSMem(grid, mem, i - 1, j);
     int left = minPathSumDFSMem(grid, mem, i, j - 1);
-    // 记录并返回左上角到 (i, j) 的最小路径代价
+    // Record and return the minimum path cost from top-left to (i, j)
     mem[i][j] = myMin(left, up) != INT_MAX ? myMin(left, up) + grid[i][j] : INT_MAX;
     return mem[i][j];
 }
 
-/* 最小路径和：动态规划 */
+/* Minimum path sum: Dynamic programming */
 int minPathSumDP(int grid[MAX_SIZE][MAX_SIZE], int n, int m) {
-    // 初始化 dp 表
+    // Initialize dp table
     int **dp = malloc(n * sizeof(int *));
     for (int i = 0; i < n; i++) {
         dp[i] = calloc(m, sizeof(int));
     }
     dp[0][0] = grid[0][0];
-    // 状态转移：首行
+    // State transition: first row
     for (int j = 1; j < m; j++) {
         dp[0][j] = dp[0][j - 1] + grid[0][j];
     }
-    // 状态转移：首列
+    // State transition: first column
     for (int i = 1; i < n; i++) {
         dp[i][0] = dp[i - 1][0] + grid[i][0];
     }
-    // 状态转移：其余行和列
+    // State transition: rest of the rows and columns
     for (int i = 1; i < n; i++) {
         for (int j = 1; j < m; j++) {
             dp[i][j] = myMin(dp[i][j - 1], dp[i - 1][j]) + grid[i][j];
         }
     }
     int res = dp[n - 1][m - 1];
-    // 释放内存
+    // Free memory
     for (int i = 0; i < n; i++) {
         free(dp[i]);
     }
     return res;
 }
 
-/* 最小路径和：空间优化后的动态规划 */
+/* Minimum path sum: Space-optimized dynamic programming */
 int minPathSumDPComp(int grid[MAX_SIZE][MAX_SIZE], int n, int m) {
-    // 初始化 dp 表
+    // Initialize dp table
     int *dp = calloc(m, sizeof(int));
-    // 状态转移：首行
+    // State transition: first row
     dp[0] = grid[0][0];
     for (int j = 1; j < m; j++) {
         dp[j] = dp[j - 1] + grid[0][j];
     }
-    // 状态转移：其余行
+    // State transition: rest of the rows
     for (int i = 1; i < n; i++) {
-        // 状态转移：首列
+        // State transition: first column
         dp[0] = dp[0] + grid[i][0];
-        // 状态转移：其余列
+        // State transition: rest of the columns
         for (int j = 1; j < m; j++) {
             dp[j] = myMin(dp[j - 1], dp[j]) + grid[i][j];
         }
     }
     int res = dp[m - 1];
-    // 释放内存
+    // Free memory
     free(dp);
     return res;
 }
@@ -110,25 +110,25 @@ int minPathSumDPComp(int grid[MAX_SIZE][MAX_SIZE], int n, int m) {
 /* Driver Code */
 int main() {
     int grid[MAX_SIZE][MAX_SIZE] = {{1, 3, 1, 5}, {2, 2, 4, 2}, {5, 3, 2, 1}, {4, 3, 5, 2}};
-    int n = 4, m = 4; // 矩阵容量为 MAX_SIZE * MAX_SIZE ，有效行列数为 n * m
+    int n = 4, m = 4; // Matrix capacity is MAX_SIZE * MAX_SIZE, valid rows and columns are n * m
 
-    // 暴力搜索
+    // Brute-force search
     int res = minPathSumDFS(grid, n - 1, m - 1);
-    printf("从左上角到右下角的最小路径和为 %d\n", res);
+    printf("Minimum path sum from top-left to bottom-right is %d\n", res);
 
-    // 记忆化搜索
+    // Memoization search
     int mem[MAX_SIZE][MAX_SIZE];
     memset(mem, -1, sizeof(mem));
     res = minPathSumDFSMem(grid, mem, n - 1, m - 1);
-    printf("从左上角到右下角的最小路径和为 %d\n", res);
+    printf("Minimum path sum from top-left to bottom-right is %d\n", res);
 
-    // 动态规划
+    // Dynamic programming
     res = minPathSumDP(grid, n, m);
-    printf("从左上角到右下角的最小路径和为 %d\n", res);
+    printf("Minimum path sum from top-left to bottom-right is %d\n", res);
 
-    // 空间优化后的动态规划
+    // Space-optimized dynamic programming
     res = minPathSumDPComp(grid, n, m);
-    printf("从左上角到右下角的最小路径和为 %d\n", res);
+    printf("Minimum path sum from top-left to bottom-right is %d\n", res);
 
     return 0;
 }

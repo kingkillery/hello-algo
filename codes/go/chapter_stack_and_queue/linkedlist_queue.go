@@ -8,25 +8,25 @@ import (
 	"container/list"
 )
 
-/* 基于链表实现的队列 */
+/* Queue based on linked list implementation */
 type linkedListQueue struct {
-	// 使用内置包 list 来实现队列
+	// Use built-in package list to implement queue
 	data *list.List
 }
 
-/* 初始化队列 */
+/* Access front of the queue element */
 func newLinkedListQueue() *linkedListQueue {
 	return &linkedListQueue{
 		data: list.New(),
 	}
 }
 
-/* 入队 */
+/* Enqueue */
 func (s *linkedListQueue) push(value any) {
 	s.data.PushBack(value)
 }
 
-/* 出队 */
+/* Dequeue */
 func (s *linkedListQueue) pop() any {
 	if s.isEmpty() {
 		return nil
@@ -36,7 +36,7 @@ func (s *linkedListQueue) pop() any {
 	return e.Value
 }
 
-/* 访问队首元素 */
+/* Return list for printing */
 func (s *linkedListQueue) peek() any {
 	if s.isEmpty() {
 		return nil
@@ -45,17 +45,17 @@ func (s *linkedListQueue) peek() any {
 	return e.Value
 }
 
-/* 获取队列的长度 */
+/* Get the length of the queue */
 func (s *linkedListQueue) size() int {
 	return s.data.Len()
 }
 
-/* 判断队列是否为空 */
+/* Check if the queue is empty */
 func (s *linkedListQueue) isEmpty() bool {
 	return s.data.Len() == 0
 }
 
-/* 获取 List 用于打印 */
+/* Get List for printing */
 func (s *linkedListQueue) toList() *list.List {
 	return s.data
 }

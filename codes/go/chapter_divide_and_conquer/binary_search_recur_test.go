@@ -14,7 +14,7 @@ func TestBinarySearch(t *testing.T) {
 	target := 6
 	noTarget := 99
 	targetIndex := binarySearch(nums, target)
-	fmt.Println("目标元素 6 的索引 = ", targetIndex)
+	fmt.Println("Index of target element 6 = ", targetIndex)
 	noTargetIndex := binarySearch(nums, noTarget)
-	fmt.Println("不存在目标元素的索引 = ", noTargetIndex)
+	fmt.Println("Index of non-existent target element = ", noTargetIndex)
 }

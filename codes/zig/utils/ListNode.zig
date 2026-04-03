@@ -4,7 +4,7 @@
 
 const std = @import("std");
 
-// 链表节点
+// Linked list node
 pub fn ListNode(comptime T: type) type {
     return struct {
         const Self = @This();
@@ -20,7 +20,7 @@ pub fn ListNode(comptime T: type) type {
     };
 }
 
-// 将列表反序列化为链表
+// Deserialize a list into a linked list
 pub fn listToLinkedList(comptime T: type, allocator: std.mem.Allocator, list: std.ArrayList(T)) !?*ListNode(T) {
     var dum = try allocator.create(ListNode(T));
     dum.init(0);
@@ -34,7 +34,7 @@ pub fn listToLinkedList(comptime T: type, allocator: std.mem.Allocator, list: st
     return dum.next;
 }
 
-// 将数组反序列化为链表
+// Deserialize array to linked list
 pub fn arrToLinkedList(comptime T: type, mem_allocator: std.mem.Allocator, arr: []T) !?*ListNode(T) {
     var dum = try mem_allocator.create(ListNode(T));
     dum.init(0);

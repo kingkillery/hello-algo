@@ -1,18 +1,18 @@
-# 图的基础操作
+# Basic Operations on Graphs
 
-图的基础操作可分为对“边”的操作和对“顶点”的操作。在“邻接矩阵”和“邻接表”两种表示方法下，实现方式有所不同。
+Basic operations on graphs can be divided into operations on "edges" and operations on "vertices". Under the two representation methods of "adjacency matrix" and "adjacency list", the implementation methods differ.
 
-## 基于邻接矩阵的实现
+## Implementation Based on Adjacency Matrix
 
-给定一个顶点数量为 $n$ 的无向图，则各种操作的实现方式如下图所示。
+Given an undirected graph with $n$ vertices, the various operations are implemented as shown in the figure below.
 
-- **添加或删除边**：直接在邻接矩阵中修改指定的边即可，使用 $O(1)$ 时间。而由于是无向图，因此需要同时更新两个方向的边。
-- **添加顶点**：在邻接矩阵的尾部添加一行一列，并全部填 $0$ 即可，使用 $O(n)$ 时间。
-- **删除顶点**：在邻接矩阵中删除一行一列。当删除首行首列时达到最差情况，需要将 $(n-1)^2$ 个元素“向左上移动”，从而使用 $O(n^2)$ 时间。
-- **初始化**：传入 $n$ 个顶点，初始化长度为 $n$ 的顶点列表 `vertices` ，使用 $O(n)$ 时间；初始化 $n \times n$ 大小的邻接矩阵 `adjMat` ，使用 $O(n^2)$ 时间。
+- **Adding or removing an edge**: Directly modify the specified edge in the adjacency matrix, using $O(1)$ time. Since it is an undirected graph, both directions of the edge need to be updated simultaneously.
+- **Adding a vertex**: Add a row and a column at the end of the adjacency matrix and fill them all with $0$s, using $O(n)$ time.
+- **Removing a vertex**: Delete a row and a column in the adjacency matrix. The worst case occurs when removing the first row and column, requiring $(n-1)^2$ elements to be "moved up and to the left", thus using $O(n^2)$ time.
+- **Initialization**: Pass in $n$ vertices, initialize a vertex list `vertices` of length $n$, using $O(n)$ time; initialize an adjacency matrix `adjMat` of size $n \times n$, using $O(n^2)$ time.
 
 === "<1>"
-    ![邻接矩阵的初始化、增删边、增删顶点](graph_operations.assets/adjacency_matrix_step1_initialization.png)
+    ![Initialization, adding and removing edges, adding and removing vertices in adjacency matrix](graph_operations.assets/adjacency_matrix_step1_initialization.png)
 
 === "<2>"
     ![adjacency_matrix_add_edge](graph_operations.assets/adjacency_matrix_step2_add_edge.png)
@@ -26,24 +26,24 @@
 === "<5>"
     ![adjacency_matrix_remove_vertex](graph_operations.assets/adjacency_matrix_step5_remove_vertex.png)
 
-以下是基于邻接矩阵表示图的实现代码：
+The following is the implementation code for graphs represented using an adjacency matrix:
 
 ```src
 [file]{graph_adjacency_matrix}-[class]{graph_adj_mat}-[func]{}
 ```
 
-## 基于邻接表的实现
+## Implementation Based on Adjacency List
 
-设无向图的顶点总数为 $n$、边总数为 $m$ ，则可根据下图所示的方法实现各种操作。
+Given an undirected graph with a total of $n$ vertices and $m$ edges, the various operations can be implemented as shown in the figure below.
 
-- **添加边**：在顶点对应链表的末尾添加边即可，使用 $O(1)$ 时间。因为是无向图，所以需要同时添加两个方向的边。
-- **删除边**：在顶点对应链表中查找并删除指定边，使用 $O(m)$ 时间。在无向图中，需要同时删除两个方向的边。
-- **添加顶点**：在邻接表中添加一个链表，并将新增顶点作为链表头节点，使用 $O(1)$ 时间。
-- **删除顶点**：需遍历整个邻接表，删除包含指定顶点的所有边，使用 $O(n + m)$ 时间。
-- **初始化**：在邻接表中创建 $n$ 个顶点和 $2m$ 条边，使用 $O(n + m)$ 时间。
+- **Adding an edge**: Add the edge at the end of the corresponding vertex's linked list, using $O(1)$ time. Since it is an undirected graph, edges in both directions need to be added simultaneously.
+- **Removing an edge**: Find and remove the specified edge in the corresponding vertex's linked list, using $O(m)$ time. In an undirected graph, edges in both directions need to be removed simultaneously.
+- **Adding a vertex**: Add a linked list in the adjacency list and set the new vertex as the head node of the list, using $O(1)$ time.
+- **Removing a vertex**: Traverse the entire adjacency list and remove all edges containing the specified vertex, using $O(n + m)$ time.
+- **Initialization**: Create $n$ vertices and $2m$ edges in the adjacency list, using $O(n + m)$ time.
 
 === "<1>"
-    ![邻接表的初始化、增删边、增删顶点](graph_operations.assets/adjacency_list_step1_initialization.png)
+    ![Initialization, adding and removing edges, adding and removing vertices in adjacency list](graph_operations.assets/adjacency_list_step1_initialization.png)
 
 === "<2>"
     ![adjacency_list_add_edge](graph_operations.assets/adjacency_list_step2_add_edge.png)
@@ -57,30 +57,30 @@
 === "<5>"
     ![adjacency_list_remove_vertex](graph_operations.assets/adjacency_list_step5_remove_vertex.png)
 
-以下是邻接表的代码实现。对比上图，实际代码有以下不同。
+The following is the adjacency list code implementation. Compared to the figure above, the actual code has the following differences.
 
-- 为了方便添加与删除顶点，以及简化代码，我们使用列表（动态数组）来代替链表。
-- 使用哈希表来存储邻接表，`key` 为顶点实例，`value` 为该顶点的邻接顶点列表（链表）。
+- For convenience in adding and removing vertices, and to simplify the code, we use lists (dynamic arrays) instead of linked lists.
+- A hash table is used to store the adjacency list, where `key` is the vertex instance and `value` is the list (linked list) of adjacent vertices for that vertex.
 
-另外，我们在邻接表中使用 `Vertex` 类来表示顶点，这样做的原因是：如果与邻接矩阵一样，用列表索引来区分不同顶点，那么假设要删除索引为 $i$ 的顶点，则需遍历整个邻接表，将所有大于 $i$ 的索引全部减 $1$ ，效率很低。而如果每个顶点都是唯一的 `Vertex` 实例，删除某一顶点之后就无须改动其他顶点了。
+Additionally, we use the `Vertex` class to represent vertices in the adjacency list. The reason for this is: if we used list indices to distinguish different vertices as with adjacency matrices, then to delete the vertex at index $i$, we would need to traverse the entire adjacency list and decrement all indices greater than $i$ by $1$, which is very inefficient. However, if each vertex is a unique `Vertex` instance, deleting a vertex does not require modifying other vertices.
 
 ```src
 [file]{graph_adjacency_list}-[class]{graph_adj_list}-[func]{}
 ```
 
-## 效率对比
+## Efficiency Comparison
 
-设图中共有 $n$ 个顶点和 $m$ 条边，下表对比了邻接矩阵和邻接表的时间效率和空间效率。请注意，邻接表（链表）对应本文实现，而邻接表（哈希表）专指将所有链表替换为哈希表后的实现。
+Assuming the graph has $n$ vertices and $m$ edges, the table below compares the time efficiency and space efficiency of adjacency matrices and adjacency lists. Note that the adjacency list (linked list) corresponds to the implementation in this text, while the adjacency list (hash table) refers specifically to the implementation where all linked lists are replaced with hash tables.
 
-<p align="center"> 表 <id> &nbsp; 邻接矩阵与邻接表对比 </p>
+<p align="center"> Table <id> &nbsp; Comparison of adjacency matrix and adjacency list </p>
 
-|              | 邻接矩阵 | 邻接表（链表） | 邻接表（哈希表） |
-| ------------ | -------- | -------------- | ---------------- |
-| 判断是否邻接 | $O(1)$   | $O(n)$         | $O(1)$           |
-| 添加边       | $O(1)$   | $O(1)$         | $O(1)$           |
-| 删除边       | $O(1)$   | $O(n)$         | $O(1)$           |
-| 添加顶点     | $O(n)$   | $O(1)$         | $O(1)$           |
-| 删除顶点     | $O(n^2)$ | $O(n + m)$     | $O(n)$           |
-| 内存空间占用 | $O(n^2)$ | $O(n + m)$     | $O(n + m)$       |
+|                        | Adjacency matrix | Adjacency list (linked list) | Adjacency list (hash table) |
+| ---------------------- | ---------------- | ---------------------------- | --------------------------- |
+| Determine adjacency    | $O(1)$           | $O(n)$                       | $O(1)$                      |
+| Add an edge            | $O(1)$           | $O(1)$                       | $O(1)$                      |
+| Remove an edge         | $O(1)$           | $O(n)$                       | $O(1)$                      |
+| Add a vertex           | $O(n)$           | $O(1)$                       | $O(1)$                      |
+| Remove a vertex        | $O(n^2)$         | $O(n + m)$                   | $O(n)$                      |
+| Memory space usage     | $O(n^2)$         | $O(n + m)$                   | $O(n + m)$                  |
 
-观察上表，似乎邻接表（哈希表）的时间效率与空间效率最优。但实际上，在邻接矩阵中操作边的效率更高，只需一次数组访问或赋值操作即可。综合来看，邻接矩阵体现了“以空间换时间”的原则，而邻接表体现了“以时间换空间”的原则。
+Observing the table above, it appears that the adjacency list (hash table) has the best time efficiency and space efficiency. However, in practice, operating on edges in the adjacency matrix is more efficient, requiring only a single array access or assignment operation. Overall, adjacency matrices embody the principle of "trading space for time", while adjacency lists embody "trading time for space".

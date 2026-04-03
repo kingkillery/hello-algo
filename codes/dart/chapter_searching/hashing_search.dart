@@ -7,20 +7,20 @@
 import 'dart:collection';
 import '../utils/list_node.dart';
 
-/* 哈希查找（数组） */
+/* Hash search (array) */
 int hashingSearchArray(Map<int, int> map, int target) {
-  // 哈希表的 key: 目标元素，value: 索引
-  // 若哈希表中无此 key ，返回 -1
+  // Hash table's key: target element, value: index
+  // If this key does not exist in the hash table, return -1
   if (!map.containsKey(target)) {
     return -1;
   }
   return map[target]!;
 }
 
-/* 哈希查找（链表） */
+/* Hash search (linked list) */
 ListNode? hashingSearchLinkedList(Map<int, ListNode> map, int target) {
-  // 哈希表的 key: 目标节点值，value: 节点对象
-  // 若哈希表中无此 key ，返回 null
+  // Hash table key: target node value, value: node object
+  // If key is not in hash table, return null
   if (!map.containsKey(target)) {
     return null;
   }
@@ -31,24 +31,24 @@ ListNode? hashingSearchLinkedList(Map<int, ListNode> map, int target) {
 void main() {
   int target = 3;
 
-  /* 哈希查找（数组） */
+  /* Hash search (array) */
   List<int> nums = [1, 5, 3, 2, 4, 7, 5, 9, 10, 8];
-  // 初始化哈希表
+  // Initialize hash table
   Map<int, int> map = HashMap();
   for (int i = 0; i < nums.length; i++) {
-    map.putIfAbsent(nums[i], () => i); // key: 元素，value: 索引
+    map.putIfAbsent(nums[i], () => i); // key: element, value: index
   }
   int index = hashingSearchArray(map, target);
-  print('目标元素 3 的索引 = $index');
+  print('Index of target element 3 = $index');
 
-  /* 哈希查找（链表） */
+  /* Hash search (linked list) */
   ListNode? head = listToLinkedList(nums);
-  // 初始化哈希表
+  // Initialize hash table
   Map<int, ListNode> map1 = HashMap();
   while (head != null) {
-    map1.putIfAbsent(head.val, () => head!); // key: 节点值，value: 节点
+    map1.putIfAbsent(head.val, () => head!); // key: node value, value: node
     head = head.next;
   }
   ListNode? node = hashingSearchLinkedList(map1, target);
-  print('目标节点值 3 的对应节点对象为 $node');
+  print('Node object corresponding to target node value 3 is $node');
 }

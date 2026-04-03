@@ -4,86 +4,86 @@
  * Author: Jefferson (JeffersonHuang77@gmail.com)
  */
 
-/* 列表类 */
+/* List class */
 class MyList {
-  late List<int> _arr; // 数组（存储列表元素）
-  int _capacity = 10; // 列表容量
-  int _size = 0; // 列表长度（当前元素数量）
-  int _extendRatio = 2; // 每次列表扩容的倍数
+  late List<int> _arr; // Array (stores list elements)
+  int _capacity = 10; // List capacity
+  int _size = 0; // List length (current number of elements)
+  int _extendRatio = 2; // Multiple by which the list capacity is extended each time
 
-  /* 构造方法 */
+  /* Constructor */
   MyList() {
     _arr = List.filled(_capacity, 0);
   }
 
-  /* 获取列表长度（当前元素数量）*/
+  /* Get list length (current number of elements) */
   int size() => _size;
 
-  /* 获取列表容量 */
+  /* Get list capacity */
   int capacity() => _capacity;
 
-  /* 访问元素 */
+  /* Update element */
   int get(int index) {
-    if (index >= _size) throw RangeError('索引越界');
+    if (index >= _size) throw RangeError('Index out of bounds');
     return _arr[index];
   }
 
-  /* 更新元素 */
+  /* Add elements at the end */
   void set(int index, int _num) {
-    if (index >= _size) throw RangeError('索引越界');
+    if (index >= _size) throw RangeError('Index out of bounds');
     _arr[index] = _num;
   }
 
-  /* 在尾部添加元素 */
+  /* Direct traversal of list elements */
   void add(int _num) {
-    // 元素数量超出容量时，触发扩容机制
+    // When the number of elements exceeds capacity, trigger the extension mechanism
     if (_size == _capacity) extendCapacity();
     _arr[_size] = _num;
-    // 更新元素数量
+    // Update the number of elements
     _size++;
   }
 
-  /* 在中间插入元素 */
+  /* Sort list */
   void insert(int index, int _num) {
-    if (index >= _size) throw RangeError('索引越界');
-    // 元素数量超出容量时，触发扩容机制
+    if (index >= _size) throw RangeError('Index out of bounds');
+    // When the number of elements exceeds capacity, trigger the extension mechanism
     if (_size == _capacity) extendCapacity();
-    // 将索引 index 以及之后的元素都向后移动一位
+    // Move all elements after index index forward by one position
     for (var j = _size - 1; j >= index; j--) {
       _arr[j + 1] = _arr[j];
     }
     _arr[index] = _num;
-    // 更新元素数量
+    // Update the number of elements
     _size++;
   }
 
-  /* 删除元素 */
+  /* Remove element */
   int remove(int index) {
-    if (index >= _size) throw RangeError('索引越界');
+    if (index >= _size) throw RangeError('Index out of bounds');
     int _num = _arr[index];
-    // 将将索引 index 之后的元素都向前移动一位
+    // Move all elements after index forward by one position
     for (var j = index; j < _size - 1; j++) {
       _arr[j] = _arr[j + 1];
     }
-    // 更新元素数量
+    // Update the number of elements
     _size--;
-    // 返回被删除的元素
+    // Return the removed element
     return _num;
   }
 
-  /* 列表扩容 */
+  /* Driver Code */
   void extendCapacity() {
-    // 新建一个长度为原数组 _extendRatio 倍的新数组
+    // Create new array with length _extendRatio times original array
     final _newNums = List.filled(_capacity * _extendRatio, 0);
-    // 将原数组复制到新数组
+    // Copy original array to new array
     List.copyRange(_newNums, 0, _arr);
-    // 更新 _arr 的引用
+    // Update _arr reference
     _arr = _newNums;
-    // 更新列表容量
+    // Add elements at the end
     _capacity = _arr.length;
   }
 
-  /* 将列表转换为数组 */
+  /* Convert list to array */
   List<int> toArray() {
     List<int> arr = [];
     for (var i = 0; i < _size; i++) {
@@ -95,38 +95,38 @@ class MyList {
 
 /* Driver Code */
 void main() {
-  /* 初始化列表 */
+  /* Initialize list */
   MyList nums = MyList();
-  /* 在尾部添加元素 */
+  /* Direct traversal of list elements */
   nums.add(1);
   nums.add(3);
   nums.add(2);
   nums.add(5);
   nums.add(4);
   print(
-      '列表 nums = ${nums.toArray()} ，容量 = ${nums.capacity()} ，长度 = ${nums.size()}');
+      'List nums = ${nums.toArray()}, capacity = ${nums.capacity()}, length = ${nums.size()}');
 
-  /* 在中间插入元素 */
+  /* Sort list */
   nums.insert(3, 6);
-  print('在索引 3 处插入数字 6 ，得到 nums = ${nums.toArray()}');
+  print('Insert number 6 at index 3, get nums = ${nums.toArray()}');
 
-  /* 删除元素 */
+  /* Remove element */
   nums.remove(3);
-  print('删除索引 3 处的元素，得到 nums = ${nums.toArray()}');
+  print('Delete element at index 3, get nums = ${nums.toArray()}');
 
-  /* 访问元素 */
+  /* Update element */
   int _num = nums.get(1);
-  print('访问索引 1 处的元素，得到 _num = $_num');
+  print('Access element at index 1, get _num = $_num');
 
-  /* 更新元素 */
+  /* Add elements at the end */
   nums.set(1, 0);
-  print('将索引 1 处的元素更新为 0 ，得到 nums = ${nums.toArray()}');
+  print('Update element at index 1 to 0, get nums = ${nums.toArray()}');
 
-  /* 测试扩容机制 */
+  /* Test capacity expansion mechanism */
   for (var i = 0; i < 10; i++) {
-    // 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
+    // At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
     nums.add(i);
   }
   print(
-      '扩容后的列表 nums = ${nums.toArray()} ，容量 = ${nums.capacity()} ，长度 = ${nums.size()}');
+      'After expansion, list nums = ${nums.toArray()}, capacity = ${nums.capacity()}, length = ${nums.size()}');
 }

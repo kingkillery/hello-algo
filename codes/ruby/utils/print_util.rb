@@ -6,14 +6,14 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative "./tree_node"
 
-### 打印矩阵 ###
+### Print matrix ###
 def print_matrix(mat)
   s = []
   mat.each { |arr| s << " #{arr.to_s}" }
   puts "[\n#{s.join(",\n")}\n]"
 end
 
-### 打印链表 ###
+### Print linked list ###
 def print_linked_list(head)
   list = []
   while head
@@ -39,7 +39,7 @@ def show_trunk(p)
   print p.str
 end
 
-### 打印二叉树 ###
+### Print binary tree ###
 # This tree printer is borrowed from TECHIE DELIGHT
 # https://www.techiedelight.com/c-program-print-binary-tree/
 def print_tree(root, prev=nil, is_right=false)
@@ -66,15 +66,15 @@ def print_tree(root, prev=nil, is_right=false)
   print_tree(root.left, trunk, false)
 end
 
-### 打印哈希表 ###
+### Print hash table ###
 def print_hash_map(hmap)
   hmap.entries.each { |key, value| puts "#{key} -> #{value}" }
 end
 
-### 打印堆 ###
+### Print heap ###
 def print_heap(heap)
-  puts "堆的数组表示：#{heap}"
-  puts "堆的树状表示："
+  puts "Array representation of heap: #{heap}"
+  puts "Heap tree representation:"
   root = arr_to_tree(heap)
   print_tree(root)
 end

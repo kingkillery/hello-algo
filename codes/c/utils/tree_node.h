@@ -15,15 +15,15 @@ extern "C" {
 
 #define MAX_NODE_SIZE 5000
 
-/* 二叉树节点结构体 */
+/* Binary tree node structure */
 typedef struct TreeNode {
-    int val;                // 节点值
-    int height;             // 节点高度
-    struct TreeNode *left;  // 左子节点指针
-    struct TreeNode *right; // 右子节点指针
+    int val;                // Node value
+    int height;             // Node height
+    struct TreeNode *left;  // Left child pointer
+    struct TreeNode *right; // Right child pointer
 } TreeNode;
 
-/* 构造函数 */
+/* Constructor */
 TreeNode *newTreeNode(int val) {
     TreeNode *node;
 
@@ -35,11 +35,11 @@ TreeNode *newTreeNode(int val) {
     return node;
 }
 
-// 序列化编码规则请参考：
+// For the serialization encoding rules, please refer to:
 // https://www.hello-algo.com/chapter_tree/array_representation_of_tree/
-// 二叉树的数组表示：
+// Array representation of binary tree:
 // [1, 2, 3, 4, None, 6, 7, 8, 9, None, None, 12, None, None, 15]
-// 二叉树的链表表示：
+// Linked list representation of binary tree:
 //             /——— 15
 //         /——— 7
 //     /——— 3
@@ -51,7 +51,7 @@ TreeNode *newTreeNode(int val) {
 //         \——— 4
 //             \——— 8
 
-/* 将列表反序列化为二叉树：递归 */
+/* Deserialize a list into a binary tree: recursion */
 TreeNode *arrayToTreeDFS(int *arr, int size, int i) {
     if (i < 0 || i >= size || arr[i] == INT_MAX) {
         return NULL;
@@ -63,12 +63,12 @@ TreeNode *arrayToTreeDFS(int *arr, int size, int i) {
     return root;
 }
 
-/* 将列表反序列化为二叉树 */
+/* Deserialize a list into a binary tree */
 TreeNode *arrayToTree(int *arr, int size) {
     return arrayToTreeDFS(arr, size, 0);
 }
 
-/* 将二叉树序列化为列表：递归 */
+/* Serialize a binary tree into a list: recursion */
 void treeToArrayDFS(TreeNode *root, int i, int *res, int *size) {
     if (root == NULL) {
         return;
@@ -83,7 +83,7 @@ void treeToArrayDFS(TreeNode *root, int i, int *res, int *size) {
     treeToArrayDFS(root->right, 2 * i + 2, res, size);
 }
 
-/* 将二叉树序列化为列表 */
+/* Serialize a binary tree into a list */
 int *treeToArray(TreeNode *root, int *size) {
     *size = 0;
     int *res = NULL;
@@ -91,7 +91,7 @@ int *treeToArray(TreeNode *root, int *size) {
     return res;
 }
 
-/* 释放二叉树内存 */
+/* Free binary tree memory */
 void freeMemoryTree(TreeNode *root) {
     if (root == NULL)
         return;

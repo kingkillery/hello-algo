@@ -4,12 +4,12 @@ Created Time: 2024-03-18
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 列表类 ###
+### List class ###
 class MyList
-  attr_reader :size       # 获取列表长度（当前元素数量）
-  attr_reader :capacity   # 获取列表容量
+  attr_reader :size       # Get list length (current number of elements)
+  attr_reader :capacity   # Get list capacity
 
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize
     @capacity = 10
     @size = 0
@@ -17,75 +17,75 @@ class MyList
     @arr = Array.new(capacity)
   end
 
-  ### 访问元素 ###
+  ### Access element ###
   def get(index)
-    # 索引如果越界，则抛出异常，下同
-    raise IndexError, "索引越界" if index < 0 || index >= size
+    # If the index is out of bounds, throw an exception, as below
+    raise IndexError, "Index out of bounds" if index < 0 || index >= size
     @arr[index]
   end
 
-  ### 访问元素 ###
+  ### Access element ###
   def set(index, num)
-    raise IndexError, "索引越界" if index < 0 || index >= size
+    raise IndexError, "Index out of bounds" if index < 0 || index >= size
     @arr[index] = num
   end
 
-  ### 在尾部添加元素 ###
+  ### Add element at end ###
   def add(num)
-    # 元素数量超出容量时，触发扩容机制
+    # When the number of elements exceeds capacity, trigger the extension mechanism
     extend_capacity if size == capacity
     @arr[size] = num
 
-    # 更新元素数量
+    # Update the number of elements
     @size += 1
   end
 
-  ### 在中间插入元素 ###
+  ### Insert element in middle ###
   def insert(index, num)
-    raise IndexError, "索引越界" if index < 0 || index >= size
+    raise IndexError, "Index out of bounds" if index < 0 || index >= size
 
-    # 元素数量超出容量时，触发扩容机制
+    # When the number of elements exceeds capacity, trigger the extension mechanism
     extend_capacity if size == capacity
 
-    # 将索引 index 以及之后的元素都向后移动一位
+    # Move all elements after index index forward by one position
     for j in (size - 1).downto(index)
       @arr[j + 1] = @arr[j]
     end
     @arr[index] = num
 
-    # 更新元素数量
+    # Update the number of elements
     @size += 1
   end
 
-  ### 删除元素 ###
+  ### Delete element ###
   def remove(index)
-    raise IndexError, "索引越界" if index < 0 || index >= size
+    raise IndexError, "Index out of bounds" if index < 0 || index >= size
     num = @arr[index]
 
-    # 将将索引 index 之后的元素都向前移动一位
+    # Move all elements after index forward by one position
     for j in index...size
       @arr[j] = @arr[j + 1]
     end
 
-    # 更新元素数量
+    # Update the number of elements
     @size -= 1
 
-    # 返回被删除的元素
+    # Return the removed element
     num
   end
 
-  ### 列表扩容 ###
+  ### Expand list capacity ###
   def extend_capacity
-    # 新建一个长度为原数组 extend_ratio 倍的新数组，并将原数组复制到新数组
+    # Create new array with length extend_ratio times original, copy original array to new array
     arr = @arr.dup + Array.new(capacity * (@extend_ratio - 1))
-    # 更新列表容量
+    # Add elements at the end
     @capacity = arr.length
   end
 
-  ### 将列表转换为数组 ###
+  ### Convert list to array ###
   def to_array
     sz = size
-    # 仅转换有效长度范围内的列表元素
+    # Elements enqueue
     arr = Array.new(sz)
     for i in 0...sz
       arr[i] = get(i)
@@ -96,37 +96,37 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化列表
+  # Initialize list
   nums = MyList.new
 
-  # 在尾部添加元素
+  # Direct traversal of list elements
   nums.add(1)
   nums.add(3)
   nums.add(2)
   nums.add(5)
   nums.add(4)
-  puts "列表 nums = #{nums.to_array} ，容量 = #{nums.capacity} ，长度 = #{nums.size}"
+  puts "List nums = #{nums.to_array}, capacity = #{nums.capacity}, length = #{nums.size}"
 
-  # 在中间插入元素
+  # Sort list
   nums.insert(3, 6)
-  puts "在索引 3 处插入数字 6 ，得到 nums = #{nums.to_array}"
+  puts "Insert number 6 at index 3, get nums = #{nums.to_array}"
 
-  # 删除元素
+  # Remove element
   nums.remove(3)
-  puts "删除索引 3 的元素，得到 nums = #{nums.to_array}"
+  puts "Delete element at index 3, get nums = #{nums.to_array}"
 
-  # 访问元素
+  # Update element
   num = nums.get(1)
-  puts "访问索引 1 处的元素，得到 num = #{num}"
+  puts "Access element at index 1, get num = #{num}"
 
-  # 更新元素
+  # Add elements at the end
   nums.set(1, 0)
-  puts "将索引 1 处的元素更新为 0 ，得到 nums = #{nums.to_array}"
+  puts "Update element at index 1 to 0, get nums = #{nums.to_array}"
 
-  # 测试扩容机制
+  # Test capacity expansion mechanism
   for i in 0...10
-    # 在 i = 5 时，列表长度将超出列表容量，此时触发扩容机制
+    # At i = 5, the list length will exceed the list capacity, triggering the expansion mechanism
     nums.add(i)
   end
-  puts "扩容后的列表 nums = #{nums.to_array} ，容量 = #{nums.capacity} ，长度 = #{nums.size}"
+  puts "After expansion, list nums = #{nums.to_array}, capacity = #{nums.capacity}, length = #{nums.size}"
 end

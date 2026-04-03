@@ -4,33 +4,33 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 冒泡排序 */
+/* Bubble sort */
 func bubbleSort(nums: inout [Int]) {
-    // 外循环：未排序区间为 [0, i]
+    // Outer loop: unsorted range is [0, i]
     for i in nums.indices.dropFirst().reversed() {
-        // 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
         for j in 0 ..< i {
             if nums[j] > nums[j + 1] {
-                // 交换 nums[j] 与 nums[j + 1]
+                // Swap nums[j] and nums[j + 1]
                 nums.swapAt(j, j + 1)
             }
         }
     }
 }
 
-/* 冒泡排序（标志优化）*/
+/* Bubble sort (flag optimization) */
 func bubbleSortWithFlag(nums: inout [Int]) {
-    // 外循环：未排序区间为 [0, i]
+    // Outer loop: unsorted range is [0, i]
     for i in nums.indices.dropFirst().reversed() {
-        var flag = false // 初始化标志位
+        var flag = false // Initialize flag
         for j in 0 ..< i {
             if nums[j] > nums[j + 1] {
-                // 交换 nums[j] 与 nums[j + 1]
+                // Swap nums[j] and nums[j + 1]
                 nums.swapAt(j, j + 1)
-                flag = true // 记录交换元素
+                flag = true // Record element swap
             }
         }
-        if !flag { // 此轮“冒泡”未交换任何元素，直接跳出
+        if !flag { // No elements were swapped in this round of "bubbling", exit directly
             break
         }
     }
@@ -42,10 +42,10 @@ enum BubbleSort {
     static func main() {
         var nums = [4, 1, 3, 1, 5, 2]
         bubbleSort(nums: &nums)
-        print("冒泡排序完成后 nums = \(nums)")
+        print("After bubble sort, nums = \(nums)")
 
         var nums1 = [4, 1, 3, 1, 5, 2]
         bubbleSortWithFlag(nums: &nums1)
-        print("冒泡排序完成后 nums1 = \(nums1)")
+        print("After bubble sort, nums1 = \(nums1)")
     }
 }

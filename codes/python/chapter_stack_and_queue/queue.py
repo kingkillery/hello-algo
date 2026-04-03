@@ -8,32 +8,32 @@ from collections import deque
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化队列
-    # 在 Python 中，我们一般将双向队列类 deque 看作队列使用
-    # 虽然 queue.Queue() 是纯正的队列类，但不太好用
+    # Initialize queue
+    # In Python, we generally use the double-ended queue class deque as a queue
+    # Although queue.Queue() is a proper queue class, it is not very convenient to use
     que: deque[int] = deque()
 
-    # 元素入队
+    # Elements enqueue
     que.append(1)
     que.append(3)
     que.append(2)
     que.append(5)
     que.append(4)
-    print("队列 que =", que)
+    print("queue que =", que)
 
-    # 访问队首元素
+    # Access front of the queue element
     front: int = que[0]
-    print("队首元素 front =", front)
+    print("Front of the queue element front =", front)
 
-    # 元素出队
+    # Element dequeue
     pop: int = que.popleft()
-    print("出队元素 pop =", pop)
-    print("出队后 que =", que)
+    print("Dequeued element pop =", pop)
+    print("After dequeue que =", que)
 
-    # 获取队列的长度
+    # Get the length of the queue
     size: int = len(que)
-    print("队列长度 size =", size)
+    print("Length of the queue size =", size)
 
-    # 判断队列是否为空
+    # Check if the queue is empty
     is_empty: bool = len(que) == 0
-    print("队列是否为空 =", is_empty)
+    print("Is the queue empty =", is_empty)

@@ -4,7 +4,7 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 常数阶 */
+/* Constant order */
 func constant(n: Int) -> Int {
     var count = 0
     let size = 100_000
@@ -14,7 +14,7 @@ func constant(n: Int) -> Int {
     return count
 }
 
-/* 线性阶 */
+/* Linear order */
 func linear(n: Int) -> Int {
     var count = 0
     for _ in 0 ..< n {
@@ -23,20 +23,20 @@ func linear(n: Int) -> Int {
     return count
 }
 
-/* 线性阶（遍历数组） */
+/* Linear order (traversing array) */
 func arrayTraversal(nums: [Int]) -> Int {
     var count = 0
-    // 循环次数与数组长度成正比
+    // Number of iterations is proportional to the array length
     for _ in nums {
         count += 1
     }
     return count
 }
 
-/* 平方阶 */
+/* Exponential order */
 func quadratic(n: Int) -> Int {
     var count = 0
-    // 循环次数与数据大小 n 成平方关系
+    // Number of iterations is quadratically related to the data size n
     for _ in 0 ..< n {
         for _ in 0 ..< n {
             count += 1
@@ -45,30 +45,30 @@ func quadratic(n: Int) -> Int {
     return count
 }
 
-/* 平方阶（冒泡排序） */
+/* Quadratic order (bubble sort) */
 func bubbleSort(nums: inout [Int]) -> Int {
-    var count = 0 // 计数器
-    // 外循环：未排序区间为 [0, i]
+    var count = 0 // Counter
+    // Outer loop: unsorted range is [0, i]
     for i in nums.indices.dropFirst().reversed() {
-        // 内循环：将未排序区间 [0, i] 中的最大元素交换至该区间的最右端
+        // Inner loop: swap the largest element in the unsorted range [0, i] to the rightmost end of that range
         for j in 0 ..< i {
             if nums[j] > nums[j + 1] {
-                // 交换 nums[j] 与 nums[j + 1]
+                // Swap nums[j] and nums[j + 1]
                 let tmp = nums[j]
                 nums[j] = nums[j + 1]
                 nums[j + 1] = tmp
-                count += 3 // 元素交换包含 3 个单元操作
+                count += 3 // Element swap includes 3 unit operations
             }
         }
     }
     return count
 }
 
-/* 指数阶（循环实现） */
+/* Exponential order (loop implementation) */
 func exponential(n: Int) -> Int {
     var count = 0
     var base = 1
-    // 细胞每轮一分为二，形成数列 1, 2, 4, 8, ..., 2^(n-1)
+    // Cells divide into two every round, forming sequence 1, 2, 4, 8, ..., 2^(n-1)
     for _ in 0 ..< n {
         for _ in 0 ..< base {
             count += 1
@@ -79,7 +79,7 @@ func exponential(n: Int) -> Int {
     return count
 }
 
-/* 指数阶（递归实现） */
+/* Exponential order (recursive implementation) */
 func expRecur(n: Int) -> Int {
     if n == 1 {
         return 1
@@ -87,7 +87,7 @@ func expRecur(n: Int) -> Int {
     return expRecur(n: n - 1) + expRecur(n: n - 1) + 1
 }
 
-/* 对数阶（循环实现） */
+/* Logarithmic order (loop implementation) */
 func logarithmic(n: Int) -> Int {
     var count = 0
     var n = n
@@ -98,7 +98,7 @@ func logarithmic(n: Int) -> Int {
     return count
 }
 
-/* 对数阶（递归实现） */
+/* Logarithmic order (recursive implementation) */
 func logRecur(n: Int) -> Int {
     if n <= 1 {
         return 0
@@ -106,7 +106,7 @@ func logRecur(n: Int) -> Int {
     return logRecur(n: n / 2) + 1
 }
 
-/* 线性对数阶 */
+/* Linearithmic order */
 func linearLogRecur(n: Int) -> Int {
     if n <= 1 {
         return 1
@@ -118,13 +118,13 @@ func linearLogRecur(n: Int) -> Int {
     return count
 }
 
-/* 阶乘阶（递归实现） */
+/* Factorial order (recursive implementation) */
 func factorialRecur(n: Int) -> Int {
     if n == 0 {
         return 1
     }
     var count = 0
-    // 从 1 个分裂出 n 个
+    // Split from 1 into n
     for _ in 0 ..< n {
         count += factorialRecur(n: n - 1)
     }
@@ -135,38 +135,38 @@ func factorialRecur(n: Int) -> Int {
 enum TimeComplexity {
     /* Driver Code */
     static func main() {
-        // 可以修改 n 运行，体会一下各种复杂度的操作数量变化趋势
+        // You can modify n to run and observe the trend of the number of operations for various complexities
         let n = 8
-        print("输入数据大小 n = \(n)")
+        print("Input data size n = \(n)")
 
         var count = constant(n: n)
-        print("常数阶的操作数量 = \(count)")
+        print("Constant-time operations count = \(count)")
 
         count = linear(n: n)
-        print("线性阶的操作数量 = \(count)")
+        print("Linear-time operations count = \(count)")
         count = arrayTraversal(nums: Array(repeating: 0, count: n))
-        print("线性阶（遍历数组）的操作数量 = \(count)")
+        print("Linear-time (array traversal) operations count = \(count)")
 
         count = quadratic(n: n)
-        print("平方阶的操作数量 = \(count)")
+        print("Quadratic-time operations count = \(count)")
         var nums = Array(stride(from: n, to: 0, by: -1)) // [n,n-1,...,2,1]
         count = bubbleSort(nums: &nums)
-        print("平方阶（冒泡排序）的操作数量 = \(count)")
+        print("Quadratic-time (bubble sort) operations count = \(count)")
 
         count = exponential(n: n)
-        print("指数阶（循环实现）的操作数量 = \(count)")
+        print("Exponential-time (iterative) operations count = \(count)")
         count = expRecur(n: n)
-        print("指数阶（递归实现）的操作数量 = \(count)")
+        print("Exponential-time (recursive) operations count = \(count)")
 
         count = logarithmic(n: n)
-        print("对数阶（循环实现）的操作数量 = \(count)")
+        print("Logarithmic-time (iterative) operations count = \(count)")
         count = logRecur(n: n)
-        print("对数阶（递归实现）的操作数量 = \(count)")
+        print("Logarithmic-time (recursive) operations count = \(count)")
 
         count = linearLogRecur(n: n)
-        print("线性对数阶（递归实现）的操作数量 = \(count)")
+        print("Linearithmic-time (recursive) operations count = \(count)")
 
         count = factorialRecur(n: n)
-        print("阶乘阶（递归实现）的操作数量 = \(count)")
+        print("Factorial-time (recursive) operations count = \(count)")
     }
 }

@@ -6,7 +6,7 @@ Author: msk397 (machangxinq@gmail.com)
 
 
 class Pair:
-    """键值对"""
+    """Key-value pair"""
 
     def __init__(self, key: int, val: str):
         self.key = key
@@ -14,20 +14,20 @@ class Pair:
 
 
 class ArrayHashMap:
-    """基于数组实现的哈希表"""
+    """Hash table based on array implementation"""
 
     def __init__(self):
-        """构造方法"""
-        # 初始化数组，包含 100 个桶
+        """Constructor"""
+        # Initialize array with 100 buckets
         self.buckets: list[Pair | None] = [None] * 100
 
     def hash_func(self, key: int) -> int:
-        """哈希函数"""
+        """Hash function"""
         index = key % 100
         return index
 
     def get(self, key: int) -> str | None:
-        """查询操作"""
+        """Query operation"""
         index: int = self.hash_func(key)
         pair: Pair = self.buckets[index]
         if pair is None:
@@ -35,19 +35,19 @@ class ArrayHashMap:
         return pair.val
 
     def put(self, key: int, val: str):
-        """添加和更新操作"""
+        """Add and update operation"""
         pair = Pair(key, val)
         index: int = self.hash_func(key)
         self.buckets[index] = pair
 
     def remove(self, key: int):
-        """删除操作"""
+        """Remove operation"""
         index: int = self.hash_func(key)
-        # 置为 None ，代表删除
+        # Set to None to represent removal
         self.buckets[index] = None
 
     def entry_set(self) -> list[Pair]:
-        """获取所有键值对"""
+        """Get all key-value pairs"""
         result: list[Pair] = []
         for pair in self.buckets:
             if pair is not None:
@@ -55,7 +55,7 @@ class ArrayHashMap:
         return result
 
     def key_set(self) -> list[int]:
-        """获取所有键"""
+        """Get all keys"""
         result = []
         for pair in self.buckets:
             if pair is not None:
@@ -63,7 +63,7 @@ class ArrayHashMap:
         return result
 
     def value_set(self) -> list[str]:
-        """获取所有值"""
+        """Get all values"""
         result = []
         for pair in self.buckets:
             if pair is not None:
@@ -71,7 +71,7 @@ class ArrayHashMap:
         return result
 
     def print(self):
-        """打印哈希表"""
+        """Print hash table"""
         for pair in self.buckets:
             if pair is not None:
                 print(pair.key, "->", pair.val)
@@ -79,39 +79,39 @@ class ArrayHashMap:
 
 """Driver Code"""
 if __name__ == "__main__":
-    # 初始化哈希表
+    # Initialize hash table
     hmap = ArrayHashMap()
 
-    # 添加操作
-    # 在哈希表中添加键值对 (key, value)
-    hmap.put(12836, "小哈")
-    hmap.put(15937, "小啰")
-    hmap.put(16750, "小算")
-    hmap.put(13276, "小法")
-    hmap.put(10583, "小鸭")
-    print("\n添加完成后，哈希表为\nKey -> Value")
+    # Add operation
+    # Add key-value pair (key, value) to the hash table
+    hmap.put(12836, "Xiao Ha")
+    hmap.put(15937, "Xiao Luo")
+    hmap.put(16750, "Xiao Suan")
+    hmap.put(13276, "Xiao Fa")
+    hmap.put(10583, "Xiao Ya")
+    print("\nAfter adding, the hash table is\nKey -> Value")
     hmap.print()
 
-    # 查询操作
-    # 向哈希表中输入键 key ，得到值 value
+    # Query operation
+    # Input key into the hash table to get value
     name = hmap.get(15937)
-    print("\n输入学号 15937 ，查询到姓名 " + name)
+    print("\nInput student ID 15937, found name " + name)
 
-    # 删除操作
-    # 在哈希表中删除键值对 (key, value)
+    # Remove operation
+    # Remove key-value pair (key, value) from the hash table
     hmap.remove(10583)
-    print("\n删除 10583 后，哈希表为\nKey -> Value")
+    print("\nAfter removing 10583, the hash table is\nKey -> Value")
     hmap.print()
 
-    # 遍历哈希表
-    print("\n遍历键值对 Key->Value")
+    # Traverse hash table
+    print("\nTraverse key-value pairs Key->Value")
     for pair in hmap.entry_set():
         print(pair.key, "->", pair.val)
 
-    print("\n单独遍历键 Key")
+    print("\nTraverse keys only Key")
     for key in hmap.key_set():
         print(key)
 
-    print("\n单独遍历值 Value")
+    print("\nTraverse values only Value")
     for val in hmap.value_set():
         print(val)

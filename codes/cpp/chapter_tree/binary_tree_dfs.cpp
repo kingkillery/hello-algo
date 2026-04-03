@@ -6,34 +6,34 @@
 
 #include "../utils/common.hpp"
 
-// 初始化列表，用于存储遍历序列
+// Initialize list for storing traversal sequence
 vector<int> vec;
 
-/* 前序遍历 */
+/* Preorder traversal */
 void preOrder(TreeNode *root) {
     if (root == nullptr)
         return;
-    // 访问优先级：根节点 -> 左子树 -> 右子树
+    // Visit priority: root node -> left subtree -> right subtree
     vec.push_back(root->val);
     preOrder(root->left);
     preOrder(root->right);
 }
 
-/* 中序遍历 */
+/* Inorder traversal */
 void inOrder(TreeNode *root) {
     if (root == nullptr)
         return;
-    // 访问优先级：左子树 -> 根节点 -> 右子树
+    // Visit priority: left subtree -> root node -> right subtree
     inOrder(root->left);
     vec.push_back(root->val);
     inOrder(root->right);
 }
 
-/* 后序遍历 */
+/* Postorder traversal */
 void postOrder(TreeNode *root) {
     if (root == nullptr)
         return;
-    // 访问优先级：左子树 -> 右子树 -> 根节点
+    // Visit priority: left subtree -> right subtree -> root node
     postOrder(root->left);
     postOrder(root->right);
     vec.push_back(root->val);
@@ -41,28 +41,28 @@ void postOrder(TreeNode *root) {
 
 /* Driver Code */
 int main() {
-    /* 初始化二叉树 */
-    // 这里借助了一个从数组直接生成二叉树的函数
+    /* Initialize binary tree */
+    // Here we use a function to generate a binary tree directly from an array
     TreeNode *root = vectorToTree(vector<int>{1, 2, 3, 4, 5, 6, 7});
-    cout << endl << "初始化二叉树\n" << endl;
+    cout << endl << "Initialize binary tree\n" << endl;
     printTree(root);
 
-    /* 前序遍历 */
+    /* Preorder traversal */
     vec.clear();
     preOrder(root);
-    cout << endl << "前序遍历的节点打印序列 = ";
+    cout << endl << "Pre-order traversal node print sequence = ";
     printVector(vec);
 
-    /* 中序遍历 */
+    /* Inorder traversal */
     vec.clear();
     inOrder(root);
-    cout << endl << "中序遍历的节点打印序列 = ";
+    cout << endl << "In-order traversal node print sequence = ";
     printVector(vec);
 
-    /* 后序遍历 */
+    /* Postorder traversal */
     vec.clear();
     postOrder(root);
-    cout << endl << "后序遍历的节点打印序列 = ";
+    cout << endl << "Post-order traversal node print sequence = ";
     printVector(vec);
 
     return 0;

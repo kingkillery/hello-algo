@@ -6,120 +6,120 @@
 
 namespace hello_algo.chapter_heap;
 
-/* 大顶堆 */
+/* Max heap */
 class MaxHeap {
-    // 使用列表而非数组，这样无须考虑扩容问题
+    // Use list instead of array, no need to consider capacity expansion
     List<int> maxHeap;
 
-    /* 构造函数，建立空堆 */
+    /* Constructor, build empty heap */
     public MaxHeap() {
         maxHeap = [];
     }
 
-    /* 构造函数，根据输入列表建堆 */
+    /* Constructor, build heap from input list */
     public MaxHeap(IEnumerable<int> nums) {
-        // 将列表元素原封不动添加进堆
+        // Add list elements to heap as is
         maxHeap = new List<int>(nums);
-        // 堆化除叶节点以外的其他所有节点
+        // Heapify all nodes except leaf nodes
         var size = Parent(this.Size() - 1);
         for (int i = size; i >= 0; i--) {
             SiftDown(i);
         }
     }
 
-    /* 获取左子节点的索引 */
+    /* Get index of left child node */
     int Left(int i) {
         return 2 * i + 1;
     }
 
-    /* 获取右子节点的索引 */
+    /* Get index of right child node */
     int Right(int i) {
         return 2 * i + 2;
     }
 
-    /* 获取父节点的索引 */
+    /* Get index of parent node */
     int Parent(int i) {
-        return (i - 1) / 2; // 向下整除
+        return (i - 1) / 2; // Floor division
     }
 
-    /* 访问堆顶元素 */
+    /* Access top element */
     public int Peek() {
         return maxHeap[0];
     }
 
-    /* 元素入堆 */
+    /* Element enters heap */
     public void Push(int val) {
-        // 添加节点
+        // Add node
         maxHeap.Add(val);
-        // 从底至顶堆化
+        // Heapify from bottom to top
         SiftUp(Size() - 1);
     }
 
-    /* 获取堆大小 */
+    /* Get heap size */
     public int Size() {
         return maxHeap.Count;
     }
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* 从节点 i 开始，从底至顶堆化 */
+    /* Starting from node i, heapify from bottom to top */
     void SiftUp(int i) {
         while (true) {
-            // 获取节点 i 的父节点
+            // Get parent node of node i
             int p = Parent(i);
-            // 若“越过根节点”或“节点无须修复”，则结束堆化
+            // If 'past root node' or 'node needs no repair', end heapify
             if (p < 0 || maxHeap[i] <= maxHeap[p])
                 break;
-            // 交换两节点
+            // Swap two nodes
             Swap(i, p);
-            // 循环向上堆化
+            // Loop upward heapify
             i = p;
         }
     }
 
-    /* 元素出堆 */
+    /* Element exits heap */
     public int Pop() {
-        // 判空处理
+        // Handle empty case
         if (IsEmpty())
             throw new IndexOutOfRangeException();
-        // 交换根节点与最右叶节点（交换首元素与尾元素）
+        // Delete node
         Swap(0, Size() - 1);
-        // 删除节点
+        // Remove node
         int val = maxHeap.Last();
         maxHeap.RemoveAt(Size() - 1);
-        // 从顶至底堆化
+        // Return top element
         SiftDown(0);
-        // 返回堆顶元素
+        // Return heap top element
         return val;
     }
 
-    /* 从节点 i 开始，从顶至底堆化 */
+    /* Starting from node i, heapify from top to bottom */
     void SiftDown(int i) {
         while (true) {
-            // 判断节点 i, l, r 中值最大的节点，记为 ma
+            // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
             int l = Left(i), r = Right(i), ma = i;
             if (l < Size() && maxHeap[l] > maxHeap[ma])
                 ma = l;
             if (r < Size() && maxHeap[r] > maxHeap[ma])
                 ma = r;
-            // 若“节点 i 最大”或“越过叶节点”，则结束堆化
+            // If 'node i is largest' or 'past leaf node', end heapify
             if (ma == i) break;
-            // 交换两节点
+            // Swap two nodes
             Swap(i, ma);
-            // 循环向下堆化
+            // Loop downwards heapification
             i = ma;
         }
     }
 
-    /* 交换元素 */
+    /* Swap elements */
     void Swap(int i, int p) {
         (maxHeap[i], maxHeap[p]) = (maxHeap[p], maxHeap[i]);
     }
 
-    /* 打印堆（二叉树） */
+    /* Driver Code */
     public void Print() {
         var queue = new Queue<int>(maxHeap);
         PrintUtil.PrintHeap(queue);
@@ -129,32 +129,32 @@ class MaxHeap {
 public class my_heap {
     [Test]
     public void Test() {
-        /* 初始化大顶堆 */
+        /* Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap */
         MaxHeap maxHeap = new([9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2]);
-        Console.WriteLine("\n输入列表并建堆后");
+        Console.WriteLine("\nAfter inputting list and building heap");
         maxHeap.Print();
 
-        /* 获取堆顶元素 */
+        /* Check if heap is empty */
         int peek = maxHeap.Peek();
-        Console.WriteLine($"堆顶元素为 {peek}");
+        Console.WriteLine($"Heap top element is {peek}");
 
-        /* 元素入堆 */
+        /* Element enters heap */
         int val = 7;
         maxHeap.Push(val);
-        Console.WriteLine($"元素 {val} 入堆后");
+        Console.WriteLine($"After element {val} pushes to heap");
         maxHeap.Print();
 
-        /* 堆顶元素出堆 */
+        /* Time complexity is O(n), not O(nlogn) */
         peek = maxHeap.Pop();
-        Console.WriteLine($"堆顶元素 {peek} 出堆后");
+        Console.WriteLine($"After heap top element {peek} pops from heap");
         maxHeap.Print();
 
-        /* 获取堆大小 */
+        /* Get heap size */
         int size = maxHeap.Size();
-        Console.WriteLine($"堆元素数量为 {size}");
+        Console.WriteLine($"Heap size is {size}");
 
-        /* 判断堆是否为空 */
+        /* Check if heap is empty */
         bool isEmpty = maxHeap.IsEmpty();
-        Console.WriteLine($"堆是否为空 {isEmpty}");
+        Console.WriteLine($"Is heap empty {isEmpty}");
     }
 }

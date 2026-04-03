@@ -8,29 +8,29 @@ import (
 	. "github.com/krahets/hello-algo/pkg"
 )
 
-/* 深度优先遍历辅助函数 */
+/* Depth-first traversal helper function */
 func dfs(g *graphAdjList, visited map[Vertex]struct{}, res *[]Vertex, vet Vertex) {
-	// append 操作会返回新的的引用，必须让原引用重新赋值为新slice的引用
+	// append operation returns a new reference, must reassign original reference to new slice's reference
 	*res = append(*res, vet)
 	visited[vet] = struct{}{}
-	// 遍历该顶点的所有邻接顶点
+	// Traverse all adjacent vertices of this vertex
 	for _, adjVet := range g.adjList[vet] {
 		_, isExist := visited[adjVet]
-		// 递归访问邻接顶点
+		// Recursively visit adjacent vertices
 		if !isExist {
 			dfs(g, visited, res, adjVet)
 		}
 	}
 }
 
-/* 深度优先遍历 */
-// 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+/* Depth-first traversal */
+// Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
 func graphDFS(g *graphAdjList, startVet Vertex) []Vertex {
-	// 顶点遍历序列
+	// Vertex traversal sequence
 	res := make([]Vertex, 0)
-	// 哈希集合，用于记录已被访问过的顶点
+	// Hash set for recording vertices that have been visited
 	visited := make(map[Vertex]struct{})
 	dfs(g, visited, &res, startVet)
-	// 返回顶点遍历序列
+	// Return vertex traversal sequence
 	return res
 }

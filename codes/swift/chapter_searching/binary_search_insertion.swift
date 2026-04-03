@@ -4,41 +4,41 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 二分查找插入点（无重复元素） */
+/* Binary search for insertion point (no duplicate elements) */
 func binarySearchInsertionSimple(nums: [Int], target: Int) -> Int {
-    // 初始化双闭区间 [0, n-1]
+    // Initialize closed interval [0, n-1]
     var i = nums.startIndex
     var j = nums.endIndex - 1
     while i <= j {
-        let m = i + (j - i) / 2 // 计算中点索引 m
+        let m = i + (j - i) / 2 // Calculate the midpoint index m
         if nums[m] < target {
-            i = m + 1 // target 在区间 [m+1, j] 中
+            i = m + 1 // target is in the interval [m+1, j]
         } else if nums[m] > target {
-            j = m - 1 // target 在区间 [i, m-1] 中
+            j = m - 1 // target is in the interval [i, m-1]
         } else {
-            return m // 找到 target ，返回插入点 m
+            return m // Found target, return insertion point m
         }
     }
-    // 未找到 target ，返回插入点 i
+    // Target not found, return insertion point i
     return i
 }
 
-/* 二分查找插入点（存在重复元素） */
+/* Binary search for insertion point (with duplicate elements) */
 public func binarySearchInsertion(nums: [Int], target: Int) -> Int {
-    // 初始化双闭区间 [0, n-1]
+    // Initialize closed interval [0, n-1]
     var i = nums.startIndex
     var j = nums.endIndex - 1
     while i <= j {
-        let m = i + (j - i) / 2 // 计算中点索引 m
+        let m = i + (j - i) / 2 // Calculate the midpoint index m
         if nums[m] < target {
-            i = m + 1 // target 在区间 [m+1, j] 中
+            i = m + 1 // target is in the interval [m+1, j]
         } else if nums[m] > target {
-            j = m - 1 // target 在区间 [i, m-1] 中
+            j = m - 1 // target is in the interval [i, m-1]
         } else {
-            j = m - 1 // 首个小于 target 的元素在区间 [i, m-1] 中
+            j = m - 1 // The first element less than target is in the interval [i, m-1]
         }
     }
-    // 返回插入点 i
+    // Return insertion point i
     return i
 }
 
@@ -48,22 +48,22 @@ public func binarySearchInsertion(nums: [Int], target: Int) -> Int {
 enum BinarySearchInsertion {
     /* Driver Code */
     static func main() {
-        // 无重复元素的数组
+        // Array without duplicate elements
         var nums = [1, 3, 6, 8, 12, 15, 23, 26, 31, 35]
-        print("\n数组 nums = \(nums)")
-        // 二分查找插入点
+        print("\nArray nums = \(nums)")
+        // Binary search for insertion point
         for target in [6, 9] {
             let index = binarySearchInsertionSimple(nums: nums, target: target)
-            print("元素 \(target) 的插入点的索引为 \(index)")
+            print("Insertion point index for element \(target) is \(index)")
         }
 
-        // 包含重复元素的数组
+        // Array with duplicate elements
         nums = [1, 3, 6, 6, 6, 6, 6, 10, 12, 15]
-        print("\n数组 nums = \(nums)")
-        // 二分查找插入点
+        print("\nArray nums = \(nums)")
+        // Binary search for insertion point
         for target in [2, 6, 20] {
             let index = binarySearchInsertion(nums: nums, target: target)
-            print("元素 \(target) 的插入点的索引为 \(index)")
+            print("Insertion point index for element \(target) is \(index)")
         }
     }
 }

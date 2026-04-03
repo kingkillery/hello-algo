@@ -9,118 +9,118 @@ package chapter_heap
 import utils.printHeap
 import java.util.*
 
-/* 大顶堆 */
+/* Max heap */
 class MaxHeap(nums: MutableList<Int>?) {
-    // 使用列表而非数组，这样无须考虑扩容问题
+    // Use list instead of array, no need to consider capacity expansion
     private val maxHeap = mutableListOf<Int>()
 
-    /* 构造方法，根据输入列表建堆 */
+    /* Constructor, build heap based on input list */
     init {
-        // 将列表元素原封不动添加进堆
+        // Add list elements to heap as is
         maxHeap.addAll(nums!!)
-        // 堆化除叶节点以外的其他所有节点
+        // Heapify all nodes except leaf nodes
         for (i in parent(size() - 1) downTo 0) {
             siftDown(i)
         }
     }
 
-    /* 获取左子节点的索引 */
+    /* Get index of left child node */
     private fun left(i: Int): Int {
         return 2 * i + 1
     }
 
-    /* 获取右子节点的索引 */
+    /* Get index of right child node */
     private fun right(i: Int): Int {
         return 2 * i + 2
     }
 
-    /* 获取父节点的索引 */
+    /* Get index of parent node */
     private fun parent(i: Int): Int {
-        return (i - 1) / 2 // 向下整除
+        return (i - 1) / 2 // Floor division
     }
 
-    /* 交换元素 */
+    /* Swap elements */
     private fun swap(i: Int, j: Int) {
         val temp = maxHeap[i]
         maxHeap[i] = maxHeap[j]
         maxHeap[j] = temp
     }
 
-    /* 获取堆大小 */
+    /* Get heap size */
     fun size(): Int {
         return maxHeap.size
     }
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     fun isEmpty(): Boolean {
-        /* 判断堆是否为空 */
+        /* Check if heap is empty */
         return size() == 0
     }
 
-    /* 访问堆顶元素 */
+    /* Access top element */
     fun peek(): Int {
         return maxHeap[0]
     }
 
-    /* 元素入堆 */
+    /* Element enters heap */
     fun push(_val: Int) {
-        // 添加节点
+        // Add node
         maxHeap.add(_val)
-        // 从底至顶堆化
+        // Heapify from bottom to top
         siftUp(size() - 1)
     }
 
-    /* 从节点 i 开始，从底至顶堆化 */
+    /* Starting from node i, heapify from bottom to top */
     private fun siftUp(it: Int) {
-        // Kotlin的函数参数不可变，因此创建临时变量
+        // Kotlin function parameters are immutable, so create temporary variable
         var i = it
         while (true) {
-            // 获取节点 i 的父节点
+            // Get parent node of node i
             val p = parent(i)
-            // 当“越过根节点”或“节点无须修复”时，结束堆化
+            // When "crossing root node" or "node needs no repair", end heapify
             if (p < 0 || maxHeap[i] <= maxHeap[p]) break
-            // 交换两节点
+            // Swap two nodes
             swap(i, p)
-            // 循环向上堆化
+            // Loop upward heapify
             i = p
         }
     }
 
-    /* 元素出堆 */
+    /* Element exits heap */
     fun pop(): Int {
-        // 判空处理
+        // Handle empty case
         if (isEmpty()) throw IndexOutOfBoundsException()
-        // 交换根节点与最右叶节点（交换首元素与尾元素）
+        // Delete node
         swap(0, size() - 1)
-        // 删除节点
+        // Remove node
         val _val = maxHeap.removeAt(size() - 1)
-        // 从顶至底堆化
+        // Return top element
         siftDown(0)
-        // 返回堆顶元素
+        // Return heap top element
         return _val
     }
 
-    /* 从节点 i 开始，从顶至底堆化 */
+    /* Starting from node i, heapify from top to bottom */
     private fun siftDown(it: Int) {
-        // Kotlin的函数参数不可变，因此创建临时变量
+        // Kotlin function parameters are immutable, so create temporary variable
         var i = it
         while (true) {
-            // 判断节点 i, l, r 中值最大的节点，记为 ma
+            // If node i is largest or indices l, r are out of bounds, no need to continue heapify, break
             val l = left(i)
             val r = right(i)
             var ma = i
             if (l < size() && maxHeap[l] > maxHeap[ma]) ma = l
             if (r < size() && maxHeap[r] > maxHeap[ma]) ma = r
-            // 若节点 i 最大或索引 l, r 越界，则无须继续堆化，跳出
+            // Swap two nodes
             if (ma == i) break
-            // 交换两节点
+            // Swap two nodes
             swap(i, ma)
-            // 循环向下堆化
+            // Loop downwards heapification
             i = ma
         }
     }
 
-    /* 打印堆（二叉树） */
+    /* Driver Code */
     fun print() {
         val queue = PriorityQueue { a: Int, b: Int -> b - a }
         queue.addAll(maxHeap)
@@ -130,31 +130,31 @@ class MaxHeap(nums: MutableList<Int>?) {
 
 /* Driver Code */
 fun main() {
-    /* 初始化大顶堆 */
+    /* Consider negating the elements before entering the heap, which can reverse the size relationship, thus implementing max heap */
     val maxHeap = MaxHeap(mutableListOf(9, 8, 6, 6, 7, 5, 2, 1, 4, 3, 6, 2))
-    println("\n输入列表并建堆后")
+    println("\nAfter inputting list and building heap")
     maxHeap.print()
 
-    /* 获取堆顶元素 */
+    /* Check if heap is empty */
     var peek = maxHeap.peek()
-    print("\n堆顶元素为 $peek\n")
+    print("\nHeap top element is $peek\n")
 
-    /* 元素入堆 */
+    /* Element enters heap */
     val _val = 7
     maxHeap.push(_val)
-    print("\n元素 $_val 入堆后\n")
+    print("\nAfter element $_val pushes to heap\n")
     maxHeap.print()
 
-    /* 堆顶元素出堆 */
+    /* Time complexity is O(n), not O(nlogn) */
     peek = maxHeap.pop()
-    print("\n堆顶元素 $peek 出堆后\n")
+    print("\nAfter heap top element $peek pops from heap\n")
     maxHeap.print()
 
-    /* 获取堆大小 */
+    /* Get heap size */
     val size = maxHeap.size()
-    print("\n堆元素数量为 $size\n")
+    print("\nHeap size is $size\n")
 
-    /* 判断堆是否为空 */
+    /* Check if heap is empty */
     val isEmpty = maxHeap.isEmpty()
-    print("\n堆是否为空 $isEmpty\n")
+    print("\nIs heap empty $isEmpty\n")
 }

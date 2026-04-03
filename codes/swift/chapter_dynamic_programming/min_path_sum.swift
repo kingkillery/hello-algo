@@ -4,61 +4,61 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 最小路径和：暴力搜索 */
+/* Minimum path sum: Brute-force search */
 func minPathSumDFS(grid: [[Int]], i: Int, j: Int) -> Int {
-    // 若为左上角单元格，则终止搜索
+    // If it's the top-left cell, terminate the search
     if i == 0, j == 0 {
         return grid[0][0]
     }
-    // 若行列索引越界，则返回 +∞ 代价
+    // If row or column index is out of bounds, return +∞ cost
     if i < 0 || j < 0 {
         return .max
     }
-    // 计算从左上角到 (i-1, j) 和 (i, j-1) 的最小路径代价
+    // Calculate the minimum path cost from top-left to (i-1, j) and (i, j-1)
     let up = minPathSumDFS(grid: grid, i: i - 1, j: j)
     let left = minPathSumDFS(grid: grid, i: i, j: j - 1)
-    // 返回从左上角到 (i, j) 的最小路径代价
+    // Return the minimum path cost from top-left to (i, j)
     return min(left, up) + grid[i][j]
 }
 
-/* 最小路径和：记忆化搜索 */
+/* Minimum path sum: Memoization search */
 func minPathSumDFSMem(grid: [[Int]], mem: inout [[Int]], i: Int, j: Int) -> Int {
-    // 若为左上角单元格，则终止搜索
+    // If it's the top-left cell, terminate the search
     if i == 0, j == 0 {
         return grid[0][0]
     }
-    // 若行列索引越界，则返回 +∞ 代价
+    // If row or column index is out of bounds, return +∞ cost
     if i < 0 || j < 0 {
         return .max
     }
-    // 若已有记录，则直接返回
+    // If there's a record, return it directly
     if mem[i][j] != -1 {
         return mem[i][j]
     }
-    // 左边和上边单元格的最小路径代价
+    // Minimum path cost for left and upper cells
     let up = minPathSumDFSMem(grid: grid, mem: &mem, i: i - 1, j: j)
     let left = minPathSumDFSMem(grid: grid, mem: &mem, i: i, j: j - 1)
-    // 记录并返回左上角到 (i, j) 的最小路径代价
+    // Record and return the minimum path cost from top-left to (i, j)
     mem[i][j] = min(left, up) + grid[i][j]
     return mem[i][j]
 }
 
-/* 最小路径和：动态规划 */
+/* Minimum path sum: Dynamic programming */
 func minPathSumDP(grid: [[Int]]) -> Int {
     let n = grid.count
     let m = grid[0].count
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = Array(repeating: Array(repeating: 0, count: m), count: n)
     dp[0][0] = grid[0][0]
-    // 状态转移：首行
+    // State transition: first row
     for j in 1 ..< m {
         dp[0][j] = dp[0][j - 1] + grid[0][j]
     }
-    // 状态转移：首列
+    // State transition: first column
     for i in 1 ..< n {
         dp[i][0] = dp[i - 1][0] + grid[i][0]
     }
-    // 状态转移：其余行和列
+    // State transition: rest of the rows and columns
     for i in 1 ..< n {
         for j in 1 ..< m {
             dp[i][j] = min(dp[i][j - 1], dp[i - 1][j]) + grid[i][j]
@@ -67,22 +67,22 @@ func minPathSumDP(grid: [[Int]]) -> Int {
     return dp[n - 1][m - 1]
 }
 
-/* 最小路径和：空间优化后的动态规划 */
+/* Minimum path sum: Space-optimized dynamic programming */
 func minPathSumDPComp(grid: [[Int]]) -> Int {
     let n = grid.count
     let m = grid[0].count
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = Array(repeating: 0, count: m)
-    // 状态转移：首行
+    // State transition: first row
     dp[0] = grid[0][0]
     for j in 1 ..< m {
         dp[j] = dp[j - 1] + grid[0][j]
     }
-    // 状态转移：其余行
+    // State transition: rest of the rows
     for i in 1 ..< n {
-        // 状态转移：首列
+        // State transition: first column
         dp[0] = dp[0] + grid[i][0]
-        // 状态转移：其余列
+        // State transition: rest of the columns
         for j in 1 ..< m {
             dp[j] = min(dp[j - 1], dp[j]) + grid[i][j]
         }
@@ -103,21 +103,21 @@ enum MinPathSum {
         let n = grid.count
         let m = grid[0].count
 
-        // 暴力搜索
+        // Brute-force search
         var res = minPathSumDFS(grid: grid, i: n - 1, j: m - 1)
-        print("从左上角到右下角的最小路径和为 \(res)")
+        print("Minimum path sum from top-left to bottom-right is \(res)")
 
-        // 记忆化搜索
+        // Memoization search
         var mem = Array(repeating: Array(repeating: -1, count: m), count: n)
         res = minPathSumDFSMem(grid: grid, mem: &mem, i: n - 1, j: m - 1)
-        print("从左上角到右下角的最小路径和为 \(res)")
+        print("Minimum path sum from top-left to bottom-right is \(res)")
 
-        // 动态规划
+        // Dynamic programming
         res = minPathSumDP(grid: grid)
-        print("从左上角到右下角的最小路径和为 \(res)")
+        print("Minimum path sum from top-left to bottom-right is \(res)")
 
-        // 空间优化后的动态规划
+        // Space-optimized dynamic programming
         res = minPathSumDPComp(grid: grid)
-        print("从左上角到右下角的最小路径和为 \(res)")
+        print("Minimum path sum from top-left to bottom-right is \(res)")
     }
 }

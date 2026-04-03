@@ -7,26 +7,26 @@
 namespace hello_algo.chapter_graph;
 
 public class graph_dfs {
-    /* 深度优先遍历辅助函数 */
+    /* Depth-first traversal helper function */
     void DFS(GraphAdjList graph, HashSet<Vertex> visited, List<Vertex> res, Vertex vet) {
-        res.Add(vet);     // 记录访问顶点
-        visited.Add(vet); // 标记该顶点已被访问
-        // 遍历该顶点的所有邻接顶点
+        res.Add(vet);     // Record visited vertex
+        visited.Add(vet); // Mark this vertex as visited
+        // Traverse all adjacent vertices of this vertex
         foreach (Vertex adjVet in graph.adjList[vet]) {
             if (visited.Contains(adjVet)) {
-                continue; // 跳过已被访问的顶点                             
+                continue; // Skip vertices that have been visited
             }
-            // 递归访问邻接顶点
+            // Recursively visit adjacent vertices
             DFS(graph, visited, res, adjVet);
         }
     }
 
-    /* 深度优先遍历 */
-    // 使用邻接表来表示图，以便获取指定顶点的所有邻接顶点
+    /* Depth-first traversal */
+    // Use adjacency list to represent the graph, in order to obtain all adjacent vertices of a specified vertex
     List<Vertex> GraphDFS(GraphAdjList graph, Vertex startVet) {
-        // 顶点遍历序列
+        // Vertex traversal sequence
         List<Vertex> res = [];
-        // 哈希集合，用于记录已被访问过的顶点
+        // Hash set for recording vertices that have been visited
         HashSet<Vertex> visited = [];
         DFS(graph, visited, res, startVet);
         return res;
@@ -34,7 +34,7 @@ public class graph_dfs {
 
     [Test]
     public void Test() {
-        /* 初始化无向图 */
+        /* Add edge */
         Vertex[] v = Vertex.ValsToVets([0, 1, 2, 3, 4, 5, 6]);
         Vertex[][] edges =
         [
@@ -43,12 +43,12 @@ public class graph_dfs {
         ];
 
         GraphAdjList graph = new(edges);
-        Console.WriteLine("\n初始化后，图为");
+        Console.WriteLine("\nAfter initialization, graph is");
         graph.Print();
 
-        /* 深度优先遍历 */
+        /* Depth-first traversal */
         List<Vertex> res = GraphDFS(graph, v[0]);
-        Console.WriteLine("\n深度优先遍历（DFS）顶点序列为");
+        Console.WriteLine("\nDepth-first traversal (DFS) vertex sequence is");
         Console.WriteLine(string.Join(" ", Vertex.VetsToVals(res)));
     }
 }

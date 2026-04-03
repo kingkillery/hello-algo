@@ -4,7 +4,7 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* 加法哈希 */
+/* Additive hash */
 int addHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
@@ -14,7 +14,7 @@ int addHash(String key) {
   return hash;
 }
 
-/* 乘法哈希 */
+/* Multiplicative hash */
 int mulHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
@@ -24,7 +24,7 @@ int mulHash(String key) {
   return hash;
 }
 
-/* 异或哈希 */
+/* XOR hash */
 int xorHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
@@ -34,7 +34,7 @@ int xorHash(String key) {
   return hash & MODULUS;
 }
 
-/* 旋转哈希 */
+/* Rotational hash */
 int rotHash(String key) {
   int hash = 0;
   final int MODULUS = 1000000007;
@@ -46,17 +46,17 @@ int rotHash(String key) {
 
 /* Dirver Code */
 void main() {
-  String key = "Hello 算法";
+  String key = "Hello Algo";
 
   int hash = addHash(key);
-  print("加法哈希值为 $hash");
+  print("Additive hash value is $hash");
 
   hash = mulHash(key);
-  print("乘法哈希值为 $hash");
+  print("Multiplicative hash value is $hash");
 
   hash = xorHash(key);
-  print("异或哈希值为 $hash");
+  print("XOR hash value is $hash");
 
   hash = rotHash(key);
-  print("旋转哈希值为 $hash");
+  print("Rotational hash value is $hash");
 }

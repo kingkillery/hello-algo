@@ -10,30 +10,30 @@ import java.util.*
 
 /* Driver Code */
 fun main() {
-    /* 初始化队列 */
+    /* Access front of the queue element */
     val queue = LinkedList<Int>()
 
-    /* 元素入队 */
+    /* Elements enqueue */
     queue.offer(1)
     queue.offer(3)
     queue.offer(2)
     queue.offer(5)
     queue.offer(4)
-    println("队列 queue = $queue")
+    println("Queue queue = $queue")
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     val peek = queue.peek()
-    println("队首元素 peek = $peek")
+    println("Front element peek = $peek")
 
-    /* 元素出队 */
+    /* Element dequeue */
     val pop = queue.poll()
-    println("出队元素 pop = $pop，出队后 queue = $queue")
+    println("Dequeue element pop = $pop, after dequeue queue = $queue")
 
-    /* 获取队列的长度 */
+    /* Get the length of the queue */
     val size = queue.size
-    println("队列长度 size = $size")
+    println("Queue length size = $size")
 
-    /* 判断队列是否为空 */
+    /* Check if the queue is empty */
     val isEmpty = queue.isEmpty()
-    println("队列是否为空 = $isEmpty")
+    println("Is queue empty = $isEmpty")
 }

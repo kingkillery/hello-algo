@@ -6,15 +6,15 @@
 
 #include "../utils/common.h"
 
-/* 生成一个数组，元素为 { 1, 2, ..., n }，顺序被打乱 */
+/* Generate an array with elements { 1, 2, ..., n }, order shuffled */
 int *randomNumbers(int n) {
-    // 分配堆区内存（创建一维可变长数组：数组中元素数量为 n ，元素类型为 int ）
+    // Allocate heap memory (create 1D variable-length array: n elements of type int)
     int *nums = (int *)malloc(n * sizeof(int));
-    // 生成数组 nums = { 1, 2, 3, ..., n }
+    // Generate array nums = { 1, 2, 3, ..., n }
     for (int i = 0; i < n; i++) {
         nums[i] = i + 1;
     }
-    // 随机打乱数组元素
+    // Randomly shuffle array elements
     for (int i = n - 1; i > 0; i--) {
         int j = rand() % (i + 1);
         int temp = nums[i];
@@ -24,11 +24,11 @@ int *randomNumbers(int n) {
     return nums;
 }
 
-/* 查找数组 nums 中数字 1 所在索引 */
+/* Find the index of number 1 in array nums */
 int findOne(int *nums, int n) {
     for (int i = 0; i < n; i++) {
-        // 当元素 1 在数组头部时，达到最佳时间复杂度 O(1)
-        // 当元素 1 在数组尾部时，达到最差时间复杂度 O(n)
+        // When element 1 is at the head of the array, best time complexity O(1) is achieved
+        // When element 1 is at the tail of the array, worst time complexity O(n) is achieved
         if (nums[i] == 1)
             return i;
     }
@@ -37,16 +37,16 @@ int findOne(int *nums, int n) {
 
 /* Driver Code */
 int main(int argc, char *argv[]) {
-    // 初始化随机数种子
+    // Initialize random seed
     srand((unsigned int)time(NULL));
     for (int i = 0; i < 10; i++) {
         int n = 100;
         int *nums = randomNumbers(n);
         int index = findOne(nums, n);
-        printf("\n数组 [ 1, 2, ..., n ] 被打乱后 = ");
+        printf("\nArray [ 1, 2, ..., n ] after shuffling = ");
         printArray(nums, n);
-        printf("数字 1 的索引为 %d\n", index);
-        // 释放堆区内存
+        printf("Index of number 1 is %d\n", index);
+        // Free heap memory
         if (nums != NULL) {
             free(nums);
             nums = NULL;

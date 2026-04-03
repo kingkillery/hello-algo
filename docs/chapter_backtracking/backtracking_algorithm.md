@@ -1,45 +1,45 @@
-# 回溯算法
+# Backtracking Algorithm
 
-<u>回溯算法（backtracking algorithm）</u>是一种通过穷举来解决问题的方法，它的核心思想是从一个初始状态出发，暴力搜索所有可能的解决方案，当遇到正确的解则将其记录，直到找到解或者尝试了所有可能的选择都无法找到解为止。
+<u>The backtracking algorithm</u> is a method for solving problems through exhaustive search. Its core idea is to start from an initial state and exhaustively search all possible solutions. When a correct solution is found, it is recorded. This process continues until a solution is found or all possible choices have been tried without finding a solution.
 
-回溯算法通常采用“深度优先搜索”来遍历解空间。在“二叉树”章节中，我们提到前序、中序和后序遍历都属于深度优先搜索。接下来，我们利用前序遍历构造一个回溯问题，逐步了解回溯算法的工作原理。
+The backtracking algorithm typically employs "depth-first search" to traverse the solution space. In the "Binary Tree" chapter, we mentioned that preorder, inorder, and postorder traversals all belong to depth-first search. Next, we will construct a backtracking problem using preorder traversal to progressively understand how the backtracking algorithm works.
 
-!!! question "例题一"
+!!! question "Example 1"
 
-    给定一棵二叉树，搜索并记录所有值为 $7$ 的节点，请返回节点列表。
+    Given a binary tree, search and record all nodes with value $7$, and return a list of these nodes.
 
-对于此题，我们前序遍历这棵树，并判断当前节点的值是否为 $7$ ，若是，则将该节点的值加入结果列表 `res` 之中。相关过程实现如下图和以下代码所示：
+For this problem, we perform a preorder traversal of the tree and check whether the current node's value is $7$. If it is, we add the node to the result list `res`. The relevant implementation is shown in the following figure and code:
 
 ```src
 [file]{preorder_traversal_i_compact}-[class]{}-[func]{pre_order}
 ```
 
-![在前序遍历中搜索节点](backtracking_algorithm.assets/preorder_find_nodes.png)
+![Search for nodes in preorder traversal](backtracking_algorithm.assets/preorder_find_nodes.png)
 
-## 尝试与回退
+## Attempt and Backtrack
 
-**之所以称之为回溯算法，是因为该算法在搜索解空间时会采用“尝试”与“回退”的策略**。当算法在搜索过程中遇到某个状态无法继续前进或无法得到满足条件的解时，它会撤销上一步的选择，退回到之前的状态，并尝试其他可能的选择。
+**The reason it is called a backtracking algorithm is that it employs "attempt" and "backtrack" strategies when searching the solution space**. When the algorithm encounters a state where it cannot continue forward or cannot find a solution that satisfies the constraints, it will undo the previous choice, return to a previous state, and try other possible choices.
 
-对于例题一，访问每个节点都代表一次“尝试”，而越过叶节点或返回父节点的 `return` 则表示“回退”。
+For Example 1, visiting each node represents an "attempt", while skipping over a leaf node or a function `return` from the parent node represents a "backtrack".
 
-值得说明的是，**回退并不仅仅包括函数返回**。为解释这一点，我们对例题一稍作拓展。
+It is worth noting that **backtracking is not limited to function returns alone**. To illustrate this, let's extend Example 1 slightly.
 
-!!! question "例题二"
+!!! question "Example 2"
 
-    在二叉树中搜索所有值为 $7$ 的节点，**请返回根节点到这些节点的路径**。
+    In a binary tree, search all nodes with value $7$, **and return the paths from the root node to these nodes**.
 
-在例题一代码的基础上，我们需要借助一个列表 `path` 记录访问过的节点路径。当访问到值为 $7$ 的节点时，则复制 `path` 并添加进结果列表 `res` 。遍历完成后，`res` 中保存的就是所有的解。代码如下所示：
+Based on the code from Example 1, we need to use a list `path` to record the visited node path. When we reach a node with value $7$, we copy `path` and add it to the result list `res`. After traversal is complete, `res` contains all the solutions. The code is as follows:
 
 ```src
 [file]{preorder_traversal_ii_compact}-[class]{}-[func]{pre_order}
 ```
 
-在每次“尝试”中，我们通过将当前节点添加进 `path` 来记录路径；而在“回退”前，我们需要将该节点从 `path` 中弹出，**以恢复本次尝试之前的状态**。
+In each "attempt", we record the path by adding the current node to `path`; before "backtracking", we need to remove the node from `path`, **to restore the state before this attempt**.
 
-观察下图所示的过程，**我们可以将尝试和回退理解为“前进”与“撤销”**，两个操作互为逆向。
+Observing the process shown in the following figure, **we can understand attempt and backtrack as "advance" and "undo"**, two operations that are the reverse of each other.
 
 === "<1>"
-    ![尝试与回退](backtracking_algorithm.assets/preorder_find_paths_step1.png)
+    ![Attempt and backtrack](backtracking_algorithm.assets/preorder_find_paths_step1.png)
 
 === "<2>"
     ![preorder_find_paths_step2](backtracking_algorithm.assets/preorder_find_paths_step2.png)
@@ -71,72 +71,72 @@
 === "<11>"
     ![preorder_find_paths_step11](backtracking_algorithm.assets/preorder_find_paths_step11.png)
 
-## 剪枝
+## Pruning
 
-复杂的回溯问题通常包含一个或多个约束条件，**约束条件通常可用于“剪枝”**。
+Complex backtracking problems usually contain one or more constraints. **Constraints can typically be used for "pruning"**.
 
-!!! question "例题三"
+!!! question "Example 3"
 
-    在二叉树中搜索所有值为 $7$ 的节点，请返回根节点到这些节点的路径，**并要求路径中不包含值为 $3$ 的节点**。
+    In a binary tree, search all nodes with value $7$ and return the paths from the root node to these nodes, **but require that the paths do not contain nodes with value $3$**.
 
-为了满足以上约束条件，**我们需要添加剪枝操作**：在搜索过程中，若遇到值为 $3$ 的节点，则提前返回，不再继续搜索。代码如下所示：
+To satisfy the above constraints, **we need to add pruning operations**: during the search process, if we encounter a node with value $3$, we return early and do not continue searching. The code is as follows:
 
 ```src
 [file]{preorder_traversal_iii_compact}-[class]{}-[func]{pre_order}
 ```
 
-“剪枝”是一个非常形象的名词。如下图所示，在搜索过程中，**我们“剪掉”了不满足约束条件的搜索分支**，避免许多无意义的尝试，从而提高了搜索效率。
+"Pruning" is a vivid term. As shown in the following figure, during the search process, **we "prune" search branches that do not satisfy the constraints**, avoiding many meaningless attempts and thus improving search efficiency.
 
-![根据约束条件剪枝](backtracking_algorithm.assets/preorder_find_constrained_paths.png)
+![Pruning according to constraints](backtracking_algorithm.assets/preorder_find_constrained_paths.png)
 
-## 框架代码
+## Framework Code
 
-接下来，我们尝试将回溯的“尝试、回退、剪枝”的主体框架提炼出来，提升代码的通用性。
+Next, we attempt to extract the main framework of backtracking's "attempt, backtrack, and pruning", to improve code generality.
 
-在以下框架代码中，`state` 表示问题的当前状态，`choices` 表示当前状态下可以做出的选择：
+In the following framework code, `state` represents the current state of the problem, and `choices` represents the choices available in the current state:
 
 === "Python"
 
     ```python title=""
     def backtrack(state: State, choices: list[choice], res: list[state]):
-        """回溯算法框架"""
-        # 判断是否为解
+        """Backtracking algorithm framework"""
+        # Check if it is a solution
         if is_solution(state):
-            # 记录解
+            # Record the solution
             record_solution(state, res)
-            # 不再继续搜索
+            # Stop searching
             return
-        # 遍历所有选择
+        # Traverse all choices
         for choice in choices:
-            # 剪枝：判断选择是否合法
+            # Pruning: check if the choice is valid
             if is_valid(state, choice):
-                # 尝试：做出选择，更新状态
+                # Attempt: make a choice and update the state
                 make_choice(state, choice)
                 backtrack(state, choices, res)
-                # 回退：撤销选择，恢复到之前的状态
+                # Backtrack: undo the choice and restore to the previous state
                 undo_choice(state, choice)
     ```
 
 === "C++"
 
     ```cpp title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     void backtrack(State *state, vector<Choice *> &choices, vector<State *> &res) {
-        // 判断是否为解
+        // Check if it is a solution
         if (isSolution(state)) {
-            // 记录解
+            // Record the solution
             recordSolution(state, res);
-            // 不再继续搜索
+            // Stop searching
             return;
         }
-        // 遍历所有选择
+        // Traverse all choices
         for (Choice choice : choices) {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if (isValid(state, choice)) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 makeChoice(state, choice);
                 backtrack(state, choices, res);
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undoChoice(state, choice);
             }
         }
@@ -146,23 +146,23 @@
 === "Java"
 
     ```java title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     void backtrack(State state, List<Choice> choices, List<State> res) {
-        // 判断是否为解
+        // Check if it is a solution
         if (isSolution(state)) {
-            // 记录解
+            // Record the solution
             recordSolution(state, res);
-            // 不再继续搜索
+            // Stop searching
             return;
         }
-        // 遍历所有选择
+        // Traverse all choices
         for (Choice choice : choices) {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if (isValid(state, choice)) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 makeChoice(state, choice);
                 backtrack(state, choices, res);
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undoChoice(state, choice);
             }
         }
@@ -172,23 +172,23 @@
 === "C#"
 
     ```csharp title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     void Backtrack(State state, List<Choice> choices, List<State> res) {
-        // 判断是否为解
+        // Check if it is a solution
         if (IsSolution(state)) {
-            // 记录解
+            // Record the solution
             RecordSolution(state, res);
-            // 不再继续搜索
+            // Stop searching
             return;
         }
-        // 遍历所有选择
+        // Traverse all choices
         foreach (Choice choice in choices) {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if (IsValid(state, choice)) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 MakeChoice(state, choice);
                 Backtrack(state, choices, res);
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 UndoChoice(state, choice);
             }
         }
@@ -198,23 +198,23 @@
 === "Go"
 
     ```go title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     func backtrack(state *State, choices []Choice, res *[]State) {
-        // 判断是否为解
+        // Check if it is a solution
         if isSolution(state) {
-            // 记录解
+            // Record the solution
             recordSolution(state, res)
-            // 不再继续搜索
+            // Stop searching
             return
         }
-        // 遍历所有选择
+        // Traverse all choices
         for _, choice := range choices {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if isValid(state, choice) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 makeChoice(state, choice)
                 backtrack(state, choices, res)
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undoChoice(state, choice)
             }
         }
@@ -224,23 +224,23 @@
 === "Swift"
 
     ```swift title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     func backtrack(state: inout State, choices: [Choice], res: inout [State]) {
-        // 判断是否为解
+        // Check if it is a solution
         if isSolution(state: state) {
-            // 记录解
+            // Record the solution
             recordSolution(state: state, res: &res)
-            // 不再继续搜索
+            // Stop searching
             return
         }
-        // 遍历所有选择
+        // Traverse all choices
         for choice in choices {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if isValid(state: state, choice: choice) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 makeChoice(state: &state, choice: choice)
                 backtrack(state: &state, choices: choices, res: &res)
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undoChoice(state: &state, choice: choice)
             }
         }
@@ -250,23 +250,23 @@
 === "JS"
 
     ```javascript title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     function backtrack(state, choices, res) {
-        // 判断是否为解
+        // Check if it is a solution
         if (isSolution(state)) {
-            // 记录解
+            // Record the solution
             recordSolution(state, res);
-            // 不再继续搜索
+            // Stop searching
             return;
         }
-        // 遍历所有选择
+        // Traverse all choices
         for (let choice of choices) {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if (isValid(state, choice)) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 makeChoice(state, choice);
                 backtrack(state, choices, res);
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undoChoice(state, choice);
             }
         }
@@ -276,23 +276,23 @@
 === "TS"
 
     ```typescript title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     function backtrack(state: State, choices: Choice[], res: State[]): void {
-        // 判断是否为解
+        // Check if it is a solution
         if (isSolution(state)) {
-            // 记录解
+            // Record the solution
             recordSolution(state, res);
-            // 不再继续搜索
+            // Stop searching
             return;
         }
-        // 遍历所有选择
+        // Traverse all choices
         for (let choice of choices) {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if (isValid(state, choice)) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 makeChoice(state, choice);
                 backtrack(state, choices, res);
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undoChoice(state, choice);
             }
         }
@@ -302,23 +302,23 @@
 === "Dart"
 
     ```dart title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     void backtrack(State state, List<Choice>, List<State> res) {
-      // 判断是否为解
+      // Check if it is a solution
       if (isSolution(state)) {
-        // 记录解
+        // Record the solution
         recordSolution(state, res);
-        // 不再继续搜索
+        // Stop searching
         return;
       }
-      // 遍历所有选择
+      // Traverse all choices
       for (Choice choice in choices) {
-        // 剪枝：判断选择是否合法
+        // Pruning: check if the choice is valid
         if (isValid(state, choice)) {
-          // 尝试：做出选择，更新状态
+          // Attempt: make a choice and update the state
           makeChoice(state, choice);
           backtrack(state, choices, res);
-          // 回退：撤销选择，恢复到之前的状态
+          // Backtrack: undo the choice and restore to the previous state
           undoChoice(state, choice);
         }
       }
@@ -328,23 +328,23 @@
 === "Rust"
 
     ```rust title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     fn backtrack(state: &mut State, choices: &Vec<Choice>, res: &mut Vec<State>) {
-        // 判断是否为解
+        // Check if it is a solution
         if is_solution(state) {
-            // 记录解
+            // Record the solution
             record_solution(state, res);
-            // 不再继续搜索
+            // Stop searching
             return;
         }
-        // 遍历所有选择
+        // Traverse all choices
         for choice in choices {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if is_valid(state, choice) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 make_choice(state, choice);
                 backtrack(state, choices, res);
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undo_choice(state, choice);
             }
         }
@@ -354,23 +354,23 @@
 === "C"
 
     ```c title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     void backtrack(State *state, Choice *choices, int numChoices, State *res, int numRes) {
-        // 判断是否为解
+        // Check if it is a solution
         if (isSolution(state)) {
-            // 记录解
+            // Record the solution
             recordSolution(state, res, numRes);
-            // 不再继续搜索
+            // Stop searching
             return;
         }
-        // 遍历所有选择
+        // Traverse all choices
         for (int i = 0; i < numChoices; i++) {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if (isValid(state, &choices[i])) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 makeChoice(state, &choices[i]);
                 backtrack(state, choices, numChoices, res, numRes);
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undoChoice(state, &choices[i]);
             }
         }
@@ -380,23 +380,23 @@
 === "Kotlin"
 
     ```kotlin title=""
-    /* 回溯算法框架 */
+    /* Backtracking algorithm framework */
     fun backtrack(state: State?, choices: List<Choice?>, res: List<State?>?) {
-        // 判断是否为解
+        // Check if it is a solution
         if (isSolution(state)) {
-            // 记录解
+            // Record the solution
             recordSolution(state, res)
-            // 不再继续搜索
+            // Stop searching
             return
         }
-        // 遍历所有选择
+        // Traverse all choices
         for (choice in choices) {
-            // 剪枝：判断选择是否合法
+            // Pruning: check if the choice is valid
             if (isValid(state, choice)) {
-                // 尝试：做出选择，更新状态
+                // Attempt: make a choice and update the state
                 makeChoice(state, choice)
                 backtrack(state, choices, res)
-                // 回退：撤销选择，恢复到之前的状态
+                // Backtrack: undo the choice and restore to the previous state
                 undoChoice(state, choice)
             }
         }
@@ -406,98 +406,98 @@
 === "Ruby"
 
     ```ruby title=""
-    ### 回溯算法框架 ###
+    ### Backtracking algorithm framework ###
     def backtrack(state, choices, res)
-        # 判断是否为解
+        # Check if it is a solution
         if is_solution?(state)
-            # 记录解
+            # Record the solution
             record_solution(state, res)
             return
         end
 
-        # 遍历所有选择
+        # Traverse all choices
         for choice in choices
-            # 剪枝：判断选择是否合法
+            # Pruning: check if the choice is valid
             if is_valid?(state, choice)
-                # 尝试：做出选择，更新状态
+                # Attempt: make a choice and update the state
                 make_choice(state, choice)
                 backtrack(state, choices, res)
-                # 回退：撤销选择，恢复到之前的状态
+                # Backtrack: undo the choice and restore to the previous state
                 undo_choice(state, choice)
             end
         end
     end
     ```
 
-接下来，我们基于框架代码来解决例题三。状态 `state` 为节点遍历路径，选择 `choices` 为当前节点的左子节点和右子节点，结果 `res` 是路径列表：
+Next, we solve Example 3 based on the framework code. The state `state` is the node traversal path, the choices `choices` are the left and right child nodes of the current node, and the result `res` is a list of paths:
 
 ```src
 [file]{preorder_traversal_iii_template}-[class]{}-[func]{backtrack}
 ```
 
-根据题意，我们在找到值为 $7$ 的节点后应该继续搜索，**因此需要将记录解之后的 `return` 语句删除**。下图对比了保留或删除 `return` 语句的搜索过程。
+As per the problem statement, we should continue searching after finding a node with value $7$. **Therefore, we need to remove the `return` statement after recording the solution**. The following figure compares the search process with and without the `return` statement.
 
-![保留与删除 return 的搜索过程对比](backtracking_algorithm.assets/backtrack_remove_return_or_not.png)
+![Comparison of search process with and without return statement](backtracking_algorithm.assets/backtrack_remove_return_or_not.png)
 
-相比基于前序遍历的代码实现，基于回溯算法框架的代码实现虽然显得啰唆，但通用性更好。实际上，**许多回溯问题可以在该框架下解决**。我们只需根据具体问题来定义 `state` 和 `choices` ，并实现框架中的各个方法即可。
+Compared to code based on preorder traversal, code based on the backtracking algorithm framework appears more verbose, but has better generality. In fact, **many backtracking problems can be solved within this framework**. We only need to define `state` and `choices` for the specific problem and implement each method in the framework.
 
-## 常用术语
+## Common Terminology
 
-为了更清晰地分析算法问题，我们总结一下回溯算法中常用术语的含义，并对照例题三给出对应示例，如下表所示。
+To analyze algorithmic problems more clearly, we summarize the meanings of common terminology used in backtracking algorithms and provide corresponding examples from Example 3, as shown in the following table.
 
-<p align="center"> 表 <id> &nbsp; 常见的回溯算法术语 </p>
+<p align="center"> Table <id> &nbsp; Common Backtracking Algorithm Terminology </p>
 
-| 名词                   | 定义                                                                       | 例题三                                                               |
-| ---------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| 解（solution）         | 解是满足问题特定条件的答案，可能有一个或多个                               | 根节点到节点 $7$ 的满足约束条件的所有路径                            |
-| 约束条件（constraint） | 约束条件是问题中限制解的可行性的条件，通常用于剪枝                         | 路径中不包含节点 $3$                                                 |
-| 状态（state）          | 状态表示问题在某一时刻的情况，包括已经做出的选择                           | 当前已访问的节点路径，即 `path` 节点列表                             |
-| 尝试（attempt）        | 尝试是根据可用选择来探索解空间的过程，包括做出选择，更新状态，检查是否为解 | 递归访问左（右）子节点，将节点添加进 `path` ，判断节点的值是否为 $7$ |
-| 回退（backtracking）   | 回退指遇到不满足约束条件的状态时，撤销前面做出的选择，回到上一个状态       | 当越过叶节点、结束节点访问、遇到值为 $3$ 的节点时终止搜索，函数返回  |
-| 剪枝（pruning）        | 剪枝是根据问题特性和约束条件避免无意义的搜索路径的方法，可提高搜索效率     | 当遇到值为 $3$ 的节点时，则不再继续搜索                              |
+| Term                      | Definition                                                                                                                   | Example 3                                                                          |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Solution (solution)       | A solution is an answer that satisfies the specific conditions of a problem; there may be one or more solutions             | All paths from root to nodes with value $7$ that satisfy the constraint            |
+| Constraint (constraint)   | A constraint is a condition in the problem that limits the feasibility of solutions, typically used for pruning              | Paths do not contain nodes with value $3$                                          |
+| State (state)             | State represents the situation of a problem at a certain moment, including the choices already made                           | The currently visited node path, i.e., the `path` list of nodes                    |
+| Attempt (attempt)         | An attempt is the process of exploring the solution space according to available choices, including making choices, updating state, and checking if it is a solution | Recursively visit left (right) child nodes, add nodes to `path`, check if node value is $7$ |
+| Backtrack (backtracking)  | Backtracking refers to undoing previous choices and returning to a previous state when encountering a state that does not satisfy constraints | Stop searching when passing over leaf nodes, ending node visits, or encountering nodes with value $3$; function returns |
+| Pruning (pruning)         | Pruning is a method of avoiding meaningless search paths according to problem characteristics and constraints, which can improve search efficiency | When encountering a node with value $3$, do not continue searching                 |
 
 !!! tip
 
-    问题、解、状态等概念是通用的，在分治、回溯、动态规划、贪心等算法中都有涉及。
+    The concepts of problem, solution, state, etc. are universal and are involved in divide-and-conquer, backtracking, dynamic programming, greedy and other algorithms.
 
-## 优点与局限性
+## Advantages and Limitations
 
-回溯算法本质上是一种深度优先搜索算法，它尝试所有可能的解决方案直到找到满足条件的解。这种方法的优点在于能够找到所有可能的解决方案，而且在合理的剪枝操作下，具有很高的效率。
+The backtracking algorithm is essentially a depth-first search algorithm that tries all possible solutions until it finds one that satisfies the conditions. The advantage of this approach is that it can find all possible solutions, and with reasonable pruning operations, it achieves high efficiency.
 
-然而，在处理大规模或者复杂问题时，**回溯算法的运行效率可能难以接受**。
+However, when dealing with large-scale or complex problems, **the running efficiency of the backtracking algorithm may be unacceptable**.
 
-- **时间**：回溯算法通常需要遍历状态空间的所有可能，时间复杂度可以达到指数阶或阶乘阶。
-- **空间**：在递归调用中需要保存当前的状态（例如路径、用于剪枝的辅助变量等），当深度很大时，空间需求可能会变得很大。
+- **Time**: The backtracking algorithm usually needs to traverse all possibilities in the solution space, and the time complexity can reach exponential or factorial order.
+- **Space**: During recursive calls, the current state needs to be saved (such as paths, auxiliary variables used for pruning, etc.), and when the depth is large, the space requirement can become very large.
 
-即便如此，**回溯算法仍然是某些搜索问题和约束满足问题的最佳解决方案**。对于这些问题，由于无法预测哪些选择可生成有效的解，因此我们必须对所有可能的选择进行遍历。在这种情况下，**关键是如何优化效率**，常见的效率优化方法有两种。
+Nevertheless, **the backtracking algorithm is still the best solution for certain search problems and constraint satisfaction problems**. For these problems, since we cannot predict which choices will generate valid solutions, we must traverse all possible choices. In this case, **the key is how to optimize efficiency**. There are two common efficiency optimization methods.
 
-- **剪枝**：避免搜索那些肯定不会产生解的路径，从而节省时间和空间。
-- **启发式搜索**：在搜索过程中引入一些策略或者估计值，从而优先搜索最有可能产生有效解的路径。
+- **Pruning**: Avoid searching paths that are guaranteed not to produce solutions, thereby saving time and space.
+- **Heuristic search**: Introduce certain strategies or estimation values during the search process to prioritize searching paths that are most likely to produce valid solutions.
 
-## 回溯典型例题
+## Typical Backtracking Examples
 
-回溯算法可用于解决许多搜索问题、约束满足问题和组合优化问题。
+The backtracking algorithm can be used to solve many search problems, constraint satisfaction problems, and combinatorial optimization problems.
 
-**搜索问题**：这类问题的目标是找到满足特定条件的解决方案。
+**Search problems**: The goal of these problems is to find solutions that satisfy specific conditions.
 
-- 全排列问题：给定一个集合，求出其所有可能的排列组合。
-- 子集和问题：给定一个集合和一个目标和，找到集合中所有和为目标和的子集。
-- 汉诺塔问题：给定三根柱子和一系列大小不同的圆盘，要求将所有圆盘从一根柱子移动到另一根柱子，每次只能移动一个圆盘，且不能将大圆盘放在小圆盘上。
+- Permutation problem: Given a set, find all possible permutations and combinations.
+- Subset sum problem: Given a set and a target sum, find all subsets in the set whose elements sum to the target.
+- Tower of Hanoi: Given three pegs and a series of disks of different sizes, move all disks from one peg to another, moving only one disk at a time, and never placing a larger disk on a smaller disk.
 
-**约束满足问题**：这类问题的目标是找到满足所有约束条件的解。
+**Constraint satisfaction problems**: The goal of these problems is to find solutions that satisfy all constraints.
 
-- $n$ 皇后：在 $n \times n$ 的棋盘上放置 $n$ 个皇后，使得它们互不攻击。
-- 数独：在 $9 \times 9$ 的网格中填入数字 $1$ ~ $9$ ，使得每行、每列和每个 $3 \times 3$ 子网格中的数字不重复。
-- 图着色问题：给定一个无向图，用最少的颜色给图的每个顶点着色，使得相邻顶点颜色不同。
+- N-Queens: Place $n$ queens on an $n \times n$ chessboard such that they do not attack each other.
+- Sudoku: Fill numbers $1$ to $9$ in a $9 \times 9$ grid such that each row, column, and $3 \times 3$ subgrid contains no repeated digits.
+- Graph coloring: Given an undirected graph, color each vertex with the minimum number of colors such that adjacent vertices have different colors.
 
-**组合优化问题**：这类问题的目标是在一个组合空间中找到满足某些条件的最优解。
+**Combinatorial optimization problems**: The goal of these problems is to find an optimal solution that satisfies certain conditions in a combinatorial space.
 
-- 0-1 背包问题：给定一组物品和一个背包，每个物品有一定的价值和重量，要求在背包容量限制内，选择物品使得总价值最大。
-- 旅行商问题：在一个图中，从一个点出发，访问所有其他点恰好一次后返回起点，求最短路径。
-- 最大团问题：给定一个无向图，找到最大的完全子图，即子图中的任意两个顶点之间都有边相连。
+- 0-1 Knapsack: Given a set of items and a knapsack, each item has a value and weight. Under the knapsack capacity constraint, select items to maximize total value.
+- Traveling Salesman Problem: Starting from a point in a graph, visit all other points exactly once and return to the starting point, finding the shortest path.
+- Maximum Clique: Given an undirected graph, find the largest complete subgraph, i.e., a subgraph where any two vertices are connected by an edge.
 
-请注意，对于许多组合优化问题，回溯不是最优解决方案。
+Note that for many combinatorial optimization problems, backtracking is not the optimal solution.
 
-- 0-1 背包问题通常使用动态规划解决，以达到更高的时间效率。
-- 旅行商是一个著名的 NP-Hard 问题，常用解法有遗传算法和蚁群算法等。
-- 最大团问题是图论中的一个经典问题，可用贪心算法等启发式算法来解决。
+- The 0-1 Knapsack problem is usually solved using dynamic programming to achieve higher time efficiency.
+- The Traveling Salesman Problem is a famous NP-Hard problem; common solutions include genetic algorithms and ant colony algorithms.
+- The Maximum Clique problem is a classical problem in graph theory and can be solved using heuristic algorithms such as greedy algorithms.

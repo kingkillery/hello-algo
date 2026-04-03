@@ -5,11 +5,11 @@
 const std = @import("std");
 const inc = @import("include");
 
-// 方法一：暴力枚举
+// Method 1: Brute force enumeration
 pub fn twoSumBruteForce(nums: []i32, target: i32) ?[2]i32 {
     var size: usize = nums.len;
     var i: usize = 0;
-    // 两层循环，时间复杂度为 O(n^2)
+    // Two nested loops, time complexity is O(n^2)
     while (i < size - 1) : (i += 1) {
         var j = i + 1;
         while (j < size) : (j += 1) {
@@ -21,14 +21,14 @@ pub fn twoSumBruteForce(nums: []i32, target: i32) ?[2]i32 {
     return null;
 }
 
-// 方法二：辅助哈希表
+// Method 2: Auxiliary hash table
 pub fn twoSumHashTable(nums: []i32, target: i32) !?[2]i32 {
     var size: usize = nums.len;
-    // 辅助哈希表，空间复杂度为 O(n)
+    // Auxiliary hash table, space complexity is O(n)
     var dic = std.AutoHashMap(i32, i32).init(std.heap.page_allocator);
     defer dic.deinit();
     var i: usize = 0;
-    // 单层循环，时间复杂度为 O(n)
+    // Single loop, time complexity is O(n)
     while (i < size) : (i += 1) {
         if (dic.contains(target - nums[i])) {
             return [_]i32{dic.get(target - nums[i]).?, @intCast(i)};
@@ -45,13 +45,13 @@ pub fn main() !void {
     var target: i32 = 9;
 
     // ====== Driver Code ======
-    // 方法一
+    // Driver Code
     var res = twoSumBruteForce(&nums, target).?;
-    std.debug.print("方法一 res = ", .{});
+    std.debug.print("Method 1 res = ", .{});
     inc.PrintUtil.printArray(i32, &res); 
-    // 方法二
+    // ======= Test Case =======
     res = (try twoSumHashTable(&nums, target)).?;
-    std.debug.print("\n方法二 res = ", .{});
+    std.debug.print("\nMethod 2 res = ", .{});
     inc.PrintUtil.printArray(i32, &res); 
 
     _ = try std.io.getStdIn().reader().readByte();

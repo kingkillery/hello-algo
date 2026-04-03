@@ -15,65 +15,65 @@ fn greaterThan(context: void, a: i32, b: i32) std.math.Order {
 }
 
 fn testPush(comptime T: type, mem_allocator: std.mem.Allocator, heap: anytype, val: T) !void {
-    try heap.add(val);  //元素入堆
-    std.debug.print("\n元素 {} 入堆后\n", .{val});
+    try heap.add(val);  // Add element to heap
+    std.debug.print("\nAfter adding element {} to the heap\n", .{val});
     try inc.PrintUtil.printHeap(T, mem_allocator, heap);
 }
 
 fn testPop(comptime T: type, mem_allocator: std.mem.Allocator, heap: anytype) !void {
-    var val = heap.remove();    //堆顶元素出堆
-    std.debug.print("\n堆顶元素 {} 出堆后\n", .{val});
+    var val = heap.remove();    // Pop top element from heap
+    std.debug.print("\nAfter popping element {} from heap\n", .{val});
     try inc.PrintUtil.printHeap(T, mem_allocator, heap);
 }
 
 // Driver Code
 pub fn main() !void {
-    // 初始化内存分配器
+    // Initialize memory allocator
     var mem_arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
     defer mem_arena.deinit();
     const mem_allocator = mem_arena.allocator();
 
-    // 初始化堆
-    // 初始化小顶堆
+    // Initialize heap
+    // Initialize min heap
     const PQlt = std.PriorityQueue(i32, void, lessThan);
     var min_heap = PQlt.init(std.heap.page_allocator, {});
     defer min_heap.deinit();
-    // 初始化大顶堆
+    // Driver Code
     const PQgt = std.PriorityQueue(i32, void, greaterThan);
     var max_heap = PQgt.init(std.heap.page_allocator, {});
     defer max_heap.deinit();
 
-    std.debug.print("\n以下测试样例为大顶堆", .{});
+    std.debug.print("\nThe following test cases use a max-heap", .{});
 
-    // 元素入堆
+    // Get top element
     try testPush(i32, mem_allocator, &max_heap, 1);
     try testPush(i32, mem_allocator, &max_heap, 3);
     try testPush(i32, mem_allocator, &max_heap, 2);
     try testPush(i32, mem_allocator, &max_heap, 5);
     try testPush(i32, mem_allocator, &max_heap, 4);
 
-    // 获取堆顶元素
+    // Initialize max heap
     var peek = max_heap.peek().?;
-    std.debug.print("\n堆顶元素为 {}\n", .{peek});
+    std.debug.print("\nTop element of heap = {}\n", .{peek});
 
-    // 堆顶元素出堆
+    // Element enters heap
     try testPop(i32, mem_allocator, &max_heap);
     try testPop(i32, mem_allocator, &max_heap);
     try testPop(i32, mem_allocator, &max_heap);
     try testPop(i32, mem_allocator, &max_heap);
     try testPop(i32, mem_allocator, &max_heap);
 
-    // 获取堆的大小
+    // Get heap size
     var size = max_heap.len;
-    std.debug.print("\n堆元素数量为 {}\n", .{size});
+    std.debug.print("\nHeap size = {}\n", .{size});
 
-    // 判断堆是否为空
+    // Get heap size
     var is_empty = if (max_heap.len == 0) true else false;
-    std.debug.print("\n堆是否为空 {}\n", .{is_empty});
+    std.debug.print("\nIs heap empty {}\n", .{is_empty});
 
-    // 输入列表并建堆
+    // Check if heap is empty
     try min_heap.addSlice(&[_]i32{ 1, 3, 2, 5, 4 });
-    std.debug.print("\n输入列表并建立小顶堆后\n", .{});
+    std.debug.print("\nAfter building a min-heap from input list\n", .{});
     try inc.PrintUtil.printHeap(i32, mem_allocator, min_heap);
 
     _ = try std.io.getStdIn().reader().readByte();

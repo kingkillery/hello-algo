@@ -4,30 +4,30 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* 二分查找：问题 f(i, j) */
+/* Binary search: problem f(i, j) */
 int dfs(List<int> nums, int target, int i, int j) {
-  // 若区间为空，代表无目标元素，则返回 -1
+  // If the interval is empty, it means there is no target element, return -1
   if (i > j) {
     return -1;
   }
-  // 计算中点索引 m
+  // Calculate the midpoint index m
   int m = (i + j) ~/ 2;
   if (nums[m] < target) {
-    // 递归子问题 f(m+1, j)
+    // Recursion subproblem f(m+1, j)
     return dfs(nums, target, m + 1, j);
   } else if (nums[m] > target) {
-    // 递归子问题 f(i, m-1)
+    // Recursion subproblem f(i, m-1)
     return dfs(nums, target, i, m - 1);
   } else {
-    // 找到目标元素，返回其索引
+    // Found the target element, return its index
     return m;
   }
 }
 
-/* 二分查找 */
+/* Binary search */
 int binarySearch(List<int> nums, int target) {
   int n = nums.length;
-  // 求解问题 f(0, n-1)
+  // Solve the problem f(0, n-1)
   return dfs(nums, target, 0, n - 1);
 }
 
@@ -36,7 +36,7 @@ void main() {
   int target = 6;
   List<int> nums = [1, 3, 6, 8, 12, 15, 23, 26, 31, 35];
 
-  // 二分查找（双闭区间）
+  // Binary search (closed interval on both sides)
   int index = binarySearch(nums, target);
-  print("目标元素 6 的索引 = $index");
+  print("Index of target element 6 = $index");
 }

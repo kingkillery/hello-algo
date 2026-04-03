@@ -6,39 +6,39 @@
 
 package chapter_stack_and_queue
 
-/* 基于数组实现的栈 */
+/* Stack based on array implementation */
 class ArrayStack {
-    // 初始化列表（动态数组）
+    // Initialize list (dynamic array)
     private val stack = mutableListOf<Int>()
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     fun size(): Int {
         return stack.size
     }
 
-    /* 判断栈是否为空 */
+    /* Check if the stack is empty */
     fun isEmpty(): Boolean {
         return size() == 0
     }
 
-    /* 入栈 */
+    /* Push */
     fun push(num: Int) {
         stack.add(num)
     }
 
-    /* 出栈 */
+    /* Pop */
     fun pop(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return stack.removeAt(size() - 1)
     }
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     fun peek(): Int {
         if (isEmpty()) throw IndexOutOfBoundsException()
         return stack[size() - 1]
     }
 
-    /* 将 List 转化为 Array 并返回 */
+    /* Convert List to Array and return */
     fun toArray(): Array<Any> {
         return stack.toTypedArray()
     }
@@ -46,30 +46,30 @@ class ArrayStack {
 
 /* Driver Code */
 fun main() {
-    /* 初始化栈 */
+    /* Access top of the stack element */
     val stack = ArrayStack()
 
-    /* 元素入栈 */
+    /* Elements push onto stack */
     stack.push(1)
     stack.push(3)
     stack.push(2)
     stack.push(5)
     stack.push(4)
-    println("栈 stack = ${stack.toArray().contentToString()}")
+    println("Stack stack = ${stack.toArray().contentToString()}")
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     val peek = stack.peek()
-    println("栈顶元素 peek = $peek")
+    println("Top element peek = $peek")
 
-    /* 元素出栈 */
+    /* Element pop from stack */
     val pop = stack.pop()
-    println("出栈元素 pop = $pop，出栈后 stack = ${stack.toArray().contentToString()}")
+    println("Pop element pop = $pop, after pop stack = ${stack.toArray().contentToString()}")
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     val size = stack.size()
-    println("栈的长度 size = $size")
+    println("Stack length size = $size")
 
-    /* 判断是否为空 */
+    /* Check if empty */
     val isEmpty = stack.isEmpty()
-    println("栈是否为空 = $isEmpty")
+    println("Is stack empty = $isEmpty")
 }

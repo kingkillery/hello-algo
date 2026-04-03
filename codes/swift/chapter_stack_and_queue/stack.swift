@@ -8,32 +8,32 @@
 enum Stack {
     /* Driver Code */
     static func main() {
-        /* 初始化栈 */
-        // Swift 没有内置的栈类，可以把 Array 当作栈来使用
+        /* Access top of the stack element */
+        // Swift has no built-in stack class, can use Array as stack
         var stack: [Int] = []
 
-        /* 元素入栈 */
+        /* Elements push onto stack */
         stack.append(1)
         stack.append(3)
         stack.append(2)
         stack.append(5)
         stack.append(4)
-        print("栈 stack = \(stack)")
+        print("Stack stack = \(stack)")
 
-        /* 访问栈顶元素 */
+        /* Return list for printing */
         let peek = stack.last!
-        print("栈顶元素 peek = \(peek)")
+        print("Top element peek = \(peek)")
 
-        /* 元素出栈 */
+        /* Element pop from stack */
         let pop = stack.removeLast()
-        print("出栈元素 pop = \(pop)，出栈后 stack = \(stack)")
+        print("Pop element pop = \(pop), after pop stack = \(stack)")
 
-        /* 获取栈的长度 */
+        /* Get the length of the stack */
         let size = stack.count
-        print("栈的长度 size = \(size)")
+        print("Stack length size = \(size)")
 
-        /* 判断是否为空 */
+        /* Check if empty */
         let isEmpty = stack.isEmpty
-        print("栈是否为空 = \(isEmpty)")
+        print("Is stack empty = \(isEmpty)")
     }
 }

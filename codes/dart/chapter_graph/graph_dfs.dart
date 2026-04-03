@@ -7,30 +7,30 @@
 import '../utils/vertex.dart';
 import 'graph_adjacency_list.dart';
 
-/* 深度优先遍历辅助函数 */
+/* Depth-first traversal helper function */
 void dfs(
   GraphAdjList graph,
   Set<Vertex> visited,
   List<Vertex> res,
   Vertex vet,
 ) {
-  res.add(vet); // 记录访问顶点
-  visited.add(vet); // 标记该顶点已被访问
-  // 遍历该顶点的所有邻接顶点
+  res.add(vet); // Record visited vertex
+  visited.add(vet); // Mark this vertex as visited
+  // Traverse all adjacent vertices of this vertex
   for (Vertex adjVet in graph.adjList[vet]!) {
     if (visited.contains(adjVet)) {
-      continue; // 跳过已被访问的顶点
+      continue; // Skip vertices that have been visited
     }
-    // 递归访问邻接顶点
+    // Recursively visit adjacent vertices
     dfs(graph, visited, res, adjVet);
   }
 }
 
-/* 深度优先遍历 */
+/* Depth-first traversal */
 List<Vertex> graphDFS(GraphAdjList graph, Vertex startVet) {
-  // 顶点遍历序列
+  // Vertex traversal sequence
   List<Vertex> res = [];
-  // 哈希集合，用于记录已被访问过的顶点
+  // Hash set for recording vertices that have been visited
   Set<Vertex> visited = {};
   dfs(graph, visited, res, startVet);
   return res;
@@ -38,7 +38,7 @@ List<Vertex> graphDFS(GraphAdjList graph, Vertex startVet) {
 
 /* Driver Code */
 void main() {
-  /* 初始化无向图 */
+  /* Add edge */
   List<Vertex> v = Vertex.valsToVets([0, 1, 2, 3, 4, 5, 6]);
   List<List<Vertex>> edges = [
     [v[0], v[1]],
@@ -49,11 +49,11 @@ void main() {
     [v[5], v[6]],
   ];
   GraphAdjList graph = GraphAdjList(edges);
-  print("\n初始化后，图为");
+  print("\nAfter initialization, graph is");
   graph.printAdjList();
 
-  /* 深度优先遍历 */
+  /* Depth-first traversal */
   List<Vertex> res = graphDFS(graph, v[0]);
-  print("\n深度优先遍历（DFS）顶点序列为");
+  print("\nDepth-first traversal (DFS) vertex sequence is");
   print(Vertex.vetsToVals(res));
 }

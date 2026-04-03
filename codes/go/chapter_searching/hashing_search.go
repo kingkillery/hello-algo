@@ -6,10 +6,10 @@ package chapter_searching
 
 import . "github.com/krahets/hello-algo/pkg"
 
-/* 哈希查找（数组） */
+/* Hash search (array) */
 func hashingSearchArray(m map[int]int, target int) int {
-	// 哈希表的 key: 目标元素，value: 索引
-	// 若哈希表中无此 key ，返回 -1
+	// Hash table's key: target element, value: index
+	// If this key does not exist in the hash table, return -1
 	if index, ok := m[target]; ok {
 		return index
 	} else {
@@ -17,10 +17,10 @@ func hashingSearchArray(m map[int]int, target int) int {
 	}
 }
 
-/* 哈希查找（链表） */
+/* Hash search (linked list) */
 func hashingSearchLinkedList(m map[int]*ListNode, target int) *ListNode {
-	// 哈希表的 key: 目标节点值，value: 节点对象
-	// 若哈希表中无此 key ，返回 nil
+	// Hash table key: target node value, value: node object
+	// Return nil if key does not exist in hash table
 	if node, ok := m[target]; ok {
 		return node
 	} else {

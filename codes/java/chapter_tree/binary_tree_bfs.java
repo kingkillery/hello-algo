@@ -10,33 +10,33 @@ import utils.*;
 import java.util.*;
 
 public class binary_tree_bfs {
-    /* 层序遍历 */
+    /* Level-order traversal */
     static List<Integer> levelOrder(TreeNode root) {
-        // 初始化队列，加入根节点
+        // Initialize queue, add root node
         Queue<TreeNode> queue = new LinkedList<>();
         queue.add(root);
-        // 初始化一个列表，用于保存遍历序列
+        // Initialize a list to save the traversal sequence
         List<Integer> list = new ArrayList<>();
         while (!queue.isEmpty()) {
-            TreeNode node = queue.poll(); // 队列出队
-            list.add(node.val);           // 保存节点值
+            TreeNode node = queue.poll(); // Dequeue
+            list.add(node.val);           // Save node value
             if (node.left != null)
-                queue.offer(node.left);   // 左子节点入队
+                queue.offer(node.left);   // Left child node enqueue
             if (node.right != null)
-                queue.offer(node.right);  // 右子节点入队
+                queue.offer(node.right);  // Right child node enqueue
         }
         return list;
     }
 
     public static void main(String[] args) {
-        /* 初始化二叉树 */
-        // 这里借助了一个从数组直接生成二叉树的函数
+        /* Initialize binary tree */
+        // Here we use a function to generate a binary tree directly from an array
         TreeNode root = TreeNode.listToTree(Arrays.asList(1, 2, 3, 4, 5, 6, 7));
-        System.out.println("\n初始化二叉树\n");
+        System.out.println("\nInitialize binary tree\n");
         PrintUtil.printTree(root);
 
-        /* 层序遍历 */
+        /* Level-order traversal */
         List<Integer> list = levelOrder(root);
-        System.out.println("\n层序遍历的节点打印序列 = " + list);
+        System.out.println("\nLevel-order traversal node print sequence = " + list);
     }
 }

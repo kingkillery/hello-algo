@@ -1,3 +1,3 @@
-# 附录
+# Appendix
 
-![附录](../assets/covers/chapter_appendix.jpg)
+![Appendix](../assets/covers/chapter_appendix.jpg)

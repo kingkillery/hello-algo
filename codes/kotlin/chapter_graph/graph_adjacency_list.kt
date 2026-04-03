@@ -8,14 +8,14 @@ package chapter_graph
 
 import utils.Vertex
 
-/* 基于邻接表实现的无向图类 */
+/* Undirected graph class based on adjacency list */
 class GraphAdjList(edges: Array<Array<Vertex?>>) {
-    // 邻接表，key：顶点，value：该顶点的所有邻接顶点
+    // Adjacency list, key: vertex, value: all adjacent vertices of that vertex
     val adjList = HashMap<Vertex, MutableList<Vertex>>()
 
-    /* 构造方法 */
+    /* Constructor */
     init {
-        // 添加所有顶点和边
+        // Add all vertices and edges
         for (edge in edges) {
             addVertex(edge[0]!!)
             addVertex(edge[1]!!)
@@ -23,52 +23,52 @@ class GraphAdjList(edges: Array<Array<Vertex?>>) {
         }
     }
 
-    /* 获取顶点数量 */
+    /* Get the number of vertices */
     fun size(): Int {
         return adjList.size
     }
 
-    /* 添加边 */
+    /* Add edge */
     fun addEdge(vet1: Vertex, vet2: Vertex) {
         if (!adjList.containsKey(vet1) || !adjList.containsKey(vet2) || vet1 == vet2)
             throw IllegalArgumentException()
-        // 添加边 vet1 - vet2
+        // Add edge vet1 - vet2
         adjList[vet1]?.add(vet2)
         adjList[vet2]?.add(vet1)
     }
 
-    /* 删除边 */
+    /* Remove edge */
     fun removeEdge(vet1: Vertex, vet2: Vertex) {
         if (!adjList.containsKey(vet1) || !adjList.containsKey(vet2) || vet1 == vet2)
             throw IllegalArgumentException()
-        // 删除边 vet1 - vet2
+        // Remove edge vet1 - vet2
         adjList[vet1]?.remove(vet2)
         adjList[vet2]?.remove(vet1)
     }
 
-    /* 添加顶点 */
+    /* Add vertex */
     fun addVertex(vet: Vertex) {
         if (adjList.containsKey(vet))
             return
-        // 在邻接表中添加一个新链表
+        // Add a new linked list in the adjacency list
         adjList[vet] = mutableListOf()
     }
 
-    /* 删除顶点 */
+    /* Remove vertex */
     fun removeVertex(vet: Vertex) {
         if (!adjList.containsKey(vet))
             throw IllegalArgumentException()
-        // 在邻接表中删除顶点 vet 对应的链表
+        // Remove the linked list corresponding to vertex vet in the adjacency list
         adjList.remove(vet)
-        // 遍历其他顶点的链表，删除所有包含 vet 的边
+        // Traverse the linked lists of other vertices and remove all edges containing vet
         for (list in adjList.values) {
             list.remove(vet)
         }
     }
 
-    /* 打印邻接表 */
+    /* Print adjacency list */
     fun print() {
-        println("邻接表 =")
+        println("Adjacency list =")
         for (pair in adjList.entries) {
             val tmp = mutableListOf<Int>()
             for (vertex in pair.value) {
@@ -81,7 +81,7 @@ class GraphAdjList(edges: Array<Array<Vertex?>>) {
 
 /* Driver Code */
 fun main() {
-    /* 初始化无向图 */
+    /* Add edge */
     val v = Vertex.valsToVets(intArrayOf(1, 3, 2, 5, 4))
     val edges = arrayOf(
         arrayOf(v[0], v[1]),
@@ -92,30 +92,30 @@ fun main() {
         arrayOf(v[3], v[4])
     )
     val graph = GraphAdjList(edges)
-    println("\n初始化后，图为")
+    println("\nAfter initialization, graph is")
     graph.print()
 
-    /* 添加边 */
-    // 顶点 1, 2 即 v[0], v[2]
+    /* Add edge */
+    // Vertices 1, 3 are v[0], v[1]
     graph.addEdge(v[0]!!, v[2]!!)
-    println("\n添加边 1-2 后，图为")
+    println("\nAfter adding edge 1-2, graph is")
     graph.print()
 
-    /* 删除边 */
-    // 顶点 1, 3 即 v[0], v[1]
+    /* Remove edge */
+    // Vertex 3 is v[1]
     graph.removeEdge(v[0]!!, v[1]!!)
-    println("\n删除边 1-3 后，图为")
+    println("\nAfter removing edge 1-3, graph is")
     graph.print()
 
-    /* 添加顶点 */
+    /* Add vertex */
     val v5 = Vertex(6)
     graph.addVertex(v5)
-    println("\n添加顶点 6 后，图为")
+    println("\nAfter adding vertex 6, graph is")
     graph.print()
 
-    /* 删除顶点 */
-    // 顶点 3 即 v[1]
+    /* Remove vertex */
+    // Vertex 3 is v[1]
     graph.removeVertex(v[1]!!)
-    println("\n删除顶点 3 后，图为")
+    println("\nAfter removing vertex 3, graph is")
     graph.print()
 }

@@ -7,7 +7,7 @@
 import '../utils/print_util.dart';
 import '../utils/tree_node.dart';
 
-/* 前序遍历：例题三 */
+/* Preorder traversal: Example 3 */
 void preOrder(
   TreeNode? root,
   List<TreeNode> path,
@@ -17,30 +17,30 @@ void preOrder(
     return;
   }
 
-  // 尝试
+  // Attempt
   path.add(root);
   if (root.val == 7) {
-    // 记录解
+    // Record solution
     res.add(List.from(path));
   }
   preOrder(root.left, path, res);
   preOrder(root.right, path, res);
-  // 回退
+  // Backtrack
   path.removeLast();
 }
 
 /* Driver Code */
 void main() {
   TreeNode? root = listToTree([1, 7, 3, 4, 5, 6, 7]);
-  print("\n初始化二叉树");
+  print("\nInitialize binary tree");
   printTree(root);
 
-  // 前序遍历
+  // Preorder traversal
   List<TreeNode> path = [];
   List<List<TreeNode>> res = [];
   preOrder(root, path, res);
 
-  print("\n输出所有根节点到节点 7 的路径");
+  print("\nOutput all paths from root node to node 7");
   for (List<TreeNode> vals in res) {
     print(List.generate(vals.length, (i) => vals[i].val));
   }

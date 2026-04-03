@@ -6,12 +6,12 @@
 
 package utils
 
-/* 链表节点 */
+/* Linked list node */
 class ListNode(var _val: Int) {
     var next: ListNode? = null
 
     companion object {
-        /* 将列表反序列化为链表 */
+        /* Deserialize a list into a linked list */
         fun arrToLinkedList(arr: IntArray): ListNode? {
             val dum = ListNode(0)
             var head = dum

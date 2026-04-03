@@ -8,31 +8,31 @@ import 'dart:collection';
 import '../utils/print_util.dart';
 import '../utils/tree_node.dart';
 
-/* 层序遍历 */
+/* Level-order traversal */
 List<int> levelOrder(TreeNode? root) {
-  // 初始化队列，加入根节点
+  // Initialize queue, add root node
   Queue<TreeNode?> queue = Queue();
   queue.add(root);
-  // 初始化一个列表，用于保存遍历序列
+  // Initialize a list to save the traversal sequence
   List<int> res = [];
   while (queue.isNotEmpty) {
-    TreeNode? node = queue.removeFirst(); // 队列出队
-    res.add(node!.val); // 保存节点值
-    if (node.left != null) queue.add(node.left); // 左子节点入队
-    if (node.right != null) queue.add(node.right); // 右子节点入队
+    TreeNode? node = queue.removeFirst(); // Dequeue
+    res.add(node!.val); // Save node value
+    if (node.left != null) queue.add(node.left); // Left child node enqueue
+    if (node.right != null) queue.add(node.right); // Right child node enqueue
   }
   return res;
 }
 
 /* Driver Code */
 void main() {
-  /* 初始化二叉树 */
-  // 这里借助了一个从数组直接生成二叉树的函数
+  /* Initialize binary tree */
+  // Here we use a function to generate a binary tree directly from an array
   TreeNode? root = listToTree([1, 2, 3, 4, 5, 6, 7]);
-  print("\n初始化二叉树\n");
+  print("\nInitialize binary tree\n");
   printTree(root);
 
-  // 层序遍历
+  // Level-order traversal
   List<int> res = levelOrder(root);
-  print("\n层序遍历的节点打印序列 = $res");
+  print("\nLevel-order traversal node print sequence = $res");
 }

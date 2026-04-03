@@ -7,34 +7,34 @@
 const { arrToTree } = require('../modules/TreeNode');
 const { printTree } = require('../modules/PrintUtil');
 
-/* 前序遍历：例题二 */
+/* Preorder traversal: Example 2 */
 function preOrder(root, path, res) {
     if (root === null) {
         return;
     }
-    // 尝试
+    // Attempt
     path.push(root);
     if (root.val === 7) {
-        // 记录解
+        // Record solution
         res.push([...path]);
     }
     preOrder(root.left, path, res);
     preOrder(root.right, path, res);
-    // 回退
+    // Backtrack
     path.pop();
 }
 
 // Driver Code
 const root = arrToTree([1, 7, 3, 4, 5, 6, 7]);
-console.log('\n初始化二叉树');
+console.log('\nInitialize binary tree');
 printTree(root);
 
-// 前序遍历
+// Preorder traversal
 const path = [];
 const res = [];
 preOrder(root, path, res);
 
-console.log('\n输出所有根节点到节点 7 的路径');
+console.log('\nOutput all paths from root node to node 7');
 res.forEach((path) => {
     console.log(path.map((node) => node.val));
 });

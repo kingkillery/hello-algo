@@ -4,7 +4,7 @@
  * Author: Jefferson (JeffersonHuang77@gmail.com)
  */
 
-/* 链表节点 */
+/* Linked list node */
 class ListNode {
   int val;
   ListNode? next;
@@ -12,7 +12,7 @@ class ListNode {
   ListNode(this.val, [this.next]);
 }
 
-/* 将列表反序列化为链表 */
+/* Deserialize a list into a linked list */
 ListNode? listToLinkedList(List<int> list) {
   ListNode dum = ListNode(0);
   ListNode? head = dum;

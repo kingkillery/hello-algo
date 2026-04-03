@@ -11,7 +11,7 @@ import (
 
 func TestMaxProductCutting(t *testing.T) {
 	n := 58
-	// 贪心算法
+	// Greedy algorithm
 	res := maxProductCutting(n)
-	fmt.Println("最大切分乘积为", res)
+	fmt.Println("Maximum cutting product is", res)
 }

@@ -1,9 +1,9 @@
-# 排序
+# Sorting
 
-![排序](../assets/covers/chapter_sorting.jpg)
+![Sorting](../assets/covers/chapter_sorting.jpg)
 
 !!! abstract
 
-    排序犹如一把将混乱变为秩序的魔法钥匙，使我们能以更高效的方式理解与处理数据。
+    Sorting is like a magic key that transforms chaos into order, enabling us to understand and process data more efficiently.
 
-    无论是简单的升序，还是复杂的分类排列，排序都向我们展示了数据的和谐美感。
+    Whether it's simple ascending order or complex categorized arrangements, sorting demonstrates the harmonious beauty of data.

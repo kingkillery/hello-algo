@@ -4,56 +4,56 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 初始化列表 */
+/* Initialize list */
 const nums: number[] = [1, 3, 2, 5, 4];
-console.log(`列表 nums = ${nums}`);
+console.log(`List nums = ${nums}`);
 
-/* 访问元素 */
+/* Update element */
 const num: number = nums[1];
-console.log(`访问索引 1 处的元素，得到 num = ${num}`);
+console.log(`Access element at index 1, get num = ${num}`);
 
-/* 更新元素 */
+/* Add elements at the end */
 nums[1] = 0;
-console.log(`将索引 1 处的元素更新为 0 ，得到 nums = ${nums}`);
+console.log(`Update element at index 1 to 0, get nums = ${nums}`);
 
-/* 清空列表 */
+/* Remove element */
 nums.length = 0;
-console.log(`清空列表后 nums = ${nums}`);
+console.log(`After clearing list, nums = ${nums}`);
 
-/* 在尾部添加元素 */
+/* Direct traversal of list elements */
 nums.push(1);
 nums.push(3);
 nums.push(2);
 nums.push(5);
 nums.push(4);
-console.log(`添加元素后 nums = ${nums}`);
+console.log(`After adding elements, nums = ${nums}`);
 
-/* 在中间插入元素 */
+/* Sort list */
 nums.splice(3, 0, 6);
-console.log(`在索引 3 处插入数字 6 ，得到 nums = ${nums}`);
+console.log(`Insert number 6 at index 3, get nums = ${nums}`);
 
-/* 删除元素 */
+/* Remove element */
 nums.splice(3, 1);
-console.log(`删除索引 3 处的元素，得到 nums = ${nums}`);
+console.log(`Delete element at index 3, get nums = ${nums}`);
 
-/* 通过索引遍历列表 */
+/* Traverse list by index */
 let count = 0;
 for (let i = 0; i < nums.length; i++) {
     count += nums[i];
 }
-/* 直接遍历列表元素 */
+/* Directly traverse list elements */
 count = 0;
 for (const x of nums) {
     count += x;
 }
 
-/* 拼接两个列表 */
+/* Concatenate two lists */
 const nums1: number[] = [6, 8, 7, 10, 9];
 nums.push(...nums1);
-console.log(`将列表 nums1 拼接到 nums 之后，得到 nums = ${nums}`);
+console.log(`After concatenating list nums1 to nums, get nums = ${nums}`);
 
-/* 排序列表 */
+/* Sort list */
 nums.sort((a, b) => a - b);
-console.log(`排序列表后 nums = ${nums}`);
+console.log(`After sorting list, nums = ${nums}`);
 
 export {};

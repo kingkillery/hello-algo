@@ -6,24 +6,24 @@
 
 #include "../utils/common.hpp"
 
-/* 爬楼梯最小代价：动态规划 */
+/* Minimum cost climbing stairs: Dynamic programming */
 int minCostClimbingStairsDP(vector<int> &cost) {
     int n = cost.size() - 1;
     if (n == 1 || n == 2)
         return cost[n];
-    // 初始化 dp 表，用于存储子问题的解
+    // Initialize dp table, used to store solutions to subproblems
     vector<int> dp(n + 1);
-    // 初始状态：预设最小子问题的解
+    // Initial state: preset the solution to the smallest subproblem
     dp[1] = cost[1];
     dp[2] = cost[2];
-    // 状态转移：从较小子问题逐步求解较大子问题
+    // State transition: gradually solve larger subproblems from smaller ones
     for (int i = 3; i <= n; i++) {
         dp[i] = min(dp[i - 1], dp[i - 2]) + cost[i];
     }
     return dp[n];
 }
 
-/* 爬楼梯最小代价：空间优化后的动态规划 */
+/* Minimum cost climbing stairs: Space-optimized dynamic programming */
 int minCostClimbingStairsDPComp(vector<int> &cost) {
     int n = cost.size() - 1;
     if (n == 1 || n == 2)
@@ -40,14 +40,14 @@ int minCostClimbingStairsDPComp(vector<int> &cost) {
 /* Driver Code */
 int main() {
     vector<int> cost = {0, 1, 10, 1, 1, 1, 10, 1, 1, 10, 1};
-    cout << "输入楼梯的代价列表为 ";
+    cout << "Input stair cost list is ";
     printVector(cost);
 
     int res = minCostClimbingStairsDP(cost);
-    cout << "爬完楼梯的最低代价为 " << res << endl;
+    cout << "Minimum cost to climb stairs is " << res << endl;
 
     res = minCostClimbingStairsDPComp(cost);
-    cout << "爬完楼梯的最低代价为 " << res << endl;
+    cout << "Minimum cost to climb stairs is " << res << endl;
 
     return 0;
 }

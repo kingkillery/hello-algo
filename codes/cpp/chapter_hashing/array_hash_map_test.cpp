@@ -8,42 +8,42 @@
 
 /* Driver Code */
 int main() {
-    /* 初始化哈希表 */
+    /* Initialize hash table */
     ArrayHashMap map = ArrayHashMap();
 
-    /* 添加操作 */
-    // 在哈希表中添加键值对 (key, value)
-    map.put(12836, "小哈");
-    map.put(15937, "小啰");
-    map.put(16750, "小算");
-    map.put(13276, "小法");
-    map.put(10583, "小鸭");
-    cout << "\n添加完成后，哈希表为\nKey -> Value" << endl;
+    /* Add operation */
+    // Add key-value pair (key, value) to the hash table
+    map.put(12836, "Xiao Ha");
+    map.put(15937, "Xiao Luo");
+    map.put(16750, "Xiao Suan");
+    map.put(13276, "Xiao Fa");
+    map.put(10583, "Xiao Ya");
+    cout << "\nAfter adding is complete, hash table is\nKey -> Value" << endl;
     map.print();
 
-    /* 查询操作 */
-    // 向哈希表中输入键 key ，得到值 value
+    /* Query operation */
+    // Input key into hash table to get value
     string name = map.get(15937);
-    cout << "\n输入学号 15937 ，查询到姓名 " << name << endl;
+    cout << "\nInput student ID 15937, query name " << name << endl;
 
-    /* 删除操作 */
-    // 在哈希表中删除键值对 (key, value)
+    /* Remove operation */
+    // Remove key-value pair (key, value) from hash table
     map.remove(10583);
-    cout << "\n删除 10583 后，哈希表为\nKey -> Value" << endl;
+    cout << "\nAfter removing 10583, hash table is\nKey -> Value" << endl;
     map.print();
 
-    /* 遍历哈希表 */
-    cout << "\n遍历键值对 Key->Value" << endl;
+    /* Traverse hash table */
+    cout << "\nTraverse key-value pairs Key->Value" << endl;
     for (auto kv : map.pairSet()) {
         cout << kv->key << " -> " << kv->val << endl;
     }
 
-    cout << "\n单独遍历键 Key" << endl;
+    cout << "\nTraverse keys only Key" << endl;
     for (auto key : map.keySet()) {
         cout << key << endl;
     }
 
-    cout << "\n单独遍历值 Value" << endl;
+    cout << "\nTraverse values only Value" << endl;
     for (auto val : map.valueSet()) {
         cout << val << endl;
     }

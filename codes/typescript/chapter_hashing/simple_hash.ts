@@ -4,7 +4,7 @@
  * Author: yuan0221 (yl1452491917@gmail.com)
  */
 
-/* 加法哈希 */
+/* Additive hash */
 function addHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -14,7 +14,7 @@ function addHash(key: string): number {
     return hash;
 }
 
-/* 乘法哈希 */
+/* Multiplicative hash */
 function mulHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -24,7 +24,7 @@ function mulHash(key: string): number {
     return hash;
 }
 
-/* 异或哈希 */
+/* XOR hash */
 function xorHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -34,7 +34,7 @@ function xorHash(key: string): number {
     return hash % MODULUS;
 }
 
-/* 旋转哈希 */
+/* Rotational hash */
 function rotHash(key: string): number {
     let hash = 0;
     const MODULUS = 1000000007;
@@ -45,16 +45,16 @@ function rotHash(key: string): number {
 }
 
 /* Driver Code */
-const key = 'Hello 算法';
+const key = 'Hello Algo';
 
 let hash = addHash(key);
-console.log('加法哈希值为 ' + hash);
+console.log('Additive hash value is ' + hash);
 
 hash = mulHash(key);
-console.log('乘法哈希值为 ' + hash);
+console.log('Multiplicative hash value is ' + hash);
 
 hash = xorHash(key);
-console.log('异或哈希值为 ' + hash);
+console.log('XOR hash value is ' + hash);
 
 hash = rotHash(key);
-console.log('旋转哈希值为 ' + hash);
+console.log('Rotational hash value is ' + hash);

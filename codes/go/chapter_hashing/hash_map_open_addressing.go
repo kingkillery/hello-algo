@@ -8,17 +8,17 @@ import (
 	"fmt"
 )
 
-/* 开放寻址哈希表 */
+/* Hash table with open addressing */
 type hashMapOpenAddressing struct {
-	size        int     // 键值对数量
-	capacity    int     // 哈希表容量
-	loadThres   float64 // 触发扩容的负载因子阈值
-	extendRatio int     // 扩容倍数
-	buckets     []*pair // 桶数组
-	TOMBSTONE   *pair   // 删除标记
+	size        int     // Number of key-value pairs
+	capacity    int     // Hash table capacity
+	loadThres   float64 // Load factor threshold for triggering expansion
+	extendRatio int     // Expansion multiplier
+	buckets     []*pair // Bucket array
+	TOMBSTONE   *pair   // Removal marker
 }
 
-/* 构造方法 */
+/* Constructor */
 func newHashMapOpenAddressing() *hashMapOpenAddressing {
 	return &hashMapOpenAddressing{
 		size:        0,
@@ -30,81 +30,81 @@ func newHashMapOpenAddressing() *hashMapOpenAddressing {
 	}
 }
 
-/* 哈希函数 */
+/* Hash function */
 func (h *hashMapOpenAddressing) hashFunc(key int) int {
-	return key % h.capacity // 根据键计算哈希值
+	return key % h.capacity // Calculate hash value based on key
 }
 
-/* 负载因子 */
+/* Load factor */
 func (h *hashMapOpenAddressing) loadFactor() float64 {
-	return float64(h.size) / float64(h.capacity) // 计算当前负载因子
+	return float64(h.size) / float64(h.capacity) // Calculate current load factor
 }
 
-/* 搜索 key 对应的桶索引 */
+/* Search for bucket index corresponding to key */
 func (h *hashMapOpenAddressing) findBucket(key int) int {
-	index := h.hashFunc(key) // 获取初始索引
-	firstTombstone := -1     // 记录遇到的第一个TOMBSTONE的位置
+	index := h.hashFunc(key) // Get initial index
+	firstTombstone := -1     // Record position of first TOMBSTONE encountered
 	for h.buckets[index] != nil {
 		if h.buckets[index].key == key {
 			if firstTombstone != -1 {
-				// 若之前遇到了删除标记，则将键值对移动至该索引处
+				// If a removal marker was encountered before, move the key-value pair to that index
 				h.buckets[firstTombstone] = h.buckets[index]
 				h.buckets[index] = h.TOMBSTONE
-				return firstTombstone // 返回移动后的桶索引
+				return firstTombstone // Return the moved bucket index
 			}
-			return index // 返回找到的索引
+			return index // Return found index
 		}
 		if firstTombstone == -1 && h.buckets[index] == h.TOMBSTONE {
-			firstTombstone = index // 记录遇到的首个删除标记的位置
+			firstTombstone = index // Record position of first deletion marker encountered
 		}
-		index = (index + 1) % h.capacity // 线性探测，越过尾部则返回头部
+		index = (index + 1) % h.capacity // Linear probing, wrap around to head if past tail
 	}
-	// 若 key 不存在，则返回添加点的索引
+	// If key does not exist, return the index for insertion
 	if firstTombstone != -1 {
 		return firstTombstone
 	}
 	return index
 }
 
-/* 查询操作 */
+/* Query operation */
 func (h *hashMapOpenAddressing) get(key int) string {
-	index := h.findBucket(key) // 搜索 key 对应的桶索引
+	index := h.findBucket(key) // Search for bucket index corresponding to key
 	if h.buckets[index] != nil && h.buckets[index] != h.TOMBSTONE {
-		return h.buckets[index].val // 若找到键值对，则返回对应 val
+		return h.buckets[index].val // If key-value pair is found, return corresponding val
 	}
-	return "" // 若键值对不存在，则返回 ""
+	return "" // Return "" if key-value pair does not exist
 }
 
-/* 添加操作 */
+/* Add operation */
 func (h *hashMapOpenAddressing) put(key int, val string) {
 	if h.loadFactor() > h.loadThres {
-		h.extend() // 当负载因子超过阈值时，执行扩容
+		h.extend() // When load factor exceeds threshold, perform expansion
 	}
-	index := h.findBucket(key) // 搜索 key 对应的桶索引
+	index := h.findBucket(key) // Search for bucket index corresponding to key
 	if h.buckets[index] == nil || h.buckets[index] == h.TOMBSTONE {
-		h.buckets[index] = &pair{key, val} // 若键值对不存在，则添加该键值对
+		h.buckets[index] = &pair{key, val} // If key-value pair does not exist, add the key-value pair
 		h.size++
 	} else {
-		h.buckets[index].val = val // 若找到键值对，则覆盖 val
+		h.buckets[index].val = val // If key-value pair found, overwrite val
 	}
 }
 
-/* 删除操作 */
+/* Remove operation */
 func (h *hashMapOpenAddressing) remove(key int) {
-	index := h.findBucket(key) // 搜索 key 对应的桶索引
+	index := h.findBucket(key) // Search for bucket index corresponding to key
 	if h.buckets[index] != nil && h.buckets[index] != h.TOMBSTONE {
-		h.buckets[index] = h.TOMBSTONE // 若找到键值对，则用删除标记覆盖它
+		h.buckets[index] = h.TOMBSTONE // If key-value pair is found, overwrite it with removal marker
 		h.size--
 	}
 }
 
-/* 扩容哈希表 */
+/* Expand hash table */
 func (h *hashMapOpenAddressing) extend() {
-	oldBuckets := h.buckets               // 暂存原哈希表
-	h.capacity *= h.extendRatio           // 更新容量
-	h.buckets = make([]*pair, h.capacity) // 初始化扩容后的新哈希表
-	h.size = 0                            // 重置大小
-	// 将键值对从原哈希表搬运至新哈希表
+	oldBuckets := h.buckets               // Temporarily store the original hash table
+	h.capacity *= h.extendRatio           // Update capacity
+	h.buckets = make([]*pair, h.capacity) // Initialize expanded new hash table
+	h.size = 0                            // Reset size
+	// Move key-value pairs from original hash table to new hash table
 	for _, pair := range oldBuckets {
 		if pair != nil && pair != h.TOMBSTONE {
 			h.put(pair.key, pair.val)
@@ -112,7 +112,7 @@ func (h *hashMapOpenAddressing) extend() {
 	}
 }
 
-/* 打印哈希表 */
+/* Print hash table */
 func (h *hashMapOpenAddressing) print() {
 	for _, pair := range h.buckets {
 		if pair == nil {

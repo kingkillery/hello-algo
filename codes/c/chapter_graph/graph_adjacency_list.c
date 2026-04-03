@@ -6,22 +6,22 @@
 
 #include "../utils/common.h"
 
-// 假设节点最大数量为 100
+// Assume max node count is 100
 #define MAX_SIZE 100
 
-/* 节点结构体 */
+/* Node structure */
 typedef struct AdjListNode {
-    Vertex *vertex;           // 顶点
-    struct AdjListNode *next; // 后继节点
+    Vertex *vertex;           // Vertex
+    struct AdjListNode *next; // Successor node
 } AdjListNode;
 
-/* 基于邻接表实现的无向图类 */
+/* Undirected graph class based on adjacency list */
 typedef struct {
-    AdjListNode *heads[MAX_SIZE]; // 节点数组
-    int size;                     // 节点数量
+    AdjListNode *heads[MAX_SIZE]; // Node array
+    int size;                     // Node count
 } GraphAdjList;
 
-/* 构造函数 */
+/* Constructor */
 GraphAdjList *newGraphAdjList() {
     GraphAdjList *graph = (GraphAdjList *)malloc(sizeof(GraphAdjList));
     if (!graph) {
@@ -34,7 +34,7 @@ GraphAdjList *newGraphAdjList() {
     return graph;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delGraphAdjList(GraphAdjList *graph) {
     for (int i = 0; i < graph->size; i++) {
         AdjListNode *cur = graph->heads[i];
@@ -51,7 +51,7 @@ void delGraphAdjList(GraphAdjList *graph) {
     free(graph);
 }
 
-/* 查找顶点对应的节点 */
+/* Find node corresponding to vertex */
 AdjListNode *findNode(GraphAdjList *graph, Vertex *vet) {
     for (int i = 0; i < graph->size; i++) {
         if (graph->heads[i]->vertex == vet) {
@@ -61,74 +61,74 @@ AdjListNode *findNode(GraphAdjList *graph, Vertex *vet) {
     return NULL;
 }
 
-/* 添加边辅助函数 */
+/* Add edge helper function */
 void addEdgeHelper(AdjListNode *head, Vertex *vet) {
     AdjListNode *node = (AdjListNode *)malloc(sizeof(AdjListNode));
     node->vertex = vet;
-    // 头插法
+    // Head insertion
     node->next = head->next;
     head->next = node;
 }
 
-/* 添加边 */
+/* Add edge */
 void addEdge(GraphAdjList *graph, Vertex *vet1, Vertex *vet2) {
     AdjListNode *head1 = findNode(graph, vet1);
     AdjListNode *head2 = findNode(graph, vet2);
     assert(head1 != NULL && head2 != NULL && head1 != head2);
-    // 添加边 vet1 - vet2
+    // Add edge vet1 - vet2
     addEdgeHelper(head1, vet2);
     addEdgeHelper(head2, vet1);
 }
 
-/* 删除边辅助函数 */
+/* Remove edge helper function */
 void removeEdgeHelper(AdjListNode *head, Vertex *vet) {
     AdjListNode *pre = head;
     AdjListNode *cur = head->next;
-    // 在链表中搜索 vet 对应节点
+    // Search for node corresponding to vet in list
     while (cur != NULL && cur->vertex != vet) {
         pre = cur;
         cur = cur->next;
     }
     if (cur == NULL)
         return;
-    // 将 vet 对应节点从链表中删除
+    // Remove node corresponding to vet from list
     pre->next = cur->next;
-    // 释放内存
+    // Free memory
     free(cur);
 }
 
-/* 删除边 */
+/* Remove edge */
 void removeEdge(GraphAdjList *graph, Vertex *vet1, Vertex *vet2) {
     AdjListNode *head1 = findNode(graph, vet1);
     AdjListNode *head2 = findNode(graph, vet2);
     assert(head1 != NULL && head2 != NULL);
-    // 删除边 vet1 - vet2
+    // Remove edge vet1 - vet2
     removeEdgeHelper(head1, head2->vertex);
     removeEdgeHelper(head2, head1->vertex);
 }
 
-/* 添加顶点 */
+/* Add vertex */
 void addVertex(GraphAdjList *graph, Vertex *vet) {
     assert(graph != NULL && graph->size < MAX_SIZE);
     AdjListNode *head = (AdjListNode *)malloc(sizeof(AdjListNode));
     head->vertex = vet;
     head->next = NULL;
-    // 在邻接表中添加一个新链表
+    // Add a new linked list in the adjacency list
     graph->heads[graph->size++] = head;
 }
 
-/* 删除顶点 */
+/* Remove vertex */
 void removeVertex(GraphAdjList *graph, Vertex *vet) {
     AdjListNode *node = findNode(graph, vet);
     assert(node != NULL);
-    // 在邻接表中删除顶点 vet 对应的链表
+    // Remove the linked list corresponding to vertex vet in the adjacency list
     AdjListNode *cur = node, *pre = NULL;
     while (cur) {
         pre = cur;
         cur = cur->next;
         free(pre);
     }
-    // 遍历其他顶点的链表，删除所有包含 vet 的边
+    // Traverse the linked lists of other vertices and remove all edges containing vet
     for (int i = 0; i < graph->size; i++) {
         cur = graph->heads[i];
         pre = NULL;
@@ -142,7 +142,7 @@ void removeVertex(GraphAdjList *graph, Vertex *vet) {
             }
         }
     }
-    // 将该顶点之后的顶点向前移动，以填补空缺
+    // Move vertices after this vertex forward to fill gap
     int i;
     for (i = 0; i < graph->size; i++) {
         if (graph->heads[i] == node)
@@ -155,9 +155,9 @@ void removeVertex(GraphAdjList *graph, Vertex *vet) {
     free(vet);
 }
 
-/* 打印邻接表 */
+/* Print adjacency list */
 void printGraph(const GraphAdjList *graph) {
-    printf("邻接表 =\n");
+    printf("Adjacency list =\n");
     for (int i = 0; i < graph->size; ++i) {
         AdjListNode *node = graph->heads[i];
         printf("%d: [", node->vertex->val);

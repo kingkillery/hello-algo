@@ -4,46 +4,46 @@
  * Author: JoseHung (szhong@link.cuhk.edu.hk)
  */
 
-/* 二分查找（双闭区间） */
+/* Binary search (closed interval on both sides) */
 function binarySearch(nums, target) {
-    // 初始化双闭区间 [0, n-1] ，即 i, j 分别指向数组首元素、尾元素
+    // Initialize closed interval [0, n-1], i.e., i, j point to the first and last elements of the array
     let i = 0,
         j = nums.length - 1;
-    // 循环，当搜索区间为空时跳出（当 i > j 时为空）
+    // Loop, exit when the search interval is empty (empty when i > j)
     while (i <= j) {
-        // 计算中点索引 m ，使用 parseInt() 向下取整
+        // Calculate midpoint index m, use parseInt() to round down
         const m = parseInt(i + (j - i) / 2);
         if (nums[m] < target)
-            // 此情况说明 target 在区间 [m+1, j] 中
+            // This means target is in the interval [m+1, j]
             i = m + 1;
         else if (nums[m] > target)
-            // 此情况说明 target 在区间 [i, m-1] 中
+            // This means target is in the interval [i, m-1]
             j = m - 1;
-        else return m; // 找到目标元素，返回其索引
+        else return m; // Found the target element, return its index
     }
-    // 未找到目标元素，返回 -1
+    // Target element not found, return -1
     return -1;
 }
 
-/* 二分查找（左闭右开区间） */
+/* Binary search (left-closed right-open interval) */
 function binarySearchLCRO(nums, target) {
-    // 初始化左闭右开区间 [0, n) ，即 i, j 分别指向数组首元素、尾元素+1
+    // Initialize left-closed right-open interval [0, n), i.e., i, j point to the first element and last element+1
     let i = 0,
         j = nums.length;
-    // 循环，当搜索区间为空时跳出（当 i = j 时为空）
+    // Loop, exit when the search interval is empty (empty when i = j)
     while (i < j) {
-        // 计算中点索引 m ，使用 parseInt() 向下取整
+        // Calculate midpoint index m, use parseInt() to round down
         const m = parseInt(i + (j - i) / 2);
         if (nums[m] < target)
-            // 此情况说明 target 在区间 [m+1, j) 中
+            // This means target is in the interval [m+1, j)
             i = m + 1;
         else if (nums[m] > target)
-            // 此情况说明 target 在区间 [i, m) 中
+            // This means target is in the interval [i, m)
             j = m;
-        // 找到目标元素，返回其索引
+        // Found the target element, return its index
         else return m;
     }
-    // 未找到目标元素，返回 -1
+    // Target element not found, return -1
     return -1;
 }
 
@@ -51,10 +51,10 @@ function binarySearchLCRO(nums, target) {
 const target = 6;
 const nums = [1, 3, 6, 8, 12, 15, 23, 26, 31, 35];
 
-/* 二分查找（双闭区间） */
+/* Binary search (closed interval on both sides) */
 let index = binarySearch(nums, target);
-console.log('目标元素 6 的索引 = ' + index);
+console.log('Index of target element 6 = ' + index);
 
-/* 二分查找（左闭右开区间） */
+/* Binary search (left-closed right-open interval) */
 index = binarySearchLCRO(nums, target);
-console.log('目标元素 6 的索引 = ' + index);
+console.log('Index of target element 6 = ' + index);

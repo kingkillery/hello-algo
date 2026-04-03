@@ -12,7 +12,7 @@ import (
 func TestMaxCapacity(t *testing.T) {
 	ht := []int{3, 8, 5, 2, 7, 7, 3, 4}
 
-	// 贪心算法
+	// Greedy algorithm
 	res := maxCapacity(ht)
-	fmt.Println("最大容量为", res)
+	fmt.Println("Maximum capacity is", res)
 }

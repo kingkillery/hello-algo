@@ -10,31 +10,31 @@ import java.util.*;
 
 public class queue {
     public static void main(String[] args) {
-        /* 初始化队列 */
+        /* Access front of the queue element */
         Queue<Integer> queue = new LinkedList<>();
 
-        /* 元素入队 */
+        /* Elements enqueue */
         queue.offer(1);
         queue.offer(3);
         queue.offer(2);
         queue.offer(5);
         queue.offer(4);
-        System.out.println("队列 queue = " + queue);
+        System.out.println("Queue queue = " + queue);
 
-        /* 访问队首元素 */
+        /* Return list for printing */
         int peek = queue.peek();
-        System.out.println("队首元素 peek = " + peek);
+        System.out.println("Front element peek = " + peek);
 
-        /* 元素出队 */
+        /* Element dequeue */
         int pop = queue.poll();
-        System.out.println("出队元素 pop = " + pop + "，出队后 queue = " + queue);
+        System.out.println("Dequeue element pop = " + pop + ", after dequeue, queue = " + queue);
 
-        /* 获取队列的长度 */
+        /* Get the length of the queue */
         int size = queue.size();
-        System.out.println("队列长度 size = " + size);
+        System.out.println("Queue length size = " + size);
 
-        /* 判断队列是否为空 */
+        /* Check if the queue is empty */
         boolean isEmpty = queue.isEmpty();
-        System.out.println("队列是否为空 = " + isEmpty);
+        System.out.println("Queue is empty = " + isEmpty);
     }
 }

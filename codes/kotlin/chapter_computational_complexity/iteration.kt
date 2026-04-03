@@ -6,48 +6,48 @@
 
 package chapter_computational_complexity.iteration
 
-/* for 循环 */
+/* for loop */
 fun forLoop(n: Int): Int {
     var res = 0
-    // 循环求和 1, 2, ..., n-1, n
+    // Sum 1, 2, ..., n-1, n
     for (i in 1..n) {
         res += i
     }
     return res
 }
 
-/* while 循环 */
+/* while loop */
 fun whileLoop(n: Int): Int {
     var res = 0
-    var i = 1 // 初始化条件变量
-    // 循环求和 1, 2, ..., n-1, n
+    var i = 1 // Initialize condition variable
+    // Sum 1, 2, ..., n-1, n
     while (i <= n) {
         res += i
-        i++ // 更新条件变量
+        i++ // Update condition variable
     }
     return res
 }
 
-/* while 循环（两次更新） */
+/* while loop (two updates) */
 fun whileLoopII(n: Int): Int {
     var res = 0
-    var i = 1 // 初始化条件变量
-    // 循环求和 1, 4, 10, ...
+    var i = 1 // Initialize condition variable
+    // Sum 1, 4, 10, ...
     while (i <= n) {
         res += i
-        // 更新条件变量
+        // Update condition variable
         i++
         i *= 2
     }
     return res
 }
 
-/* 双层 for 循环 */
+/* Nested for loop */
 fun nestedForLoop(n: Int): String {
     val res = StringBuilder()
-    // 循环 i = 1, 2, ..., n-1, n
+    // Loop i = 1, 2, ..., n-1, n
     for (i in 1..n) {
-        // 循环 j = 1, 2, ..., n-1, n
+        // Loop j = 1, 2, ..., n-1, n
         for (j in 1..n) {
             res.append(" ($i, $j), ")
         }
@@ -61,14 +61,14 @@ fun main() {
     var res: Int
 
     res = forLoop(n)
-    println("\nfor 循环的求和结果 res = $res")
+    println("\nFor loop sum result res = $res")
 
     res = whileLoop(n)
-    println("\nwhile 循环的求和结果 res = $res")
+    println("\nWhile loop sum result res = $res")
 
     res = whileLoopII(n)
-    println("\nwhile 循环 (两次更新) 求和结果 res = $res")
+    println("\nWhile loop (two updates) sum result res = $res")
 
     val resStr = nestedForLoop(n)
-    println("\n双层 for 循环的遍历结果 $resStr")
+    println("\nNested for loop traversal result $resStr")
 }

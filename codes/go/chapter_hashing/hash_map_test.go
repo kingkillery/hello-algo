@@ -13,43 +13,43 @@ import (
 )
 
 func TestHashMap(t *testing.T) {
-	/* 初始化哈希表 */
+	/* Initialize hash table */
 	hmap := make(map[int]string)
 
-	/* 添加操作 */
-	// 在哈希表中添加键值对 (key, value)
-	hmap[12836] = "小哈"
-	hmap[15937] = "小啰"
-	hmap[16750] = "小算"
-	hmap[13276] = "小法"
-	hmap[10583] = "小鸭"
-	fmt.Println("\n添加完成后，哈希表为\nKey -> Value")
+	/* Add operation */
+	// Add key-value pair (key, value) to the hash table
+	hmap[12836] = "Xiao Ha"
+	hmap[15937] = "Xiao Luo"
+	hmap[16750] = "Xiao Suan"
+	hmap[13276] = "Xiao Fa"
+	hmap[10583] = "Xiao Ya"
+	fmt.Println("\nAfter adding is complete, hash table is\nKey -> Value")
 	PrintMap(hmap)
 
-	/* 查询操作 */
-	// 向哈希表中输入键 key ，得到值 value
+	/* Query operation */
+	// Input key into hash table to get value
 	name := hmap[15937]
-	fmt.Println("\n输入学号 15937 ，查询到姓名 ", name)
+	fmt.Println("\nInput student ID 15937, query name ", name)
 
-	/* 删除操作 */
-	// 在哈希表中删除键值对 (key, value)
+	/* Remove operation */
+	// Remove key-value pair (key, value) from hash table
 	delete(hmap, 10583)
-	fmt.Println("\n删除 10583 后，哈希表为\nKey -> Value")
+	fmt.Println("\nAfter removing 10583, hash table is\nKey -> Value")
 	PrintMap(hmap)
 
-	/* 遍历哈希表 */
-	// 遍历键值对 key->value
-	fmt.Println("\n遍历键值对 Key->Value")
+	/* Traverse hash table */
+	// Traverse key-value pairs
+	fmt.Println("\nTraverse key-value pairs Key->Value")
 	for key, value := range hmap {
 		fmt.Println(key, "->", value)
 	}
-	// 单独遍历键 key
-	fmt.Println("\n单独遍历键 Key")
+	// Traverse keys only
+	fmt.Println("\nTraverse keys only Key")
 	for key := range hmap {
 		fmt.Println(key)
 	}
-	// 单独遍历值 value
-	fmt.Println("\n单独遍历值 Value")
+	// Traverse values only
+	fmt.Println("\nTraverse values only Value")
 	for _, value := range hmap {
 		fmt.Println(value)
 	}
@@ -58,17 +58,17 @@ func TestHashMap(t *testing.T) {
 func TestSimpleHash(t *testing.T) {
 	var hash int
 
-	key := "Hello 算法"
+	key := "Hello Algo"
 
 	hash = addHash(key)
-	fmt.Println("加法哈希值为 " + strconv.Itoa(hash))
+	fmt.Println("Additive hash value is " + strconv.Itoa(hash))
 
 	hash = mulHash(key)
-	fmt.Println("乘法哈希值为 " + strconv.Itoa(hash))
+	fmt.Println("Multiplicative hash value is " + strconv.Itoa(hash))
 
 	hash = xorHash(key)
-	fmt.Println("异或哈希值为 " + strconv.Itoa(hash))
+	fmt.Println("XOR hash value is " + strconv.Itoa(hash))
 
 	hash = rotHash(key)
-	fmt.Println("旋转哈希值为 " + strconv.Itoa(hash))
+	fmt.Println("Rotational hash value is " + strconv.Itoa(hash))
 }

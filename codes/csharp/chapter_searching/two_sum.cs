@@ -7,10 +7,10 @@
 namespace hello_algo.chapter_searching;
 
 public class two_sum {
-    /* 方法一：暴力枚举 */
+    /* Method 1: Brute force enumeration */
     int[] TwoSumBruteForce(int[] nums, int target) {
         int size = nums.Length;
-        // 两层循环，时间复杂度为 O(n^2)
+        // Two nested loops, time complexity is O(n^2)
         for (int i = 0; i < size - 1; i++) {
             for (int j = i + 1; j < size; j++) {
                 if (nums[i] + nums[j] == target)
@@ -20,12 +20,12 @@ public class two_sum {
         return [];
     }
 
-    /* 方法二：辅助哈希表 */
+    /* Method 2: Auxiliary hash table */
     int[] TwoSumHashTable(int[] nums, int target) {
         int size = nums.Length;
-        // 辅助哈希表，空间复杂度为 O(n)
+        // Auxiliary hash table, space complexity is O(n)
         Dictionary<int, int> dic = [];
-        // 单层循环，时间复杂度为 O(n)
+        // Single loop, time complexity is O(n)
         for (int i = 0; i < size; i++) {
             if (dic.ContainsKey(target - nums[i])) {
                 return [dic[target - nums[i]], i];
@@ -42,11 +42,11 @@ public class two_sum {
         int target = 13;
 
         // ====== Driver Code ======
-        // 方法一
+        // Method 1
         int[] res = TwoSumBruteForce(nums, target);
-        Console.WriteLine("方法一 res = " + string.Join(",", res));
-        // 方法二
+        Console.WriteLine("Method 1 res = " + string.Join(",", res));
+        // Method 2
         res = TwoSumHashTable(nums, target);
-        Console.WriteLine("方法二 res = " + string.Join(",", res));
+        Console.WriteLine("Method 2 res = " + string.Join(",", res));
     }
 }

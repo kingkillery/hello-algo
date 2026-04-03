@@ -6,16 +6,16 @@
 
 package chapter_dynamic_programming
 
-/* 搜索 */
+/* Search */
 fun dfs(i: Int): Int {
-    // 已知 dp[1] 和 dp[2] ，返回之
+    // Known dp[1] and dp[2], return them
     if (i == 1 || i == 2) return i
     // dp[i] = dp[i-1] + dp[i-2]
     val count = dfs(i - 1) + dfs(i - 2)
     return count
 }
 
-/* 爬楼梯：搜索 */
+/* Climbing stairs: Search */
 fun climbingStairsDFS(n: Int): Int {
     return dfs(n)
 }
@@ -25,5 +25,5 @@ fun main() {
     val n = 9
 
     val res = climbingStairsDFS(n)
-    println("爬 $n 阶楼梯共有 $res 种方案")
+    println("Climbing $n stairs has $res solutions")
 }

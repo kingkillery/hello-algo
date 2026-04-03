@@ -4,7 +4,7 @@
 
 package chapter_array_and_linkedlist
 
-/* 列表类 */
+/* List class */
 type myList struct {
 	arrCapacity int
 	arr         []int
@@ -12,98 +12,98 @@ type myList struct {
 	extendRatio int
 }
 
-/* 构造函数 */
+/* Constructor */
 func newMyList() *myList {
 	return &myList{
-		arrCapacity: 10,              // 列表容量
-		arr:         make([]int, 10), // 数组（存储列表元素）
-		arrSize:     0,               // 列表长度（当前元素数量）
-		extendRatio: 2,               // 每次列表扩容的倍数
+		arrCapacity: 10,              // List capacity
+		arr:         make([]int, 10), // Array (stores list elements)
+		arrSize:     0,               // List length (current number of elements)
+		extendRatio: 2,               // Multiple by which the list capacity is extended each time
 	}
 }
 
-/* 获取列表长度（当前元素数量） */
+/* Get list length (current number of elements) */
 func (l *myList) size() int {
 	return l.arrSize
 }
 
-/*  获取列表容量 */
+/* Get list capacity */
 func (l *myList) capacity() int {
 	return l.arrCapacity
 }
 
-/* 访问元素 */
+/* Update element */
 func (l *myList) get(index int) int {
-	// 索引如果越界，则抛出异常，下同
+	// If the index is out of bounds, throw an exception, as below
 	if index < 0 || index >= l.arrSize {
-		panic("索引越界")
+		panic("Index out of bounds")
 	}
 	return l.arr[index]
 }
 
-/* 更新元素 */
+/* Add elements at the end */
 func (l *myList) set(num, index int) {
 	if index < 0 || index >= l.arrSize {
-		panic("索引越界")
+		panic("Index out of bounds")
 	}
 	l.arr[index] = num
 }
 
-/* 在尾部添加元素 */
+/* Direct traversal of list elements */
 func (l *myList) add(num int) {
-	// 元素数量超出容量时，触发扩容机制
+	// When the number of elements exceeds capacity, trigger the extension mechanism
 	if l.arrSize == l.arrCapacity {
 		l.extendCapacity()
 	}
 	l.arr[l.arrSize] = num
-	// 更新元素数量
+	// Update the number of elements
 	l.arrSize++
 }
 
-/* 在中间插入元素 */
+/* Sort list */
 func (l *myList) insert(num, index int) {
 	if index < 0 || index >= l.arrSize {
-		panic("索引越界")
+		panic("Index out of bounds")
 	}
-	// 元素数量超出容量时，触发扩容机制
+	// When the number of elements exceeds capacity, trigger the extension mechanism
 	if l.arrSize == l.arrCapacity {
 		l.extendCapacity()
 	}
-	// 将索引 index 以及之后的元素都向后移动一位
+	// Move all elements after index index forward by one position
 	for j := l.arrSize - 1; j >= index; j-- {
 		l.arr[j+1] = l.arr[j]
 	}
 	l.arr[index] = num
-	// 更新元素数量
+	// Update the number of elements
 	l.arrSize++
 }
 
-/* 删除元素 */
+/* Remove element */
 func (l *myList) remove(index int) int {
 	if index < 0 || index >= l.arrSize {
-		panic("索引越界")
+		panic("Index out of bounds")
 	}
 	num := l.arr[index]
-	// 将索引 index 之后的元素都向前移动一位
+	// Create a new array with length _extend_ratio times the original array, and copy the original array to the new array
 	for j := index; j < l.arrSize-1; j++ {
 		l.arr[j] = l.arr[j+1]
 	}
-	// 更新元素数量
+	// Update the number of elements
 	l.arrSize--
-	// 返回被删除的元素
+	// Return the removed element
 	return num
 }
 
-/* 列表扩容 */
+/* Driver Code */
 func (l *myList) extendCapacity() {
-	// 新建一个长度为原数组 extendRatio 倍的新数组，并将原数组复制到新数组
+	// Create a new array with length extendRatio times the original array and copy the original array to the new array
 	l.arr = append(l.arr, make([]int, l.arrCapacity*(l.extendRatio-1))...)
-	// 更新列表容量
+	// Add elements at the end
 	l.arrCapacity = len(l.arr)
 }
 
-/* 返回有效长度的列表 */
+/* Return list with valid length */
 func (l *myList) toArray() []int {
-	// 仅转换有效长度范围内的列表元素
+	// Elements enqueue
 	return l.arr[:l.arrSize]
 }

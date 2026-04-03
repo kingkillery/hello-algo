@@ -6,85 +6,85 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* 基于环形数组实现的双向队列 */
+/* Double-ended queue based on circular array implementation */
 public class ArrayDeque {
-    int[] nums;  // 用于存储双向队列元素的数组
-    int front;   // 队首指针，指向队首元素
-    int queSize; // 双向队列长度
+    int[] nums;  // Array for storing double-ended queue elements
+    int front;   // Front pointer, points to the front of the queue element
+    int queSize; // Double-ended queue length
 
-    /* 构造方法 */
+    /* Constructor */
     public ArrayDeque(int capacity) {
         nums = new int[capacity];
         front = queSize = 0;
     }
 
-    /* 获取双向队列的容量 */
+    /* Get the capacity of the double-ended queue */
     int Capacity() {
         return nums.Length;
     }
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     public int Size() {
         return queSize;
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     public bool IsEmpty() {
         return queSize == 0;
     }
 
-    /* 计算环形数组索引 */
+    /* Calculate circular array index */
     int Index(int i) {
-        // 通过取余操作实现数组首尾相连
-        // 当 i 越过数组尾部后，回到头部
-        // 当 i 越过数组头部后，回到尾部
+        // Use modulo operation to wrap the array head and tail together
+        // When i passes the tail of the array, return to the head
+        // When i passes the head of the array, return to the tail
         return (i + Capacity()) % Capacity();
     }
 
-    /* 队首入队 */
+    /* Front of the queue enqueue */
     public void PushFirst(int num) {
         if (queSize == Capacity()) {
-            Console.WriteLine("双向队列已满");
+            Console.WriteLine("Double-ended queue is full");
             return;
         }
-        // 队首指针向左移动一位
-        // 通过取余操作实现 front 越过数组头部后回到尾部
+        // Use modulo operation to wrap front around to the tail after passing the head of the array
+        // Add num to the front of the queue
         front = Index(front - 1);
-        // 将 num 添加至队首
+        // Add num to front of queue
         nums[front] = num;
         queSize++;
     }
 
-    /* 队尾入队 */
+    /* Rear of the queue enqueue */
     public void PushLast(int num) {
         if (queSize == Capacity()) {
-            Console.WriteLine("双向队列已满");
+            Console.WriteLine("Double-ended queue is full");
             return;
         }
-        // 计算队尾指针，指向队尾索引 + 1
+        // Use modulo operation to wrap rear around to the head after passing the tail of the array
         int rear = Index(front + queSize);
-        // 将 num 添加至队尾
+        // Front pointer moves one position backward
         nums[rear] = num;
         queSize++;
     }
 
-    /* 队首出队 */
+    /* Rear of the queue dequeue */
     public int PopFirst() {
         int num = PeekFirst();
-        // 队首指针向后移动一位
+        // Move front pointer backward by one position
         front = Index(front + 1);
         queSize--;
         return num;
     }
 
-    /* 队尾出队 */
+    /* Access rear of the queue element */
     public int PopLast() {
         int num = PeekLast();
         queSize--;
         return num;
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     public int PeekFirst() {
         if (IsEmpty()) {
             throw new InvalidOperationException();
@@ -92,19 +92,19 @@ public class ArrayDeque {
         return nums[front];
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     public int PeekLast() {
         if (IsEmpty()) {
             throw new InvalidOperationException();
         }
-        // 计算尾元素索引
+        // Initialize double-ended queue
         int last = Index(front + queSize - 1);
         return nums[last];
     }
 
-    /* 返回数组用于打印 */
+    /* Return array for printing */
     public int[] ToArray() {
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         int[] res = new int[queSize];
         for (int i = 0, j = front; i < queSize; i++, j++) {
             res[i] = nums[Index(j)];
@@ -116,37 +116,37 @@ public class ArrayDeque {
 public class array_deque {
     [Test]
     public void Test() {
-        /* 初始化双向队列 */
+        /* Get the length of the double-ended queue */
         ArrayDeque deque = new(10);
         deque.PushLast(3);
         deque.PushLast(2);
         deque.PushLast(5);
-        Console.WriteLine("双向队列 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Double-ended queue deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 访问元素 */
+        /* Update element */
         int peekFirst = deque.PeekFirst();
-        Console.WriteLine("队首元素 peekFirst = " + peekFirst);
+        Console.WriteLine("Front element peekFirst = " + peekFirst);
         int peekLast = deque.PeekLast();
-        Console.WriteLine("队尾元素 peekLast = " + peekLast);
+        Console.WriteLine("Rear element peekLast = " + peekLast);
 
-        /* 元素入队 */
+        /* Elements enqueue */
         deque.PushLast(4);
-        Console.WriteLine("元素 4 队尾入队后 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("After element 4 enqueues at rear, deque = " + string.Join(" ", deque.ToArray()));
         deque.PushFirst(1);
-        Console.WriteLine("元素 1 队首入队后 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("After element 1 enqueues at front, deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 元素出队 */
+        /* Element dequeue */
         int popLast = deque.PopLast();
-        Console.WriteLine("队尾出队元素 = " + popLast + "，队尾出队后 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Rear dequeue element = " + popLast + ", after rear dequeue, deque = " + string.Join(" ", deque.ToArray()));
         int popFirst = deque.PopFirst();
-        Console.WriteLine("队首出队元素 = " + popFirst + "，队首出队后 deque = " + string.Join(" ", deque.ToArray()));
+        Console.WriteLine("Front dequeue element = " + popFirst + ", after front dequeue, deque = " + string.Join(" ", deque.ToArray()));
 
-        /* 获取双向队列的长度 */
+        /* Get the length of the double-ended queue */
         int size = deque.Size();
-        Console.WriteLine("双向队列长度 size = " + size);
+        Console.WriteLine("Double-ended queue length size = " + size);
 
-        /* 判断双向队列是否为空 */
+        /* Check if the double-ended queue is empty */
         bool isEmpty = deque.IsEmpty();
-        Console.WriteLine("双向队列是否为空 = " + isEmpty);
+        Console.WriteLine("Double-ended queue is empty = " + isEmpty);
     }
 }

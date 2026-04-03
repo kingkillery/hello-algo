@@ -4,28 +4,28 @@ Created Time: 2024-03-30
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 递归 ###
+### Recursion ###
 def recur(n)
-  # 终止条件
+  # Termination condition
   return 1 if n == 1
-  # 递：递归调用
+  # Recurse: recursive call
   res = recur(n - 1)
-  # 归：返回结果
+  # Return: return result
   n + res
 end
 
-### 使用迭代模拟递归 ###
+### Use iteration to simulate recursion ###
 def for_loop_recur(n)
-  # 使用一个显式的栈来模拟系统调用栈
+  # Use an explicit stack to simulate the system call stack
   stack = []
   res = 0
 
-  # 递：递归调用
+  # Recurse: recursive call
   for i in n.downto(0)
-    # 通过“入栈操作”模拟“递”
+    # Simulate "recurse" with "push"
     stack << i
   end
-  # 归：返回结果
+  # Return: return result
   while !stack.empty?
     res += stack.pop
   end
@@ -34,21 +34,21 @@ def for_loop_recur(n)
   res
 end
 
-### 尾递归 ###
+### Tail recursion ###
 def tail_recur(n, res)
-  # 终止条件
+  # Termination condition
   return res if n == 0
-  # 尾递归调用
+  # Tail recursive call
   tail_recur(n - 1, res + n)
 end
 
-### 斐波那契数列：递归 ###
+### Fibonacci sequence: recursion ###
 def fib(n)
-  # 终止条件 f(1) = 0, f(2) = 1
+  # Termination condition f(1) = 0, f(2) = 1
   return n - 1 if n == 1 || n == 2
-  # 递归调用 f(n) = f(n-1) + f(n-2)
+  # Recursive call f(n) = f(n-1) + f(n-2)
   res = fib(n - 1) + fib(n - 2)
-  # 返回结果 f(n)
+  # Return result f(n)
   res
 end
 
@@ -57,14 +57,14 @@ if __FILE__ == $0
   n = 5
 
   res = recur(n)
-  puts "\n递归函数的求和结果 res = #{res}"
+  puts "\nRecursion sum result res = #{res}"
 
   res = for_loop_recur(n)
-  puts "\n使用迭代模拟递归求和结果 res = #{res}"
+  puts "\nUsing iteration to simulate recursion sum result res = #{res}"
 
   res = tail_recur(n, 0)
-  puts "\n尾递归函数的求和结果 res = #{res}"
+  puts "\nTail recursion sum result res = #{res}"
 
   res = fib(n)
-  puts "\n斐波那契数列的第 #{n} 项为 #{res}"
+  puts "\nThe #{n}th Fibonacci number is #{res}"
 end

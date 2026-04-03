@@ -4,7 +4,7 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 键值对 Number -> String */
+/* Key-value pair Number -> String */
 class Pair {
     constructor(key, val) {
         this.key = key;
@@ -12,20 +12,20 @@ class Pair {
     }
 }
 
-/* 基于数组实现的哈希表 */
+/* Hash table based on array implementation */
 class ArrayHashMap {
     #buckets;
     constructor() {
-        // 初始化数组，包含 100 个桶
+        // Initialize array with 100 buckets
         this.#buckets = new Array(100).fill(null);
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     #hashFunc(key) {
         return key % 100;
     }
 
-    /* 查询操作 */
+    /* Query operation */
     get(key) {
         let index = this.#hashFunc(key);
         let pair = this.#buckets[index];
@@ -33,20 +33,20 @@ class ArrayHashMap {
         return pair.val;
     }
 
-    /* 添加操作 */
+    /* Add operation */
     set(key, val) {
         let index = this.#hashFunc(key);
         this.#buckets[index] = new Pair(key, val);
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     delete(key) {
         let index = this.#hashFunc(key);
-        // 置为 null ，代表删除
+        // Set to null to represent deletion
         this.#buckets[index] = null;
     }
 
-    /* 获取所有键值对 */
+    /* Get all key-value pairs */
     entries() {
         let arr = [];
         for (let i = 0; i < this.#buckets.length; i++) {
@@ -57,7 +57,7 @@ class ArrayHashMap {
         return arr;
     }
 
-    /* 获取所有键 */
+    /* Get all keys */
     keys() {
         let arr = [];
         for (let i = 0; i < this.#buckets.length; i++) {
@@ -68,7 +68,7 @@ class ArrayHashMap {
         return arr;
     }
 
-    /* 获取所有值 */
+    /* Get all values */
     values() {
         let arr = [];
         for (let i = 0; i < this.#buckets.length; i++) {
@@ -79,7 +79,7 @@ class ArrayHashMap {
         return arr;
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     print() {
         let pairSet = this.entries();
         for (const pair of pairSet) {
@@ -89,40 +89,40 @@ class ArrayHashMap {
 }
 
 /* Driver Code */
-/* 初始化哈希表 */
+/* Initialize hash table */
 const map = new ArrayHashMap();
-/* 添加操作 */
-// 在哈希表中添加键值对 (key, value)
-map.set(12836, '小哈');
-map.set(15937, '小啰');
-map.set(16750, '小算');
-map.set(13276, '小法');
-map.set(10583, '小鸭');
-console.info('\n添加完成后，哈希表为\nKey -> Value');
+/* Add operation */
+// Add key-value pair (key, value) to the hash table
+map.set(12836, 'Xiao Ha');
+map.set(15937, 'Xiao Luo');
+map.set(16750, 'Xiao Suan');
+map.set(13276, 'Xiao Fa');
+map.set(10583, 'Xiao Ya');
+console.info('\nAfter adding is complete, hash table is\nKey -> Value');
 map.print();
 
-/* 查询操作 */
-// 向哈希表中输入键 key ，得到值 value
+/* Query operation */
+// Input key into hash table to get value
 let name = map.get(15937);
-console.info('\n输入学号 15937 ，查询到姓名 ' + name);
+console.info('\nInput student ID 15937, query name ' + name);
 
-/* 删除操作 */
-// 在哈希表中删除键值对 (key, value)
+/* Remove operation */
+// Remove key-value pair (key, value) from hash table
 map.delete(10583);
-console.info('\n删除 10583 后，哈希表为\nKey -> Value');
+console.info('\nAfter removing 10583, hash table is\nKey -> Value');
 map.print();
 
-/* 遍历哈希表 */
-console.info('\n遍历键值对 Key->Value');
+/* Traverse hash table */
+console.info('\nTraverse key-value pairs Key->Value');
 for (const pair of map.entries()) {
     if (!pair) continue;
     console.info(pair.key + ' -> ' + pair.val);
 }
-console.info('\n单独遍历键 Key');
+console.info('\nTraverse keys only Key');
 for (const key of map.keys()) {
     console.info(key);
 }
-console.info('\n单独遍历值 Value');
+console.info('\nTraverse values only Value');
 for (const val of map.values()) {
     console.info(val);
 }

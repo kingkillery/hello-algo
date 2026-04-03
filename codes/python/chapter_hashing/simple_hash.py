@@ -6,7 +6,7 @@ Author: krahets (krahets@163.com)
 
 
 def add_hash(key: str) -> int:
-    """加法哈希"""
+    """Additive hash"""
     hash = 0
     modulus = 1000000007
     for c in key:
@@ -15,7 +15,7 @@ def add_hash(key: str) -> int:
 
 
 def mul_hash(key: str) -> int:
-    """乘法哈希"""
+    """Multiplicative hash"""
     hash = 0
     modulus = 1000000007
     for c in key:
@@ -24,7 +24,7 @@ def mul_hash(key: str) -> int:
 
 
 def xor_hash(key: str) -> int:
-    """异或哈希"""
+    """XOR hash"""
     hash = 0
     modulus = 1000000007
     for c in key:
@@ -33,7 +33,7 @@ def xor_hash(key: str) -> int:
 
 
 def rot_hash(key: str) -> int:
-    """旋转哈希"""
+    """Rotational hash"""
     hash = 0
     modulus = 1000000007
     for c in key:
@@ -43,16 +43,16 @@ def rot_hash(key: str) -> int:
 
 """Driver Code"""
 if __name__ == "__main__":
-    key = "Hello 算法"
+    key = "Hello algo"
 
     hash = add_hash(key)
-    print(f"加法哈希值为 {hash}")
+    print(f"Additive hash value is {hash}")
 
     hash = mul_hash(key)
-    print(f"乘法哈希值为 {hash}")
+    print(f"Multiplicative hash value is {hash}")
 
     hash = xor_hash(key)
-    print(f"异或哈希值为 {hash}")
+    print(f"XOR hash value is {hash}")
 
     hash = rot_hash(key)
-    print(f"旋转哈希值为 {hash}")
+    print(f"Rotational hash value is {hash}")

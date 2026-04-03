@@ -9,14 +9,14 @@ package chapter_array_and_linkedlist;
 import utils.*;
 
 public class linked_list {
-    /* 在链表的节点 n0 之后插入节点 P */
+    /* Insert node P after node n0 in the linked list */
     static void insert(ListNode n0, ListNode P) {
         ListNode n1 = n0.next;
         P.next = n1;
         n0.next = P;
     }
 
-    /* 删除链表的节点 n0 之后的首个节点 */
+    /* Remove the first node after node n0 in the linked list */
     static void remove(ListNode n0) {
         if (n0.next == null)
             return;
@@ -26,7 +26,7 @@ public class linked_list {
         n0.next = n1;
     }
 
-    /* 访问链表中索引为 index 的节点 */
+    /* Access the node at index index in the linked list */
     static ListNode access(ListNode head, int index) {
         for (int i = 0; i < index; i++) {
             if (head == null)
@@ -36,7 +36,7 @@ public class linked_list {
         return head;
     }
 
-    /* 在链表中查找值为 target 的首个节点 */
+    /* Find the first node with value target in the linked list */
     static int find(ListNode head, int target) {
         int index = 0;
         while (head != null) {
@@ -50,37 +50,37 @@ public class linked_list {
 
     /* Driver Code */
     public static void main(String[] args) {
-        /* 初始化链表 */
-        // 初始化各个节点
+        /* Initialize linked list */
+        // Initialize each node
         ListNode n0 = new ListNode(1);
         ListNode n1 = new ListNode(3);
         ListNode n2 = new ListNode(2);
         ListNode n3 = new ListNode(5);
         ListNode n4 = new ListNode(4);
-        // 构建节点之间的引用
+        // Build references between nodes
         n0.next = n1;
         n1.next = n2;
         n2.next = n3;
         n3.next = n4;
-        System.out.println("初始化的链表为");
+        System.out.println("Initialized linked list is");
         PrintUtil.printLinkedList(n0);
 
-        /* 插入节点 */
+        /* Insert node */
         insert(n0, new ListNode(0));
-        System.out.println("插入节点后的链表为");
+        System.out.println("Linked list after inserting node is");
         PrintUtil.printLinkedList(n0);
 
-        /* 删除节点 */
+        /* Remove node */
         remove(n0);
-        System.out.println("删除节点后的链表为");
+        System.out.println("Linked list after removing node is");
         PrintUtil.printLinkedList(n0);
 
-        /* 访问节点 */
+        /* Access node */
         ListNode node = access(n0, 3);
-        System.out.println("链表中索引 3 处的节点的值 = " + node.val);
+        System.out.println("Value of node at index 3 in linked list = " + node.val);
 
-        /* 查找节点 */
+        /* Search node */
         int index = find(n0, 2);
-        System.out.println("链表中值为 2 的节点的索引 = " + index);
+        System.out.println("Index of node with value 2 in linked list = " + index);
     }
 }

@@ -6,29 +6,29 @@
 
 #include "../utils/common.hpp"
 
-/* 双向链表节点 */
+/* Doubly linked list node */
 struct DoublyListNode {
-    int val;              // 节点值
-    DoublyListNode *next; // 后继节点指针
-    DoublyListNode *prev; // 前驱节点指针
+    int val;              // Node value
+    DoublyListNode *next; // Successor node pointer
+    DoublyListNode *prev; // Predecessor node pointer
     DoublyListNode(int val) : val(val), prev(nullptr), next(nullptr) {
     }
 };
 
-/* 基于双向链表实现的双向队列 */
+/* Double-ended queue based on doubly linked list implementation */
 class LinkedListDeque {
   private:
-    DoublyListNode *front, *rear; // 头节点 front ，尾节点 rear
-    int queSize = 0;              // 双向队列的长度
+    DoublyListNode *front, *rear; // Head node front, tail node rear
+    int queSize = 0;              // Length of the double-ended queue
 
   public:
-    /* 构造方法 */
+    /* Constructor */
     LinkedListDeque() : front(nullptr), rear(nullptr) {
     }
 
-    /* 析构方法 */
+    /* Destructor */
     ~LinkedListDeque() {
-        // 遍历链表删除节点，释放内存
+        // Traverse linked list to delete nodes and free memory
         DoublyListNode *pre, *cur = front;
         while (cur != nullptr) {
             pre = cur;
@@ -37,105 +37,105 @@ class LinkedListDeque {
         }
     }
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     int size() {
         return queSize;
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     bool isEmpty() {
         return size() == 0;
     }
 
-    /* 入队操作 */
+    /* Enqueue operation */
     void push(int num, bool isFront) {
         DoublyListNode *node = new DoublyListNode(num);
-        // 若链表为空，则令 front 和 rear 都指向 node
+        // If the linked list is empty, make both front and rear point to node
         if (isEmpty())
             front = rear = node;
-        // 队首入队操作
+        // Front of the queue enqueue operation
         else if (isFront) {
-            // 将 node 添加至链表头部
+            // Add node to the head of the linked list
             front->prev = node;
             node->next = front;
-            front = node; // 更新头节点
-        // 队尾入队操作
+            front = node; // Update head node
+        // Rear of the queue enqueue operation
         } else {
-            // 将 node 添加至链表尾部
+            // Add node to the tail of the linked list
             rear->next = node;
             node->prev = rear;
-            rear = node; // 更新尾节点
+            rear = node; // Update tail node
         }
-        queSize++; // 更新队列长度
+        queSize++; // Update queue length
     }
 
-    /* 队首入队 */
+    /* Front of the queue enqueue */
     void pushFirst(int num) {
         push(num, true);
     }
 
-    /* 队尾入队 */
+    /* Rear of the queue enqueue */
     void pushLast(int num) {
         push(num, false);
     }
 
-    /* 出队操作 */
+    /* Dequeue operation */
     int pop(bool isFront) {
         if (isEmpty())
-            throw out_of_range("队列为空");
+            throw out_of_range("Queue is empty");
         int val;
-        // 队首出队操作
+        // Temporarily store head node value
         if (isFront) {
-            val = front->val; // 暂存头节点值
-            // 删除头节点
+            val = front->val; // Delete head node
+            // Delete head node
             DoublyListNode *fNext = front->next;
             if (fNext != nullptr) {
                 fNext->prev = nullptr;
                 front->next = nullptr;
             }
             delete front;
-            front = fNext; // 更新头节点
-        // 队尾出队操作
+            front = fNext; // Update head node
+        // Temporarily store tail node value
         } else {
-            val = rear->val; // 暂存尾节点值
-            // 删除尾节点
+            val = rear->val; // Delete tail node
+            // Update tail node
             DoublyListNode *rPrev = rear->prev;
             if (rPrev != nullptr) {
                 rPrev->next = nullptr;
                 rear->prev = nullptr;
             }
             delete rear;
-            rear = rPrev; // 更新尾节点
+            rear = rPrev; // Update tail node
         }
-        queSize--; // 更新队列长度
+        queSize--; // Update queue length
         return val;
     }
 
-    /* 队首出队 */
+    /* Rear of the queue dequeue */
     int popFirst() {
         return pop(true);
     }
 
-    /* 队尾出队 */
+    /* Access rear of the queue element */
     int popLast() {
         return pop(false);
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     int peekFirst() {
         if (isEmpty())
-            throw out_of_range("双向队列为空");
+            throw out_of_range("Deque is empty");
         return front->val;
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     int peekLast() {
         if (isEmpty())
-            throw out_of_range("双向队列为空");
+            throw out_of_range("Deque is empty");
         return rear->val;
     }
 
-    /* 返回数组用于打印 */
+    /* Return array for printing */
     vector<int> toVector() {
         DoublyListNode *node = front;
         vector<int> res(size());
@@ -149,45 +149,45 @@ class LinkedListDeque {
 
 /* Driver Code */
 int main() {
-    /* 初始化双向队列 */
+    /* Get the length of the double-ended queue */
     LinkedListDeque *deque = new LinkedListDeque();
     deque->pushLast(3);
     deque->pushLast(2);
     deque->pushLast(5);
-    cout << "双向队列 deque = ";
+    cout << "Double-ended queue deque = ";
     printVector(deque->toVector());
 
-    /* 访问元素 */
+    /* Update element */
     int peekFirst = deque->peekFirst();
-    cout << "队首元素 peekFirst = " << peekFirst << endl;
+    cout << "Front element peekFirst = " << peekFirst << endl;
     int peekLast = deque->peekLast();
-    cout << "队尾元素 peekLast = " << peekLast << endl;
+    cout << "Rear element peekLast = " << peekLast << endl;
 
-    /* 元素入队 */
+    /* Elements enqueue */
     deque->pushLast(4);
-    cout << "元素 4 队尾入队后 deque =";
+    cout << "After element 4 enqueues at back, deque =";
     printVector(deque->toVector());
     deque->pushFirst(1);
-    cout << "元素 1 队首入队后 deque = ";
+    cout << "After element 1 enqueues at front, deque = ";
     printVector(deque->toVector());
 
-    /* 元素出队 */
+    /* Element dequeue */
     int popLast = deque->popLast();
-    cout << "队尾出队元素 = " << popLast << "，队尾出队后 deque = ";
+    cout << "Rear dequeue element = " << popLast << ", after rear dequeue, deque = ";
     printVector(deque->toVector());
     int popFirst = deque->popFirst();
-    cout << "队首出队元素 = " << popFirst << "，队首出队后 deque = ";
+    cout << "Front dequeue element = " << popFirst << ", after front dequeue, deque = ";
     printVector(deque->toVector());
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     int size = deque->size();
-    cout << "双向队列长度 size = " << size << endl;
+    cout << "Double-ended queue length size = " << size << endl;
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     bool isEmpty = deque->isEmpty();
-    cout << "双向队列是否为空 = " << boolalpha << isEmpty << endl;
+    cout << "Double-ended queue is empty = " << boolalpha << isEmpty << endl;
 
-    // 释放内存
+    // Free memory
     delete deque;
 
     return 0;

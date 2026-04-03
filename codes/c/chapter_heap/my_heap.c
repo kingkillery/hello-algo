@@ -8,113 +8,113 @@
 
 #define MAX_SIZE 5000
 
-/* 大顶堆 */
+/* Max heap */
 typedef struct {
-    // size 代表的是实际元素的个数
+    // size represents the actual number of elements
     int size;
-    // 使用预先分配内存的数组，避免扩容
+    // Use pre-allocated array to avoid expansion
     int data[MAX_SIZE];
 } MaxHeap;
 
-// 函数声明
+// Function declaration
 void siftDown(MaxHeap *maxHeap, int i);
 void siftUp(MaxHeap *maxHeap, int i);
 int parent(MaxHeap *maxHeap, int i);
 
-/* 构造函数，根据切片建堆 */
+/* Constructor, build heap from slice */
 MaxHeap *newMaxHeap(int nums[], int size) {
-    // 所有元素入堆
+    // Push all elements to heap
     MaxHeap *maxHeap = (MaxHeap *)malloc(sizeof(MaxHeap));
     maxHeap->size = size;
     memcpy(maxHeap->data, nums, size * sizeof(int));
     for (int i = parent(maxHeap, size - 1); i >= 0; i--) {
-        // 堆化除叶节点以外的其他所有节点
+        // Heapify all nodes except leaf nodes
         siftDown(maxHeap, i);
     }
     return maxHeap;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delMaxHeap(MaxHeap *maxHeap) {
-    // 释放内存
+    // Free memory
     free(maxHeap);
 }
 
-/* 获取左子节点的索引 */
+/* Get index of left child node */
 int left(MaxHeap *maxHeap, int i) {
     return 2 * i + 1;
 }
 
-/* 获取右子节点的索引 */
+/* Get index of right child node */
 int right(MaxHeap *maxHeap, int i) {
     return 2 * i + 2;
 }
 
-/* 获取父节点的索引 */
+/* Get index of parent node */
 int parent(MaxHeap *maxHeap, int i) {
-    return (i - 1) / 2; // 向下取整
+    return (i - 1) / 2; // Round down
 }
 
-/* 交换元素 */
+/* Swap elements */
 void swap(MaxHeap *maxHeap, int i, int j) {
     int temp = maxHeap->data[i];
     maxHeap->data[i] = maxHeap->data[j];
     maxHeap->data[j] = temp;
 }
 
-/* 获取堆大小 */
+/* Get heap size */
 int size(MaxHeap *maxHeap) {
     return maxHeap->size;
 }
 
-/* 判断堆是否为空 */
+/* Check if heap is empty */
 int isEmpty(MaxHeap *maxHeap) {
     return maxHeap->size == 0;
 }
 
-/* 访问堆顶元素 */
+/* Access top element */
 int peek(MaxHeap *maxHeap) {
     return maxHeap->data[0];
 }
 
-/* 元素入堆 */
+/* Element enters heap */
 void push(MaxHeap *maxHeap, int val) {
-    // 默认情况下，不应该添加这么多节点
+    // By default, should not add this many nodes
     if (maxHeap->size == MAX_SIZE) {
         printf("heap is full!");
         return;
     }
-    // 添加节点
+    // Add node
     maxHeap->data[maxHeap->size] = val;
     maxHeap->size++;
 
-    // 从底至顶堆化
+    // Heapify from bottom to top
     siftUp(maxHeap, maxHeap->size - 1);
 }
 
-/* 元素出堆 */
+/* Element exits heap */
 int pop(MaxHeap *maxHeap) {
-    // 判空处理
+    // Handle empty case
     if (isEmpty(maxHeap)) {
         printf("heap is empty!");
         return INT_MAX;
     }
-    // 交换根节点与最右叶节点（交换首元素与尾元素）
+    // Delete node
     swap(maxHeap, 0, size(maxHeap) - 1);
-    // 删除节点
+    // Remove node
     int val = maxHeap->data[maxHeap->size - 1];
     maxHeap->size--;
-    // 从顶至底堆化
+    // Return top element
     siftDown(maxHeap, 0);
 
-    // 返回堆顶元素
+    // Return heap top element
     return val;
 }
 
-/* 从节点 i 开始，从顶至底堆化 */
+/* Starting from node i, heapify from top to bottom */
 void siftDown(MaxHeap *maxHeap, int i) {
     while (true) {
-        // 判断节点 i, l, r 中值最大的节点，记为 max
+        // Find node with maximum value among nodes i, l, r, denoted as max
         int l = left(maxHeap, i);
         int r = right(maxHeap, i);
         int max = i;
@@ -124,29 +124,29 @@ void siftDown(MaxHeap *maxHeap, int i) {
         if (r < size(maxHeap) && maxHeap->data[r] > maxHeap->data[max]) {
             max = r;
         }
-        // 若节点 i 最大或索引 l, r 越界，则无须继续堆化，跳出
+        // Swap two nodes
         if (max == i) {
             break;
         }
-        // 交换两节点
+        // Swap two nodes
         swap(maxHeap, i, max);
-        // 循环向下堆化
+        // Loop downwards heapification
         i = max;
     }
 }
 
-/* 从节点 i 开始，从底至顶堆化 */
+/* Starting from node i, heapify from bottom to top */
 void siftUp(MaxHeap *maxHeap, int i) {
     while (true) {
-        // 获取节点 i 的父节点
+        // Get parent node of node i
         int p = parent(maxHeap, i);
-        // 当“越过根节点”或“节点无须修复”时，结束堆化
+        // When "crossing root node" or "node needs no repair", end heapify
         if (p < 0 || maxHeap->data[i] <= maxHeap->data[p]) {
             break;
         }
-        // 交换两节点
+        // Swap two nodes
         swap(maxHeap, i, p);
-        // 循环向上堆化
+        // Loop upward heapify
         i = p;
     }
 }

@@ -1,239 +1,239 @@
-# 如何使用本书
+# How to Use This Book
 
 !!! tip
 
-    为了获得最佳的阅读体验，建议你通读本节内容。
+    For the best reading experience, it is recommended that you read through this section.
 
-## 行文风格约定
+## Writing Style Conventions
 
-- 标题后标注 `*` 的是选读章节，内容相对困难。如果你的时间有限，可以先跳过。
-- 专业术语会使用黑体（纸质版和 PDF 版）或添加下划线（网页版），例如<u>数组（array）</u>。建议记住它们，以便阅读文献。
-- 重点内容和总结性语句会 **加粗**，这类文字值得特别关注。
-- 有特指含义的词句会使用“引号”标注，以避免歧义。
-- 当涉及编程语言之间不一致的名词时，本书均以 Python 为准，例如使用 `None` 来表示“空”。
-- 本书部分放弃了编程语言的注释规范，以换取更加紧凑的内容排版。注释主要分为三种类型：标题注释、内容注释、多行注释。
+- Titles marked with `*` are optional sections with relatively difficult content. If you have limited time, you can skip them first.
+- Technical terms will be in bold (in paper and PDF versions) or underlined (in web versions), such as <u>array</u>. It is recommended to memorize them for reading literature.
+- Key content and summary statements will be **bolded**, and such text deserves special attention.
+- Words and phrases with specific meanings will be marked with "quotation marks" to avoid ambiguity.
+- When it comes to nouns that are inconsistent between programming languages, this book uses Python as the standard, for example, using `None` to represent "null".
+- This book partially abandons the comment conventions of programming languages in favor of more compact content layout. Comments are mainly divided into three types: title comments, content comments, and multi-line comments.
 
 === "Python"
 
     ```python title=""
-    """标题注释，用于标注函数、类、测试样例等"""
-    
-    # 内容注释，用于详解代码
-    
+    """Title comment, used to label functions, classes, test cases, etc."""
+
+    # Content comment, used to explain code in detail
+
     """
-    多行
-    注释
+    Multi-line
+    comment
     """
     ```
 
 === "C++"
 
     ```cpp title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "Java"
 
     ```java title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "C#"
 
     ```csharp title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "Go"
 
     ```go title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "Swift"
 
     ```swift title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "JS"
 
     ```javascript title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "TS"
 
     ```typescript title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "Dart"
 
     ```dart title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "Rust"
 
     ```rust title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
+    /* Title comment, used to label functions, classes, test cases, etc. */
 
-    // 内容注释，用于详解代码
-    
-    // 多行
-    // 注释
+    // Content comment, used to explain code in detail
+
+    // Multi-line
+    // comment
     ```
 
 === "C"
 
     ```c title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "Kotlin"
 
     ```kotlin title=""
-    /* 标题注释，用于标注函数、类、测试样例等 */
-    
-    // 内容注释，用于详解代码
-    
+    /* Title comment, used to label functions, classes, test cases, etc. */
+
+    // Content comment, used to explain code in detail
+
     /**
-     * 多行
-     * 注释
+     * Multi-line
+     * comment
      */
     ```
 
 === "Ruby"
 
     ```ruby title=""
-    ### 标题注释，用于标注函数、类、测试样例等 ###
+    ### Title comment, used to label functions, classes, test cases, etc. ###
 
-    # 内容注释，用于详解代码
-    
-    # 多行
-    # 注释
+    # Content comment, used to explain code in detail
+
+    # Multi-line
+    # comment
     ```
 
-## 在动画图解中高效学习
+## Learning Efficiently with Animated Illustrations
 
-相较于文字，视频和图片具有更高的信息密度和结构化程度，更易于理解。在本书中，**重点和难点知识将主要通过动画以图解形式展示**，而文字则作为解释与补充。
+Compared to text, videos and images have higher information density and structural organization, making them easier to understand. In this book, **key and difficult knowledge will mainly be presented in the form of animated illustrations**, with text serving as explanation and supplement.
 
-如果你在阅读本书时，发现某段内容提供了如下图所示的动画图解，**请以图为主、以文字为辅**，综合两者来理解内容。
+If you find that a section of content provides animated illustrations as shown in the figure below while reading this book, **please focus on the illustrations first, with text as a supplement**, and combine the two to understand the content.
 
-![动画图解示例](../index.assets/animation.gif)
+![Example of animated illustrations](../index.assets/animation.gif)
 
-## 在代码实践中加深理解
+## Deepening Understanding Through Code Practice
 
-本书的配套代码托管在 [GitHub 仓库](https://github.com/krahets/hello-algo)。如下图所示，**源代码附有测试样例，可一键运行**。
+The accompanying code for this book is hosted in the [GitHub repository](https://github.com/krahets/hello-algo). As shown in the figure below, **the source code comes with test cases and can be run with one click**.
 
-如果时间允许，**建议你参照代码自行敲一遍**。如果学习时间有限，请至少通读并运行所有代码。
+If time permits, **it is recommended that you type out the code yourself**. If you have limited study time, please at least read through and run all the code.
 
-与阅读代码相比，编写代码的过程往往能带来更多收获。**动手学，才是真的学**。
+Compared to reading code, the process of writing code often brings more rewards. **Learning by doing is the real learning**.
 
-![运行代码示例](../index.assets/running_code.gif)
+![Example of running code](../index.assets/running_code.gif)
 
-运行代码的前置工作主要分为三步。
+The preliminary work for running code is mainly divided into three steps.
 
-**第一步：安装本地编程环境**。请参照附录所示的[教程](https://www.hello-algo.com/chapter_appendix/installation/)进行安装，如果已安装，则可跳过此步骤。
+**Step 1: Install the local programming environment**. Please follow the [tutorial](https://www.hello-algo.com/chapter_appendix/installation/) shown in the appendix for installation. If already installed, you can skip this step.
 
-**第二步：克隆或下载代码仓库**。前往 [GitHub 仓库](https://github.com/krahets/hello-algo)。如果已经安装 [Git](https://git-scm.com/downloads) ，可以通过以下命令克隆本仓库：
+**Step 2: Clone or download the code repository**. Visit the [GitHub repository](https://github.com/krahets/hello-algo). If you have already installed [Git](https://git-scm.com/downloads), you can clone this repository with the following command:
 
 ```shell
 git clone https://github.com/krahets/hello-algo.git
 ```
 
-当然，你也可以在下图所示的位置，点击“Download ZIP”按钮直接下载代码压缩包，然后在本地解压即可。
+Of course, you can also click the "Download ZIP" button at the location shown in the figure below to directly download the code compressed package, and then extract it locally.
 
-![克隆仓库与下载代码](suggestions.assets/download_code.png)
+![Clone repository and download code](suggestions.assets/download_code.png)
 
-**第三步：运行源代码**。如下图所示，对于顶部标有文件名称的代码块，我们可以在仓库的 `codes` 文件夹内找到对应的源代码文件。源代码文件可一键运行，将帮助你节省不必要的调试时间，让你能够专注于学习内容。
+**Step 3: Run the source code**. As shown in the figure below, for code blocks with file names at the top, we can find the corresponding source code files in the `codes` folder of the repository. The source code files can be run with one click, which will help you save unnecessary debugging time and allow you to focus on learning content.
 
-![代码块与对应的源代码文件](suggestions.assets/code_md_to_repo.png)
+![Code blocks and corresponding source code files](suggestions.assets/code_md_to_repo.png)
 
-除了本地运行代码，**网页版还支持 Python 代码的可视化运行**（基于 [pythontutor](https://pythontutor.com/) 实现）。如下图所示，你可以点击代码块下方的“可视化运行”来展开视图，观察算法代码的执行过程；也可以点击“全屏观看”，以获得更好的阅览体验。
+In addition to running code locally, **the web version also supports visual running of Python code** (implemented based on [pythontutor](https://pythontutor.com/)). As shown in the figure below, you can click "Visual Run" below the code block to expand the view and observe the execution process of the algorithm code; you can also click "Full Screen View" for a better viewing experience.
 
-![Python 代码的可视化运行](suggestions.assets/pythontutor_example.png)
+![Visual running of Python code](suggestions.assets/pythontutor_example.png)
 
-## 在提问讨论中共同成长
+## Growing Together Through Questions and Discussions
 
-在阅读本书时，请不要轻易跳过那些没学明白的知识点。**欢迎在评论区提出你的问题**，我和小伙伴们将竭诚为你解答，一般情况下可在两天内回复。
+When reading this book, please do not easily skip knowledge points that you have not learned well. **Feel free to ask your questions in the comments section**, and my friends and I will do our best to answer you, and generally reply within two days.
 
-如下图所示，网页版每个章节的底部都配有评论区。希望你能多关注评论区的内容。一方面，你可以了解大家遇到的问题，从而查漏补缺，激发更深入的思考。另一方面，期待你能慷慨地回答其他小伙伴的问题，分享你的见解，帮助他人进步。
+As shown in the figure below, the web version has a comments section at the bottom of each chapter. I hope you will pay more attention to the content of the comments section. On the one hand, you can learn about the problems that everyone encounters, thus checking for omissions and stimulating deeper thinking. On the other hand, I hope you can generously answer other friends' questions, share your insights, and help others progress.
 
-![评论区示例](../index.assets/comment.gif)
+![Example of comments section](../index.assets/comment.gif)
 
-## 算法学习路线
+## Algorithm Learning Roadmap
 
-从总体上看，我们可以将学习数据结构与算法的过程划分为三个阶段。
+From an overall perspective, we can divide the process of learning data structures and algorithms into three stages.
 
-1. **阶段一：算法入门**。我们需要熟悉各种数据结构的特点和用法，学习不同算法的原理、流程、用途和效率等方面的内容。
-2. **阶段二：刷算法题**。建议从热门题目开刷，先积累至少 100 道题目，熟悉主流的算法问题。初次刷题时，“知识遗忘”可能是一个挑战，但请放心，这是很正常的。我们可以按照“艾宾浩斯遗忘曲线”来复习题目，通常在进行 3～5 轮的重复后，就能将其牢记在心。推荐的题单和刷题计划请见此 [GitHub 仓库](https://github.com/krahets/LeetCode-Book)。
-3. **阶段三：搭建知识体系**。在学习方面，我们可以阅读算法专栏文章、解题框架和算法教材，以不断丰富知识体系。在刷题方面，可以尝试采用进阶刷题策略，如按专题分类、一题多解、一解多题等，相关的刷题心得可以在各个社区找到。
+1. **Stage 1: Algorithm introduction**. We need to familiarize ourselves with the characteristics and usage of various data structures, and learn the principles, processes, uses, and efficiency of different algorithms.
+2. **Stage 2: Practice algorithm problems**. It is recommended to start with popular problems, and accumulate at least 100 problems first, to familiarize yourself with mainstream algorithm problems. When first practicing problems, "knowledge forgetting" may be a challenge, but rest assured, this is very normal. We can review problems according to the "Ebbinghaus forgetting curve", and usually after 3-5 rounds of repetition, we can firmly remember them. For recommended problem lists and practice plans, please see this [GitHub repository](https://github.com/krahets/LeetCode-Book).
+3. **Stage 3: Building a knowledge system**. In terms of learning, we can read algorithm column articles, problem-solving frameworks, and algorithm textbooks to continuously enrich our knowledge system. In terms of practicing problems, we can try advanced problem-solving strategies, such as categorization by topic, one problem multiple solutions, one solution multiple problems, etc. Related problem-solving insights can be found in various communities.
 
-如下图所示，本书内容主要涵盖“阶段一”，旨在帮助你更高效地展开阶段二和阶段三的学习。
+As shown in the figure below, the content of this book mainly covers "Stage 1", aiming to help you more efficiently carry out Stage 2 and Stage 3 learning.
 
-![算法学习路线](suggestions.assets/learning_route.png)
+![Algorithm learning roadmap](suggestions.assets/learning_route.png)

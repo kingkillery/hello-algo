@@ -6,7 +6,7 @@
 
 #include "../utils/common.hpp"
 
-/* 加法哈希 */
+/* Additive hash */
 int addHash(string key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -16,7 +16,7 @@ int addHash(string key) {
     return (int)hash;
 }
 
-/* 乘法哈希 */
+/* Multiplicative hash */
 int mulHash(string key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -26,7 +26,7 @@ int mulHash(string key) {
     return (int)hash;
 }
 
-/* 异或哈希 */
+/* XOR hash */
 int xorHash(string key) {
     int hash = 0;
     const int MODULUS = 1000000007;
@@ -36,7 +36,7 @@ int xorHash(string key) {
     return hash & MODULUS;
 }
 
-/* 旋转哈希 */
+/* Rotational hash */
 int rotHash(string key) {
     long long hash = 0;
     const int MODULUS = 1000000007;
@@ -48,19 +48,19 @@ int rotHash(string key) {
 
 /* Driver Code */
 int main() {
-    string key = "Hello 算法";
+    string key = "Hello Algo";
 
     int hash = addHash(key);
-    cout << "加法哈希值为 " << hash << endl;
+    cout << "Additive hash value is " << hash << endl;
 
     hash = mulHash(key);
-    cout << "乘法哈希值为 " << hash << endl;
+    cout << "Multiplicative hash value is " << hash << endl;
 
     hash = xorHash(key);
-    cout << "异或哈希值为 " << hash << endl;
+    cout << "XOR hash value is " << hash << endl;
 
     hash = rotHash(key);
-    cout << "旋转哈希值为 " << hash << endl;
+    cout << "Rotational hash value is " << hash << endl;
 
     return 0;
 }

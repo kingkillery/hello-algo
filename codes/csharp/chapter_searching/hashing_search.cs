@@ -7,18 +7,18 @@
 namespace hello_algo.chapter_searching;
 
 public class hashing_search {
-    /* 哈希查找（数组） */
+    /* Hash search (array) */
     int HashingSearchArray(Dictionary<int, int> map, int target) {
-        // 哈希表的 key: 目标元素，value: 索引
-        // 若哈希表中无此 key ，返回 -1
+        // Hash table's key: target element, value: index
+        // If this key does not exist in the hash table, return -1
         return map.GetValueOrDefault(target, -1);
     }
 
-    /* 哈希查找（链表） */
+    /* Hash search (linked list) */
     ListNode? HashingSearchLinkedList(Dictionary<int, ListNode> map, int target) {
 
-        // 哈希表的 key: 目标节点值，value: 节点对象
-        // 若哈希表中无此 key ，返回 null
+        // Hash table key: target node value, value: node object
+        // If key is not in hash table, return null
         return map.GetValueOrDefault(target);
     }
 
@@ -26,25 +26,25 @@ public class hashing_search {
     public void Test() {
         int target = 3;
 
-        /* 哈希查找（数组） */
+        /* Hash search (array) */
         int[] nums = [1, 5, 3, 2, 4, 7, 5, 9, 10, 8];
-        // 初始化哈希表
+        // Initialize hash table
         Dictionary<int, int> map = [];
         for (int i = 0; i < nums.Length; i++) {
-            map[nums[i]] = i;  // key: 元素，value: 索引
+            map[nums[i]] = i;  // key: element, value: index
         }
         int index = HashingSearchArray(map, target);
-        Console.WriteLine("目标元素 3 的索引 = " + index);
+        Console.WriteLine("Index of target element 3 = " + index);
 
-        /* 哈希查找（链表） */
+        /* Hash search (linked list) */
         ListNode? head = ListNode.ArrToLinkedList(nums);
-        // 初始化哈希表
+        // Initialize hash table
         Dictionary<int, ListNode> map1 = [];
         while (head != null) {
-            map1[head.val] = head;  // key: 节点值，value: 节点
+            map1[head.val] = head;  // key: node value, value: node
             head = head.next;
         }
         ListNode? node = HashingSearchLinkedList(map1, target);
-        Console.WriteLine("目标节点值 3 的对应节点对象为 " + node);
+        Console.WriteLine("Node object corresponding to target node value 3 is " + node);
     }
 }

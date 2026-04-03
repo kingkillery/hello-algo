@@ -4,30 +4,30 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 回溯算法：全排列 I */
+/* Backtracking algorithm: Permutations I */
 function backtrack(state, choices, selected, res) {
-    // 当状态长度等于元素数量时，记录解
+    // When the state length equals the number of elements, record the solution
     if (state.length === choices.length) {
         res.push([...state]);
         return;
     }
-    // 遍历所有选择
+    // Traverse all choices
     choices.forEach((choice, i) => {
-        // 剪枝：不允许重复选择元素
+        // Pruning: do not allow repeated selection of elements
         if (!selected[i]) {
-            // 尝试：做出选择，更新状态
+            // Attempt: make choice, update state
             selected[i] = true;
             state.push(choice);
-            // 进行下一轮选择
+            // Proceed to the next round of selection
             backtrack(state, choices, selected, res);
-            // 回退：撤销选择，恢复到之前的状态
+            // Backtrack: undo choice, restore to previous state
             selected[i] = false;
             state.pop();
         }
     });
 }
 
-/* 全排列 I */
+/* Permutations I */
 function permutationsI(nums) {
     const res = [];
     backtrack([], nums, Array(nums.length).fill(false), res);
@@ -38,5 +38,5 @@ function permutationsI(nums) {
 const nums = [1, 2, 3];
 const res = permutationsI(nums);
 
-console.log(`输入数组 nums = ${JSON.stringify(nums)}`);
-console.log(`所有排列 res = ${JSON.stringify(res)}`);
+console.log(`Input array nums = ${JSON.stringify(nums)}`);
+console.log(`All permutations res = ${JSON.stringify(res)}`);

@@ -4,48 +4,48 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* for 循环 */
+/* for loop */
 func forLoop(n: Int) -> Int {
     var res = 0
-    // 循环求和 1, 2, ..., n-1, n
+    // Sum 1, 2, ..., n-1, n
     for i in 1 ... n {
         res += i
     }
     return res
 }
 
-/* while 循环 */
+/* while loop */
 func whileLoop(n: Int) -> Int {
     var res = 0
-    var i = 1 // 初始化条件变量
-    // 循环求和 1, 2, ..., n-1, n
+    var i = 1 // Initialize condition variable
+    // Sum 1, 2, ..., n-1, n
     while i <= n {
         res += i
-        i += 1 // 更新条件变量
+        i += 1 // Update condition variable
     }
     return res
 }
 
-/* while 循环（两次更新） */
+/* while loop (two updates) */
 func whileLoopII(n: Int) -> Int {
     var res = 0
-    var i = 1 // 初始化条件变量
-    // 循环求和 1, 4, 10, ...
+    var i = 1 // Initialize condition variable
+    // Sum 1, 4, 10, ...
     while i <= n {
         res += i
-        // 更新条件变量
+        // Update condition variable
         i += 1
         i *= 2
     }
     return res
 }
 
-/* 双层 for 循环 */
+/* Nested for loop */
 func nestedForLoop(n: Int) -> String {
     var res = ""
-    // 循环 i = 1, 2, ..., n-1, n
+    // Loop i = 1, 2, ..., n-1, n
     for i in 1 ... n {
-        // 循环 j = 1, 2, ..., n-1, n
+        // Loop j = 1, 2, ..., n-1, n
         for j in 1 ... n {
             res.append("(\(i), \(j)), ")
         }
@@ -61,15 +61,15 @@ enum Iteration {
         var res = 0
 
         res = forLoop(n: n)
-        print("\nfor 循环的求和结果 res = \(res)")
+        print("\nFor loop sum result res = \(res)")
 
         res = whileLoop(n: n)
-        print("\nwhile 循环的求和结果 res = \(res)")
+        print("\nWhile loop sum result res = \(res)")
 
         res = whileLoopII(n: n)
-        print("\nwhile 循环（两次更新）求和结果 res = \(res)")
+        print("\nWhile loop (two updates) sum result res = \(res)")
 
         let resStr = nestedForLoop(n: n)
-        print("\n双层 for 循环的遍历结果 \(resStr)")
+        print("\nNested for loop traversal result \(resStr)")
     }
 }

@@ -4,12 +4,12 @@
 
 namespace hello_algo.utils;
 
-/* 链表节点 */
+/* Linked list node */
 public class ListNode(int x) {
     public int val = x;
     public ListNode? next;
 
-    /* 将数组反序列化为链表 */
+    /* Deserialize array to linked list */
     public static ListNode? ArrToLinkedList(int[] arr) {
         ListNode dum = new(0);
         ListNode head = dum;

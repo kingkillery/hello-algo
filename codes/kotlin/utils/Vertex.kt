@@ -6,10 +6,10 @@
 
 package utils
 
-/* 顶点类 */
+/* Vertex class */
 class Vertex(val _val: Int) {
     companion object {
-        /* 输入值列表 vals ，返回顶点列表 vets */
+        /* Input value list vals, return vertex list vets */
         fun valsToVets(vals: IntArray): Array<Vertex?> {
             val vets = arrayOfNulls<Vertex>(vals.size)
             for (i in vals.indices) {
@@ -18,7 +18,7 @@ class Vertex(val _val: Int) {
             return vets
         }
 
-        /* 输入顶点列表 vets ，返回值列表 vals */
+        /* Input vertex list vets, return value list vals */
         fun vetsToVals(vets: MutableList<Vertex?>): MutableList<Int> {
             val vals = mutableListOf<Int>()
             for (vet in vets) {

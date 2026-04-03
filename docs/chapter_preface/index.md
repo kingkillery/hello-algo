@@ -1,9 +1,9 @@
-# 前言
+# Preface
 
-![前言](../assets/covers/chapter_preface.jpg)
+![Preface](../assets/covers/chapter_preface.jpg)
 
 !!! abstract
 
-    算法犹如美妙的交响乐，每一行代码都像韵律般流淌。
-    
-    愿这本书在你的脑海中轻轻响起，留下独特而深刻的旋律。
+    Algorithms are like a beautiful symphony, each line of code flows like a melody.
+
+    May this book gently resonate in your mind, leaving a unique and profound melody.

@@ -7,14 +7,14 @@
 const { printLinkedList } = require('../modules/PrintUtil');
 const { ListNode } = require('../modules/ListNode');
 
-/* 在链表的节点 n0 之后插入节点 P */
+/* Insert node P after node n0 in the linked list */
 function insert(n0, P) {
     const n1 = n0.next;
     P.next = n1;
     n0.next = P;
 }
 
-/* 删除链表的节点 n0 之后的首个节点 */
+/* Remove the first node after node n0 in the linked list */
 function remove(n0) {
     if (!n0.next) return;
     // n0 -> P -> n1
@@ -23,7 +23,7 @@ function remove(n0) {
     n0.next = n1;
 }
 
-/* 访问链表中索引为 index 的节点 */
+/* Access the node at index index in the linked list */
 function access(head, index) {
     for (let i = 0; i < index; i++) {
         if (!head) {
@@ -34,7 +34,7 @@ function access(head, index) {
     return head;
 }
 
-/* 在链表中查找值为 target 的首个节点 */
+/* Find the first node with value target in the linked list */
 function find(head, target) {
     let index = 0;
     while (head !== null) {
@@ -48,35 +48,35 @@ function find(head, target) {
 }
 
 /* Driver Code */
-/* 初始化链表 */
-// 初始化各个节点
+/* Initialize linked list */
+// Initialize each node
 const n0 = new ListNode(1);
 const n1 = new ListNode(3);
 const n2 = new ListNode(2);
 const n3 = new ListNode(5);
 const n4 = new ListNode(4);
-// 构建节点之间的引用
+// Build references between nodes
 n0.next = n1;
 n1.next = n2;
 n2.next = n3;
 n3.next = n4;
-console.log('初始化的链表为');
+console.log('Initialized linked list is');
 printLinkedList(n0);
 
-/* 插入节点 */
+/* Insert node */
 insert(n0, new ListNode(0));
-console.log('插入节点后的链表为');
+console.log('Linked list after inserting node is');
 printLinkedList(n0);
 
-/* 删除节点 */
+/* Remove node */
 remove(n0);
-console.log('删除节点后的链表为');
+console.log('Linked list after removing node is');
 printLinkedList(n0);
 
-/* 访问节点 */
+/* Access node */
 const node = access(n0, 3);
-console.log('链表中索引 3 处的节点的值 = ' + node.val);
+console.log('Value of node at index 3 in linked list = ' + node.val);
 
-/* 查找节点 */
+/* Search node */
 const index = find(n0, 2);
-console.log('链表中值为 2 的节点的索引 = ' + index);
+console.log('Index of node with value 2 in linked list = ' + index);

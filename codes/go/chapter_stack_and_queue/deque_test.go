@@ -13,119 +13,119 @@ import (
 )
 
 func TestDeque(t *testing.T) {
-	/* 初始化双向队列 */
-	// 在 Go 中，将 list 作为双向队列使用
+	/* Get the length of the double-ended queue */
+	// In Go, use list as deque
 	deque := list.New()
 
-	/* 元素入队 */
+	/* Elements enqueue */
 	deque.PushBack(2)
 	deque.PushBack(5)
 	deque.PushBack(4)
 	deque.PushFront(3)
 	deque.PushFront(1)
-	fmt.Print("双向队列 deque = ")
+	fmt.Print("Double-ended queue deque = ")
 	PrintList(deque)
 
-	/* 访问元素 */
+	/* Update element */
 	front := deque.Front()
-	fmt.Println("队首元素 front =", front.Value)
+	fmt.Println("Front element front =", front.Value)
 	rear := deque.Back()
-	fmt.Println("队尾元素 rear =", rear.Value)
+	fmt.Println("Rear element rear =", rear.Value)
 
-	/* 元素出队 */
+	/* Element dequeue */
 	deque.Remove(front)
-	fmt.Print("队首出队元素 front = ", front.Value, "，队首出队后 deque = ")
+	fmt.Print("Front dequeue element front = ", front.Value, ", after front dequeue, deque = ")
 	PrintList(deque)
 	deque.Remove(rear)
-	fmt.Print("队尾出队元素 rear = ", rear.Value, "，队尾出队后 deque = ")
+	fmt.Print("Rear dequeue element rear = ", rear.Value, ", after rear dequeue, deque = ")
 	PrintList(deque)
 
-	/* 获取双向队列的长度 */
+	/* Get the length of the double-ended queue */
 	size := deque.Len()
-	fmt.Println("双向队列长度 size =", size)
+	fmt.Println("Deque length size =", size)
 
-	/* 判断双向队列是否为空 */
+	/* Check if the double-ended queue is empty */
 	isEmpty := deque.Len() == 0
-	fmt.Println("双向队列是否为空 =", isEmpty)
+	fmt.Println("Is deque empty =", isEmpty)
 }
 
 func TestArrayDeque(t *testing.T) {
-	/* 初始化双向队列 */
-	// 在 Go 中，将 list 作为双向队列使用
+	/* Get the length of the double-ended queue */
+	// In Go, use list as deque
 	deque := newArrayDeque(16)
 
-	/* 元素入队 */
+	/* Elements enqueue */
 	deque.pushLast(3)
 	deque.pushLast(2)
 	deque.pushLast(5)
-	fmt.Print("双向队列 deque = ")
+	fmt.Print("Double-ended queue deque = ")
 	PrintSlice(deque.toSlice())
 
-	/* 访问元素 */
+	/* Update element */
 	peekFirst := deque.peekFirst()
-	fmt.Println("队首元素 peekFirst =", peekFirst)
+	fmt.Println("Front element peekFirst =", peekFirst)
 	peekLast := deque.peekLast()
-	fmt.Println("队尾元素 peekLast =", peekLast)
+	fmt.Println("Rear element peekLast =", peekLast)
 
-	/* 元素入队 */
+	/* Elements enqueue */
 	deque.pushLast(4)
-	fmt.Print("元素 4 队尾入队后 deque = ")
+	fmt.Print("After element 4 enqueues at rear, deque = ")
 	PrintSlice(deque.toSlice())
 	deque.pushFirst(1)
-	fmt.Print("元素 1 队首入队后 deque = ")
+	fmt.Print("After element 1 enqueues at front, deque = ")
 	PrintSlice(deque.toSlice())
 
-	/* 元素出队 */
+	/* Element dequeue */
 	popFirst := deque.popFirst()
-	fmt.Print("队首出队元素 popFirst = ", popFirst, "，队首出队后 deque = ")
+	fmt.Print("Front dequeue element popFirst = ", popFirst, ", after front dequeue, deque = ")
 	PrintSlice(deque.toSlice())
 	popLast := deque.popLast()
-	fmt.Print("队尾出队元素 popLast = ", popLast, "，队尾出队后 deque = ")
+	fmt.Print("Back dequeue element popLast = ", popLast, ", after rear dequeue, deque = ")
 	PrintSlice(deque.toSlice())
 
-	/* 获取双向队列的长度 */
+	/* Get the length of the double-ended queue */
 	size := deque.size()
-	fmt.Println("双向队列长度 size =", size)
+	fmt.Println("Deque length size =", size)
 
-	/* 判断双向队列是否为空 */
+	/* Check if the double-ended queue is empty */
 	isEmpty := deque.isEmpty()
-	fmt.Println("双向队列是否为空 =", isEmpty)
+	fmt.Println("Is deque empty =", isEmpty)
 }
 
 func TestLinkedListDeque(t *testing.T) {
-	// 初始化队列
+	// Access front of the queue element
 	deque := newLinkedListDeque()
 
-	// 元素入队
+	// Elements enqueue
 	deque.pushLast(2)
 	deque.pushLast(5)
 	deque.pushLast(4)
 	deque.pushFirst(3)
 	deque.pushFirst(1)
-	fmt.Print("队列 deque = ")
+	fmt.Print("Deque deque = ")
 	PrintList(deque.toList())
 
-	// 访问队首元素
+	// Return list for printing
 	front := deque.peekFirst()
-	fmt.Println("队首元素 front =", front)
+	fmt.Println("Front element front =", front)
 	rear := deque.peekLast()
-	fmt.Println("队尾元素 rear =", rear)
+	fmt.Println("Rear element rear =", rear)
 
-	// 元素出队
+	// Element dequeue
 	popFirst := deque.popFirst()
-	fmt.Print("队首出队元素 popFirst = ", popFirst, "，队首出队后 deque = ")
+	fmt.Print("Front dequeue element popFirst = ", popFirst, ", after front dequeue, deque = ")
 	PrintList(deque.toList())
 	popLast := deque.popLast()
-	fmt.Print("队尾出队元素 popLast = ", popLast, "，队尾出队后 deque = ")
+	fmt.Print("Back dequeue element popLast = ", popLast, ", after rear dequeue, deque = ")
 	PrintList(deque.toList())
 
-	// 获取队的长度
+	// Get queue length
 	size := deque.size()
-	fmt.Println("队的长度 size =", size)
+	fmt.Println("Queue length size =", size)
 
-	// 判断是否为空
+	// Check if empty
 	isEmpty := deque.isEmpty()
-	fmt.Println("队是否为空 =", isEmpty)
+	fmt.Println("Is queue empty =", isEmpty)
 }
 
 // BenchmarkLinkedListDeque 67.92 ns/op in Mac M1 Pro

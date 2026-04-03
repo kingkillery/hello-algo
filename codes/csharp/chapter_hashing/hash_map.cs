@@ -10,40 +10,40 @@ namespace hello_algo.chapter_hashing;
 public class hash_map {
     [Test]
     public void Test() {
-        /* 初始化哈希表 */
+        /* Initialize hash table */
         Dictionary<int, string> map = new() {
-            /* 添加操作 */
-            // 在哈希表中添加键值对 (key, value)
-            { 12836, "小哈" },
-            { 15937, "小啰" },
-            { 16750, "小算" },
-            { 13276, "小法" },
-            { 10583, "小鸭" }
+            /* Add operation */
+            // Add key-value pair (key, value) to the hash table
+            { 12836, "Xiao Ha" },
+            { 15937, "Xiao Luo" },
+            { 16750, "Xiao Suan" },
+            { 13276, "Xiao Fa" },
+            { 10583, "Xiao Ya" }
         };
-        Console.WriteLine("\n添加完成后，哈希表为\nKey -> Value");
+        Console.WriteLine("\nAfter adding is complete, hash table is\nKey -> Value");
         PrintUtil.PrintHashMap(map);
 
-        /* 查询操作 */
-        // 向哈希表中输入键 key ，得到值 value
+        /* Query operation */
+        // Input key into hash table to get value
         string name = map[15937];
-        Console.WriteLine("\n输入学号 15937 ，查询到姓名 " + name);
+        Console.WriteLine("\nInput student ID 15937, query name " + name);
 
-        /* 删除操作 */
-        // 在哈希表中删除键值对 (key, value)
+        /* Remove operation */
+        // Remove key-value pair (key, value) from hash table
         map.Remove(10583);
-        Console.WriteLine("\n删除 10583 后，哈希表为\nKey -> Value");
+        Console.WriteLine("\nAfter removing 10583, hash table is\nKey -> Value");
         PrintUtil.PrintHashMap(map);
 
-        /* 遍历哈希表 */
-        Console.WriteLine("\n遍历键值对 Key->Value");
+        /* Traverse hash table */
+        Console.WriteLine("\nTraverse key-value pairs Key->Value");
         foreach (var kv in map) {
             Console.WriteLine(kv.Key + " -> " + kv.Value);
         }
-        Console.WriteLine("\n单独遍历键 Key");
+        Console.WriteLine("\nTraverse keys only Key");
         foreach (int key in map.Keys) {
             Console.WriteLine(key);
         }
-        Console.WriteLine("\n单独遍历值 Value");
+        Console.WriteLine("\nTraverse values only Value");
         foreach (string val in map.Values) {
             Console.WriteLine(val);
         }

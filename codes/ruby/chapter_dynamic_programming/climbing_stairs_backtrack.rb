@@ -4,26 +4,26 @@ Created Time: 2024-05-29
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 回溯 ###
+### Backtracking ###
 def backtrack(choices, state, n, res)
-  # 当爬到第 n 阶时，方案数量加 1
+  # When climbing to the n-th stair, add 1 to the solution count
   res[0] += 1 if state == n
-  # 遍历所有选择
+  # Traverse all choices
   for choice in choices
-    # 剪枝：不允许越过第 n 阶
+    # Pruning: not allowed to go beyond the n-th stair
     next if state + choice > n
 
-    # 尝试：做出选择，更新状态
+    # Attempt: make choice, update state
     backtrack(choices, state + choice, n, res)
   end
-  # 回退
+  # Backtrack
 end
 
-### 爬楼梯：回溯 ###
+### Climbing stairs: backtracking ###
 def climbing_stairs_backtrack(n)
-  choices = [1, 2] # 可选择向上爬 1 阶或 2 阶
-  state = 0 # 从第 0 阶开始爬
-  res = [0] # 使用 res[0] 记录方案数量
+  choices = [1, 2] # Can choose to climb up 1 or 2 stairs
+  state = 0 # Start climbing from the 0-th stair
+  res = [0] # Use res[0] to record the solution count
   backtrack(choices, state, n, res)
   res.first
 end
@@ -33,5 +33,5 @@ if __FILE__ == $0
   n = 9
 
   res = climbing_stairs_backtrack(n)
-  puts "爬 #{n} 阶楼梯共有 #{res} 种方案"
+  puts "Climbing #{n} stairs has #{res} solutions"
 end

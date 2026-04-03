@@ -5,37 +5,37 @@
 const std = @import("std");
 const inc = @import("include");
 
-// 合并左子数组和右子数组
-// 左子数组区间 [left, mid]
-// 右子数组区间 [mid + 1, right]
+// Merge left subarray and right subarray
+// Left subarray interval [left, mid]
+// Right subarray interval [mid + 1, right]
 fn merge(nums: []i32, left: usize, mid: usize, right: usize) !void {
-    // 初始化辅助数组
+    // Initialize auxiliary array
     var mem_arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
     defer mem_arena.deinit();
     const mem_allocator = mem_arena.allocator();
     var tmp = try mem_allocator.alloc(i32, right + 1 - left);
     std.mem.copy(i32, tmp, nums[left..right+1]);
-    // 左子数组的起始索引和结束索引
+    // Start and end indices of the left subarray
     var leftStart = left - left;
     var leftEnd = mid - left;
-    // 右子数组的起始索引和结束索引
+    // Start and end indices of the right subarray
     var rightStart = mid + 1 - left;
     var rightEnd = right - left;
-    // i, j 分别指向左子数组、右子数组的首元素
+    // i, j point to the first elements of the left and right subarrays
     var i = leftStart;
     var j = rightStart;
-    // 通过覆盖原数组 nums 来合并左子数组和右子数组
+    // Merge left and right subarrays by overwriting the original array nums
     var k = left;
     while (k <= right) : (k += 1) {
-        // 若“左子数组已全部合并完”，则选取右子数组元素，并且 j++
+        // If the left subarray is fully merged, select right element and j++
         if (i > leftEnd) {
             nums[k] = tmp[j];
             j += 1;
-        // 否则，若“右子数组已全部合并完”或“左子数组元素 <= 右子数组元素”，则选取左子数组元素，并且 i++
+        // Otherwise, if right subarray is fully merged or left element <= right element, select left element and i++
         } else if  (j > rightEnd or tmp[i] <= tmp[j]) {
             nums[k] = tmp[i];
             i += 1;
-        // 否则，若“左右子数组都未全部合并完”且“左子数组元素 > 右子数组元素”，则选取右子数组元素，并且 j++
+        // Otherwise, if neither subarray is fully merged and left element > right element, select right element and j++
         } else {
             nums[k] = tmp[j];
             j += 1;
@@ -43,24 +43,24 @@ fn merge(nums: []i32, left: usize, mid: usize, right: usize) !void {
     }
 }
 
-// 归并排序
+// Merge sort
 fn mergeSort(nums: []i32, left: usize, right: usize) !void {
-    // 终止条件
-    if (left >= right) return;              // 当子数组长度为 1 时终止递归
-    // 划分阶段
-    var mid = left + (right - left) / 2;    // 计算中点
-    try mergeSort(nums, left, mid);         // 递归左子数组
-    try mergeSort(nums, mid + 1, right);    // 递归右子数组
-    // 合并阶段
+    // Termination condition
+    if (left >= right) return;              // Terminate recursion when subarray length is 1
+    // Divide and conquer stage
+    var mid = left + (right - left) / 2;    // Calculate midpoint
+    try mergeSort(nums, left, mid);         // Recurse left subarray
+    try mergeSort(nums, mid + 1, right);    // Recurse right subarray
+    // Merge stage
     try merge(nums, left, mid, right);
 }
 
 // Driver Code
 pub fn main() !void {
-    // 归并排序
+    // Merge sort
     var nums = [_]i32{ 7, 3, 2, 6, 0, 1, 5, 4 };
     try mergeSort(&nums, 0, nums.len - 1);
-    std.debug.print("归并排序完成后 nums = ", .{});
+    std.debug.print("Merge sort completed, nums = ", .{});
     inc.PrintUtil.printArray(i32, &nums);
 
     _ = try std.io.getStdIn().reader().readByte();

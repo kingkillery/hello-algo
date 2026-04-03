@@ -6,9 +6,9 @@
 
 namespace hello_algo.chapter_stack_and_queue;
 
-/* 基于链表实现的队列 */
+/* Queue based on linked list implementation */
 class LinkedListQueue {
-    ListNode? front, rear;  // 头节点 front ，尾节点 rear 
+    ListNode? front, rear;  // Head node front, tail node rear
     int queSize = 0;
 
     public LinkedListQueue() {
@@ -16,25 +16,25 @@ class LinkedListQueue {
         rear = null;
     }
 
-    /* 获取队列的长度 */
+    /* Get the length of the queue */
     public int Size() {
         return queSize;
     }
 
-    /* 判断队列是否为空 */
+    /* Check if the queue is empty */
     public bool IsEmpty() {
         return Size() == 0;
     }
 
-    /* 入队 */
+    /* Enqueue */
     public void Push(int num) {
-        // 在尾节点后添加 num
+        // Add num after the tail node
         ListNode node = new(num);
-        // 如果队列为空，则令头、尾节点都指向该节点
+        // If the queue is empty, make both front and rear point to the node
         if (front == null) {
             front = node;
             rear = node;
-            // 如果队列不为空，则将该节点添加到尾节点后
+            // If the queue is not empty, add the node after the tail node
         } else if (rear != null) {
             rear.next = node;
             rear = node;
@@ -42,23 +42,23 @@ class LinkedListQueue {
         queSize++;
     }
 
-    /* 出队 */
+    /* Dequeue */
     public int Pop() {
         int num = Peek();
-        // 删除头节点
+        // Delete head node
         front = front?.next;
         queSize--;
         return num;
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     public int Peek() {
         if (IsEmpty())
             throw new Exception();
         return front!.val;
     }
 
-    /* 将链表转化为 Array 并返回 */
+    /* Convert linked list to Array and return */
     public int[] ToArray() {
         if (front == null)
             return [];
@@ -76,31 +76,31 @@ class LinkedListQueue {
 public class linkedlist_queue {
     [Test]
     public void Test() {
-        /* 初始化队列 */
+        /* Access front of the queue element */
         LinkedListQueue queue = new();
 
-        /* 元素入队 */
+        /* Elements enqueue */
         queue.Push(1);
         queue.Push(3);
         queue.Push(2);
         queue.Push(5);
         queue.Push(4);
-        Console.WriteLine("队列 queue = " + string.Join(",", queue.ToArray()));
+        Console.WriteLine("Queue queue = " + string.Join(",", queue.ToArray()));
 
-        /* 访问队首元素 */
+        /* Return list for printing */
         int peek = queue.Peek();
-        Console.WriteLine("队首元素 peek = " + peek);
+        Console.WriteLine("Front element peek = " + peek);
 
-        /* 元素出队 */
+        /* Element dequeue */
         int pop = queue.Pop();
-        Console.WriteLine("出队元素 pop = " + pop + "，出队后 queue = " + string.Join(",", queue.ToArray()));
+        Console.WriteLine("Dequeue element pop = " + pop + ", after dequeue, queue = " + string.Join(",", queue.ToArray()));
 
-        /* 获取队列的长度 */
+        /* Get the length of the queue */
         int size = queue.Size();
-        Console.WriteLine("队列长度 size = " + size);
+        Console.WriteLine("Queue length size = " + size);
 
-        /* 判断队列是否为空 */
+        /* Check if the queue is empty */
         bool isEmpty = queue.IsEmpty();
-        Console.WriteLine("队列是否为空 = " + isEmpty);
+        Console.WriteLine("Queue is empty = " + isEmpty);
     }
 }

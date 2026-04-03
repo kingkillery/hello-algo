@@ -5,72 +5,72 @@
 const std = @import("std");
 const utils = @import("utils");
 
-// 随机访问元素
+// Random access to element
 pub fn randomAccess(nums: []const i32) i32 {
-    // 在区间 [0, nums.len) 中随机抽取一个整数
+    // Randomly select an integer from the interval [0, nums.len)
     const random_index = std.crypto.random.intRangeLessThan(usize, 0, nums.len);
-    // 获取并返回随机元素
+    // Retrieve and return the random element
     const randomNum = nums[random_index];
     return randomNum;
 }
 
-// 扩展数组长度
+// Extend array length
 pub fn extend(allocator: std.mem.Allocator, nums: []const i32, enlarge: usize) ![]i32 {
-    // 初始化一个扩展长度后的数组
+    // Initialize an array with extended length
     const res = try allocator.alloc(i32, nums.len + enlarge);
     @memset(res, 0);
 
-    // 将原数组中的所有元素复制到新数组
+    // Copy all elements from the original array to the new array
     std.mem.copyForwards(i32, res, nums);
 
-    // 返回扩展后的新数组
+    // Return the extended new array
     return res;
 }
 
-// 在数组的索引 index 处插入元素 num
+// Insert element num at index index in the array
 pub fn insert(nums: []i32, num: i32, index: usize) void {
-    // 把索引 index 以及之后的所有元素向后移动一位
+    // Move all elements at and after index index backward by one position
     var i = nums.len - 1;
     while (i > index) : (i -= 1) {
         nums[i] = nums[i - 1];
     }
-    // 将 num 赋给 index 处的元素
+    // Assign num to the element at index index
     nums[index] = num;
 }
 
-// 删除索引 index 处的元素
+// Remove the element at index index
 pub fn remove(nums: []i32, index: usize) void {
-    // 把索引 index 之后的所有元素向前移动一位
+    // Move all elements after index index forward by one position
     var i = index;
     while (i < nums.len - 1) : (i += 1) {
         nums[i] = nums[i + 1];
     }
 }
 
-// 遍历数组
+// Traverse the array
 pub fn traverse(nums: []const i32) void {
     var count: i32 = 0;
 
-    // 通过索引遍历数组
+    // Traverse array by index
     var i: usize = 0;
     while (i < nums.len) : (i += 1) {
         count += nums[i];
     }
 
-    // 直接遍历数组元素
+    // Direct traversal of array elements
     count = 0;
     for (nums) |num| {
         count += num;
     }
 
-    // 同时遍历数据索引和元素
+    // Traverse simultaneously data index and elements
     for (nums, 0..) |num, index| {
         count += nums[index];
         count += num;
     }
 }
 
-// 在数组中查找指定元素
+// Find the specified element in the array
 pub fn find(nums: []i32, target: i32) i32 {
     for (nums, 0..) |num, i| {
         if (num == target) return @intCast(i);
@@ -80,44 +80,44 @@ pub fn find(nums: []i32, target: i32) i32 {
 
 // Driver Code
 pub fn run() !void {
-    // 初始化数组
+    // Driver Code
     const arr = [_]i32{0} ** 5;
-    std.debug.print("数组 arr = {}\n", .{utils.fmt.slice(&arr)});
+    std.debug.print("Array arr = {}\n", .{utils.fmt.slice(&arr)});
 
-    // 数组切片
+    // Array slice
     var array = [_]i32{ 1, 3, 2, 5, 4 };
     var known_at_runtime_zero: usize = 0;
     _ = &known_at_runtime_zero;
-    var nums = array[known_at_runtime_zero..array.len]; // 通过 known_at_runtime_zero 运行时变量将指针变切片
-    std.debug.print("数组 nums = {}\n", .{utils.fmt.slice(nums)});
+    var nums = array[known_at_runtime_zero..array.len]; // Convert pointer to slice using known_at_runtime_zero runtime variable
+    std.debug.print("Array nums = {}\n", .{utils.fmt.slice(nums)});
 
-    // 随机访问
+    // Initialize array
     const randomNum = randomAccess(nums);
-    std.debug.print("在 nums 中获取随机元素 {}\n", .{randomNum});
+    std.debug.print("Random element from nums = {}\n", .{randomNum});
 
-    // 初始化内存分配器
+    // Initialize memory allocator
     var arena = std.heap.ArenaAllocator.init(std.heap.page_allocator);
     defer arena.deinit();
     const allocator = arena.allocator();
 
-    // 长度扩展
+    // Random access
     nums = try extend(allocator, nums, 3);
-    std.debug.print("将数组长度扩展至 8 ，得到 nums = {}\n", .{utils.fmt.slice(nums)});
+    std.debug.print("After extending the array length to 8, nums = {}\n", .{utils.fmt.slice(nums)});
 
-    // 插入元素
+    // Length extension
     insert(nums, 6, 3);
-    std.debug.print("在索引 3 处插入数字 6 ，得到 nums = {}\n", .{utils.fmt.slice(nums)});
+    std.debug.print("After inserting 6 at index 3, nums = {}\n", .{utils.fmt.slice(nums)});
 
-    // 删除元素
+    // Insert element in the middle
     remove(nums, 2);
-    std.debug.print("删除索引 2 处的元素，得到 nums = {}\n", .{utils.fmt.slice(nums)});
+    std.debug.print("After removing the element at index 2, nums = {}\n", .{utils.fmt.slice(nums)});
 
-    // 遍历数组
+    // Traverse the array
     traverse(nums);
 
-    // 查找元素
+    // Traverse array
     const index = find(nums, 3);
-    std.debug.print("在 nums 中查找元素 3 ，得到索引 = {}\n", .{index});
+    std.debug.print("Finding element 3 in nums, index = {}\n", .{index});
 
     std.debug.print("\n", .{});
 }

@@ -4,16 +4,16 @@
  * Author: yuan0221 (yl1452491917@gmail.com)
  */
 
-/* 搜索 */
+/* Search */
 function dfs(i: number): number {
-    // 已知 dp[1] 和 dp[2] ，返回之
+    // Known dp[1] and dp[2], return them
     if (i === 1 || i === 2) return i;
     // dp[i] = dp[i-1] + dp[i-2]
     const count = dfs(i - 1) + dfs(i - 2);
     return count;
 }
 
-/* 爬楼梯：搜索 */
+/* Climbing stairs: Search */
 function climbingStairsDFS(n: number): number {
     return dfs(n);
 }
@@ -21,6 +21,6 @@ function climbingStairsDFS(n: number): number {
 /* Driver Code */
 const n = 9;
 const res = climbingStairsDFS(n);
-console.log(`爬 ${n} 阶楼梯共有 ${res} 种方案`);
+console.log(`Climbing ${n} stairs has ${res} solutions`);
 
 export {};

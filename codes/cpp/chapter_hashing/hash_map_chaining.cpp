@@ -6,109 +6,109 @@
 
 #include "./array_hash_map.cpp"
 
-/* 链式地址哈希表 */
+/* Hash table with separate chaining */
 class HashMapChaining {
   private:
-    int size;                       // 键值对数量
-    int capacity;                   // 哈希表容量
-    double loadThres;               // 触发扩容的负载因子阈值
-    int extendRatio;                // 扩容倍数
-    vector<vector<Pair *>> buckets; // 桶数组
+    int size;                       // Number of key-value pairs
+    int capacity;                   // Hash table capacity
+    double loadThres;               // Load factor threshold for triggering expansion
+    int extendRatio;                // Expansion multiplier
+    vector<vector<Pair *>> buckets; // Bucket array
 
   public:
-    /* 构造方法 */
+    /* Constructor */
     HashMapChaining() : size(0), capacity(4), loadThres(2.0 / 3.0), extendRatio(2) {
         buckets.resize(capacity);
     }
 
-    /* 析构方法 */
+    /* Destructor */
     ~HashMapChaining() {
         for (auto &bucket : buckets) {
             for (Pair *pair : bucket) {
-                // 释放内存
+                // Free memory
                 delete pair;
             }
         }
     }
 
-    /* 哈希函数 */
+    /* Hash function */
     int hashFunc(int key) {
         return key % capacity;
     }
 
-    /* 负载因子 */
+    /* Load factor */
     double loadFactor() {
         return (double)size / (double)capacity;
     }
 
-    /* 查询操作 */
+    /* Query operation */
     string get(int key) {
         int index = hashFunc(key);
-        // 遍历桶，若找到 key ，则返回对应 val
+        // Traverse bucket, if key is found, return corresponding val
         for (Pair *pair : buckets[index]) {
             if (pair->key == key) {
                 return pair->val;
             }
         }
-        // 若未找到 key ，则返回空字符串
+        // Return empty string if key not found
         return "";
     }
 
-    /* 添加操作 */
+    /* Add operation */
     void put(int key, string val) {
-        // 当负载因子超过阈值时，执行扩容
+        // When load factor exceeds threshold, perform expansion
         if (loadFactor() > loadThres) {
             extend();
         }
         int index = hashFunc(key);
-        // 遍历桶，若遇到指定 key ，则更新对应 val 并返回
+        // Traverse bucket, if specified key is encountered, update corresponding val and return
         for (Pair *pair : buckets[index]) {
             if (pair->key == key) {
                 pair->val = val;
                 return;
             }
         }
-        // 若无该 key ，则将键值对添加至尾部
+        // If key does not exist, append key-value pair to the end
         buckets[index].push_back(new Pair(key, val));
         size++;
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     void remove(int key) {
         int index = hashFunc(key);
         auto &bucket = buckets[index];
-        // 遍历桶，从中删除键值对
+        // Traverse bucket and remove key-value pair from it
         for (int i = 0; i < bucket.size(); i++) {
             if (bucket[i]->key == key) {
                 Pair *tmp = bucket[i];
-                bucket.erase(bucket.begin() + i); // 从中删除键值对
-                delete tmp;                       // 释放内存
+                bucket.erase(bucket.begin() + i); // Remove key-value pair from it
+                delete tmp;                       // Free memory
                 size--;
                 return;
             }
         }
     }
 
-    /* 扩容哈希表 */
+    /* Expand hash table */
     void extend() {
-        // 暂存原哈希表
+        // Temporarily store the original hash table
         vector<vector<Pair *>> bucketsTmp = buckets;
-        // 初始化扩容后的新哈希表
+        // Initialize expanded new hash table
         capacity *= extendRatio;
         buckets.clear();
         buckets.resize(capacity);
         size = 0;
-        // 将键值对从原哈希表搬运至新哈希表
+        // Move key-value pairs from original hash table to new hash table
         for (auto &bucket : bucketsTmp) {
             for (Pair *pair : bucket) {
                 put(pair->key, pair->val);
-                // 释放内存
+                // Free memory
                 delete pair;
             }
         }
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     void print() {
         for (auto &bucket : buckets) {
             cout << "[";
@@ -122,28 +122,28 @@ class HashMapChaining {
 
 /* Driver Code */
 int main() {
-    /* 初始化哈希表 */
+    /* Initialize hash table */
     HashMapChaining map = HashMapChaining();
 
-    /* 添加操作 */
-    // 在哈希表中添加键值对 (key, value)
-    map.put(12836, "小哈");
-    map.put(15937, "小啰");
-    map.put(16750, "小算");
-    map.put(13276, "小法");
-    map.put(10583, "小鸭");
-    cout << "\n添加完成后，哈希表为\nKey -> Value" << endl;
+    /* Add operation */
+    // Add key-value pair (key, value) to the hash table
+    map.put(12836, "Xiao Ha");
+    map.put(15937, "Xiao Luo");
+    map.put(16750, "Xiao Suan");
+    map.put(13276, "Xiao Fa");
+    map.put(10583, "Xiao Ya");
+    cout << "\nAfter adding is complete, hash table is\nKey -> Value" << endl;
     map.print();
 
-    /* 查询操作 */
-    // 向哈希表中输入键 key ，得到值 value
+    /* Query operation */
+    // Input key into hash table to get value
     string name = map.get(13276);
-    cout << "\n输入学号 13276 ，查询到姓名 " << name << endl;
+    cout << "\nInput student ID 13276, query name " << name << endl;
 
-    /* 删除操作 */
-    // 在哈希表中删除键值对 (key, value)
+    /* Remove operation */
+    // Remove key-value pair (key, value) from hash table
     map.remove(12836);
-    cout << "\n删除 12836 后，哈希表为\nKey -> Value" << endl;
+    cout << "\nAfter removing 12836, hash table is\nKey -> Value" << endl;
     map.print();
 
     return 0;

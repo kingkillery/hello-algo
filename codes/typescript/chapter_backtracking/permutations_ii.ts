@@ -4,37 +4,37 @@
  * Author: Justin (xiefahit@gmail.com)
  */
 
-/* 回溯算法：全排列 II */
+/* Backtracking algorithm: Permutations II */
 function backtrack(
     state: number[],
     choices: number[],
     selected: boolean[],
     res: number[][]
 ): void {
-    // 当状态长度等于元素数量时，记录解
+    // When the state length equals the number of elements, record the solution
     if (state.length === choices.length) {
         res.push([...state]);
         return;
     }
-    // 遍历所有选择
+    // Traverse all choices
     const duplicated = new Set();
     choices.forEach((choice, i) => {
-        // 剪枝：不允许重复选择元素 且 不允许重复选择相等元素
+        // Pruning: do not allow repeated selection of elements and do not allow repeated selection of equal elements
         if (!selected[i] && !duplicated.has(choice)) {
-            // 尝试：做出选择，更新状态
-            duplicated.add(choice); // 记录选择过的元素值
+            // Attempt: make choice, update state
+            duplicated.add(choice); // Record the selected element value
             selected[i] = true;
             state.push(choice);
-            // 进行下一轮选择
+            // Proceed to the next round of selection
             backtrack(state, choices, selected, res);
-            // 回退：撤销选择，恢复到之前的状态
+            // Backtrack: undo choice, restore to previous state
             selected[i] = false;
             state.pop();
         }
     });
 }
 
-/* 全排列 II */
+/* Permutations II */
 function permutationsII(nums: number[]): number[][] {
     const res: number[][] = [];
     backtrack([], nums, Array(nums.length).fill(false), res);
@@ -45,7 +45,7 @@ function permutationsII(nums: number[]): number[][] {
 const nums: number[] = [1, 2, 2];
 const res: number[][] = permutationsII(nums);
 
-console.log(`输入数组 nums = ${JSON.stringify(nums)}`);
-console.log(`所有排列 res = ${JSON.stringify(res)}`);
+console.log(`Input array nums = ${JSON.stringify(nums)}`);
+console.log(`All permutations res = ${JSON.stringify(res)}`);
 
 export {};

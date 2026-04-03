@@ -4,58 +4,58 @@
 
 const std = @import("std");
 
-// 0-1 背包：暴力搜索
+// 0-1 knapsack: Brute-force search
 fn knapsackDFS(wgt: []i32, val: []i32, i: usize, c: usize) i32 {
-    // 若已选完所有物品或背包无剩余容量，则返回价值 0
+    // If all items have been selected or knapsack has no remaining capacity, return value 0
     if (i == 0 or c == 0) {
         return 0;
     }
-    // 若超过背包容量，则只能选择不放入背包
+    // If exceeds knapsack capacity, can only choose not to put it in
     if (wgt[i - 1] > c) {
         return knapsackDFS(wgt, val, i - 1, c);
     }
-    // 计算不放入和放入物品 i 的最大价值
+    // Calculate the maximum value of not putting in and putting in item i
     var no = knapsackDFS(wgt, val, i - 1, c);
     var yes = knapsackDFS(wgt, val, i - 1, c - @as(usize, @intCast(wgt[i - 1]))) + val[i - 1];
-    // 返回两种方案中价值更大的那一个
+    // Return the larger value of the two options
     return @max(no, yes);
 }
 
-// 0-1 背包：记忆化搜索
+// 0-1 knapsack: Memoization search
 fn knapsackDFSMem(wgt: []i32, val: []i32, mem: anytype, i: usize, c: usize) i32 {
-    // 若已选完所有物品或背包无剩余容量，则返回价值 0
+    // If all items have been selected or knapsack has no remaining capacity, return value 0
     if (i == 0 or c == 0) {
         return 0;
     }
-    // 若已有记录，则直接返回
+    // If there's a record, return it directly
     if (mem[i][c] != -1) {
         return mem[i][c];
     }
-    // 若超过背包容量，则只能选择不放入背包
+    // If exceeds knapsack capacity, can only choose not to put it in
     if (wgt[i - 1] > c) {
         return knapsackDFSMem(wgt, val, mem, i - 1, c);
     }
-    // 计算不放入和放入物品 i 的最大价值
+    // Calculate the maximum value of not putting in and putting in item i
     var no = knapsackDFSMem(wgt, val, mem, i - 1, c);
     var yes = knapsackDFSMem(wgt, val, mem, i - 1, c - @as(usize, @intCast(wgt[i - 1]))) + val[i - 1];
-    // 记录并返回两种方案中价值更大的那一个
+    // Record and return the larger value of the two options
     mem[i][c] = @max(no, yes);
     return mem[i][c];
 }
 
-// 0-1 背包：动态规划
+// 0-1 knapsack: Dynamic programming
 fn knapsackDP(comptime wgt: []i32, val: []i32, comptime cap: usize) i32 {
     comptime var n = wgt.len;
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = [_][cap + 1]i32{[_]i32{0} ** (cap + 1)} ** (n + 1);
-    // 状态转移
+    // State transition
     for (1..n + 1) |i| {
         for (1..cap + 1) |c| {
             if (wgt[i - 1] > c) {
-                // 若超过背包容量，则不选物品 i
+                // If exceeds knapsack capacity, don't select item i
                 dp[i][c] = dp[i - 1][c];
             } else {
-                // 不选和选物品 i 这两种方案的较大值
+                // The larger value between not selecting and selecting item i
                 dp[i][c] = @max(dp[i - 1][c], dp[i - 1][c - @as(usize, @intCast(wgt[i - 1]))] + val[i - 1]);
             }
         }
@@ -63,18 +63,18 @@ fn knapsackDP(comptime wgt: []i32, val: []i32, comptime cap: usize) i32 {
     return dp[n][cap];
 }
 
-// 0-1 背包：空间优化后的动态规划
+// 0-1 knapsack: Space-optimized dynamic programming
 fn knapsackDPComp(wgt: []i32, val: []i32, comptime cap: usize) i32 {
     var n = wgt.len;
-    // 初始化 dp 表
+    // Initialize dp table
     var dp = [_]i32{0} ** (cap + 1);
-    // 状态转移
+    // State transition
     for (1..n + 1) |i| {
-        // 倒序遍历
+        // Traverse in reverse order
         var c = cap;
         while (c > 0) : (c -= 1) {
             if (wgt[i - 1] < c) {
-                // 不选和选物品 i 这两种方案的较大值
+                // The larger value between not selecting and selecting item i
                 dp[c] = @max(dp[c], dp[c - @as(usize, @intCast(wgt[i - 1]))] + val[i - 1]);
             }
         }
@@ -89,22 +89,22 @@ pub fn main() !void {
     comptime var cap = 50;
     comptime var n = wgt.len;
 
-    // 暴力搜索
+    // Driver Code
     var res = knapsackDFS(&wgt, &val, n, cap);
-    std.debug.print("不超过背包容量的最大物品价值为 {}\n", .{res});
+    std.debug.print("Maximum item value within knapsack capacity = {}\n", .{res});
 
-    // 记忆搜索
+    // Memoization search
     var mem = [_][cap + 1]i32{[_]i32{-1} ** (cap + 1)} ** (n + 1);
     res = knapsackDFSMem(&wgt, &val, @constCast(&mem), n, cap);
-    std.debug.print("不超过背包容量的最大物品价值为 {}\n", .{res});
+    std.debug.print("Maximum item value within knapsack capacity = {}\n", .{res});
 
-    // 动态规划
+    // Driver Code
     res = knapsackDP(&wgt, &val, cap);
-    std.debug.print("不超过背包容量的最大物品价值为 {}\n", .{res});
+    std.debug.print("Maximum item value within knapsack capacity = {}\n", .{res});
 
-    // 空间优化后的动态规划
+    // Dynamic programming
     res = knapsackDPComp(&wgt, &val, cap);
-    std.debug.print("不超过背包容量的最大物品价值为 {}\n", .{res});
+    std.debug.print("Maximum item value within knapsack capacity = {}\n", .{res});
 
     _ = try std.io.getStdIn().reader().readByte();
 }

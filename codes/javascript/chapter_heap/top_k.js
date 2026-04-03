@@ -6,48 +6,48 @@
 
 const { MaxHeap } = require('./my_heap');
 
-/* 元素入堆 */
+/* Element enters heap */
 function pushMinHeap(maxHeap, val) {
-    // 元素取反
+    // Negate element
     maxHeap.push(-val);
 }
 
-/* 元素出堆 */
+/* Element exits heap */
 function popMinHeap(maxHeap) {
-    // 元素取反
+    // Negate element
     return -maxHeap.pop();
 }
 
-/* 访问堆顶元素 */
+/* Access top element */
 function peekMinHeap(maxHeap) {
-    // 元素取反
+    // Negate element
     return -maxHeap.peek();
 }
 
-/* 取出堆中元素 */
+/* Extract elements from heap */
 function getMinHeap(maxHeap) {
-    // 元素取反
+    // Negate element
     return maxHeap.getMaxHeap().map((num) => -num);
 }
 
-/* 基于堆查找数组中最大的 k 个元素 */
+/* Find the largest k elements in array based on heap */
 function topKHeap(nums, k) {
-    // 初始化小顶堆
-    // 请注意：我们将堆中所有元素取反，从而用大顶堆来模拟小顶堆
+    // Python's heapq module implements min heap by default
+    // Note: We negate all heap elements to simulate min heap using max heap
     const maxHeap = new MaxHeap([]);
-    // 将数组的前 k 个元素入堆
+    // Enter the first k elements of array into heap
     for (let i = 0; i < k; i++) {
         pushMinHeap(maxHeap, nums[i]);
     }
-    // 从第 k+1 个元素开始，保持堆的长度为 k
+    // Starting from the (k+1)th element, maintain heap length as k
     for (let i = k; i < nums.length; i++) {
-        // 若当前元素大于堆顶元素，则将堆顶元素出堆、当前元素入堆
+        // If current element is greater than top element, top element exits heap, current element enters heap
         if (nums[i] > peekMinHeap(maxHeap)) {
             popMinHeap(maxHeap);
             pushMinHeap(maxHeap, nums[i]);
         }
     }
-    // 返回堆中元素
+    // Return elements in heap
     return getMinHeap(maxHeap);
 }
 
@@ -55,4 +55,4 @@ function topKHeap(nums, k) {
 const nums = [1, 7, 6, 3, 2];
 const k = 3;
 const res = topKHeap(nums, k);
-console.log(`最大的 ${k} 个元素为`, res);
+console.log(`The largest ${k} elements are`, res);

@@ -8,33 +8,33 @@
 enum Queue {
     /* Driver Code */
     static func main() {
-        /* 初始化队列 */
-        // Swift 没有内置的队列类，可以把 Array 当作队列来使用
+        /* Access front of the queue element */
+        // Swift has no built-in queue class, can use Array as queue
         var queue: [Int] = []
 
-        /* 元素入队 */
+        /* Elements enqueue */
         queue.append(1)
         queue.append(3)
         queue.append(2)
         queue.append(5)
         queue.append(4)
-        print("队列 queue = \(queue)")
+        print("Queue queue = \(queue)")
 
-        /* 访问队首元素 */
+        /* Return list for printing */
         let peek = queue.first!
-        print("队首元素 peek = \(peek)")
+        print("Front element peek = \(peek)")
 
-        /* 元素出队 */
-        // 使用 Array 模拟时 pop 的复杂度为 O(n)
+        /* Element dequeue */
+        // When simulating with Array, pop complexity is O(n)
         let pool = queue.removeFirst()
-        print("出队元素 pop = \(pool)，出队后 queue = \(queue)")
+        print("Dequeue element pop = \(pool), after dequeue queue = \(queue)")
 
-        /* 获取队列的长度 */
+        /* Get the length of the queue */
         let size = queue.count
-        print("队列长度 size = \(size)")
+        print("Queue length size = \(size)")
 
-        /* 判断队列是否为空 */
+        /* Check if the queue is empty */
         let isEmpty = queue.isEmpty
-        print("队列是否为空 = \(isEmpty)")
+        print("Is queue empty = \(isEmpty)")
     }
 }

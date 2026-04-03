@@ -7,54 +7,54 @@
 const { arrToTree } = require('../modules/TreeNode');
 const { printTree } = require('../modules/PrintUtil');
 
-// 初始化列表，用于存储遍历序列
+// Initialize list for storing traversal sequence
 const list = [];
 
-/* 前序遍历 */
+/* Preorder traversal */
 function preOrder(root) {
     if (root === null) return;
-    // 访问优先级：根节点 -> 左子树 -> 右子树
+    // Visit priority: root node -> left subtree -> right subtree
     list.push(root.val);
     preOrder(root.left);
     preOrder(root.right);
 }
 
-/* 中序遍历 */
+/* Inorder traversal */
 function inOrder(root) {
     if (root === null) return;
-    // 访问优先级：左子树 -> 根节点 -> 右子树
+    // Visit priority: left subtree -> root node -> right subtree
     inOrder(root.left);
     list.push(root.val);
     inOrder(root.right);
 }
 
-/* 后序遍历 */
+/* Postorder traversal */
 function postOrder(root) {
     if (root === null) return;
-    // 访问优先级：左子树 -> 右子树 -> 根节点
+    // Visit priority: left subtree -> right subtree -> root node
     postOrder(root.left);
     postOrder(root.right);
     list.push(root.val);
 }
 
 /* Driver Code */
-/* 初始化二叉树 */
-// 这里借助了一个从数组直接生成二叉树的函数
+/* Initialize binary tree */
+// Here we use a function to generate a binary tree directly from an array
 const root = arrToTree([1, 2, 3, 4, 5, 6, 7]);
-console.log('\n初始化二叉树\n');
+console.log('\nInitialize binary tree\n');
 printTree(root);
 
-/* 前序遍历 */
+/* Preorder traversal */
 list.length = 0;
 preOrder(root);
-console.log('\n前序遍历的节点打印序列 = ' + list);
+console.log('\nPreorder traversal node print sequence = ' + list);
 
-/* 中序遍历 */
+/* Inorder traversal */
 list.length = 0;
 inOrder(root);
-console.log('\n中序遍历的节点打印序列 = ' + list);
+console.log('\nInorder traversal node print sequence = ' + list);
 
-/* 后序遍历 */
+/* Postorder traversal */
 list.length = 0;
 postOrder(root);
-console.log('\n后序遍历的节点打印序列 = ' + list);
+console.log('\nPostorder traversal node print sequence = ' + list);

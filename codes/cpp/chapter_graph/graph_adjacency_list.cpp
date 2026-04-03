@@ -6,13 +6,13 @@
 
 #include "../utils/common.hpp"
 
-/* 基于邻接表实现的无向图类 */
+/* Undirected graph class based on adjacency list */
 class GraphAdjList {
   public:
-    // 邻接表，key：顶点，value：该顶点的所有邻接顶点
+    // Adjacency list, key: vertex, value: all adjacent vertices of that vertex
     unordered_map<Vertex *, vector<Vertex *>> adjList;
 
-    /* 在 vector 中删除指定节点 */
+    /* Remove specified node from vector */
     void remove(vector<Vertex *> &vec, Vertex *vet) {
         for (int i = 0; i < vec.size(); i++) {
             if (vec[i] == vet) {
@@ -22,9 +22,9 @@ class GraphAdjList {
         }
     }
 
-    /* 构造方法 */
+    /* Constructor */
     GraphAdjList(const vector<vector<Vertex *>> &edges) {
-        // 添加所有顶点和边
+        // Add all vertices and edges
         for (const vector<Vertex *> &edge : edges) {
             addVertex(edge[0]);
             addVertex(edge[1]);
@@ -32,52 +32,52 @@ class GraphAdjList {
         }
     }
 
-    /* 获取顶点数量 */
+    /* Get the number of vertices */
     int size() {
         return adjList.size();
     }
 
-    /* 添加边 */
+    /* Add edge */
     void addEdge(Vertex *vet1, Vertex *vet2) {
         if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
-            throw invalid_argument("不存在顶点");
-        // 添加边 vet1 - vet2
+            throw invalid_argument("Vertex does not exist");
+        // Add edge vet1 - vet2
         adjList[vet1].push_back(vet2);
         adjList[vet2].push_back(vet1);
     }
 
-    /* 删除边 */
+    /* Remove edge */
     void removeEdge(Vertex *vet1, Vertex *vet2) {
         if (!adjList.count(vet1) || !adjList.count(vet2) || vet1 == vet2)
-            throw invalid_argument("不存在顶点");
-        // 删除边 vet1 - vet2
+            throw invalid_argument("Vertex does not exist");
+        // Remove edge vet1 - vet2
         remove(adjList[vet1], vet2);
         remove(adjList[vet2], vet1);
     }
 
-    /* 添加顶点 */
+    /* Add vertex */
     void addVertex(Vertex *vet) {
         if (adjList.count(vet))
             return;
-        // 在邻接表中添加一个新链表
+        // Add a new linked list in the adjacency list
         adjList[vet] = vector<Vertex *>();
     }
 
-    /* 删除顶点 */
+    /* Remove vertex */
     void removeVertex(Vertex *vet) {
         if (!adjList.count(vet))
-            throw invalid_argument("不存在顶点");
-        // 在邻接表中删除顶点 vet 对应的链表
+            throw invalid_argument("Vertex does not exist");
+        // Remove the linked list corresponding to vertex vet in the adjacency list
         adjList.erase(vet);
-        // 遍历其他顶点的链表，删除所有包含 vet 的边
+        // Traverse the linked lists of other vertices and remove all edges containing vet
         for (auto &adj : adjList) {
             remove(adj.second, vet);
         }
     }
 
-    /* 打印邻接表 */
+    /* Print adjacency list */
     void print() {
-        cout << "邻接表 =" << endl;
+        cout << "Adjacency list =" << endl;
         for (auto &adj : adjList) {
             const auto &key = adj.first;
             const auto &vec = adj.second;
@@ -87,4 +87,4 @@ class GraphAdjList {
     }
 };
 
-// 测试样例请见 graph_adjacency_list_test.cpp
+// See graph_adjacency_list_test.cpp for test cases

@@ -6,37 +6,37 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化双向队列
-  # Ruby 没有内直的双端队列，只能把 Array 当作双端队列来使用
+  # Get the length of the double-ended queue
+  # Ruby has no built-in deque, can only use Array as deque
   deque = []
 
-  # 元素如队
+  # Element enqueues
   deque << 2
   deque << 5
   deque << 4
-  # 请注意，由于是数组，Array#unshift 方法的时间复杂度为 O(n)
+  # Note: due to array, Array#unshift method has O(n) time complexity
   deque.unshift(3)
   deque.unshift(1)
-  puts "双向队列 deque = #{deque}"
+  puts "Deque deque = #{deque}"
 
-  # 访问元素
+  # Update element
   peek_first = deque.first
-  puts "队首元素 peek_first = #{peek_first}"
+  puts "Front element peek_first = #{peek_first}"
   peek_last = deque.last
-  puts "队尾元素 peek_last = #{peek_last}"
+  puts "Rear element peek_last = #{peek_last}"
 
-  # 元素出队
-  # 请注意，由于是数组， Array#shift 方法的时间复杂度为 O(n)
+  # Element dequeue
+  # Note: due to array, Array#shift method has O(n) time complexity
   pop_front = deque.shift
-  puts "队首出队元素 pop_front = #{pop_front}，队首出队后 deque = #{deque}"
+  puts "Dequeue front element pop_front = #{pop_front}, after dequeue deque = #{deque}"
   pop_back = deque.pop
-  puts "队尾出队元素 pop_back = #{pop_back}, 队尾出队后 deque = #{deque}"
+  puts "Dequeue rear element pop_back = #{pop_back}, after dequeue deque = #{deque}"
 
-  # 获取双向队列的长度
+  # Get the length of the double-ended queue
   size = deque.length
-  puts "双向队列长度 size = #{size}"
+  puts "Deque length size = #{size}"
 
-  # 判断双向队列是否为空
+  # Check if the double-ended queue is empty
   is_empty = size.zero?
-  puts "双向队列是否为空 = #{is_empty}"
+  puts "Is deque empty = #{is_empty}"
 end

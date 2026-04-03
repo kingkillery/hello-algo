@@ -7,34 +7,34 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 require_relative '../utils/tree_node'
 require_relative '../utils/print_util'
 
-### 前序遍历：例题二 ###
+### Pre-order traversal: example 2 ###
 def pre_order(root)
   return unless root
 
-  # 尝试
+  # Attempt
   $path << root
 
-  # 记录解
+  # Record solution
   $res << $path.dup if root.val == 7
 
   pre_order(root.left)
   pre_order(root.right)
 
-  # 回退
+  # Backtrack
   $path.pop
 end
 
 ### Driver Code ###
 if __FILE__ == $0
   root = arr_to_tree([1, 7, 3, 4, 5, 6, 7])
-  puts "\n初始化二叉树"
+  puts "\nInitialize binary tree"
   print_tree(root)
 
-  # 前序遍历
+  # Preorder traversal
   $path, $res = [], []
   pre_order(root)
 
-  puts "\n输出所有根节点到节点 7 的路径"
+  puts "\nOutput all paths from root node to node 7"
   for path in $res
     p path.map { |node| node.val }
   end

@@ -1,70 +1,70 @@
-# 构建二叉树问题
+# Building a Binary Tree Problem
 
 !!! question
 
-    给定一棵二叉树的前序遍历 `preorder` 和中序遍历 `inorder` ，请从中构建二叉树，返回二叉树的根节点。假设二叉树中没有值重复的节点（如下图所示）。
+    Given the preorder traversal `preorder` and inorder traversal `inorder` of a binary tree, construct the binary tree and return the root node of the binary tree. Assume there are no duplicate node values in the binary tree (as shown in the figure below).
 
-![构建二叉树的示例数据](build_binary_tree_problem.assets/build_tree_example.png)
+![Example data for building a binary tree](build_binary_tree_problem.assets/build_tree_example.png)
 
-### 判断是否为分治问题
+### Determining If It Is a Divide and Conquer Problem
 
-原问题定义为从 `preorder` 和 `inorder` 构建二叉树，是一个典型的分治问题。
+The original problem is defined as constructing a binary tree from `preorder` and `inorder`, which is a typical divide and conquer problem.
 
-- **问题可以分解**：从分治的角度切入，我们可以将原问题划分为两个子问题：构建左子树、构建右子树，加上一步操作：初始化根节点。而对于每棵子树（子问题），我们仍然可以复用以上划分方法，将其划分为更小的子树（子问题），直至达到最小子问题（空子树）时终止。
-- **子问题是独立的**：左子树和右子树是相互独立的，它们之间没有交集。在构建左子树时，我们只需关注中序遍历和前序遍历中与左子树对应的部分。右子树同理。
-- **子问题的解可以合并**：一旦得到了左子树和右子树（子问题的解），我们就可以将它们链接到根节点上，得到原问题的解。
+- **The problem can be decomposed**: From a divide and conquer perspective, we can divide the original problem into two subproblems: constructing the left subtree and constructing the right subtree, plus one operation: initializing the root node. For each subtree (subproblem), we can still reuse the above division method, dividing it into smaller subtrees (subproblems) until the smallest subproblem (empty subtree) is reached.
+- **Subproblems are independent**: The left and right subtrees are independent of each other; there is no overlap between them. When constructing the left subtree, we only need to focus on the parts of the inorder and preorder traversals corresponding to the left subtree. The same applies to the right subtree.
+- **Solutions of subproblems can be merged**: Once we have the left and right subtrees (solutions of subproblems), we can link them to the root node to obtain the solution to the original problem.
 
-### 如何划分子树
+### How to Divide Subtrees
 
-根据以上分析，这道题可以使用分治来求解，**但如何通过前序遍历 `preorder` 和中序遍历 `inorder` 来划分左子树和右子树呢**？
+Based on the above analysis, this problem can be solved using divide and conquer, **but how do we divide the left and right subtrees through the preorder traversal `preorder` and inorder traversal `inorder`**?
 
-根据定义，`preorder` 和 `inorder` 都可以划分为三个部分。
+According to the definition, both `preorder` and `inorder` can be divided into three parts.
 
-- 前序遍历：`[ 根节点 | 左子树 | 右子树 ]` ，例如上图的树对应 `[ 3 | 9 | 2 1 7 ]` 。
-- 中序遍历：`[ 左子树 | 根节点 ｜ 右子树 ]` ，例如上图的树对应 `[ 9 | 3 | 1 2 7 ]` 。
+- Preorder traversal: `[ Root Node | Left Subtree | Right Subtree ]`, for example, the tree in the figure above corresponds to `[ 3 | 9 | 2 1 7 ]`.
+- Inorder traversal: `[ Left Subtree | Root Node ｜ Right Subtree ]`, for example, the tree in the figure above corresponds to `[ 9 | 3 | 1 2 7 ]`.
 
-以上图数据为例，我们可以通过下图所示的步骤得到划分结果。
+Using the data from the figure above as an example, we can obtain the division results through the steps shown in the figure below.
 
-1. 前序遍历的首元素 3 是根节点的值。
-2. 查找根节点 3 在 `inorder` 中的索引，利用该索引可将 `inorder` 划分为 `[ 9 | 3 ｜ 1 2 7 ]` 。
-3. 根据 `inorder` 的划分结果，易得左子树和右子树的节点数量分别为 1 和 3 ，从而可将 `preorder` 划分为 `[ 3 | 9 | 2 1 7 ]` 。
+1. The first element 3 in the preorder traversal is the value of the root node.
+2. Find the index of root node 3 in `inorder`, and use this index to divide `inorder` into `[ 9 | 3 ｜ 1 2 7 ]`.
+3. Based on the division result of `inorder`, it is easy to determine that the left and right subtrees have 1 and 3 nodes respectively, allowing us to divide `preorder` into `[ 3 | 9 | 2 1 7 ]`.
 
-![在前序遍历和中序遍历中划分子树](build_binary_tree_problem.assets/build_tree_preorder_inorder_division.png)
+![Dividing subtrees in preorder and inorder traversals](build_binary_tree_problem.assets/build_tree_preorder_inorder_division.png)
 
-### 基于变量描述子树区间
+### Describing Subtree Intervals Based on Variables
 
-根据以上划分方法，**我们已经得到根节点、左子树、右子树在 `preorder` 和 `inorder` 中的索引区间**。而为了描述这些索引区间，我们需要借助几个指针变量。
+Based on the above division method, **we have obtained the index intervals of the root node, left subtree, and right subtree in `preorder` and `inorder`**. To describe these index intervals, we need to use several pointer variables.
 
-- 将当前树的根节点在 `preorder` 中的索引记为 $i$ 。
-- 将当前树的根节点在 `inorder` 中的索引记为 $m$ 。
-- 将当前树在 `inorder` 中的索引区间记为 $[l, r]$ 。
+- Denote the index of the current tree's root node in `preorder` as $i$.
+- Denote the index of the current tree's root node in `inorder` as $m$.
+- Denote the index interval of the current tree in `inorder` as $[l, r]$.
 
-如下表所示，通过以上变量即可表示根节点在 `preorder` 中的索引，以及子树在 `inorder` 中的索引区间。
+As shown in the table below, through these variables we can represent the index of the root node in `preorder` and the index intervals of the subtrees in `inorder`.
 
-<p align="center"> 表 <id> &nbsp; 根节点和子树在前序遍历和中序遍历中的索引 </p>
+<p align="center"> Table <id> &nbsp; Indices of root node and subtrees in preorder and inorder traversals </p>
 
-|        | 根节点在 `preorder` 中的索引 | 子树在 `inorder` 中的索引区间 |
-| ------ | ---------------------------- | ----------------------------- |
-| 当前树 | $i$                          | $[l, r]$                      |
-| 左子树 | $i + 1$                      | $[l, m-1]$                    |
-| 右子树 | $i + 1 + (m - l)$            | $[m+1, r]$                    |
+|              | Root node index in `preorder` | Subtree index interval in `inorder` |
+| ------------ | ----------------------------- | ----------------------------------- |
+| Current tree | $i$                           | $[l, r]$                            |
+| Left subtree | $i + 1$                       | $[l, m-1]$                          |
+| Right subtree| $i + 1 + (m - l)$             | $[m+1, r]$                          |
 
-请注意，右子树根节点索引中的 $(m-l)$ 的含义是“左子树的节点数量”，建议结合下图理解。
+Please note that $(m-l)$ in the right subtree root node index means "the number of nodes in the left subtree". It is recommended to understand this in conjunction with the figure below.
 
-![根节点和左右子树的索引区间表示](build_binary_tree_problem.assets/build_tree_division_pointers.png)
+![Index interval representation of root node and left and right subtrees](build_binary_tree_problem.assets/build_tree_division_pointers.png)
 
-### 代码实现
+### Code Implementation
 
-为了提升查询 $m$ 的效率，我们借助一个哈希表 `hmap` 来存储数组 `inorder` 中元素到索引的映射：
+To improve the efficiency of querying $m$, we use a hash table `hmap` to store the mapping from elements in the `inorder` array to their indices:
 
 ```src
 [file]{build_tree}-[class]{}-[func]{build_tree}
 ```
 
-下图展示了构建二叉树的递归过程，各个节点是在向下“递”的过程中建立的，而各条边（引用）是在向上“归”的过程中建立的。
+The figure below shows the recursive process of building the binary tree. Each node is established during the downward "recursion" process, while each edge (reference) is established during the upward "return" process.
 
 === "<1>"
-    ![构建二叉树的递归过程](build_binary_tree_problem.assets/built_tree_step1.png)
+    ![Recursive process of building a binary tree](build_binary_tree_problem.assets/built_tree_step1.png)
 
 === "<2>"
     ![built_tree_step2](build_binary_tree_problem.assets/built_tree_step2.png)
@@ -90,10 +90,10 @@
 === "<9>"
     ![built_tree_step9](build_binary_tree_problem.assets/built_tree_step9.png)
 
-每个递归函数内的前序遍历 `preorder` 和中序遍历 `inorder` 的划分结果如下图所示。
+The division results of the preorder traversal `preorder` and inorder traversal `inorder` within each recursive function are shown in the figure below.
 
-![每个递归函数中的划分结果](build_binary_tree_problem.assets/built_tree_overall.png)
+![Division results in each recursive function](build_binary_tree_problem.assets/built_tree_overall.png)
 
-设树的节点数量为 $n$ ，初始化每一个节点（执行一个递归函数 `dfs()` ）使用 $O(1)$ 时间。**因此总体时间复杂度为 $O(n)$** 。
+Let the number of nodes in the tree be $n$. Initializing each node (executing one recursive function `dfs()`) takes $O(1)$ time. **Therefore, the overall time complexity is $O(n)$**.
 
-哈希表存储 `inorder` 元素到索引的映射，空间复杂度为 $O(n)$ 。在最差情况下，即二叉树退化为链表时，递归深度达到 $n$ ，使用 $O(n)$ 的栈帧空间。**因此总体空间复杂度为 $O(n)$** 。
+The hash table stores the mapping from `inorder` elements to their indices, with a space complexity of $O(n)$. In the worst case, when the binary tree degenerates into a linked list, the recursion depth reaches $n$, using $O(n)$ stack frame space. **Therefore, the overall space complexity is $O(n)$**.

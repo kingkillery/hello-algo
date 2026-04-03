@@ -4,17 +4,17 @@
  * Author: IsChristina (christinaxia77@foxmail.com)
  */
 
-/* 链表节点 */
+/* Linked list node */
 class ListNode {
-    val; // 节点值
-    next; // 指向下一节点的引用（指针）
+    val; // Node value
+    next; // Reference (pointer) to next node
     constructor(val, next) {
         this.val = val === undefined ? 0 : val;
         this.next = next === undefined ? null : next;
     }
 }
 
-/* 将列表反序列化为链表 */
+/* Deserialize a list into a linked list */
 function arrToLinkedList(arr) {
     const dum = new ListNode(0);
     let head = dum;

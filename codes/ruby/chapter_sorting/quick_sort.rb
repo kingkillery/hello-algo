@@ -4,35 +4,35 @@ Created Time: 2024-04-01
 Author: Cy (3739004@gmail.com), Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 快速排序类 ###
+### Quick sort class ###
 class QuickSort
   class << self
-    ### 哨兵划分 ###
+    ### Sentinel partition ###
     def partition(nums, left, right)
-      # 以 nums[left] 为基准数
+      # Use nums[left] as the pivot
       i, j = left, right
       while i < j
         while i < j && nums[j] >= nums[left]
-          j -= 1 # 从右向左找首个小于基准数的元素
+          j -= 1 # Search from right to left for the first element smaller than the pivot
         end
         while i < j && nums[i] <= nums[left]
-          i += 1 # 从左向右找首个大于基准数的元素
+          i += 1 # Search from left to right for the first element greater than the pivot
         end
-        # 元素交换
+        # Swap elements
         nums[i], nums[j] = nums[j], nums[i]
       end
-      # 将基准数交换至两子数组的分界线
+      # Swap the pivot to the boundary between the two subarrays
       nums[i], nums[left] = nums[left], nums[i]
-      i # 返回基准数的索引
+      i # Return the index of the pivot
     end
 
-    ### 快速排序类 ###
+    ### Quick sort class ###
     def quick_sort(nums, left, right)
-      # 子数组长度不为 1 时递归
+      # Recurse when subarray length is not 1
       if left < right
-        # 哨兵划分
+        # Sentinel partition
         pivot = partition(nums, left, right)
-        # 递归左子数组、右子数组
+        # Recursively process the left subarray and right subarray
         quick_sort(nums, left, pivot - 1)
         quick_sort(nums, pivot + 1, right)
       end
@@ -41,49 +41,49 @@ class QuickSort
   end
 end
 
-### 快速排序类（中位数优化）###
+### Quick sort class (median optimization) ###
 class QuickSortMedian
   class << self
-    ### 选取三个候选元素的中位数 ###
+    ### Select median of three candidate elements ###
     def median_three(nums, left, mid, right)
-      # 选取三个候选元素的中位数
+      # Select the median of three candidate elements
       _l, _m, _r = nums[left], nums[mid], nums[right]
-      # m 在 l 和 r 之间
+      # m is between l and r
       return mid if (_l <= _m && _m <= _r) || (_r <= _m && _m <= _l)
-      # l 在 m 和 r 之间
+      # l is between m and r
       return left if (_m <= _l && _l <= _r) || (_r <= _l && _l <= _m)
       return right
     end
 
-    ### 哨兵划分（三数取中值）###
+    ### Sentinel partition (median of three) ###
     def partition(nums, left, right)
-      ### 以 nums[left] 为基准数
+      ### Use nums[left] as pivot
       med = median_three(nums, left, (left + right) / 2, right)
-      # 将中位数交换至数组最左断
+      # Swap median to leftmost position of array
       nums[left], nums[med] = nums[med], nums[left]
       i, j = left, right
       while i < j
         while i < j && nums[j] >= nums[left]
-          j -= 1 # 从右向左找首个小于基准数的元素
+          j -= 1 # Search from right to left for the first element smaller than the pivot
         end
         while i < j && nums[i] <= nums[left]
-          i += 1 # 从左向右找首个大于基准数的元素
+          i += 1 # Search from left to right for the first element greater than the pivot
         end
-        # 元素交换
+        # Swap elements
         nums[i], nums[j] = nums[j], nums[i]
       end
-      # 将基准数交换至两子数组的分界线
+      # Swap the pivot to the boundary between the two subarrays
       nums[i], nums[left] = nums[left], nums[i]
-      i # 返回基准数的索引
+      i # Return the index of the pivot
     end
 
-    ### 快速排序 ###
+    ### Quick sort ###
     def quick_sort(nums, left, right)
-      # 子数组长度不为 1 时递归
+      # Recurse when subarray length is not 1
       if left < right
-        # 哨兵划分
+        # Sentinel partition
         pivot = partition(nums, left, right)
-        # 递归左子数组、右子数组
+        # Recursively process the left subarray and right subarray
         quick_sort(nums, left, pivot - 1)
         quick_sort(nums, pivot + 1, right)
       end
@@ -92,42 +92,42 @@ class QuickSortMedian
   end
 end
 
-### 快速排序类（递归深度优化）###
+### Quick sort class (recursion depth optimization) ###
 class QuickSortTailCall
   class << self
-    ### 哨兵划分 ###
+    ### Sentinel partition ###
     def partition(nums, left, right)
-      # 以 nums[left]为基准数
+      # Use nums[left] as pivot
       i = left
       j = right
       while i < j
         while i < j && nums[j] >= nums[left]
-          j -= 1 # 从右向左找首个小于基准数的元素
+          j -= 1 # Search from right to left for the first element smaller than the pivot
         end
         while i < j && nums[i] <= nums[left]
-          i += 1 # 从左向右找首个大于基准数的元素
+          i += 1 # Search from left to right for the first element greater than the pivot
         end
-        # 元素交换
+        # Swap elements
         nums[i], nums[j] = nums[j], nums[i]
       end
-      # 将基准数交换至两子数组的分界线
+      # Swap the pivot to the boundary between the two subarrays
       nums[i], nums[left] = nums[left], nums[i]
-      i # 返回基准数的索引
+      i # Return the index of the pivot
     end
 
-    ### 快速排序（递归深度优化）###
+    ### Quick sort (recursion depth optimization) ###
     def quick_sort(nums, left, right)
-      # 子数组长度不为 1 时递归
+      # Recurse when subarray length is not 1
       while left < right
-        # 哨兵划分
+        # Sentinel partition
         pivot = partition(nums, left, right)
-        # 对两个子数组中较短的那个执行快速排序
+        # Perform quick sort on the shorter of the two subarrays
         if pivot - left < right - pivot
           quick_sort(nums, left, pivot - 1)
-          left = pivot + 1 # 剩余未排序区间为 [pivot + 1, right]
+          left = pivot + 1 # Remaining unsorted interval is [pivot + 1, right]
         else
           quick_sort(nums, pivot + 1, right)
-          right = pivot - 1 # 剩余未排序区间为 [left, pivot - 1]
+          right = pivot - 1 # Remaining unsorted interval is [left, pivot - 1]
         end
       end
     end
@@ -136,18 +136,18 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 快速排序
+  # Quick sort
   nums = [2, 4, 1, 0, 3, 5]
   QuickSort.quick_sort(nums, 0, nums.length - 1)
-  puts "快速排序完成后 nums = #{nums}"
+  puts "After quick sort, nums = #{nums}"
 
-  # 快速排序（中位基准数优化）
+  # Quick sort (recursion depth optimization)
   nums1 = [2, 4, 1, 0, 3, 5]
   QuickSortMedian.quick_sort(nums1, 0, nums1.length - 1)
-  puts "快速排序（中位基准数优化）完成后 nums1 = #{nums1}"
+  puts "After quick sort (median pivot optimization), nums1 = #{nums1}"
 
-  # 快速排序（递归深度优化）
+  # Quick sort (recursion depth optimization)
   nums2 = [2, 4, 1, 0, 3, 5]
   QuickSortTailCall.quick_sort(nums2, 0, nums2.length - 1)
-  puts "快速排序（递归深度优化）完成后 nums2 = #{nums2}"
+  puts "After quick sort (recursion depth optimization), nums2 = #{nums2}"
 end

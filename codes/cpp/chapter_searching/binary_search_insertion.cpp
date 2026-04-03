@@ -6,60 +6,60 @@
 
 #include "../utils/common.hpp"
 
-/* 二分查找插入点（无重复元素） */
+/* Binary search for insertion point (no duplicate elements) */
 int binarySearchInsertionSimple(vector<int> &nums, int target) {
-    int i = 0, j = nums.size() - 1; // 初始化双闭区间 [0, n-1]
+    int i = 0, j = nums.size() - 1; // Initialize closed interval [0, n-1]
     while (i <= j) {
-        int m = i + (j - i) / 2; // 计算中点索引 m
+        int m = i + (j - i) / 2; // Calculate the midpoint index m
         if (nums[m] < target) {
-            i = m + 1; // target 在区间 [m+1, j] 中
+            i = m + 1; // target is in the interval [m+1, j]
         } else if (nums[m] > target) {
-            j = m - 1; // target 在区间 [i, m-1] 中
+            j = m - 1; // target is in the interval [i, m-1]
         } else {
-            return m; // 找到 target ，返回插入点 m
+            return m; // Found target, return insertion point m
         }
     }
-    // 未找到 target ，返回插入点 i
+    // Target not found, return insertion point i
     return i;
 }
 
-/* 二分查找插入点（存在重复元素） */
+/* Binary search for insertion point (with duplicate elements) */
 int binarySearchInsertion(vector<int> &nums, int target) {
-    int i = 0, j = nums.size() - 1; // 初始化双闭区间 [0, n-1]
+    int i = 0, j = nums.size() - 1; // Initialize closed interval [0, n-1]
     while (i <= j) {
-        int m = i + (j - i) / 2; // 计算中点索引 m
+        int m = i + (j - i) / 2; // Calculate the midpoint index m
         if (nums[m] < target) {
-            i = m + 1; // target 在区间 [m+1, j] 中
+            i = m + 1; // target is in the interval [m+1, j]
         } else if (nums[m] > target) {
-            j = m - 1; // target 在区间 [i, m-1] 中
+            j = m - 1; // target is in the interval [i, m-1]
         } else {
-            j = m - 1; // 首个小于 target 的元素在区间 [i, m-1] 中
+            j = m - 1; // The first element less than target is in the interval [i, m-1]
         }
     }
-    // 返回插入点 i
+    // Return insertion point i
     return i;
 }
 
 /* Driver Code */
 int main() {
-    // 无重复元素的数组
+    // Array without duplicate elements
     vector<int> nums = {1, 3, 6, 8, 12, 15, 23, 26, 31, 35};
-    cout << "\n数组 nums = ";
+    cout << "\nArray nums = ";
     printVector(nums);
-    // 二分查找插入点
+    // Binary search for insertion point
     for (int target : {6, 9}) {
         int index = binarySearchInsertionSimple(nums, target);
-        cout << "元素 " << target << " 的插入点的索引为 " << index << endl;
+        cout << "Insertion point index for element " << target << " is " << index << endl;
     }
 
-    // 包含重复元素的数组
+    // Array with duplicate elements
     nums = {1, 3, 6, 6, 6, 6, 6, 10, 12, 15};
-    cout << "\n数组 nums = ";
+    cout << "\nArray nums = ";
     printVector(nums);
-    // 二分查找插入点
+    // Binary search for insertion point
     for (int target : {2, 6, 20}) {
         int index = binarySearchInsertion(nums, target);
-        cout << "元素 " << target << " 的插入点的索引为 " << index << endl;
+        cout << "Insertion point index for element " << target << " is " << index << endl;
     }
 
     return 0;

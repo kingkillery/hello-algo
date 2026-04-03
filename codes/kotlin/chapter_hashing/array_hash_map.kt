@@ -6,45 +6,45 @@
 
 package chapter_hashing
 
-/* 键值对 */
+/* Key-value pair */
 class Pair(
     var key: Int,
     var _val: String
 )
 
-/* 基于数组实现的哈希表 */
+/* Hash table based on array implementation */
 class ArrayHashMap {
-    // 初始化数组，包含 100 个桶
+    // Initialize array with 100 buckets
     private val buckets = arrayOfNulls<Pair>(100)
 
-    /* 哈希函数 */
+    /* Hash function */
     fun hashFunc(key: Int): Int {
         val index = key % 100
         return index
     }
 
-    /* 查询操作 */
+    /* Query operation */
     fun get(key: Int): String? {
         val index = hashFunc(key)
         val pair = buckets[index] ?: return null
         return pair._val
     }
 
-    /* 添加操作 */
+    /* Add operation */
     fun put(key: Int, _val: String) {
         val pair = Pair(key, _val)
         val index = hashFunc(key)
         buckets[index] = pair
     }
 
-    /* 删除操作 */
+    /* Remove operation */
     fun remove(key: Int) {
         val index = hashFunc(key)
-        // 置为 null ，代表删除
+        // Set to null to represent deletion
         buckets[index] = null
     }
 
-    /* 获取所有键值对 */
+    /* Get all key-value pairs */
     fun pairSet(): MutableList<Pair> {
         val pairSet = mutableListOf<Pair>()
         for (pair in buckets) {
@@ -54,7 +54,7 @@ class ArrayHashMap {
         return pairSet
     }
 
-    /* 获取所有键 */
+    /* Get all keys */
     fun keySet(): MutableList<Int> {
         val keySet = mutableListOf<Int>()
         for (pair in buckets) {
@@ -64,7 +64,7 @@ class ArrayHashMap {
         return keySet
     }
 
-    /* 获取所有值 */
+    /* Get all values */
     fun valueSet(): MutableList<String> {
         val valueSet = mutableListOf<String>()
         for (pair in buckets) {
@@ -74,7 +74,7 @@ class ArrayHashMap {
         return valueSet
     }
 
-    /* 打印哈希表 */
+    /* Print hash table */
     fun print() {
         for (kv in pairSet()) {
             val key = kv.key
@@ -86,40 +86,40 @@ class ArrayHashMap {
 
 /* Driver Code */
 fun main() {
-    /* 初始化哈希表 */
+    /* Initialize hash table */
     val map = ArrayHashMap()
 
-    /* 添加操作 */
-    // 在哈希表中添加键值对 (key, value)
-    map.put(12836, "小哈")
-    map.put(15937, "小啰")
-    map.put(16750, "小算")
-    map.put(13276, "小法")
-    map.put(10583, "小鸭")
-    println("\n添加完成后，哈希表为\nKey -> Value")
+    /* Add operation */
+    // Add key-value pair (key, value) to the hash table
+    map.put(12836, "Xiao Ha")
+    map.put(15937, "Xiao Luo")
+    map.put(16750, "Xiao Suan")
+    map.put(13276, "Xiao Fa")
+    map.put(10583, "Xiao Ya")
+    println("\nAfter adding is complete, hash table is\nKey -> Value")
     map.print()
 
-    /* 查询操作 */
-    // 向哈希表中输入键 key ，得到值 value
+    /* Query operation */
+    // Input key into hash table to get value
     val name = map.get(15937)
-    println("\n输入学号 15937 ，查询到姓名 $name")
+    println("\nInput student ID 15937, found name $name")
 
-    /* 删除操作 */
-    // 在哈希表中删除键值对 (key, value)
+    /* Remove operation */
+    // Remove key-value pair (key, value) from hash table
     map.remove(10583)
-    println("\n删除 10583 后，哈希表为\nKey -> Value")
+    println("\nAfter removing 10583, hash table is\nKey -> Value")
     map.print()
 
-    /* 遍历哈希表 */
-    println("\n遍历键值对 Key -> Value")
+    /* Traverse hash table */
+    println("\nTraverse key-value pairs Key -> Value")
     for (kv in map.pairSet()) {
         println("${kv.key} -> ${kv._val}")
     }
-    println("\n单独遍历键 Key")
+    println("\nTraverse keys only Key")
     for (key in map.keySet()) {
         println(key)
     }
-    println("\n单独遍历值 Value")
+    println("\nTraverse values only Value")
     for (_val in map.valueSet()) {
         println(_val)
     }

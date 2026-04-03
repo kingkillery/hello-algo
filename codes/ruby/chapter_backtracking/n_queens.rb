@@ -4,40 +4,40 @@ Created Time: 2024-05-21
 Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 =end
 
-### 回溯算法：n 皇后 ###
+### Backtracking: n queens ###
 def backtrack(row, n, state, res, cols, diags1, diags2)
-  # 当放置完所有行时，记录解
+  # When all rows are placed, record the solution
   if row == n
     res << state.map { |row| row.dup }
     return
   end
 
-  # 遍历所有列
+  # Traverse all columns
   for col in 0...n
-    # 计算该格子对应的主对角线和次对角线
+    # Calculate the main diagonal and anti-diagonal corresponding to this cell
     diag1 = row - col + n - 1
     diag2 = row + col
-    # 剪枝：不允许该格子所在列、主对角线、次对角线上存在皇后
+    # Pruning: do not allow queens to exist in the column, main diagonal, and anti-diagonal of this cell
     if !cols[col] && !diags1[diag1] && !diags2[diag2]
-      # 尝试：将皇后放置在该格子
+      # Attempt: place the queen in this cell
       state[row][col] = "Q"
       cols[col] = diags1[diag1] = diags2[diag2] = true
-      # 放置下一行
+      # Place the next row
       backtrack(row + 1, n, state, res, cols, diags1, diags2)
-      # 回退：将该格子恢复为空位
+      # Backtrack: restore this cell to an empty cell
       state[row][col] = "#"
       cols[col] = diags1[diag1] = diags2[diag2] = false
     end
   end
 end
 
-### 求解 n 皇后 ###
+### Solve n queens ###
 def n_queens(n)
-  # 初始化 n*n 大小的棋盘，其中 'Q' 代表皇后，'#' 代表空位
+  # Initialize an n*n chessboard, where 'Q' represents a queen and '#' represents an empty cell
   state = Array.new(n) { Array.new(n, "#") }
-  cols = Array.new(n, false) # 记录列是否有皇后
-  diags1 = Array.new(2 * n - 1, false) # 记录主对角线上是否有皇后
-  diags2 = Array.new(2 * n - 1, false) # 记录次对角线上是否有皇后
+  cols = Array.new(n, false) # Record whether there is a queen in the column
+  diags1 = Array.new(2 * n - 1, false) # Record whether there is a queen on the main diagonal
+  diags2 = Array.new(2 * n - 1, false) # Record whether there is a queen on the anti-diagonal
   res = []
   backtrack(0, n, state, res, cols, diags1, diags2)
 
@@ -49,8 +49,8 @@ if __FILE__ == $0
   n = 4
   res = n_queens(n)
 
-  puts "输入棋盘长宽为 #{n}"
-  puts "皇后放置方案共有 #{res.length} 种"
+  puts "Input board size is #{n}"
+  puts "Total queen placement solutions: #{res.length}"
 
   for state in res
     puts "--------------------"

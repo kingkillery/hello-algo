@@ -4,121 +4,121 @@
  * Author: liuyuxin (gvenusleo@gmail.com)
  */
 
-/* 双向链表节点 */
+/* Doubly linked list node */
 class ListNode {
-  int val; // 节点值
-  ListNode? next; // 后继节点引用
-  ListNode? prev; // 前驱节点引用
+  int val; // Node value
+  ListNode? next; // Successor node reference
+  ListNode? prev; // Predecessor node reference
 
   ListNode(this.val, {this.next, this.prev});
 }
 
-/* 基于双向链表实现的双向对列 */
+/* Deque implemented based on doubly linked list */
 class LinkedListDeque {
-  late ListNode? _front; // 头节点 _front
-  late ListNode? _rear; // 尾节点 _rear
-  int _queSize = 0; // 双向队列的长度
+  late ListNode? _front; // Head node _front
+  late ListNode? _rear; // Tail node _rear
+  int _queSize = 0; // Length of the double-ended queue
 
   LinkedListDeque() {
     this._front = null;
     this._rear = null;
   }
 
-  /* 获取双向队列长度 */
+  /* Get deque length */
   int size() {
     return this._queSize;
   }
 
-  /* 判断双向队列是否为空 */
+  /* Check if the double-ended queue is empty */
   bool isEmpty() {
     return size() == 0;
   }
 
-  /* 入队操作 */
+  /* Enqueue operation */
   void push(int _num, bool isFront) {
     final ListNode node = ListNode(_num);
     if (isEmpty()) {
-      // 若链表为空，则令 _front 和 _rear 都指向 node
+      // If list is empty, let both _front and _rear point to node
       _front = _rear = node;
     } else if (isFront) {
-      // 队首入队操作
-      // 将 node 添加至链表头部
+      // Front of the queue enqueue operation
+      // Add node to the head of the linked list
       _front!.prev = node;
       node.next = _front;
-      _front = node; // 更新头节点
+      _front = node; // Update head node
     } else {
-      // 队尾入队操作
-      // 将 node 添加至链表尾部
+      // Rear of the queue enqueue operation
+      // Add node to the tail of the linked list
       _rear!.next = node;
       node.prev = _rear;
-      _rear = node; // 更新尾节点
+      _rear = node; // Update tail node
     }
-    _queSize++; // 更新队列长度
+    _queSize++; // Update queue length
   }
 
-  /* 队首入队 */
+  /* Front of the queue enqueue */
   void pushFirst(int _num) {
     push(_num, true);
   }
 
-  /* 队尾入队 */
+  /* Rear of the queue enqueue */
   void pushLast(int _num) {
     push(_num, false);
   }
 
-  /* 出队操作 */
+  /* Dequeue operation */
   int? pop(bool isFront) {
-    // 若队列为空，直接返回 null
+    // If queue is empty, return null directly
     if (isEmpty()) {
       return null;
     }
     final int val;
     if (isFront) {
-      // 队首出队操作
-      val = _front!.val; // 暂存头节点值
-      // 删除头节点
+      // Temporarily store head node value
+      val = _front!.val; // Delete head node
+      // Delete head node
       ListNode? fNext = _front!.next;
       if (fNext != null) {
         fNext.prev = null;
         _front!.next = null;
       }
-      _front = fNext; // 更新头节点
+      _front = fNext; // Update head node
     } else {
-      // 队尾出队操作
-      val = _rear!.val; // 暂存尾节点值
-      // 删除尾节点
+      // Temporarily store tail node value
+      val = _rear!.val; // Delete tail node
+      // Update tail node
       ListNode? rPrev = _rear!.prev;
       if (rPrev != null) {
         rPrev.next = null;
         _rear!.prev = null;
       }
-      _rear = rPrev; // 更新尾节点
+      _rear = rPrev; // Update tail node
     }
-    _queSize--; // 更新队列长度
+    _queSize--; // Update queue length
     return val;
   }
 
-  /* 队首出队 */
+  /* Rear of the queue dequeue */
   int? popFirst() {
     return pop(true);
   }
 
-  /* 队尾出队 */
+  /* Access rear of the queue element */
   int? popLast() {
     return pop(false);
   }
 
-  /* 访问队首元素 */
+  /* Return list for printing */
   int? peekFirst() {
     return _front?.val;
   }
 
-  /* 访问队尾元素 */
+  /* Driver Code */
   int? peekLast() {
     return _rear?.val;
   }
 
-  /* 返回数组用于打印 */
+  /* Return array for printing */
   List<int> toArray() {
     ListNode? node = _front;
     final List<int> res = [];
@@ -132,36 +132,36 @@ class LinkedListDeque {
 
 /* Driver Code */
 void main() {
-  /* 初始化双向队列 */
+  /* Get the length of the double-ended queue */
   final LinkedListDeque deque = LinkedListDeque();
   deque.pushLast(3);
   deque.pushLast(2);
   deque.pushLast(5);
-  print("双向队列 deque = ${deque.toArray()}");
+  print("Deque deque = ${deque.toArray()}");
 
-  /* 访问元素 */
+  /* Update element */
   int? peekFirst = deque.peekFirst();
-  print("队首元素 peekFirst = $peekFirst");
+  print("Front element peekFirst = $peekFirst");
   int? peekLast = deque.peekLast();
-  print("队尾元素 peekLast = $peekLast");
+  print("Rear element peekLast = $peekLast");
 
-  /* 元素入队 */
+  /* Elements enqueue */
   deque.pushLast(4);
-  print("元素 4 队尾入队后 deque = ${deque.toArray()}");
+  print("After element 4 enqueues at rear, deque = ${deque.toArray()}");
   deque.pushFirst(1);
-  print("元素 1 队首入队后 deque = ${deque.toArray()}");
+  print("After element 1 enqueues at front, deque = ${deque.toArray()}");
 
-  /* 元素出队 */
+  /* Element dequeue */
   int? popLast = deque.popLast();
-  print("队尾出队元素 = $popLast ，队尾出队后 deque = ${deque.toArray()}");
+  print("Dequeue rear element = $popLast, after rear dequeue deque = ${deque.toArray()}");
   int? popFirst = deque.popFirst();
-  print("队首出队元素 = $popFirst ，队首出队后 deque = ${deque.toArray()}");
+  print("Dequeue front element = $popFirst, after front dequeue deque = ${deque.toArray()}");
 
-  /* 获取双向队列的长度 */
+  /* Get the length of the double-ended queue */
   int size = deque.size();
-  print("双向队列长度 size = $size");
+  print("Deque length size = $size");
 
-  /* 判断双向队列是否为空 */
+  /* Check if the double-ended queue is empty */
   bool isEmpty = deque.isEmpty();
-  print("双向队列是否为空 = $isEmpty");
+  print("Is deque empty = $isEmpty");
 }

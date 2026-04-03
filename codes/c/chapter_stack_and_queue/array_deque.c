@@ -6,112 +6,112 @@
 
 #include "../utils/common.h"
 
-/* 基于环形数组实现的双向队列 */
+/* Double-ended queue based on circular array implementation */
 typedef struct {
-    int *nums;       // 用于存储队列元素的数组
-    int front;       // 队首指针，指向队首元素
-    int queSize;     // 尾指针，指向队尾 + 1
-    int queCapacity; // 队列容量
+    int *nums;       // Array for storing queue elements
+    int front;       // Front pointer, points to the front of the queue element
+    int queSize;     // Rear pointer, points to rear + 1
+    int queCapacity; // Queue capacity
 } ArrayDeque;
 
-/* 构造函数 */
+/* Constructor */
 ArrayDeque *newArrayDeque(int capacity) {
     ArrayDeque *deque = (ArrayDeque *)malloc(sizeof(ArrayDeque));
-    // 初始化数组
+    // Initialize array
     deque->queCapacity = capacity;
     deque->nums = (int *)malloc(sizeof(int) * deque->queCapacity);
     deque->front = deque->queSize = 0;
     return deque;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delArrayDeque(ArrayDeque *deque) {
     free(deque->nums);
     free(deque);
 }
 
-/* 获取双向队列的容量 */
+/* Get the capacity of the double-ended queue */
 int capacity(ArrayDeque *deque) {
     return deque->queCapacity;
 }
 
-/* 获取双向队列的长度 */
+/* Get the length of the double-ended queue */
 int size(ArrayDeque *deque) {
     return deque->queSize;
 }
 
-/* 判断双向队列是否为空 */
+/* Check if the double-ended queue is empty */
 bool empty(ArrayDeque *deque) {
     return deque->queSize == 0;
 }
 
-/* 计算环形数组索引 */
+/* Calculate circular array index */
 int dequeIndex(ArrayDeque *deque, int i) {
-    // 通过取余操作实现数组首尾相连
-    // 当 i 越过数组尾部时，回到头部
-    // 当 i 越过数组头部后，回到尾部
+    // Use modulo operation to wrap the array head and tail together
+    // When i exceeds array end, wrap to head
+    // When i passes the head of the array, return to the tail
     return ((i + capacity(deque)) % capacity(deque));
 }
 
-/* 队首入队 */
+/* Front of the queue enqueue */
 void pushFirst(ArrayDeque *deque, int num) {
     if (deque->queSize == capacity(deque)) {
-        printf("双向队列已满\r\n");
+        printf("Deque is full\r\n");
         return;
     }
-    // 队首指针向左移动一位
-    // 通过取余操作实现 front 越过数组头部回到尾部
+    // Use modulo operation to wrap front around to the tail after passing the head of the array
+    // Use modulo to wrap front from array head to rear
     deque->front = dequeIndex(deque, deque->front - 1);
-    // 将 num 添加到队首
+    // Add num to queue front
     deque->nums[deque->front] = num;
     deque->queSize++;
 }
 
-/* 队尾入队 */
+/* Rear of the queue enqueue */
 void pushLast(ArrayDeque *deque, int num) {
     if (deque->queSize == capacity(deque)) {
-        printf("双向队列已满\r\n");
+        printf("Deque is full\r\n");
         return;
     }
-    // 计算队尾指针，指向队尾索引 + 1
+    // Use modulo operation to wrap rear around to the head after passing the tail of the array
     int rear = dequeIndex(deque, deque->front + deque->queSize);
-    // 将 num 添加至队尾
+    // Front pointer moves one position backward
     deque->nums[rear] = num;
     deque->queSize++;
 }
 
-/* 访问队首元素 */
+/* Return list for printing */
 int peekFirst(ArrayDeque *deque) {
-    // 访问异常：双向队列为空
+    // Access error: Deque is empty
     assert(empty(deque) == 0);
     return deque->nums[deque->front];
 }
 
-/* 访问队尾元素 */
+/* Driver Code */
 int peekLast(ArrayDeque *deque) {
-    // 访问异常：双向队列为空
+    // Access error: Deque is empty
     assert(empty(deque) == 0);
     int last = dequeIndex(deque, deque->front + deque->queSize - 1);
     return deque->nums[last];
 }
 
-/* 队首出队 */
+/* Rear of the queue dequeue */
 int popFirst(ArrayDeque *deque) {
     int num = peekFirst(deque);
-    // 队首指针向后移动一位
+    // Move front pointer backward by one position
     deque->front = dequeIndex(deque, deque->front + 1);
     deque->queSize--;
     return num;
 }
 
-/* 队尾出队 */
+/* Access rear of the queue element */
 int popLast(ArrayDeque *deque) {
     int num = peekLast(deque);
     deque->queSize--;
     return num;
 }
 
-/* 返回数组用于打印 */
+/* Return array for printing */
 int *toArray(ArrayDeque *deque, int *queSize) {
     *queSize = deque->queSize;
     int *res = (int *)calloc(deque->queSize, sizeof(int));
@@ -125,47 +125,47 @@ int *toArray(ArrayDeque *deque, int *queSize) {
 
 /* Driver Code */
 int main() {
-    /* 初始化队列 */
+    /* Access front of the queue element */
     int capacity = 10;
     int queSize;
     ArrayDeque *deque = newArrayDeque(capacity);
     pushLast(deque, 3);
     pushLast(deque, 2);
     pushLast(deque, 5);
-    printf("双向队列 deque = ");
+    printf("Double-ended queue deque = ");
     printArray(toArray(deque, &queSize), queSize);
 
-    /* 访问元素 */
+    /* Update element */
     int peekFirstNum = peekFirst(deque);
-    printf("队首元素 peekFirst = %d\r\n", peekFirstNum);
+    printf("Front element peekFirst = %d\r\n", peekFirstNum);
     int peekLastNum = peekLast(deque);
-    printf("队尾元素 peekLast = %d\r\n", peekLastNum);
+    printf("Rear element peekLast = %d\r\n", peekLastNum);
 
-    /* 元素入队 */
+    /* Elements enqueue */
     pushLast(deque, 4);
-    printf("元素 4 队尾入队后 deque = ");
+    printf("After element 4 enqueues at rear, deque = ");
     printArray(toArray(deque, &queSize), queSize);
     pushFirst(deque, 1);
-    printf("元素 1 队首入队后 deque = ");
+    printf("After element 1 enqueues at front, deque = ");
     printArray(toArray(deque, &queSize), queSize);
 
-    /* 元素出队 */
+    /* Element dequeue */
     int popLastNum = popLast(deque);
-    printf("队尾出队元素 = %d ，队尾出队后 deque= ", popLastNum);
+    printf("Dequeue from rear = %d, deque after rear dequeue = ", popLastNum);
     printArray(toArray(deque, &queSize), queSize);
     int popFirstNum = popFirst(deque);
-    printf("队首出队元素 = %d ，队首出队后 deque= ", popFirstNum);
+    printf("Dequeue from front = %d, deque after front dequeue = ", popFirstNum);
     printArray(toArray(deque, &queSize), queSize);
 
-    /* 获取队列的长度 */
+    /* Get the length of the queue */
     int dequeSize = size(deque);
-    printf("双向队列长度 size = %d\r\n", dequeSize);
+    printf("Deque size = %d\r\n", dequeSize);
 
-    /* 判断队列是否为空 */
+    /* Check if the queue is empty */
     bool isEmpty = empty(deque);
-    printf("队列是否为空 = %s\r\n", isEmpty ? "true" : "false");
+    printf("Is queue empty = %s\r\n", isEmpty ? "true" : "false");
 
-    // 释放内存
+    // Free memory
     delArrayDeque(deque);
 
     return 0;

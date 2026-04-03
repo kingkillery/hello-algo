@@ -1,56 +1,56 @@
-# 二分查找边界
+# Binary Search Edge Cases
 
-## 查找左边界
+## Finding the Left Boundary
 
 !!! question
 
-    给定一个长度为 $n$ 的有序数组 `nums` ，其中可能包含重复元素。请返回数组中最左一个元素 `target` 的索引。若数组中不包含该元素，则返回 $-1$ 。
+    Given a sorted array `nums` of length $n$ that may contain duplicate elements, return the index of the leftmost element `target` in the array. If the array does not contain the element, return $-1$.
 
-回忆二分查找插入点的方法，搜索完成后 $i$ 指向最左一个 `target` ，**因此查找插入点本质上是在查找最左一个 `target` 的索引**。
+Recall the method for finding the insertion point with binary search. After the search completes, $i$ points to the leftmost `target`, **so finding the insertion point is essentially finding the index of the leftmost `target`**.
 
-考虑通过查找插入点的函数实现查找左边界。请注意，数组中可能不包含 `target` ，这种情况可能导致以下两种结果。
+Consider implementing the left boundary search using the insertion point finding function. Note that the array may not contain `target`, which could result in the following two cases:
 
-- 插入点的索引 $i$ 越界。
-- 元素 `nums[i]` 与 `target` 不相等。
+- The insertion point index $i$ is out of bounds.
+- The element `nums[i]` is not equal to `target`.
 
-当遇到以上两种情况时，直接返回 $-1$ 即可。代码如下所示：
+When either of these situations occurs, simply return $-1$. The code is shown below:
 
 ```src
 [file]{binary_search_edge}-[class]{}-[func]{binary_search_left_edge}
 ```
 
-## 查找右边界
+## Finding the Right Boundary
 
-那么如何查找最右一个 `target` 呢？最直接的方式是修改代码，替换在 `nums[m] == target` 情况下的指针收缩操作。代码在此省略，有兴趣的读者可以自行实现。
+So how do we find the rightmost `target`? The most direct approach is to modify the code and replace the pointer shrinking operation in the `nums[m] == target` case. The code is omitted here; interested readers can implement it themselves.
 
-下面我们介绍两种更加取巧的方法。
+Below we introduce two more clever methods.
 
-### 复用查找左边界
+### Reusing Left Boundary Search
 
-实际上，我们可以利用查找最左元素的函数来查找最右元素，具体方法为：**将查找最右一个 `target` 转化为查找最左一个 `target + 1`**。
+In fact, we can use the function for finding the leftmost element to find the rightmost element. The specific method is: **Convert finding the rightmost `target` into finding the leftmost `target + 1`**.
 
-如下图所示，查找完成后，指针 $i$ 指向最左一个 `target + 1`（如果存在），而 $j$ 指向最右一个 `target` ，**因此返回 $j$ 即可**。
+As shown in the figure below, after the search completes, pointer $i$ points to the leftmost `target + 1` (if it exists), while $j$ points to the rightmost `target`, **so we can simply return $j$**.
 
-![将查找右边界转化为查找左边界](binary_search_edge.assets/binary_search_right_edge_by_left_edge.png)
+![Converting right boundary search to left boundary search](binary_search_edge.assets/binary_search_right_edge_by_left_edge.png)
 
-请注意，返回的插入点是 $i$ ，因此需要将其减 $1$ ，从而获得 $j$ ：
+Note that the returned insertion point is $i$, so we need to subtract $1$ from it to obtain $j$:
 
 ```src
 [file]{binary_search_edge}-[class]{}-[func]{binary_search_right_edge}
 ```
 
-### 转化为查找元素
+### Converting to Element Search
 
-我们知道，当数组不包含 `target` 时，最终 $i$ 和 $j$ 会分别指向首个大于、小于 `target` 的元素。
+We know that when the array does not contain `target`, $i$ and $j$ will eventually point to the first elements greater than and less than `target`, respectively.
 
-因此，如下图所示，我们可以构造一个数组中不存在的元素，用于查找左右边界。
+Therefore, as shown in the figure below, we can construct an element that does not exist in the array to find the left and right boundaries.
 
-- 查找最左一个 `target` ：可以转化为查找 `target - 0.5` ，并返回指针 $i$ 。
-- 查找最右一个 `target` ：可以转化为查找 `target + 0.5` ，并返回指针 $j$ 。
+- Finding the leftmost `target`: Can be converted to finding `target - 0.5` and returning pointer $i$.
+- Finding the rightmost `target`: Can be converted to finding `target + 0.5` and returning pointer $j$.
 
-![将查找边界转化为查找元素](binary_search_edge.assets/binary_search_edge_by_element.png)
+![Converting boundary search to element search](binary_search_edge.assets/binary_search_edge_by_element.png)
 
-代码在此省略，以下两点值得注意。
+The code is omitted here, but the following two points are worth noting:
 
-- 给定数组不包含小数，这意味着我们无须关心如何处理相等的情况。
-- 因为该方法引入了小数，所以需要将函数中的变量 `target` 改为浮点数类型（Python 无须改动）。
+- Since the given array does not contain decimals, we don't need to worry about how to handle equal cases.
+- Because this method introduces decimals, the variable `target` in the function needs to be changed to a floating-point type (Python does not require this change).

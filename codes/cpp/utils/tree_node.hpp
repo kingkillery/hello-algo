@@ -11,7 +11,7 @@
 
 using namespace std;
 
-/* 二叉树节点结构体 */
+/* Binary tree node structure */
 struct TreeNode {
     int val{};
     int height = 0;
@@ -23,11 +23,11 @@ struct TreeNode {
     }
 };
 
-// 序列化编码规则请参考：
+// For the serialization encoding rules, please refer to:
 // https://www.hello-algo.com/chapter_tree/array_representation_of_tree/
-// 二叉树的数组表示：
+// Array representation of binary tree:
 // [1, 2, 3, 4, None, 6, 7, 8, 9, None, None, 12, None, None, 15]
-// 二叉树的链表表示：
+// Linked list representation of binary tree:
 //             /——— 15
 //         /——— 7
 //     /——— 3
@@ -39,7 +39,7 @@ struct TreeNode {
 //         \——— 4
 //             \——— 8
 
-/* 将列表反序列化为二叉树：递归 */
+/* Deserialize a list into a binary tree: recursion */
 TreeNode *vectorToTreeDFS(vector<int> &arr, int i) {
     if (i < 0 || i >= arr.size() || arr[i] == INT_MAX) {
         return nullptr;
@@ -50,12 +50,12 @@ TreeNode *vectorToTreeDFS(vector<int> &arr, int i) {
     return root;
 }
 
-/* 将列表反序列化为二叉树 */
+/* Deserialize a list into a binary tree */
 TreeNode *vectorToTree(vector<int> arr) {
     return vectorToTreeDFS(arr, 0);
 }
 
-/* 将二叉树序列化为列表：递归 */
+/* Serialize a binary tree into a list: recursion */
 void treeToVecorDFS(TreeNode *root, int i, vector<int> &res) {
     if (root == nullptr)
         return;
@@ -67,14 +67,14 @@ void treeToVecorDFS(TreeNode *root, int i, vector<int> &res) {
     treeToVecorDFS(root->right, 2 * i + 2, res);
 }
 
-/* 将二叉树序列化为列表 */
+/* Serialize a binary tree into a list */
 vector<int> treeToVecor(TreeNode *root) {
     vector<int> res;
     treeToVecorDFS(root, 0, res);
     return res;
 }
 
-/* 释放二叉树内存 */
+/* Free binary tree memory */
 void freeMemoryTree(TreeNode *root) {
     if (root == nullptr)
         return;

@@ -1,9 +1,9 @@
-# 树
+# Tree
 
-![树](../assets/covers/chapter_tree.jpg)
+![Tree](../assets/covers/chapter_tree.jpg)
 
 !!! abstract
 
-    参天大树充满生命力，根深叶茂，分枝扶疏。
-    
-    它为我们展现了数据分治的生动形态。
+    Towering trees are full of vitality, with deep roots and lush leaves, spreading branches and flourishing.
+
+    They show us the vivid form of divide and conquer in data.

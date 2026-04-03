@@ -1,31 +1,31 @@
-# 小结
+# Summary
 
-### 重点回顾
+### Key Review
 
-- 栈是一种遵循先入后出原则的数据结构，可通过数组或链表来实现。
-- 在时间效率方面，栈的数组实现具有较高的平均效率，但在扩容过程中，单次入栈操作的时间复杂度会劣化至 $O(n)$ 。相比之下，栈的链表实现具有更为稳定的效率表现。
-- 在空间效率方面，栈的数组实现可能导致一定程度的空间浪费。但需要注意的是，链表节点所占用的内存空间比数组元素更大。
-- 队列是一种遵循先入先出原则的数据结构，同样可以通过数组或链表来实现。在时间效率和空间效率的对比上，队列的结论与前述栈的结论相似。
-- 双向队列是一种具有更高自由度的队列，它允许在两端进行元素的添加和删除操作。
+- A stack is a data structure that follows the LIFO principle and can be implemented using arrays or linked lists.
+- In terms of time efficiency, the array implementation of a stack has higher average efficiency, but during expansion, the time complexity of a single push operation degrades to $O(n)$. In contrast, the linked list implementation of a stack provides more stable efficiency performance.
+- In terms of space efficiency, the array implementation of a stack may lead to some degree of space wastage. However, it should be noted that the memory space occupied by linked list nodes is larger than that of array elements.
+- A queue is a data structure that follows the FIFO principle and can also be implemented using arrays or linked lists. The conclusions regarding time efficiency and space efficiency comparisons for queues are similar to those for stacks mentioned above.
+- A deque is a queue with greater flexibility that allows adding and removing elements at both ends.
 
 ### Q & A
 
-**Q**：浏览器的前进后退是否是双向链表实现？
+**Q**: Is the browser's forward and backward functionality implemented with a doubly linked list?
 
-浏览器的前进后退功能本质上是“栈”的体现。当用户访问一个新页面时，该页面会被添加到栈顶；当用户点击后退按钮时，该页面会从栈顶弹出。使用双向队列可以方便地实现一些额外操作，这个在“双向队列”章节有提到。
+The forward and backward functionality of a browser is essentially a manifestation of a "stack." When a user visits a new page, that page is added to the top of the stack; when the user clicks the back button, that page is popped from the top of the stack. Using a deque can conveniently implement some additional operations, as mentioned in the "Deque" section.
 
-**Q**：在出栈后，是否需要释放出栈节点的内存？
+**Q**: After popping from the stack, do we need to free the memory of the popped node?
 
-如果后续仍需要使用弹出节点，则不需要释放内存。若之后不需要用到，`Java` 和 `Python` 等语言拥有自动垃圾回收机制，因此不需要手动释放内存；在 `C` 和 `C++` 中需要手动释放内存。
+If the popped node will still be needed later, then memory does not need to be freed. If it won't be used afterward, languages like Java and Python have automatic garbage collection, so manual memory deallocation is not required; in C and C++, manual memory deallocation is necessary.
 
-**Q**：双向队列像是两个栈拼接在了一起，它的用途是什么？
+**Q**: A deque seems like two stacks joined together. What is its purpose?
 
-双向队列就像是栈和队列的组合或两个栈拼在了一起。它表现的是栈 + 队列的逻辑，因此可以实现栈与队列的所有应用，并且更加灵活。
+A deque is like a combination of a stack and a queue, or two stacks joined together. It exhibits the logic of both stack and queue, so it can implement all applications of stacks and queues, and is more flexible.
 
-**Q**：撤销（undo）和反撤销（redo）具体是如何实现的？
+**Q**: How are undo and redo specifically implemented?
 
-使用两个栈，栈 `A` 用于撤销，栈 `B` 用于反撤销。
+Use two stacks: stack `A` for undo and stack `B` for redo.
 
-1. 每当用户执行一个操作，将这个操作压入栈 `A` ，并清空栈 `B` 。
-2. 当用户执行“撤销”时，从栈 `A` 中弹出最近的操作，并将其压入栈 `B` 。
-3. 当用户执行“反撤销”时，从栈 `B` 中弹出最近的操作，并将其压入栈 `A` 。
+1. Whenever the user performs an operation, push this operation onto stack `A` and clear stack `B`.
+2. When the user performs "undo," pop the most recent operation from stack `A` and push it onto stack `B`.
+3. When the user performs "redo," pop the most recent operation from stack `B` and push it onto stack `A`.

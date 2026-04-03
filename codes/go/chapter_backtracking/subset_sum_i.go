@@ -6,37 +6,37 @@ package chapter_backtracking
 
 import "sort"
 
-/* 回溯算法：子集和 I */
+/* Backtracking algorithm: Subset sum I */
 func backtrackSubsetSumI(start, target int, state, choices *[]int, res *[][]int) {
-	// 子集和等于 target 时，记录解
+	// When the subset sum equals target, record the solution
 	if target == 0 {
 		newState := append([]int{}, *state...)
 		*res = append(*res, newState)
 		return
 	}
-	// 遍历所有选择
-	// 剪枝二：从 start 开始遍历，避免生成重复子集
+	// Traverse all choices
+	// Pruning 2: start traversing from start to avoid generating duplicate subsets
 	for i := start; i < len(*choices); i++ {
-		// 剪枝一：若子集和超过 target ，则直接结束循环
-		// 这是因为数组已排序，后边元素更大，子集和一定超过 target
+		// Pruning 1: if the subset sum exceeds target, end the loop directly
+		// This is because the array is sorted, and later elements are larger, so the subset sum will definitely exceed target
 		if target-(*choices)[i] < 0 {
 			break
 		}
-		// 尝试：做出选择，更新 target, start
+		// Attempt: make choice, update target, start
 		*state = append(*state, (*choices)[i])
-		// 进行下一轮选择
+		// Proceed to the next round of selection
 		backtrackSubsetSumI(i, target-(*choices)[i], state, choices, res)
-		// 回退：撤销选择，恢复到之前的状态
+		// Backtrack: undo choice, restore to previous state
 		*state = (*state)[:len(*state)-1]
 	}
 }
 
-/* 求解子集和 I */
+/* Solve subset sum I */
 func subsetSumI(nums []int, target int) [][]int {
-	state := make([]int, 0) // 状态（子集）
-	sort.Ints(nums)         // 对 nums 进行排序
-	start := 0              // 遍历起始点
-	res := make([][]int, 0) // 结果列表（子集列表）
+	state := make([]int, 0) // State (subset)
+	sort.Ints(nums)         // Sort nums
+	start := 0              // Start point for traversal
+	res := make([][]int, 0) // Result list (subset list)
 	backtrackSubsetSumI(start, target, &state, &nums, &res)
 	return res
 }

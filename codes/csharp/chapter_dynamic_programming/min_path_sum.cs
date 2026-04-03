@@ -7,60 +7,60 @@
 namespace hello_algo.chapter_dynamic_programming;
 
 public class min_path_sum {
-    /* 最小路径和：暴力搜索 */
+    /* Minimum path sum: Brute-force search */
     int MinPathSumDFS(int[][] grid, int i, int j) {
-        // 若为左上角单元格，则终止搜索
+        // If it's the top-left cell, terminate the search
         if (i == 0 && j == 0) {
             return grid[0][0];
         }
-        // 若行列索引越界，则返回 +∞ 代价
+        // If row or column index is out of bounds, return +∞ cost
         if (i < 0 || j < 0) {
             return int.MaxValue;
         }
-        // 计算从左上角到 (i-1, j) 和 (i, j-1) 的最小路径代价
+        // Calculate the minimum path cost from top-left to (i-1, j) and (i, j-1)
         int up = MinPathSumDFS(grid, i - 1, j);
         int left = MinPathSumDFS(grid, i, j - 1);
-        // 返回从左上角到 (i, j) 的最小路径代价
+        // Return the minimum path cost from top-left to (i, j)
         return Math.Min(left, up) + grid[i][j];
     }
 
-    /* 最小路径和：记忆化搜索 */
+    /* Minimum path sum: Memoization search */
     int MinPathSumDFSMem(int[][] grid, int[][] mem, int i, int j) {
-        // 若为左上角单元格，则终止搜索
+        // If it's the top-left cell, terminate the search
         if (i == 0 && j == 0) {
             return grid[0][0];
         }
-        // 若行列索引越界，则返回 +∞ 代价
+        // If row or column index is out of bounds, return +∞ cost
         if (i < 0 || j < 0) {
             return int.MaxValue;
         }
-        // 若已有记录，则直接返回
+        // If there's a record, return it directly
         if (mem[i][j] != -1) {
             return mem[i][j];
         }
-        // 左边和上边单元格的最小路径代价
+        // Minimum path cost for left and upper cells
         int up = MinPathSumDFSMem(grid, mem, i - 1, j);
         int left = MinPathSumDFSMem(grid, mem, i, j - 1);
-        // 记录并返回左上角到 (i, j) 的最小路径代价
+        // Record and return the minimum path cost from top-left to (i, j)
         mem[i][j] = Math.Min(left, up) + grid[i][j];
         return mem[i][j];
     }
 
-    /* 最小路径和：动态规划 */
+    /* Minimum path sum: Dynamic programming */
     int MinPathSumDP(int[][] grid) {
         int n = grid.Length, m = grid[0].Length;
-        // 初始化 dp 表
+        // Initialize dp table
         int[,] dp = new int[n, m];
         dp[0, 0] = grid[0][0];
-        // 状态转移：首行
+        // State transition: first row
         for (int j = 1; j < m; j++) {
             dp[0, j] = dp[0, j - 1] + grid[0][j];
         }
-        // 状态转移：首列
+        // State transition: first column
         for (int i = 1; i < n; i++) {
             dp[i, 0] = dp[i - 1, 0] + grid[i][0];
         }
-        // 状态转移：其余行和列
+        // State transition: rest of the rows and columns
         for (int i = 1; i < n; i++) {
             for (int j = 1; j < m; j++) {
                 dp[i, j] = Math.Min(dp[i, j - 1], dp[i - 1, j]) + grid[i][j];
@@ -69,21 +69,21 @@ public class min_path_sum {
         return dp[n - 1, m - 1];
     }
 
-    /* 最小路径和：空间优化后的动态规划 */
+    /* Minimum path sum: Space-optimized dynamic programming */
     int MinPathSumDPComp(int[][] grid) {
         int n = grid.Length, m = grid[0].Length;
-        // 初始化 dp 表
+        // Initialize dp table
         int[] dp = new int[m];
         dp[0] = grid[0][0];
-        // 状态转移：首行
+        // State transition: first row
         for (int j = 1; j < m; j++) {
             dp[j] = dp[j - 1] + grid[0][j];
         }
-        // 状态转移：其余行
+        // State transition: rest of the rows
         for (int i = 1; i < n; i++) {
-            // 状态转移：首列
+            // State transition: first column
             dp[0] = dp[0] + grid[i][0];
-            // 状态转移：其余列
+            // State transition: rest of the columns
             for (int j = 1; j < m; j++) {
                 dp[j] = Math.Min(dp[j - 1], dp[j]) + grid[i][j];
             }
@@ -103,25 +103,25 @@ public class min_path_sum {
 
         int n = grid.Length, m = grid[0].Length;
 
-        // 暴力搜索
+        // Brute-force search
         int res = MinPathSumDFS(grid, n - 1, m - 1);
-        Console.WriteLine("从左上角到右下角的最小路径和为 " + res);
+        Console.WriteLine("Minimum path sum from top-left to bottom-right is " + res);
 
-        // 记忆化搜索
+        // Memoization search
         int[][] mem = new int[n][];
         for (int i = 0; i < n; i++) {
             mem[i] = new int[m];
             Array.Fill(mem[i], -1);
         }
         res = MinPathSumDFSMem(grid, mem, n - 1, m - 1);
-        Console.WriteLine("从左上角到右下角的最小路径和为 " + res);
+        Console.WriteLine("Minimum path sum from top-left to bottom-right is " + res);
 
-        // 动态规划
+        // Dynamic programming
         res = MinPathSumDP(grid);
-        Console.WriteLine("从左上角到右下角的最小路径和为 " + res);
+        Console.WriteLine("Minimum path sum from top-left to bottom-right is " + res);
 
-        // 空间优化后的动态规划
+        // Space-optimized dynamic programming
         res = MinPathSumDPComp(grid);
-        Console.WriteLine("从左上角到右下角的最小路径和为 " + res);
+        Console.WriteLine("Minimum path sum from top-left to bottom-right is " + res);
     }
 }

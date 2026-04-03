@@ -4,14 +4,14 @@
  * Author: Zhuo Qinyue (1403450829@qq.com)
  */
 
-/* 顶点类 */
+/* Vertex class */
 class Vertex {
     val;
     constructor(val) {
         this.val = val;
     }
 
-    /* 输入值列表 vals ，返回顶点列表 vets */
+    /* Input value list vals, return vertex list vets */
     static valsToVets(vals) {
         const vets = [];
         for (let i = 0; i < vals.length; i++) {
@@ -20,7 +20,7 @@ class Vertex {
         return vets;
     }
 
-    /* 输入顶点列表 vets ，返回值列表 vals */
+    /* Input vertex list vets, return value list vals */
     static vetsToVals(vets) {
         const vals = [];
         for (const vet of vets) {

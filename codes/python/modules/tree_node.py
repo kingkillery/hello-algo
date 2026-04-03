@@ -8,19 +8,19 @@ from collections import deque
 
 
 class TreeNode:
-    """二叉树节点类"""
+    """Binary tree node class"""
 
     def __init__(self, val: int = 0):
-        self.val: int = val  # 节点值
-        self.height: int = 0  # 节点高度
-        self.left: TreeNode | None = None  # 左子节点引用
-        self.right: TreeNode | None = None  # 右子节点引用
+        self.val: int = val  # Node value
+        self.height: int = 0  # Node height
+        self.left: TreeNode | None = None  # Reference to left child node
+        self.right: TreeNode | None = None  # Reference to right child node
 
-    # 序列化编码规则请参考：
+    # For the serialization encoding rules, please refer to:
     # https://www.hello-algo.com/chapter_tree/array_representation_of_tree/
-    # 二叉树的数组表示：
+    # Array representation of binary tree:
     # [1, 2, 3, 4, None, 6, 7, 8, 9, None, None, 12, None, None, 15]
-    # 二叉树的链表表示：
+    # Linked list representation of binary tree:
     #             /——— 15
     #         /——— 7
     #     /——— 3
@@ -34,25 +34,25 @@ class TreeNode:
 
 
 def list_to_tree_dfs(arr: list[int], i: int) -> TreeNode | None:
-    """将列表反序列化为二叉树：递归"""
-    # 如果索引超出数组长度，或者对应的元素为 None ，则返回 None
+    """Deserialize a list into a binary tree: recursion"""
+    # If the index exceeds the array length, or the corresponding element is None, return None
     if i < 0 or i >= len(arr) or arr[i] is None:
         return None
-    # 构建当前节点
+    # Build the current node
     root = TreeNode(arr[i])
-    # 递归构建左右子树
+    # Recursively build the left and right subtrees
     root.left = list_to_tree_dfs(arr, 2 * i + 1)
     root.right = list_to_tree_dfs(arr, 2 * i + 2)
     return root
 
 
 def list_to_tree(arr: list[int]) -> TreeNode | None:
-    """将列表反序列化为二叉树"""
+    """Deserialize a list into a binary tree"""
     return list_to_tree_dfs(arr, 0)
 
 
 def tree_to_list_dfs(root: TreeNode, i: int, res: list[int]) -> list[int]:
-    """将二叉树序列化为列表：递归"""
+    """Serialize a binary tree into a list: recursion"""
     if root is None:
         return
     if i >= len(res):
@@ -63,7 +63,7 @@ def tree_to_list_dfs(root: TreeNode, i: int, res: list[int]) -> list[int]:
 
 
 def tree_to_list(root: TreeNode | None) -> list[int]:
-    """将二叉树序列化为列表"""
+    """Serialize a binary tree into a list"""
     res = []
     tree_to_list_dfs(root, 0, res)
     return res

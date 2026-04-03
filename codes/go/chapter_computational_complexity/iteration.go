@@ -6,52 +6,52 @@ package chapter_computational_complexity
 
 import "fmt"
 
-/* for 循环 */
+/* for loop */
 func forLoop(n int) int {
 	res := 0
-	// 循环求和 1, 2, ..., n-1, n
+	// Sum 1, 2, ..., n-1, n
 	for i := 1; i <= n; i++ {
 		res += i
 	}
 	return res
 }
 
-/* while 循环 */
+/* while loop */
 func whileLoop(n int) int {
 	res := 0
-	// 初始化条件变量
+	// Initialize condition variable
 	i := 1
-	// 循环求和 1, 2, ..., n-1, n
+	// Sum 1, 2, ..., n-1, n
 	for i <= n {
 		res += i
-		// 更新条件变量
+		// Update condition variable
 		i++
 	}
 	return res
 }
 
-/* while 循环（两次更新） */
+/* while loop (two updates) */
 func whileLoopII(n int) int {
 	res := 0
-	// 初始化条件变量
+	// Initialize condition variable
 	i := 1
-	// 循环求和 1, 4, 10, ...
+	// Sum 1, 4, 10, ...
 	for i <= n {
 		res += i
-		// 更新条件变量
+		// Update condition variable
 		i++
 		i *= 2
 	}
 	return res
 }
 
-/* 双层 for 循环 */
+/* Nested for loop */
 func nestedForLoop(n int) string {
 	res := ""
-	// 循环 i = 1, 2, ..., n-1, n
+	// Loop i = 1, 2, ..., n-1, n
 	for i := 1; i <= n; i++ {
 		for j := 1; j <= n; j++ {
-			// 循环 j = 1, 2, ..., n-1, n
+			// Loop j = 1, 2, ..., n-1, n
 			res += fmt.Sprintf("(%d, %d), ", i, j)
 		}
 	}

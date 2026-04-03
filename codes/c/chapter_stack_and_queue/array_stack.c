@@ -8,57 +8,57 @@
 
 #define MAX_SIZE 5000
 
-/* 基于数组实现的栈 */
+/* Stack based on array implementation */
 typedef struct {
     int *data;
     int size;
 } ArrayStack;
 
-/* 构造函数 */
+/* Constructor */
 ArrayStack *newArrayStack() {
     ArrayStack *stack = malloc(sizeof(ArrayStack));
-    // 初始化一个大容量，避免扩容
+    // Initialize with large capacity to avoid expansion
     stack->data = malloc(sizeof(int) * MAX_SIZE);
     stack->size = 0;
     return stack;
 }
 
-/* 析构函数 */
+/* Destructor */
 void delArrayStack(ArrayStack *stack) {
     free(stack->data);
     free(stack);
 }
 
-/* 获取栈的长度 */
+/* Get the length of the stack */
 int size(ArrayStack *stack) {
     return stack->size;
 }
 
-/* 判断栈是否为空 */
+/* Check if the stack is empty */
 bool isEmpty(ArrayStack *stack) {
     return stack->size == 0;
 }
 
-/* 入栈 */
+/* Push */
 void push(ArrayStack *stack, int num) {
     if (stack->size == MAX_SIZE) {
-        printf("栈已满\n");
+        printf("Stack is full\n");
         return;
     }
     stack->data[stack->size] = num;
     stack->size++;
 }
 
-/* 访问栈顶元素 */
+/* Return list for printing */
 int peek(ArrayStack *stack) {
     if (stack->size == 0) {
-        printf("栈为空\n");
+        printf("Stack is empty\n");
         return INT_MAX;
     }
     return stack->data[stack->size - 1];
 }
 
-/* 出栈 */
+/* Pop */
 int pop(ArrayStack *stack) {
     int val = peek(stack);
     stack->size--;
@@ -67,36 +67,36 @@ int pop(ArrayStack *stack) {
 
 /* Driver Code */
 int main() {
-    /* 初始化栈 */
+    /* Access top of the stack element */
     ArrayStack *stack = newArrayStack();
 
-    /* 元素入栈 */
+    /* Elements push onto stack */
     push(stack, 1);
     push(stack, 3);
     push(stack, 2);
     push(stack, 5);
     push(stack, 4);
-    printf("栈 stack = ");
+    printf("Stack stack = ");
     printArray(stack->data, stack->size);
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     int val = peek(stack);
-    printf("栈顶元素 top = %d\n", val);
+    printf("Top element top = %d\n", val);
 
-    /* 元素出栈 */
+    /* Element pop from stack */
     val = pop(stack);
-    printf("出栈元素 pop = %d ，出栈后 stack = ", val);
+    printf("Pop element pop = %d, stack after pop = ", val);
     printArray(stack->data, stack->size);
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     int size = stack->size;
-    printf("栈的长度 size = %d\n", size);
+    printf("Stack size = %d\n", size);
 
-    /* 判断是否为空 */
+    /* Check if empty */
     bool empty = isEmpty(stack);
-    printf("栈是否为空 = %s\n", empty ? "true" : "false");
+    printf("Is stack empty = %s\n", empty ? "true" : "false");
 
-    // 释放内存
+    // Free memory
     delArrayStack(stack);
 
     return 0;

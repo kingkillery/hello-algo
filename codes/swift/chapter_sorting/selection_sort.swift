@@ -4,18 +4,18 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 选择排序 */
+/* Selection sort */
 func selectionSort(nums: inout [Int]) {
-    // 外循环：未排序区间为 [i, n-1]
+    // Outer loop: unsorted interval is [i, n-1]
     for i in nums.indices.dropLast() {
-        // 内循环：找到未排序区间内的最小元素
+        // Inner loop: find the smallest element within the unsorted interval
         var k = i
         for j in nums.indices.dropFirst(i + 1) {
             if nums[j] < nums[k] {
-                k = j // 记录最小元素的索引
+                k = j // Record the index of the smallest element
             }
         }
-        // 将该最小元素与未排序区间的首个元素交换
+        // Swap the smallest element with the first element of the unsorted interval
         nums.swapAt(i, k)
     }
 }
@@ -26,6 +26,6 @@ enum SelectionSort {
     static func main() {
         var nums = [4, 1, 3, 1, 5, 2]
         selectionSort(nums: &nums)
-        print("选择排序完成后 nums = \(nums)")
+        print("After selection sort, nums = \(nums)")
     }
 }

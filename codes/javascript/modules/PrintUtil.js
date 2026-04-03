@@ -6,7 +6,7 @@
 
 const { arrToTree } = require('./TreeNode');
 
-/* 打印链表 */
+/* Print linked list */
 function printLinkedList(head) {
     let list = [];
     while (head !== null) {
@@ -22,7 +22,7 @@ function Trunk(prev, str) {
 }
 
 /**
- * 打印二叉树
+ * Print binary tree
  * This tree printer is borrowed from TECHIE DELIGHT
  * https://www.techiedelight.com/c-program-print-binary-tree/
  */
@@ -30,7 +30,7 @@ function printTree(root) {
     printTree(root, null, false);
 }
 
-/* 打印二叉树 */
+/* Print binary tree */
 function printTree(root, prev, isRight) {
     if (root === null) {
         return;
@@ -71,11 +71,11 @@ function showTrunks(p) {
     process.stdout.write(p.str);
 }
 
-/* 打印堆 */
+/* Print heap */
 function printHeap(arr) {
-    console.log('堆的数组表示：');
+    console.log('Heap array representation:');
     console.log(arr);
-    console.log('堆的树状表示：');
+    console.log('Heap tree representation:');
     printTree(arrToTree(arr));
 }
 

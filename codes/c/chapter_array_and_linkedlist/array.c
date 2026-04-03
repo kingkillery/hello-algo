@@ -6,60 +6,60 @@
 
 #include "../utils/common.h"
 
-/* 随机访问元素 */
+/* Random access to element */
 int randomAccess(int *nums, int size) {
-    // 在区间 [0, size) 中随机抽取一个数字
+    // Randomly select a number from interval [0, size)
     int randomIndex = rand() % size;
-    // 获取并返回随机元素
+    // Retrieve and return the random element
     int randomNum = nums[randomIndex];
     return randomNum;
 }
 
-/* 扩展数组长度 */
+/* Extend array length */
 int *extend(int *nums, int size, int enlarge) {
-    // 初始化一个扩展长度后的数组
+    // Initialize an array with extended length
     int *res = (int *)malloc(sizeof(int) * (size + enlarge));
-    // 将原数组中的所有元素复制到新数组
+    // Copy all elements from the original array to the new array
     for (int i = 0; i < size; i++) {
         res[i] = nums[i];
     }
-    // 初始化扩展后的空间
+    // Initialize expanded space
     for (int i = size; i < size + enlarge; i++) {
         res[i] = 0;
     }
-    // 返回扩展后的新数组
+    // Return the extended new array
     return res;
 }
 
-/* 在数组的索引 index 处插入元素 num */
+/* Insert element num at index index in the array */
 void insert(int *nums, int size, int num, int index) {
-    // 把索引 index 以及之后的所有元素向后移动一位
+    // Move all elements at and after index index backward by one position
     for (int i = size - 1; i > index; i--) {
         nums[i] = nums[i - 1];
     }
-    // 将 num 赋给 index 处的元素
+    // Assign num to the element at index index
     nums[index] = num;
 }
 
-/* 删除索引 index 处的元素 */
-// 注意：stdio.h 占用了 remove 关键词
+/* Remove the element at index index */
+// Note: stdio.h occupies the remove keyword
 void removeItem(int *nums, int size, int index) {
-    // 把索引 index 之后的所有元素向前移动一位
+    // Move all elements after index index forward by one position
     for (int i = index; i < size - 1; i++) {
         nums[i] = nums[i + 1];
     }
 }
 
-/* 遍历数组 */
+/* Traverse array */
 void traverse(int *nums, int size) {
     int count = 0;
-    // 通过索引遍历数组
+    // Traverse array by index
     for (int i = 0; i < size; i++) {
         count += nums[i];
     }
 }
 
-/* 在数组中查找指定元素 */
+/* Find the specified element in the array */
 int find(int *nums, int size, int target) {
     for (int i = 0; i < size; i++) {
         if (nums[i] == target)
@@ -70,45 +70,45 @@ int find(int *nums, int size, int target) {
 
 /* Driver Code */
 int main() {
-    /* 初始化数组 */
+    /* Initialize array */
     int size = 5;
     int arr[5];
-    printf("数组 arr = ");
+    printf("Array arr = ");
     printArray(arr, size);
 
     int nums[] = {1, 3, 2, 5, 4};
-    printf("数组 nums = ");
+    printf("Array nums = ");
     printArray(nums, size);
 
-    /* 随机访问 */
+    /* Insert element */
     int randomNum = randomAccess(nums, size);
-    printf("在 nums 中获取随机元素 %d", randomNum);
+    printf("Get random element %d from nums", randomNum);
 
-    /* 长度扩展 */
+    /* Traverse array */
     int enlarge = 3;
     int *res = extend(nums, size, enlarge);
     size += enlarge;
-    printf("将数组长度扩展至 8 ，得到 nums = ");
+    printf("Extend array length to 8, resulting in nums = ");
     printArray(res, size);
 
-    /* 插入元素 */
+    /* Insert element */
     insert(res, size, 6, 3);
-    printf("在索引 3 处插入数字 6 ，得到 nums = ");
+    printf("Insert number 6 at index 3, resulting in nums = ");
     printArray(res, size);
 
-    /* 删除元素 */
+    /* Remove element */
     removeItem(res, size, 2);
-    printf("删除索引 2 处的元素，得到 nums = ");
+    printf("Remove element at index 2, resulting in nums = ");
     printArray(res, size);
 
-    /* 遍历数组 */
+    /* Traverse array */
     traverse(res, size);
 
-    /* 查找元素 */
+    /* Find element */
     int index = find(res, size, 3);
-    printf("在 res 中查找元素 3 ，得到索引 = %d\n", index);
+    printf("Find element 3 in res, index = %d\n", index);
 
-    /* 释放内存 */
+    /* Free memory */
     free(res);
     return 0;
 }

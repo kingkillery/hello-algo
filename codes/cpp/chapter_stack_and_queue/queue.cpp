@@ -8,34 +8,34 @@
 
 /* Driver Code */
 int main() {
-    /* 初始化队列 */
+    /* Access front of the queue element */
     queue<int> queue;
 
-    /* 元素入队 */
+    /* Elements enqueue */
     queue.push(1);
     queue.push(3);
     queue.push(2);
     queue.push(5);
     queue.push(4);
-    cout << "队列 queue = ";
+    cout << "Queue queue = ";
     printQueue(queue);
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     int front = queue.front();
-    cout << "队首元素 front = " << front << endl;
+    cout << "Front element front = " << front << endl;
 
-    /* 元素出队 */
+    /* Element dequeue */
     queue.pop();
-    cout << "出队元素 front = " << front << "，出队后 queue = ";
+    cout << "Dequeue element front = " << front << ", after dequeue, queue = ";
     printQueue(queue);
 
-    /* 获取队列的长度 */
+    /* Get the length of the queue */
     int size = queue.size();
-    cout << "队列长度 size = " << size << endl;
+    cout << "Queue length size = " << size << endl;
 
-    /* 判断队列是否为空 */
+    /* Check if the queue is empty */
     bool empty = queue.empty();
-    cout << "队列是否为空 = " << empty << endl;
+    cout << "Queue is empty = " << empty << endl;
 
     return 0;
 }

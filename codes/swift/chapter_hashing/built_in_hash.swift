@@ -12,26 +12,26 @@ enum BuiltInHash {
     static func main() {
         let num = 3
         let hashNum = num.hashValue
-        print("整数 \(num) 的哈希值为 \(hashNum)")
+        print("Hash value of integer \(num) is \(hashNum)")
 
         let bol = true
         let hashBol = bol.hashValue
-        print("布尔量 \(bol) 的哈希值为 \(hashBol)")
+        print("Hash value of boolean \(bol) is \(hashBol)")
 
         let dec = 3.14159
         let hashDec = dec.hashValue
-        print("小数 \(dec) 的哈希值为 \(hashDec)")
+        print("Hash value of decimal \(dec) is \(hashDec)")
 
-        let str = "Hello 算法"
+        let str = "Hello Algo"
         let hashStr = str.hashValue
-        print("字符串 \(str) 的哈希值为 \(hashStr)")
+        print("Hash value of string \(str) is \(hashStr)")
 
-        let arr = [AnyHashable(12836), AnyHashable("小哈")]
+        let arr = [AnyHashable(12836), AnyHashable("Xiao Ha")]
         let hashTup = arr.hashValue
-        print("数组 \(arr) 的哈希值为 \(hashTup)")
+        print("Hash value of array \(arr) is \(hashTup)")
 
         let obj = ListNode(x: 0)
         let hashObj = obj.hashValue
-        print("节点对象 \(obj) 的哈希值为 \(hashObj)")
+        print("Hash value of node object \(obj) is \(hashObj)")
     }
 }

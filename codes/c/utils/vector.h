@@ -11,15 +11,15 @@
 extern "C" {
 #endif
 
-/* 定义向量类型 */
+/* Define vector type */
 typedef struct vector {
-    int size;     // 当前向量的大小
-    int capacity; // 当前向量的容量
-    int depth;    // 当前向量的深度
-    void **data;  // 指向数据的指针数组
+    int size;     // Current vector size
+    int capacity; // Current vector capacity
+    int depth;    // Current vector depth
+    void **data;  // Pointer array to data
 } vector;
 
-/* 构造向量 */
+/* Construct vector */
 vector *newVector() {
     vector *v = malloc(sizeof(vector));
     v->size = 0;
@@ -29,7 +29,7 @@ vector *newVector() {
     return v;
 }
 
-/* 构造向量，指定大小、元素默认值 */
+/* Construct vector with specified size and default value */
 vector *_newVector(int size, void *elem, int elemSize) {
     vector *v = malloc(sizeof(vector));
     v->size = size;
@@ -44,7 +44,7 @@ vector *_newVector(int size, void *elem, int elemSize) {
     return v;
 }
 
-/* 析构向量 */
+/* Destruct vector */
 void delVector(vector *v) {
     if (v) {
         if (v->depth == 0) {
@@ -63,7 +63,7 @@ void delVector(vector *v) {
     }
 }
 
-/*  添加元素（拷贝方式）到向量尾部 */
+/* Add element (by copy) to vector tail */
 void vectorPushback(vector *v, void *elem, int elemSize) {
     if (v->size == v->capacity) {
         v->capacity *= 2;
@@ -74,7 +74,7 @@ void vectorPushback(vector *v, void *elem, int elemSize) {
     v->data[v->size++] = tmp;
 }
 
-/* 从向量尾部弹出元素 */
+/* Pop element from vector tail */
 void vectorPopback(vector *v) {
     if (v->size != 0) {
         free(v->data[v->size - 1]);
@@ -82,7 +82,7 @@ void vectorPopback(vector *v) {
     }
 }
 
-/* 清空向量 */
+/* Clear vector */
 void vectorClear(vector *v) {
     delVector(v);
     v->size = 0;
@@ -91,23 +91,23 @@ void vectorClear(vector *v) {
     v->data = malloc(v->capacity * sizeof(void *));
 }
 
-/* 获取向量的大小 */
+/* Get vector size */
 int vectorSize(vector *v) {
     return v->size;
 }
 
-/* 获取向量的尾元素 */
+/* Get vector tail element */
 void *vectorBack(vector *v) {
     int n = v->size;
     return n > 0 ? v->data[n - 1] : NULL;
 }
 
-/* 获取向量的头元素 */
+/* Get vector head element */
 void *vectorFront(vector *v) {
     return v->size > 0 ? v->data[0] : NULL;
 }
 
-/* 获取向量下标 pos 的元素 */
+/* Get vector element at index pos */
 void *vectorAt(vector *v, int pos) {
     if (pos < 0 || pos >= v->size) {
         printf("vectorAt: out of range\n");
@@ -116,7 +116,7 @@ void *vectorAt(vector *v, int pos) {
     return v->data[pos];
 }
 
-/* 设置向量下标 pos 的元素 */
+/* Set vector element at index pos */
 void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     if (pos < 0 || pos >= v->size) {
         printf("vectorSet: out of range\n");
@@ -128,19 +128,19 @@ void vectorSet(vector *v, int pos, void *elem, int elemSize) {
     v->data[pos] = tmp;
 }
 
-/* 向量扩容 */
+/* Expand vector capacity */
 void vectorExpand(vector *v) {
     v->capacity *= 2;
     v->data = realloc(v->data, v->capacity * sizeof(void *));
 }
 
-/* 向量缩容 */
+/* Shrink vector capacity */
 void vectorShrink(vector *v) {
     v->capacity /= 2;
     v->data = realloc(v->data, v->capacity * sizeof(void *));
 }
 
-/* 在向量下标 pos 处插入元素 */
+/* Insert element at vector index pos */
 void vectorInsert(vector *v, int pos, void *elem, int elemSize) {
     if (v->size == v->capacity) {
         vectorExpand(v);
@@ -154,7 +154,7 @@ void vectorInsert(vector *v, int pos, void *elem, int elemSize) {
     v->size++;
 }
 
-/* 删除向量下标 pos 处的元素 */
+/* Delete element at vector index pos */
 void vectorErase(vector *v, int pos) {
     if (v->size != 0) {
         free(v->data[pos]);
@@ -165,24 +165,24 @@ void vectorErase(vector *v, int pos) {
     }
 }
 
-/* 向量交换元素 */
+/* Swap vector elements */
 void vectorSwap(vector *v, int i, int j) {
     void *tmp = v->data[i];
     v->data[i] = v->data[j];
     v->data[j] = tmp;
 }
 
-/* 向量是否为空 */
+/* Is vector empty */
 bool vectorEmpty(vector *v) {
     return v->size == 0;
 }
 
-/* 向量是否已满 */
+/* Is vector full */
 bool vectorFull(vector *v) {
     return v->size == v->capacity;
 }
 
-/* 向量是否相等 */
+/* Are vectors equal */
 bool vectorEqual(vector *v1, vector *v2) {
     if (v1->size != v2->size) {
         printf("size not equal\n");
@@ -199,13 +199,13 @@ bool vectorEqual(vector *v1, vector *v2) {
     return true;
 }
 
-/* 对向量内部进行排序 */
+/* Sort vector internally */
 void vectorSort(vector *v, int (*cmp)(const void *, const void *)) {
     qsort(v->data, v->size, sizeof(void *), cmp);
 }
 
-/* 打印函数， 需传递一个打印变量的函数进来 */
-/* 当前仅支持打印深度为 1 的 vector */
+/* Print function, need to pass a function to print variables */
+/* Currently only supports printing vector with depth 1 */
 void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
     if (v) {
         if (v->depth == 0) {
@@ -235,7 +235,7 @@ void printVector(vector *v, void (*printFunc)(vector *v, void *p)) {
     }
 }
 
-/* 当前仅支持打印深度为 2 的 vector */
+/* Currently only supports printing vector with depth 2 */
 void printVectorMatrix(vector *vv, void (*printFunc)(vector *v, void *p)) {
     printf("[\n");
     for (int i = 0; i < vv->size; i++) {

@@ -6,7 +6,7 @@
 
 package chapter_backtracking.n_queens
 
-/* 回溯算法：n 皇后 */
+/* Backtracking algorithm: N queens */
 fun backtrack(
     row: Int,
     n: Int,
@@ -16,7 +16,7 @@ fun backtrack(
     diags1: BooleanArray,
     diags2: BooleanArray
 ) {
-    // 当放置完所有行时，记录解
+    // When all rows are placed, record the solution
     if (row == n) {
         val copyState = mutableListOf<MutableList<String>>()
         for (sRow in state) {
@@ -25,21 +25,21 @@ fun backtrack(
         res.add(copyState)
         return
     }
-    // 遍历所有列
+    // Traverse all columns
     for (col in 0..<n) {
-        // 计算该格子对应的主对角线和次对角线
+        // Calculate the main diagonal and anti-diagonal corresponding to this cell
         val diag1 = row - col + n - 1
         val diag2 = row + col
-        // 剪枝：不允许该格子所在列、主对角线、次对角线上存在皇后
+        // Pruning: do not allow queens to exist in the column, main diagonal, and anti-diagonal of this cell
         if (!cols[col] && !diags1[diag1] && !diags2[diag2]) {
-            // 尝试：将皇后放置在该格子
+            // Attempt: place the queen in this cell
             state[row][col] = "Q"
             diags2[diag2] = true
             diags1[diag1] = diags2[diag2]
             cols[col] = diags1[diag1]
-            // 放置下一行
+            // Place the next row
             backtrack(row + 1, n, state, res, cols, diags1, diags2)
-            // 回退：将该格子恢复为空位
+            // Backtrack: restore this cell to an empty cell
             state[row][col] = "#"
             diags2[diag2] = false
             diags1[diag1] = diags2[diag2]
@@ -48,9 +48,9 @@ fun backtrack(
     }
 }
 
-/* 求解 n 皇后 */
+/* Solve N queens */
 fun nQueens(n: Int): MutableList<MutableList<MutableList<String>>?> {
-    // 初始化 n*n 大小的棋盘，其中 'Q' 代表皇后，'#' 代表空位
+    // Initialize an n*n chessboard, where 'Q' represents a queen and '#' represents an empty cell
     val state = mutableListOf<MutableList<String>>()
     for (i in 0..<n) {
         val row = mutableListOf<String>()
@@ -59,9 +59,9 @@ fun nQueens(n: Int): MutableList<MutableList<MutableList<String>>?> {
         }
         state.add(row)
     }
-    val cols = BooleanArray(n) // 记录列是否有皇后
-    val diags1 = BooleanArray(2 * n - 1) // 记录主对角线上是否有皇后
-    val diags2 = BooleanArray(2 * n - 1) // 记录次对角线上是否有皇后
+    val cols = BooleanArray(n) // Record whether there is a queen in the column
+    val diags1 = BooleanArray(2 * n - 1) // Record whether there is a queen on the main diagonal
+    val diags2 = BooleanArray(2 * n - 1) // Record whether there is a queen on the anti-diagonal
     val res = mutableListOf<MutableList<MutableList<String>>?>()
 
     backtrack(0, n, state, res, cols, diags1, diags2)
@@ -74,8 +74,8 @@ fun main() {
     val n = 4
     val res = nQueens(n)
 
-    println("输入棋盘长宽为 $n")
-    println("皇后放置方案共有 ${res.size} 种")
+    println("Input board size is $n")
+    println("Total queen placement solutions: ${res.size}")
     for (state in res) {
         println("--------------------")
         for (row in state!!) {

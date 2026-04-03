@@ -6,33 +6,33 @@ Author: Xuan Khoa Tu Nguyen (ngxktuzkai2000@gmail.com)
 
 require_relative '../utils/list_node'
 
-### 基于链表头现的队列 ###
+### Queue based on linked list ###
 class LinkedListQueue
-  ### 获取队列的长度 ###
+  ### Get queue length ###
   attr_reader :size
 
-  ### 构造方法 ###
+  ### Constructor ###
   def initialize
-    @front = nil  # 头节点 front
-    @rear = nil   # 尾节点 rear
+    @front = nil  # Head node front
+    @rear = nil   # Tail node rear
     @size = 0
   end
 
-  ### 判断队列是否为空 ###
+  ### Check if queue is empty ###
   def is_empty?
     @front.nil?
   end
 
-  ### 入队 ###
+  ### Enqueue ###
   def push(num)
-    # 在尾节点后添加 num
+    # Add num after the tail node
     node = ListNode.new(num)
 
-    # 如果队列为空，则令头，尾节点都指向该节点
+    # If queue is empty, set both front and rear to this node
     if @front.nil?
       @front = node
       @rear = node
-    # 如果队列不为空，则令该节点添加到尾节点后
+    # If queue is not empty, add this node after rear
     else
       @rear.next = node
       @rear = node
@@ -41,23 +41,23 @@ class LinkedListQueue
     @size += 1
   end
 
-  ### 出队 ###
+  ### Dequeue ###
   def pop
     num = peek
-    # 删除头节点
+    # Delete head node
     @front = @front.next
     @size -= 1
     num
   end
 
-  ### 访问队首元素 ###
+  ### Access front element ###
   def peek
-    raise IndexError, '队列为空' if is_empty?
+    raise IndexError, 'Queue is empty' if is_empty?
 
     @front.val
   end
 
-  ### 将链表为 Array 并返回 ###
+  ### Convert linked list to Array and return ###
   def to_array
     queue = []
     temp = @front
@@ -71,31 +71,31 @@ end
 
 ### Driver Code ###
 if __FILE__ == $0
-  # 初始化队列
+  # Access front of the queue element
   queue = LinkedListQueue.new
 
-  # 元素如队
+  # Element enqueues
   queue.push(1)
   queue.push(3)
   queue.push(2)
   queue.push(5)
   queue.push(4)
-  puts "队列 queue = #{queue.to_array}"
+  puts "Queue queue = #{queue.to_array}"
 
-  # 访问队首元素
+  # Return list for printing
   peek = queue.peek
-  puts "队首元素 front = #{peek}"
+  puts "Front element = #{peek}"
 
-  # 元素出队
+  # Element dequeue
   pop_front = queue.pop
-  puts "出队元素 pop = #{pop_front}"
-  puts "出队后 queue = #{queue.to_array}"
+  puts "Dequeue element pop = #{pop_front}"
+  puts "After dequeue, queue = #{queue.to_array}"
 
-  # 获取队列的长度
+  # Get the length of the queue
   size = queue.size
-  puts "队列长度 size = #{size}"
+  puts "Queue length size = #{size}"
 
-  # 判断队列是否为空
+  # Check if the queue is empty
   is_empty = queue.is_empty?
-  puts "队列是否为空 = #{is_empty}"
+  puts "Is queue empty = #{is_empty}"
 end

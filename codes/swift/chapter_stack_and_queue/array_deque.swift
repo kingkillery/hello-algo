@@ -4,106 +4,106 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 基于环形数组实现的双向队列 */
+/* Double-ended queue based on circular array implementation */
 class ArrayDeque {
-    private var nums: [Int] // 用于存储双向队列元素的数组
-    private var front: Int // 队首指针，指向队首元素
-    private var _size: Int // 双向队列长度
+    private var nums: [Int] // Array for storing double-ended queue elements
+    private var front: Int // Front pointer, points to the front of the queue element
+    private var _size: Int // Double-ended queue length
 
-    /* 构造方法 */
+    /* Constructor */
     init(capacity: Int) {
         nums = Array(repeating: 0, count: capacity)
         front = 0
         _size = 0
     }
 
-    /* 获取双向队列的容量 */
+    /* Get the capacity of the double-ended queue */
     func capacity() -> Int {
         nums.count
     }
 
-    /* 获取双向队列的长度 */
+    /* Get the length of the double-ended queue */
     func size() -> Int {
         _size
     }
 
-    /* 判断双向队列是否为空 */
+    /* Check if the double-ended queue is empty */
     func isEmpty() -> Bool {
         size() == 0
     }
 
-    /* 计算环形数组索引 */
+    /* Calculate circular array index */
     private func index(i: Int) -> Int {
-        // 通过取余操作实现数组首尾相连
-        // 当 i 越过数组尾部后，回到头部
-        // 当 i 越过数组头部后，回到尾部
+        // Use modulo operation to wrap the array head and tail together
+        // When i passes the tail of the array, return to the head
+        // When i passes the head of the array, return to the tail
         (i + capacity()) % capacity()
     }
 
-    /* 队首入队 */
+    /* Front of the queue enqueue */
     func pushFirst(num: Int) {
         if size() == capacity() {
-            print("双向队列已满")
+            print("Double-ended queue is full")
             return
         }
-        // 队首指针向左移动一位
-        // 通过取余操作实现 front 越过数组头部后回到尾部
+        // Use modulo operation to wrap front around to the tail after passing the head of the array
+        // Add num to the front of the queue
         front = index(i: front - 1)
-        // 将 num 添加至队首
+        // Add num to front of queue
         nums[front] = num
         _size += 1
     }
 
-    /* 队尾入队 */
+    /* Rear of the queue enqueue */
     func pushLast(num: Int) {
         if size() == capacity() {
-            print("双向队列已满")
+            print("Double-ended queue is full")
             return
         }
-        // 计算队尾指针，指向队尾索引 + 1
+        // Use modulo operation to wrap rear around to the head after passing the tail of the array
         let rear = index(i: front + size())
-        // 将 num 添加至队尾
+        // Front pointer moves one position backward
         nums[rear] = num
         _size += 1
     }
 
-    /* 队首出队 */
+    /* Rear of the queue dequeue */
     func popFirst() -> Int {
         let num = peekFirst()
-        // 队首指针向后移动一位
+        // Move front pointer backward by one position
         front = index(i: front + 1)
         _size -= 1
         return num
     }
 
-    /* 队尾出队 */
+    /* Access rear of the queue element */
     func popLast() -> Int {
         let num = peekLast()
         _size -= 1
         return num
     }
 
-    /* 访问队首元素 */
+    /* Return list for printing */
     func peekFirst() -> Int {
         if isEmpty() {
-            fatalError("双向队列为空")
+            fatalError("Deque is empty")
         }
         return nums[front]
     }
 
-    /* 访问队尾元素 */
+    /* Driver Code */
     func peekLast() -> Int {
         if isEmpty() {
-            fatalError("双向队列为空")
+            fatalError("Deque is empty")
         }
-        // 计算尾元素索引
+        // Initialize double-ended queue
         let last = index(i: front + size() - 1)
         return nums[last]
     }
 
-    /* 返回数组用于打印 */
+    /* Return array for printing */
     func toArray() -> [Int] {
-        // 仅转换有效长度范围内的列表元素
+        // Elements enqueue
         (front ..< front + size()).map { nums[index(i: $0)] }
     }
 }
@@ -112,37 +112,37 @@ class ArrayDeque {
 enum _ArrayDeque {
     /* Driver Code */
     static func main() {
-        /* 初始化双向队列 */
+        /* Get the length of the double-ended queue */
         let deque = ArrayDeque(capacity: 10)
         deque.pushLast(num: 3)
         deque.pushLast(num: 2)
         deque.pushLast(num: 5)
-        print("双向队列 deque = \(deque.toArray())")
+        print("Deque deque = \(deque.toArray())")
 
-        /* 访问元素 */
+        /* Update element */
         let peekFirst = deque.peekFirst()
-        print("队首元素 peekFirst = \(peekFirst)")
+        print("Front element peekFirst = \(peekFirst)")
         let peekLast = deque.peekLast()
-        print("队尾元素 peekLast = \(peekLast)")
+        print("Rear element peekLast = \(peekLast)")
 
-        /* 元素入队 */
+        /* Elements enqueue */
         deque.pushLast(num: 4)
-        print("元素 4 队尾入队后 deque = \(deque.toArray())")
+        print("After element 4 enqueues at rear, deque = \(deque.toArray())")
         deque.pushFirst(num: 1)
-        print("元素 1 队首入队后 deque = \(deque.toArray())")
+        print("After element 1 enqueues at front, deque = \(deque.toArray())")
 
-        /* 元素出队 */
+        /* Element dequeue */
         let popLast = deque.popLast()
-        print("队尾出队元素 = \(popLast)，队尾出队后 deque = \(deque.toArray())")
+        print("Dequeue rear element = \(popLast), after rear dequeue deque = \(deque.toArray())")
         let popFirst = deque.popFirst()
-        print("队首出队元素 = \(popFirst)，队首出队后 deque = \(deque.toArray())")
+        print("Dequeue front element = \(popFirst), after front dequeue deque = \(deque.toArray())")
 
-        /* 获取双向队列的长度 */
+        /* Get the length of the double-ended queue */
         let size = deque.size()
-        print("双向队列长度 size = \(size)")
+        print("Deque length size = \(size)")
 
-        /* 判断双向队列是否为空 */
+        /* Check if the double-ended queue is empty */
         let isEmpty = deque.isEmpty()
-        print("双向队列是否为空 = \(isEmpty)")
+        print("Is deque empty = \(isEmpty)")
     }
 }

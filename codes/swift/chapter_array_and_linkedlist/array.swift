@@ -4,64 +4,64 @@
  * Author: nuomi1 (nuomi1@qq.com)
  */
 
-/* 随机访问元素 */
+/* Random access to element */
 func randomAccess(nums: [Int]) -> Int {
-    // 在区间 [0, nums.count) 中随机抽取一个数字
+    // Randomly select a number in interval [0, nums.count)
     let randomIndex = nums.indices.randomElement()!
-    // 获取并返回随机元素
+    // Retrieve and return the random element
     let randomNum = nums[randomIndex]
     return randomNum
 }
 
-/* 扩展数组长度 */
+/* Extend array length */
 func extend(nums: [Int], enlarge: Int) -> [Int] {
-    // 初始化一个扩展长度后的数组
+    // Initialize an array with extended length
     var res = Array(repeating: 0, count: nums.count + enlarge)
-    // 将原数组中的所有元素复制到新数组
+    // Copy all elements from the original array to the new array
     for i in nums.indices {
         res[i] = nums[i]
     }
-    // 返回扩展后的新数组
+    // Return the extended new array
     return res
 }
 
-/* 在数组的索引 index 处插入元素 num */
+/* Insert element num at index index in the array */
 func insert(nums: inout [Int], num: Int, index: Int) {
-    // 把索引 index 以及之后的所有元素向后移动一位
+    // Move all elements at and after index index backward by one position
     for i in nums.indices.dropFirst(index).reversed() {
         nums[i] = nums[i - 1]
     }
-    // 将 num 赋给 index 处的元素
+    // Assign num to the element at index index
     nums[index] = num
 }
 
-/* 删除索引 index 处的元素 */
+/* Remove the element at index index */
 func remove(nums: inout [Int], index: Int) {
-    // 把索引 index 之后的所有元素向前移动一位
+    // Move all elements after index index forward by one position
     for i in nums.indices.dropFirst(index).dropLast() {
         nums[i] = nums[i + 1]
     }
 }
 
-/* 遍历数组 */
+/* Traverse array */
 func traverse(nums: [Int]) {
     var count = 0
-    // 通过索引遍历数组
+    // Traverse array by index
     for i in nums.indices {
         count += nums[i]
     }
-    // 直接遍历数组元素
+    // Direct traversal of array elements
     for num in nums {
         count += num
     }
-    // 同时遍历数据索引和元素
+    // Traverse simultaneously data index and elements
     for (i, num) in nums.enumerated() {
         count += nums[i]
         count += num
     }
 }
 
-/* 在数组中查找指定元素 */
+/* Find the specified element in the array */
 func find(nums: [Int], target: Int) -> Int {
     for i in nums.indices {
         if nums[i] == target {
@@ -75,33 +75,33 @@ func find(nums: [Int], target: Int) -> Int {
 enum _Array {
     /* Driver Code */
     static func main() {
-        /* 初始化数组 */
+        /* Initialize array */
         let arr = Array(repeating: 0, count: 5)
-        print("数组 arr = \(arr)")
+        print("Array arr = \(arr)")
         var nums = [1, 3, 2, 5, 4]
-        print("数组 nums = \(nums)")
+        print("Array nums = \(nums)")
 
-        /* 随机访问 */
+        /* Insert element */
         let randomNum = randomAccess(nums: nums)
-        print("在 nums 中获取随机元素 \(randomNum)")
+        print("Get random element \(randomNum) from nums")
 
-        /* 长度扩展 */
+        /* Traverse array */
         nums = extend(nums: nums, enlarge: 3)
-        print("将数组长度扩展至 8 ，得到 nums = \(nums)")
+        print("Extend array length to 8, get nums = \(nums)")
 
-        /* 插入元素 */
+        /* Insert element */
         insert(nums: &nums, num: 6, index: 3)
-        print("在索引 3 处插入数字 6 ，得到 nums = \(nums)")
+        print("Insert number 6 at index 3, get nums = \(nums)")
 
-        /* 删除元素 */
+        /* Remove element */
         remove(nums: &nums, index: 2)
-        print("删除索引 2 处的元素，得到 nums = \(nums)")
+        print("Delete element at index 2, get nums = \(nums)")
 
-        /* 遍历数组 */
+        /* Traverse array */
         traverse(nums: nums)
 
-        /* 查找元素 */
+        /* Find element */
         let index = find(nums: nums, target: 3)
-        print("在 nums 中查找元素 3 ，得到索引 = \(index)")
+        print("Find element 3 in nums, index = \(index)")
     }
 }

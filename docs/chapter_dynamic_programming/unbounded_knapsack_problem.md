@@ -1,49 +1,49 @@
-# 完全背包问题
+# Unbounded Knapsack Problem
 
-在本节中，我们先求解另一个常见的背包问题：完全背包，再了解它的一种特例：零钱兑换。
+In this section, we first solve another common knapsack problem: the unbounded knapsack, and then explore a special case of it: the coin change problem.
 
-## 完全背包问题
+## Unbounded Knapsack Problem
 
 !!! question
 
-    给定 $n$ 个物品，第 $i$ 个物品的重量为 $wgt[i-1]$、价值为 $val[i-1]$ ，和一个容量为 $cap$ 的背包。**每个物品可以重复选取**，问在限定背包容量下能放入物品的最大价值。示例如下图所示。
+    Given $n$ items, where the weight of the $i$-th item is $wgt[i-1]$ and its value is $val[i-1]$, and a knapsack with capacity $cap$. **Each item can be selected multiple times**. What is the maximum value that can be placed in the knapsack within the capacity limit? An example is shown in the figure below.
 
-![完全背包问题的示例数据](unbounded_knapsack_problem.assets/unbounded_knapsack_example.png)
+![Example data for unbounded knapsack problem](unbounded_knapsack_problem.assets/unbounded_knapsack_example.png)
 
-### 动态规划思路
+### Dynamic Programming Approach
 
-完全背包问题和 0-1 背包问题非常相似，**区别仅在于不限制物品的选择次数**。
+The unbounded knapsack problem is very similar to the 0-1 knapsack problem, **differing only in that there is no limit on the number of times an item can be selected**.
 
-- 在 0-1 背包问题中，每种物品只有一个，因此将物品 $i$ 放入背包后，只能从前 $i-1$ 个物品中选择。
-- 在完全背包问题中，每种物品的数量是无限的，因此将物品 $i$ 放入背包后，**仍可以从前 $i$ 个物品中选择**。
+- In the 0-1 knapsack problem, there is only one of each type of item, so after placing item $i$ in the knapsack, we can only choose from the first $i-1$ items.
+- In the unbounded knapsack problem, the quantity of each type of item is unlimited, so after placing item $i$ in the knapsack, **we can still choose from the first $i$ items**.
 
-在完全背包问题的规定下，状态 $[i, c]$ 的变化分为两种情况。
+Under the rules of the unbounded knapsack problem, the changes in state $[i, c]$ are divided into two cases.
 
-- **不放入物品 $i$** ：与 0-1 背包问题相同，转移至 $[i-1, c]$ 。
-- **放入物品 $i$** ：与 0-1 背包问题不同，转移至 $[i, c-wgt[i-1]]$ 。
+- **Not putting item $i$**: Same as the 0-1 knapsack problem, transfer to $[i-1, c]$.
+- **Putting item $i$**: Different from the 0-1 knapsack problem, transfer to $[i, c-wgt[i-1]]$.
 
-从而状态转移方程变为：
+Thus, the state transition equation becomes:
 
 $$
 dp[i, c] = \max(dp[i-1, c], dp[i, c - wgt[i-1]] + val[i-1])
 $$
 
-### 代码实现
+### Code Implementation
 
-对比两道题目的代码，状态转移中有一处从 $i-1$ 变为 $i$ ，其余完全一致：
+Comparing the code for the two problems, there is one change in state transition from $i-1$ to $i$, with everything else identical:
 
 ```src
 [file]{unbounded_knapsack}-[class]{}-[func]{unbounded_knapsack_dp}
 ```
 
-### 空间优化
+### Space Optimization
 
-由于当前状态是从左边和上边的状态转移而来的，**因此空间优化后应该对 $dp$ 表中的每一行进行正序遍历**。
+Since the current state is transferred from states on the left and above, **after space optimization, each row in the $dp$ table should be traversed in forward order**.
 
-这个遍历顺序与 0-1 背包正好相反。请借助下图来理解两者的区别。
+This traversal order is exactly opposite to the 0-1 knapsack. Please refer to the figure below to understand the difference between the two.
 
 === "<1>"
-    ![完全背包问题在空间优化后的动态规划过程](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step1.png)
+    ![Space-optimized dynamic programming process for unbounded knapsack problem](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step1.png)
 
 === "<2>"
     ![unbounded_knapsack_dp_comp_step2](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step2.png)
@@ -60,67 +60,67 @@ $$
 === "<6>"
     ![unbounded_knapsack_dp_comp_step6](unbounded_knapsack_problem.assets/unbounded_knapsack_dp_comp_step6.png)
 
-代码实现比较简单，仅需将数组 `dp` 的第一维删除：
+The code implementation is relatively simple, just delete the first dimension of the array `dp`:
 
 ```src
 [file]{unbounded_knapsack}-[class]{}-[func]{unbounded_knapsack_dp_comp}
 ```
 
-## 零钱兑换问题
+## Coin Change Problem
 
-背包问题是一大类动态规划问题的代表，其拥有很多变种，例如零钱兑换问题。
+The knapsack problem represents a large class of dynamic programming problems and has many variants, such as the coin change problem.
 
 !!! question
 
-    给定 $n$ 种硬币，第 $i$ 种硬币的面值为 $coins[i - 1]$ ，目标金额为 $amt$ ，**每种硬币可以重复选取**，问能够凑出目标金额的最少硬币数量。如果无法凑出目标金额，则返回 $-1$ 。示例如下图所示。
+    Given $n$ types of coins, where the denomination of the $i$-th type of coin is $coins[i - 1]$, and the target amount is $amt$. **Each type of coin can be selected multiple times**. What is the minimum number of coins needed to make up the target amount? If it is impossible to make up the target amount, return $-1$. An example is shown in the figure below.
 
-![零钱兑换问题的示例数据](unbounded_knapsack_problem.assets/coin_change_example.png)
+![Example data for coin change problem](unbounded_knapsack_problem.assets/coin_change_example.png)
 
-### 动态规划思路
+### Dynamic Programming Approach
 
-**零钱兑换可以看作完全背包问题的一种特殊情况**，两者具有以下联系与不同点。
+**The coin change problem can be viewed as a special case of the unbounded knapsack problem**, with the following connections and differences.
 
-- 两道题可以相互转换，“物品”对应“硬币”、“物品重量”对应“硬币面值”、“背包容量”对应“目标金额”。
-- 优化目标相反，完全背包问题是要最大化物品价值，零钱兑换问题是要最小化硬币数量。
-- 完全背包问题是求“不超过”背包容量下的解，零钱兑换是求“恰好”凑到目标金额的解。
+- The two problems can be converted to each other: "item" corresponds to "coin", "item weight" corresponds to "coin denomination", and "knapsack capacity" corresponds to "target amount".
+- The optimization goals are opposite: the unbounded knapsack problem aims to maximize item value, while the coin change problem aims to minimize the number of coins.
+- The unbounded knapsack problem seeks solutions "not exceeding" the knapsack capacity, while the coin change problem seeks solutions that "exactly" make up the target amount.
 
-**第一步：思考每轮的决策，定义状态，从而得到 $dp$ 表**
+**Step 1: Think about the decisions in each round, define the state, and thus obtain the $dp$ table**
 
-状态 $[i, a]$ 对应的子问题为：**前 $i$ 种硬币能够凑出金额 $a$ 的最少硬币数量**，记为 $dp[i, a]$ 。
+State $[i, a]$ corresponds to the subproblem: **the minimum number of coins among the first $i$ types of coins that can make up amount $a$**, denoted as $dp[i, a]$.
 
-二维 $dp$ 表的尺寸为 $(n+1) \times (amt+1)$ 。
+The two-dimensional $dp$ table has size $(n+1) \times (amt+1)$.
 
-**第二步：找出最优子结构，进而推导出状态转移方程**
+**Step 2: Identify the optimal substructure, and then derive the state transition equation**
 
-本题与完全背包问题的状态转移方程存在以下两点差异。
+This problem differs from the unbounded knapsack problem in the following two aspects regarding the state transition equation.
 
-- 本题要求最小值，因此需将运算符 $\max()$ 更改为 $\min()$ 。
-- 优化主体是硬币数量而非商品价值，因此在选中硬币时执行 $+1$ 即可。
+- This problem seeks the minimum value, so the operator $\max()$ needs to be changed to $\min()$.
+- The optimization target is the number of coins rather than item value, so when a coin is selected, simply execute $+1$.
 
 $$
 dp[i, a] = \min(dp[i-1, a], dp[i, a - coins[i-1]] + 1)
 $$
 
-**第三步：确定边界条件和状态转移顺序**
+**Step 3: Determine boundary conditions and state transition order**
 
-当目标金额为 $0$ 时，凑出它的最少硬币数量为 $0$ ，即首列所有 $dp[i, 0]$ 都等于 $0$ 。
+When the target amount is $0$, the minimum number of coins needed to make it up is $0$, so all $dp[i, 0]$ in the first column equal $0$.
 
-当无硬币时，**无法凑出任意 $> 0$ 的目标金额**，即是无效解。为使状态转移方程中的 $\min()$ 函数能够识别并过滤无效解，我们考虑使用 $+ \infty$ 来表示它们，即令首行所有 $dp[0, a]$ 都等于 $+ \infty$ 。
+When there are no coins, **it is impossible to make up any amount $> 0$**, which is an invalid solution. To enable the $\min()$ function in the state transition equation to identify and filter out invalid solutions, we consider using $+ \infty$ to represent them, i.e., set all $dp[0, a]$ in the first row to $+ \infty$.
 
-### 代码实现
+### Code Implementation
 
-大多数编程语言并未提供 $+ \infty$ 变量，只能使用整型 `int` 的最大值来代替。而这又会导致大数越界：状态转移方程中的 $+ 1$ 操作可能发生溢出。
+Most programming languages do not provide a $+ \infty$ variable, and can only use the maximum value of integer type `int` as a substitute. However, this can lead to large number overflow: the $+ 1$ operation in the state transition equation may cause overflow.
 
-为此，我们采用数字 $amt + 1$ 来表示无效解，因为凑出 $amt$ 的硬币数量最多为 $amt$ 。最后返回前，判断 $dp[n, amt]$ 是否等于 $amt + 1$ ，若是则返回 $-1$ ，代表无法凑出目标金额。代码如下所示：
+For this reason, we use the number $amt + 1$ to represent invalid solutions, because the maximum number of coins needed to make up $amt$ is at most $amt$. Before returning, check whether $dp[n, amt]$ equals $amt + 1$; if so, return $-1$, indicating that the target amount cannot be made up. The code is as follows:
 
 ```src
 [file]{coin_change}-[class]{}-[func]{coin_change_dp}
 ```
 
-下图展示了零钱兑换的动态规划过程，和完全背包问题非常相似。
+The figure below shows the dynamic programming process for coin change, which is very similar to the unbounded knapsack problem.
 
 === "<1>"
-    ![零钱兑换问题的动态规划过程](unbounded_knapsack_problem.assets/coin_change_dp_step1.png)
+    ![Dynamic programming process for coin change problem](unbounded_knapsack_problem.assets/coin_change_dp_step1.png)
 
 === "<2>"
     ![coin_change_dp_step2](unbounded_knapsack_problem.assets/coin_change_dp_step2.png)
@@ -164,43 +164,43 @@ $$
 === "<15>"
     ![coin_change_dp_step15](unbounded_knapsack_problem.assets/coin_change_dp_step15.png)
 
-### 空间优化
+### Space Optimization
 
-零钱兑换的空间优化的处理方式和完全背包问题一致：
+The space optimization for the coin change problem is handled in the same way as the unbounded knapsack problem:
 
 ```src
 [file]{coin_change}-[class]{}-[func]{coin_change_dp_comp}
 ```
 
-## 零钱兑换问题 II
+## Coin Change Problem Ii
 
 !!! question
 
-    给定 $n$ 种硬币，第 $i$ 种硬币的面值为 $coins[i - 1]$ ，目标金额为 $amt$ ，每种硬币可以重复选取，**问凑出目标金额的硬币组合数量**。示例如下图所示。
+    Given $n$ types of coins, where the denomination of the $i$-th type of coin is $coins[i - 1]$, and the target amount is $amt$. Each type of coin can be selected multiple times. **What is the number of coin combinations that can make up the target amount?** An example is shown in the figure below.
 
-![零钱兑换问题 II 的示例数据](unbounded_knapsack_problem.assets/coin_change_ii_example.png)
+![Example data for coin change problem II](unbounded_knapsack_problem.assets/coin_change_ii_example.png)
 
-### 动态规划思路
+### Dynamic Programming Approach
 
-相比于上一题，本题目标是求组合数量，因此子问题变为：**前 $i$ 种硬币能够凑出金额 $a$ 的组合数量**。而 $dp$ 表仍然是尺寸为 $(n+1) \times (amt + 1)$ 的二维矩阵。
+Compared to the previous problem, this problem's goal is to find the number of combinations, so the subproblem becomes: **the number of combinations among the first $i$ types of coins that can make up amount $a$**. The $dp$ table remains a two-dimensional matrix of size $(n+1) \times (amt + 1)$.
 
-当前状态的组合数量等于不选当前硬币与选当前硬币这两种决策的组合数量之和。状态转移方程为：
+The number of combinations for the current state equals the sum of the combinations from not selecting the current coin and selecting the current coin. The state transition equation is:
 
 $$
 dp[i, a] = dp[i-1, a] + dp[i, a - coins[i-1]]
 $$
 
-当目标金额为 $0$ 时，无须选择任何硬币即可凑出目标金额，因此应将首列所有 $dp[i, 0]$ 都初始化为 $1$ 。当无硬币时，无法凑出任何 $>0$ 的目标金额，因此首行所有 $dp[0, a]$ 都等于 $0$ 。
+When the target amount is $0$, no coins need to be selected to make up the target amount, so all $dp[i, 0]$ in the first column should be initialized to $1$. When there are no coins, it is impossible to make up any amount $>0$, so all $dp[0, a]$ in the first row equal $0$.
 
-### 代码实现
+### Code Implementation
 
 ```src
 [file]{coin_change_ii}-[class]{}-[func]{coin_change_ii_dp}
 ```
 
-### 空间优化
+### Space Optimization
 
-空间优化处理方式相同，删除硬币维度即可：
+The space optimization is handled in the same way, just delete the coin dimension:
 
 ```src
 [file]{coin_change_ii}-[class]{}-[func]{coin_change_ii_dp_comp}

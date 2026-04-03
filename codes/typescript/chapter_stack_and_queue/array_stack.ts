@@ -4,74 +4,74 @@
  * Author: S-N-O-R-L-A-X (snorlax.xu@outlook.com)
  */
 
-/* 基于数组实现的栈 */
+/* Stack based on array implementation */
 class ArrayStack {
     private stack: number[];
     constructor() {
         this.stack = [];
     }
 
-    /* 获取栈的长度 */
+    /* Get the length of the stack */
     get size(): number {
         return this.stack.length;
     }
 
-    /* 判断栈是否为空 */
+    /* Check if the stack is empty */
     isEmpty(): boolean {
         return this.stack.length === 0;
     }
 
-    /* 入栈 */
+    /* Push */
     push(num: number): void {
         this.stack.push(num);
     }
 
-    /* 出栈 */
+    /* Pop */
     pop(): number | undefined {
-        if (this.isEmpty()) throw new Error('栈为空');
+        if (this.isEmpty()) throw new Error('Stack is empty');
         return this.stack.pop();
     }
 
-    /* 访问栈顶元素 */
+    /* Return list for printing */
     top(): number | undefined {
-        if (this.isEmpty()) throw new Error('栈为空');
+        if (this.isEmpty()) throw new Error('Stack is empty');
         return this.stack[this.stack.length - 1];
     }
 
-    /* 返回 Array */
+    /* Return Array */
     toArray() {
         return this.stack;
     }
 }
 
 /* Driver Code */
-/* 初始化栈 */
+/* Access top of the stack element */
 const stack = new ArrayStack();
 
-/* 元素入栈 */
+/* Elements push onto stack */
 stack.push(1);
 stack.push(3);
 stack.push(2);
 stack.push(5);
 stack.push(4);
-console.log('栈 stack = ');
+console.log('Stack stack = ');
 console.log(stack.toArray());
 
-/* 访问栈顶元素 */
+/* Return list for printing */
 const top = stack.top();
-console.log('栈顶元素 top = ' + top);
+console.log('Stack top element top = ' + top);
 
-/* 元素出栈 */
+/* Element pop from stack */
 const pop = stack.pop();
-console.log('出栈元素 pop = ' + pop + '，出栈后 stack = ');
+console.log('Pop element pop = ' + pop + ', after pop, stack = ');
 console.log(stack.toArray());
 
-/* 获取栈的长度 */
+/* Get the length of the stack */
 const size = stack.size;
-console.log('栈的长度 size = ' + size);
+console.log('Stack length size = ' + size);
 
-/* 判断是否为空 */
+/* Check if empty */
 const isEmpty = stack.isEmpty();
-console.log('栈是否为空 = ' + isEmpty);
+console.log('Stack is empty = ' + isEmpty);
 
 export {};

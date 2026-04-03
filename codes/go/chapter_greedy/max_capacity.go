@@ -6,18 +6,18 @@ package chapter_greedy
 
 import "math"
 
-/* 最大容量：贪心 */
+/* Max capacity: Greedy algorithm */
 func maxCapacity(ht []int) int {
-	// 初始化 i, j，使其分列数组两端
+	// Initialize i, j to be at both ends of the array
 	i, j := 0, len(ht)-1
-	// 初始最大容量为 0
+	// Initial max capacity is 0
 	res := 0
-	// 循环贪心选择，直至两板相遇
+	// Loop for greedy selection until the two boards meet
 	for i < j {
-		// 更新最大容量
+		// Update max capacity
 		capacity := int(math.Min(float64(ht[i]), float64(ht[j]))) * (j - i)
 		res = int(math.Max(float64(res), float64(capacity)))
-		// 向内移动短板
+		// Move the shorter board inward
 		if ht[i] < ht[j] {
 			i++
 		} else {
